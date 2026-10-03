@@ -1,0 +1,40 @@
+== ../avl/b1800  b=1800
+ NP hand 0.472  AVL 0.523  wb 0.219  wt 0.558  w 0.252
+ SM hand 0.172 AVL 0.221
+ vtol: Vs hand 9.81  AVL-real 10.17 (CLmax 1.158, y 299)  AVL-xfoil 9.43
+ plane: Vs hand 8.19  AVL-real 8.56 (CLmax 1.141, y 299)  AVL-xfoil 7.89
+ vtol_cruise: V 16.7 CL 0.430 a 0.44 de -0.01 L/D 9.1 | short:-5.32+5.59j, phugoid:-0.04+0.65j, dutch:-0.70+3.79j, roll:-12.45+0.00j, spiral:0.06+0.00j
+ vtol_slow: V 13.2 CL 0.685 a 3.58 de -2.25 L/D 11.3 | short:-4.23+4.58j, phugoid:-0.03+0.83j, dutch:-0.63+3.07j, roll:-9.75+0.00j, spiral:0.12+0.00j
+ plane_cruise: V 16.7 CL 0.300 a -1.14 de 1.12 L/D 9.8 | short:-7.38+6.09j, phugoid:-0.04+0.59j, dutch:-0.96+4.49j, roll:-17.99+0.00j, spiral:0.05+0.00j
+ plane_slow: V 11.1 CL 0.675 a 3.46 de -2.16 L/D 14.4 | short:-4.95+4.35j, phugoid:-0.02+0.92j, dutch:-0.77+3.10j, roll:-11.81+0.00j, spiral:0.13+0.00j
+ ctrl {'pb2V_15': 0.188, 'p_15_vtol_cruise': 199.931, 'p_15_vtol_slow': 158.342, 'p_15_plane_cruise': 199.931, 'p_15_plane_slow': 133.179, 'adverse_yaw_ratio': -0.004, 'beta_per_dr': -1.042, 'beta_25': 26.044, 'xwind_vtol_slow': 6.463, 'xwind_plane_slow': 5.436, 'Cmde': -0.028, 'Clda': -0.006, 'Cndr': 0.001, 'Cnda': 0.0, 'de_stall': {'fwd': -9.166460462205041, 'design': -6.875541626885393, 'aft': -2.7304665944884707}, 'de_cruise': {'fwd': -0.8458718415740425, 'design': -0.009424369096093288, 'aft': 1.5023880576520634}}
+== ../avl/b1800_taper065  b=1800
+ NP hand 0.476  AVL 0.506  wb 0.225  wt 0.540  w 0.256
+ SM hand 0.176 AVL 0.208
+ vtol: Vs hand 9.75  AVL-real 9.73 (CLmax 1.255, y 299)  AVL-xfoil 9.09
+ plane: Vs hand 8.14  AVL-real 8.18 (CLmax 1.237, y 299)  AVL-xfoil 7.57
+ vtol_cruise: V 16.6 CL 0.431 a 0.25 de 0.38 L/D 9.1 | short:-5.41+5.40j, phugoid:-0.04+0.64j, dutch:-0.75+3.76j, roll:-12.68+0.00j, spiral:0.08+0.00j
+ vtol_slow: V 12.6 CL 0.742 a 4.02 de -2.17 L/D 11.6 | short:-4.14+4.29j, phugoid:-0.03+0.85j, dutch:-0.69+2.89j, roll:-9.52+0.00j, spiral:0.16+0.00j
+ plane_cruise: V 16.6 CL 0.300 a -1.31 de 1.42 L/D 9.8 | short:-7.47+5.80j, phugoid:-0.04+0.58j, dutch:-1.03+4.47j, roll:-18.79+0.00j, spiral:0.06+0.00j
+ plane_slow: V 10.6 CL 0.732 a 3.89 de -2.09 L/D 14.5 | short:-4.82+4.04j, phugoid:-0.02+0.94j, dutch:-0.83+2.91j, roll:-11.83+0.00j, spiral:0.18+0.00j
+ ctrl {'pb2V_15': 0.184, 'p_15_vtol_cruise': 194.405, 'p_15_vtol_slow': 148.089, 'p_15_plane_cruise': 194.405, 'p_15_plane_slow': 124.506, 'adverse_yaw_ratio': 0.003, 'beta_per_dr': -1.051, 'beta_25': 26.285, 'xwind_vtol_slow': 6.245, 'xwind_plane_slow': 5.251, 'Cmde': -0.028, 'Clda': -0.006, 'Cndr': 0.001, 'Cnda': -0.0, 'de_stall': {'fwd': -9.01098138850632, 'design': -6.935413550649344, 'aft': -2.114296809779594}, 'de_cruise': {'fwd': -0.3231968342617851, 'design': 0.3740385234782887, 'aft': 1.992045681166174}}
+== ../avl/b1200  b=1200
+ NP hand 0.442  AVL 0.493  wb 0.220  wt 0.522  w 0.247
+ SM hand 0.142 AVL 0.190
+ vtol: Vs hand 10.41  AVL-real 10.81 (CLmax 1.141, y 199)  AVL-xfoil 10.01
+ plane: Vs hand 8.69  AVL-real 9.10 (CLmax 1.124, y 199)  AVL-xfoil 8.38
+ vtol_cruise: V 17.7 CL 0.426 a 0.82 de 0.13 L/D 8.5 | short:-4.71+5.69j, phugoid:-0.04+0.63j, dutch:-0.60+4.14j, roll:-10.68+0.00j, spiral:0.06+0.00j
+ vtol_slow: V 14.1 CL 0.675 a 4.17 de -1.91 L/D 10.2 | short:-3.74+4.65j, phugoid:-0.04+0.81j, dutch:-0.55+3.36j, roll:-8.39+0.00j, spiral:0.12+0.00j
+ plane_cruise: V 17.7 CL 0.297 a -0.90 de 1.17 L/D 9.2 | short:-6.48+6.20j, phugoid:-0.04+0.59j, dutch:-0.81+4.83j, roll:-15.91+0.00j, spiral:0.05+0.00j
+ plane_slow: V 11.8 CL 0.665 a 4.04 de -1.84 L/D 12.7 | short:-4.35+4.40j, phugoid:-0.02+0.90j, dutch:-0.66+3.35j, roll:-10.49+0.00j, spiral:0.14+0.00j
+ ctrl {'pb2V_15': 0.194, 'p_15_vtol_cruise': 328.598, 'p_15_vtol_slow': 261.004, 'p_15_plane_cruise': 328.598, 'p_15_plane_slow': 219.693, 'adverse_yaw_ratio': -0.006, 'beta_per_dr': -1.058, 'beta_25': 26.438, 'xwind_vtol_slow': 6.991, 'xwind_plane_slow': 5.884, 'Cmde': -0.025, 'Clda': -0.006, 'Cndr': 0.001, 'Cnda': 0.0, 'de_stall': {'fwd': -10.235842674588325, 'design': -6.235599272033743, 'aft': -3.2533259819828193}, 'de_cruise': {'fwd': -1.3180621587939956, 'design': 0.13133365285212162, 'aft': 1.2121982067081365}}
+== ../avl/b2500  b=2500
+ NP hand 0.440  AVL 0.492  wb 0.218  wt 0.523  w 0.246
+ SM hand 0.140 AVL 0.192
+ vtol: Vs hand 10.01  AVL-real 10.24 (CLmax 1.194, y 416)  AVL-xfoil 9.75
+ plane: Vs hand 8.77  AVL-real 9.00 (CLmax 1.186, y 416)  AVL-xfoil 8.54
+ vtol_cruise: V 17.0 CL 0.434 a 0.93 de -0.04 L/D 8.6 | short:-4.54+3.36j, phugoid:-0.04+0.55j, dutch:-0.64+2.76j, roll:-8.96+0.00j, spiral:0.07+0.00j
+ vtol_slow: V 13.3 CL 0.707 a 4.63 de -2.31 L/D 10.2 | short:-3.56+2.75j, phugoid:-0.03+0.72j, dutch:-0.58+2.22j, roll:-6.93+0.00j, spiral:0.13+0.00j
+ plane_cruise: V 17.0 CL 0.333 a -0.42 de 0.79 L/D 10.0 | short:-5.57+3.18j, phugoid:-0.03+0.51j, dutch:-0.76+2.99j, roll:-11.38+0.00j, spiral:0.05+0.00j
+ plane_slow: V 11.7 CL 0.702 a 4.56 de -2.29 L/D 12.6 | short:-3.85+2.41j, phugoid:-0.02+0.76j, dutch:-0.63+2.15j, roll:-7.71+0.00j, spiral:0.14+0.00j
+ ctrl {'pb2V_15': 0.195, 'p_15_vtol_cruise': 151.697, 'p_15_vtol_slow': 118.804, 'p_15_plane_cruise': 151.697, 'p_15_plane_slow': 104.419, 'adverse_yaw_ratio': -0.005, 'beta_per_dr': -1.068, 'beta_25': 26.707, 'xwind_vtol_slow': 6.698, 'xwind_plane_slow': 5.887, 'Cmde': -0.025, 'Clda': -0.006, 'Cndr': 0.001, 'Cnda': 0.0, 'de_stall': {'fwd': -11.104873447629755, 'design': -6.927569361064268, 'aft': -3.7747959565298856}, 'de_cruise': {'fwd': -1.5068833520231626, 'design': -0.04148681547913302, 'aft': 1.0652435719228868}}

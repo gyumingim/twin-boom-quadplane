@@ -1,0 +1,838 @@
+{
+ "title": "정찰 탑재물 사양 (트윈붐 쿼드플레인 VTOL)",
+ "date": "2026-10-04",
+ "units": "mm, g, W, V; x=코 끝에서 뒤로+, y=오른쪽+, z=위+ (computeDesign 좌표)",
+ "usd_krw": 1400,
+ "catalog": {
+  "A8MINI": {
+   "n": "SIYI A8 mini (3축, 4K 8MP 1/1.7\", 6× 디지털 줌)",
+   "g": 95,
+   "dims": [
+    55,
+    55,
+    70
+   ],
+   "W": [
+    5,
+    12
+   ],
+   "V": [
+    11,
+    25.2
+   ],
+   "usd": 257,
+   "io": "Ethernet(영상·제어) / UART(ArduPilot MNT1_TYPE=8) / S.Bus / HDMI·CVBS(옵션)",
+   "rec": "4K30 micro-SD 녹화",
+   "head": 40,
+   "src": "https://shop.siyi.biz/products/siyi-a8-mini-gimbal-camera"
+  },
+  "ZR10": {
+   "n": "SIYI ZR10 (3축, 2K 4MP, 10× 광학 / 30× 하이브리드 줌)",
+   "g": 381,
+   "dims": [
+    101,
+    101,
+    121
+   ],
+   "W": [
+    3,
+    9
+   ],
+   "V": [
+    11,
+    25.2
+   ],
+   "usd": 530,
+   "io": "Ethernet / UART / S.Bus",
+   "rec": "2K micro-SD 녹화",
+   "head": 78,
+   "src": "https://www.arrishobby.com/products/siyi-zr10-2k-4mp-qhd-30x-hybrid-zoom-gimbal-camera-with-2560x1440-hdr-night-vision-3-axis-stabilizer"
+  },
+  "GM3": {
+   "n": "CaddxFPV GM3 V2 3축 짐벌 + Walksnail Avatar 카메라",
+   "g": 57,
+   "dims": [
+    61.5,
+    47,
+    46
+   ],
+   "W": [
+    2.6,
+    8
+   ],
+   "V": [
+    9,
+    25.2
+   ],
+   "usd": 176,
+   "io": "UART(MAVLink/CRSF) / PWM / S.Bus — 영상은 Walksnail VTX 로 바로",
+   "rec": "VTX 내부 1080p 녹화",
+   "head": 22,
+   "src": "https://www.caddxfpv.com/products/caddxfpv-gm3"
+  },
+  "HM30": {
+   "n": "SIYI HM30 에어 유닛 (2.4 GHz, 1080p 영상 + RC S.Bus + MAVLink 텔레메트리)",
+   "g": 74,
+   "dims": [
+    70,
+    55,
+    16
+   ],
+   "W": [
+    2.8,
+    12
+   ],
+   "V": [
+    12.6,
+    25.2
+   ],
+   "usd": 369,
+   "note": "가격은 지상기(5.5\" 화면 조종기) 포함 Fly More 콤보",
+   "src": "https://siyi.biz/en/product/image-digital-link/hm30/spec/"
+  },
+  "O4LITE": {
+   "n": "DJI O4 Air Unit (Lite) — 고정 FPV 카메라 + 5.8 GHz 디지털 VTX",
+   "g": 9.3,
+   "dims": [
+    11.5,
+    10.5,
+    16.5
+   ],
+   "vtx": [
+    30.5,
+    30.5,
+    5
+   ],
+   "W": [
+    4.5,
+    6
+   ],
+   "V": [
+    3.7,
+    13.2
+   ],
+   "usd": 130,
+   "note": "고글(DJI Goggles 3 / N3) 별도. 입력 최대 13.2 V → FC 9 V 레일 사용",
+   "src": "https://oscarliang.com/dji-o4-air-unit-lite/"
+  },
+  "WSVTX": {
+   "n": "Walksnail Avatar HD VTX V2 (듀얼 안테나)",
+   "g": 17.6,
+   "dims": [
+    33,
+    33,
+    10.5
+   ],
+   "W": [
+    5,
+    7.5
+   ],
+   "V": [
+    6,
+    25.2
+   ],
+   "usd": 129,
+   "note": "고글(Walksnail Goggles L/X) 별도",
+   "src": "https://www.caddxfpv.com/products/walksnail-avatar-hd-vtx-v2-only-dual-antennas"
+  },
+  "PI02W": {
+   "n": "Raspberry Pi Zero 2 W (컴패니언 컴퓨터, MAVLink 라우터·로깅·영상 처리)",
+   "g": 10,
+   "dims": [
+    65,
+    30,
+    5
+   ],
+   "W": [
+    1.2,
+    3
+   ],
+   "V": [
+    5,
+    5
+   ],
+   "usd": 15,
+   "src": "https://www.cnx-software.com/2021/12/09/raspberry-pi-zero-2-w-power-consumption/"
+  },
+  "BEC12": {
+   "n": "탑재물 전용 12 V 4 A BEC (예: Matek UBEC DUO, 5~12 V 조절)",
+   "g": 10,
+   "dims": [
+    40,
+    20,
+    8
+   ],
+   "W": [
+    0,
+    0
+   ],
+   "V": [
+    9,
+    36
+   ],
+   "usd": 12
+  },
+  "BEC5": {
+   "n": "5 V 3 A BEC (컴패니언 전용)",
+   "g": 6,
+   "dims": [
+    25,
+    15,
+    6
+   ],
+   "W": [
+    0,
+    0
+   ],
+   "V": [
+    7,
+    26
+   ],
+   "usd": 6
+  }
+ },
+ "tiers": {
+  "L": {
+   "key": "L",
+   "n": "대형 — 10× 광학 줌 (ZR10)",
+   "gimbal": "ZR10",
+   "link": "HM30",
+   "fpv": "O4LITE"
+  },
+  "M": {
+   "key": "M",
+   "n": "표준 — 3축 4K 짐벌 (A8 mini)",
+   "gimbal": "A8MINI",
+   "link": "HM30",
+   "fpv": "O4LITE"
+  },
+  "S": {
+   "key": "S",
+   "n": "경량 — FPV 겸용 3축 짐벌 (GM3 + Walksnail)",
+   "gimbal": "GM3",
+   "link": "WSVTX",
+   "fpv": null
+  }
+ },
+ "selection": "등급 L→M→S 순서로, 코 안에 들어가고 탑재물 총무게 ≤ 0.12 × VTOL 무게 인 첫 등급. payloadFor(G,{tier:\"M\"}) 로 강제 가능",
+ "design_1800": {
+  "inputs": {
+   "b": 1800,
+   "mVtol": 3.3,
+   "mPlane": 2.3,
+   "noseExt": 65
+  },
+  "payload": {
+   "tier": "M",
+   "tierName": "표준 — 3축 4K 짐벌 (A8 mini)",
+   "b": 1800,
+   "cells": 6,
+   "fit": true,
+   "fitV": true,
+   "fitW": true,
+   "gimbal": {
+    "id": "A8MINI",
+    "x": 51,
+    "zTop": 2.2,
+    "zBot": -67.8,
+    "zLens": -43.2,
+    "protrude": 14,
+    "rSweep": 42.8,
+    "dims": [
+     55,
+     55,
+     70
+    ],
+    "gearClr": 65
+   },
+   "window": {
+    "x1": 18,
+    "x2": 96,
+    "w": 67,
+    "p": 14,
+    "zl": -43.2,
+    "zBot": -67.8
+   },
+   "bulkhead": 100,
+   "fpv": {
+    "x": 8,
+    "z": 1
+   },
+   "antennas": [
+    {
+     "n": "HM30 2.4 GHz 다이폴 (왼 붐 아래, 수직 아래 방향)",
+     "x": 224,
+     "y": -300,
+     "z": -15,
+     "len": 110,
+     "band": "2.4 GHz",
+     "coax": 584,
+     "dGps": 458,
+     "ok": true,
+     "zFree": 63
+    },
+    {
+     "n": "HM30 2.4 GHz 다이폴 (오른 붐 아래, 수직 아래 방향)",
+     "x": 224,
+     "y": 300,
+     "z": -15,
+     "len": 110,
+     "band": "2.4 GHz",
+     "coax": 584,
+     "dGps": 458,
+     "ok": true,
+     "zFree": 63
+    },
+    {
+     "n": "O4 Lite 5.8 GHz 다이폴 80 mm (동체 윗면, 위로 수직)",
+     "x": 158,
+     "y": 0,
+     "z": 98,
+     "len": 80,
+     "band": "5.8 GHz",
+     "coax": 0,
+     "dGps": 383,
+     "ok": true,
+     "zFree": 191
+    }
+   ],
+   "gps": {
+    "x": 540,
+    "y": 0,
+    "z": 127
+   },
+   "items": [
+    {
+     "id": "gimbal",
+     "n": "SIYI A8 mini (3축, 4K 8MP 1/1.7\", 6× 디지털 줌)",
+     "g": 95,
+     "x": 51,
+     "y": 0,
+     "z": -36,
+     "dims": [
+      55,
+      55,
+      70
+     ],
+     "W": [
+      5,
+      12
+     ],
+     "V": [
+      11,
+      25.2
+     ],
+     "usd": 257,
+     "where": "코 아래 턱(chin) 창, 위에서 거꾸로 매달림",
+     "src": "https://shop.siyi.biz/products/siyi-a8-mini-gimbal-camera"
+    },
+    {
+     "id": "gmount",
+     "n": "짐벌 방진 마운트판 + 댐퍼 볼 4개 (PETG 출력)",
+     "g": 14,
+     "x": 51,
+     "y": 0,
+     "z": 5,
+     "where": "짐벌 위 선반 (코 내부 링 프레임 2장에 볼트)"
+    },
+    {
+     "id": "window",
+     "n": "턱 창 테두리 + 앞쪽 TPU 범퍼 립",
+     "g": 8,
+     "x": 57,
+     "y": 0,
+     "z": -56,
+     "where": "창 둘레 보강 (외피가 끊긴 곳)"
+    },
+    {
+     "id": "link",
+     "n": "SIYI HM30 에어 유닛 (2.4 GHz, 1080p 영상 + RC S.Bus + MAVLink 텔레메트리)",
+     "g": 74,
+     "x": 60,
+     "y": 0,
+     "z": 20,
+     "dims": [
+      70,
+      55,
+      16
+     ],
+     "W": [
+      2.8,
+      12
+     ],
+     "V": [
+      12.6,
+      25.2
+     ],
+     "usd": 369,
+     "where": "짐벌 마운트판 위 (팬이 위를 향하게, 창으로 공기 유입)",
+     "note": "가격은 지상기(5.5\" 화면 조종기) 포함 Fly More 콤보",
+     "src": "https://siyi.biz/en/product/image-digital-link/hm30/spec/"
+    },
+    {
+     "id": "fpvcam",
+     "n": "DJI O4 Air Unit (Lite) — 고정 FPV 카메라 + 5.8 GHz 디지털 VTX — 카메라",
+     "g": 4.5,
+     "x": 8,
+     "y": 0,
+     "z": 1,
+     "dims": [
+      11.5,
+      10.5,
+      16.5
+     ],
+     "where": "코 끝, 앞으로 5° 아래 (렌즈 구멍 Ø14)"
+    },
+    {
+     "id": "fpvvtx",
+     "n": "DJI O4 Lite VTX 보드",
+     "g": 4.8,
+     "x": 122,
+     "y": 0,
+     "z": 45,
+     "dims": [
+      30.5,
+      30.5,
+      5
+     ],
+     "W": [
+      4.5,
+      6
+     ],
+     "V": [
+      3.7,
+      13.2
+     ],
+     "usd": 130,
+     "where": "격벽 뒤 윗선반 (카메라 케이블 50 mm → 연장 케이블 필요 시 DJI 정품 120 mm)",
+     "note": "고글(DJI Goggles 3 / N3) 별도. 입력 최대 13.2 V → FC 9 V 레일 사용",
+     "src": "https://oscarliang.com/dji-o4-air-unit-lite/"
+    },
+    {
+     "id": "ant_-300",
+     "n": "HM30 2.4 GHz 다이폴 (왼 붐 아래, 수직 아래 방향) + RG316 동축 584 mm",
+     "g": 15.6,
+     "x": 224,
+     "y": -300,
+     "z": -15,
+     "where": "붐 아래 3D 출력 클립"
+    },
+    {
+     "id": "ant_300",
+     "n": "HM30 2.4 GHz 다이폴 (오른 붐 아래, 수직 아래 방향) + RG316 동축 584 mm",
+     "g": 15.6,
+     "x": 224,
+     "y": 300,
+     "z": -15,
+     "where": "붐 아래 3D 출력 클립"
+    },
+    {
+     "id": "ant_vtx",
+     "n": "O4 Lite 5.8 GHz 다이폴 80 mm (동체 윗면, 위로 수직)",
+     "g": 2,
+     "x": 158,
+     "y": 0,
+     "z": 98,
+     "where": "해치 앞부분 관통 그로밋"
+    },
+    {
+     "id": "bec",
+     "n": "탑재물 전용 12 V 4 A BEC (예: Matek UBEC DUO, 5~12 V 조절)",
+     "g": 10,
+     "x": 112,
+     "y": 0,
+     "z": 0,
+     "usd": 12,
+     "where": "격벽 뒤 옆벽"
+    },
+    {
+     "id": "harness",
+     "n": "탑재물 배선 (이더넷·UART·전원 XT30, 실리콘선)",
+     "g": 18,
+     "x": 106,
+     "y": 0,
+     "z": 0
+    }
+   ],
+   "mass": 261.5,
+   "xCG": 81.9,
+   "zCG": -9.1,
+   "power": {
+    "list": [
+     {
+      "n": "SIYI A8 mini (3축, 4K 8MP 1/1.7\", 6× 디지털 줌)",
+      "avg": 5,
+      "pk": 12,
+      "V": [
+       11,
+       25.2
+      ]
+     },
+     {
+      "n": "SIYI HM30 에어 유닛 (2.4 GHz, 1080p 영상 + RC S.Bus + MAVLink 텔레메트리)",
+      "avg": 2.8,
+      "pk": 12,
+      "V": [
+       12.6,
+       25.2
+      ]
+     },
+     {
+      "n": "DJI O4 Lite VTX 보드",
+      "avg": 4.5,
+      "pk": 6,
+      "V": [
+       3.7,
+       13.2
+      ]
+     }
+    ],
+    "Wavg": 12.3,
+    "Wpk": 30,
+    "Ipk12": 2.5,
+    "Pcr": 140.8,
+    "frac": 8.7
+   },
+   "drag": {
+    "dD": 0.08,
+    "frac": 2,
+    "Ap_cm2": 7.7
+   },
+   "cost": {
+    "usd": 768,
+    "krw": 1075000
+   },
+   "notes": [
+    "6S 만충 25.2 V 가 짐벌·링크 입력 상한(25.2 V)과 같음 → 리프트 ESC 회생 스파이크로 순간 초과 가능: 짐벌은 12 V BEC, HM30 은 (최소 12.6 V 라 12 V BEC 불가) 배터리 직결 + 저 ESR 콘덴서·TVS 필터"
+   ],
+   "massLimit": 396
+  },
+  "withCompanion": {
+   "mass": 285.5,
+   "power": {
+    "list": [
+     {
+      "n": "SIYI A8 mini (3축, 4K 8MP 1/1.7\", 6× 디지털 줌)",
+      "avg": 5,
+      "pk": 12,
+      "V": [
+       11,
+       25.2
+      ]
+     },
+     {
+      "n": "SIYI HM30 에어 유닛 (2.4 GHz, 1080p 영상 + RC S.Bus + MAVLink 텔레메트리)",
+      "avg": 2.8,
+      "pk": 12,
+      "V": [
+       12.6,
+       25.2
+      ]
+     },
+     {
+      "n": "DJI O4 Lite VTX 보드",
+      "avg": 4.5,
+      "pk": 6,
+      "V": [
+       3.7,
+       13.2
+      ]
+     },
+     {
+      "n": "Raspberry Pi Zero 2 W (컴패니언 컴퓨터, MAVLink 라우터·로깅·영상 처리) + 방열판·케이스",
+      "avg": 1.2,
+      "pk": 3,
+      "V": [
+       5,
+       5
+      ]
+     }
+    ],
+    "Wavg": 13.5,
+    "Wpk": 33,
+    "Ipk12": 2.8,
+    "Pcr": 140.8,
+    "frac": 9.6
+   },
+   "cost": {
+    "usd": 795,
+    "krw": 1113000
+   }
+  }
+ },
+ "noseEffect": {
+  "method": "computeDesign 의 자동 코 연장(배터리로 CG 맞춤)을, 무게예산에 탑재물 항목을 더하고 배터리 앞 한계를 짐벌 격벽 뒤로 바꿔 다시 계산 (5 mm 이분법)",
+  "htmlAuto": 170,
+  "base": {
+   "ext": 165,
+   "L": 795,
+   "xBat": 130,
+   "xBatMin": 129,
+   "xBatMax": 546,
+   "mTot": 3379,
+   "zCG": 43.5,
+   "mBat": 498,
+   "xCG": 579,
+   "cr": 245,
+   "mVtol": 3.3
+  },
+  "fixed": {
+   "ext": 65,
+   "L": 695,
+   "xBat": 184,
+   "xBatMin": 184,
+   "xBatMax": 446,
+   "mTot": 3602,
+   "zCG": 40.2,
+   "mBat": 498,
+   "xCG": 479,
+   "cr": 245,
+   "mVtol": 3.3
+  },
+  "fixedMassOnly": {
+   "ext": 40,
+   "L": 670,
+   "xBat": 135,
+   "xBatMin": 129,
+   "xBatMax": 421,
+   "mTot": 3594,
+   "zCG": 40.3,
+   "mBat": 498,
+   "xCG": 454,
+   "cr": 245,
+   "mVtol": 3.3
+  },
+  "addBase": {
+   "ext": 195,
+   "L": 825,
+   "xBat": 129,
+   "xBatMin": 131,
+   "xBatMax": 574,
+   "mTot": 3627,
+   "zCG": 44,
+   "mBat": 532,
+   "xCG": 615,
+   "cr": 265,
+   "mVtol": 3.56
+  },
+  "add": {
+   "ext": 95,
+   "L": 725,
+   "xBat": 185,
+   "xBatMin": 186,
+   "xBatMax": 474,
+   "mTot": 3852,
+   "zCG": 40.9,
+   "mBat": 532,
+   "xCG": 515,
+   "cr": 265,
+   "mVtol": 3.56
+  },
+  "shrink": {
+   "fixed": 100,
+   "fixedMassOnly": 125,
+   "add": 100
+  }
+ },
+ "spanSweep": [
+  {
+   "b": 1200,
+   "m": {
+    "mVtol": 2.15,
+    "mPlane": 1.5
+   },
+   "tier": "M",
+   "mass": 254.5,
+   "lim": 258,
+   "fit": true,
+   "xg": 54,
+   "prot": 14.5,
+   "W": 12.3,
+   "Wpk": 30,
+   "frac": 12.7,
+   "drag": 3.5,
+   "usd": 768,
+   "base": 155,
+   "fixed": 55,
+   "mo": 20,
+   "addB": 115,
+   "add": 40,
+   "cells": 4,
+   "notes": [
+    "링크 모듈이 짐벌 위에 안 들어가 격벽 뒤 윗선반으로 이동",
+    "4S 는 방전 끝(3.3 V/셀 = 13.2 V)에서 HM30 최소 12.6 V 에 가까움 → 저전압 경보를 3.4 V/셀 이상으로"
+   ]
+  },
+  {
+   "b": 1500,
+   "m": {
+    "mVtol": 2.65,
+    "mPlane": 1.9
+   },
+   "tier": "M",
+   "mass": 258.9,
+   "lim": 318,
+   "fit": true,
+   "xg": 52,
+   "prot": 14,
+   "W": 12.3,
+   "Wpk": 30,
+   "frac": 11,
+   "drag": 2.4,
+   "usd": 768,
+   "base": 180,
+   "fixed": 75,
+   "mo": 45,
+   "addB": 190,
+   "add": 80,
+   "cells": 6,
+   "notes": [
+    "링크 모듈이 짐벌 위에 안 들어가 격벽 뒤 윗선반으로 이동",
+    "6S 만충 25.2 V 가 짐벌·링크 입력 상한(25.2 V)과 같음 → 리프트 ESC 회생 스파이크로 순간 초과 가능: 짐벌은 12 V BEC, HM30 은 (최소 12.6 V 라 12 V BEC 불가) 배터리 직결 + 저 ESR 콘덴서·TVS 필터"
+   ]
+  },
+  {
+   "b": 1800,
+   "m": {
+    "mVtol": 3.3,
+    "mPlane": 2.3
+   },
+   "tier": "M",
+   "mass": 264.3,
+   "lim": 396,
+   "fit": true,
+   "xg": 51,
+   "prot": 14,
+   "W": 12.3,
+   "Wpk": 30,
+   "frac": 8.7,
+   "drag": 2,
+   "usd": 768,
+   "base": 165,
+   "fixed": 65,
+   "mo": 40,
+   "addB": 195,
+   "add": 95,
+   "cells": 6,
+   "notes": [
+    "6S 만충 25.2 V 가 짐벌·링크 입력 상한(25.2 V)과 같음 → 리프트 ESC 회생 스파이크로 순간 초과 가능: 짐벌은 12 V BEC, HM30 은 (최소 12.6 V 라 12 V BEC 불가) 배터리 직결 + 저 ESR 콘덴서·TVS 필터"
+   ]
+  },
+  {
+   "b": 2100,
+   "m": {
+    "mVtol": 6.25,
+    "mPlane": 4.7
+   },
+   "tier": "L",
+   "mass": 580,
+   "lim": 750,
+   "fit": true,
+   "xg": 93,
+   "prot": 26.6,
+   "W": 10.3,
+   "Wpk": 27,
+   "frac": 3.8,
+   "drag": 3.7,
+   "usd": 1041,
+   "base": 375,
+   "fixed": 200,
+   "mo": 140,
+   "addB": 315,
+   "add": 175,
+   "cells": 6,
+   "notes": [
+    "6S 만충 25.2 V 가 짐벌·링크 입력 상한(25.2 V)과 같음 → 리프트 ESC 회생 스파이크로 순간 초과 가능: 짐벌은 12 V BEC, HM30 은 (최소 12.6 V 라 12 V BEC 불가) 배터리 직결 + 저 ESR 콘덴서·TVS 필터"
+   ]
+  },
+  {
+   "b": 2500,
+   "m": {
+    "mVtol": 8.8,
+    "mPlane": 6.75
+   },
+   "tier": "L",
+   "mass": 587.3,
+   "lim": 1056,
+   "fit": true,
+   "xg": 84,
+   "prot": 24.2,
+   "W": 10.3,
+   "Wpk": 27,
+   "frac": 2.7,
+   "drag": 2.4,
+   "usd": 1041,
+   "base": 405,
+   "fixed": 250,
+   "mo": 195,
+   "addB": 350,
+   "add": 220,
+   "cells": 6,
+   "notes": [
+    "6S 만충 25.2 V 가 짐벌·링크 입력 상한(25.2 V)과 같음 → 리프트 ESC 회생 스파이크로 순간 초과 가능: 짐벌은 12 V BEC, HM30 은 (최소 12.6 V 라 12 V BEC 불가) 배터리 직결 + 저 ESR 콘덴서·TVS 필터"
+   ]
+  }
+ ],
+ "wiring": [
+  {
+   "topic": "전원 (짐벌)",
+   "text": "배터리 → 탑재물 XT30 분기 → 12 V 4 A BEC → A8 mini (입력 11~25.2 V). 6S 만충 25.2 V 는 입력 상한과 같고, 리프트 ESC 4개의 회생 스파이크가 순간적으로 넘을 수 있어 BEC 로 분리"
+  },
+  {
+   "topic": "전원 (HM30)",
+   "text": "HM30 최소 입력이 12.6 V 라 12 V BEC 로는 못 씀. 배터리 직결 + 35 V 470 µF 저 ESR 콘덴서 + 28~30 V TVS 다이오드 (XT30 분기 바로 뒤)"
+  },
+  {
+   "topic": "전원 (O4 Lite)",
+   "text": "입력 3.7~13.2 V → FC(Matek H743-WING)의 9 V VTX 레일. 배터리 직결 금지"
+  },
+  {
+   "topic": "영상",
+   "text": "A8 mini 이더넷 → HM30 에어 유닛 이더넷. 지상기에서 RTSP 스트림 (QGC 또는 SIYI FPV 앱). 4K 원본은 A8 의 micro-SD 에 녹화"
+  },
+  {
+   "topic": "짐벌 제어",
+   "text": "A8 mini UART → FC SERIALx (SERIALx_PROTOCOL = 8, 115200). MNT1_TYPE = 8 (SIYI), MNT1_PITCH_MIN = −90, MNT1_PITCH_MAX = 25, MNT1_YAW_MIN/MAX = ±135, CAM1_TYPE = 4 (Mount). 피치·요·줌은 조종기 채널에 연결"
+  },
+  {
+   "topic": "조종·텔레메트리",
+   "text": "HM30 S.Bus → FC RCIN, HM30 UART(MAVLink2) → FC SERIALy (SERIALy_PROTOCOL = 2). ELRS 2.4 GHz 는 같은 대역이라 빼거나 백업으로만 (동시에 켜면 간섭)"
+  },
+  {
+   "topic": "FPV OSD",
+   "text": "O4 Lite UART → FC SERIALz, SERIALz_PROTOCOL = 42 (DisplayPort), OSD_TYPE = 5"
+  },
+  {
+   "topic": "안테나·동축",
+   "text": "HM30 다이폴 2개는 RG316 동축으로 주익 중앙부 → 붐 리브 → 붐 아래 클립. 2.4 GHz 에서 RG316 손실 약 1.3 dB/m. ESC 전원선과 10 mm 이상 띄우고 직각으로 교차"
+  },
+  {
+   "topic": "GPS 간섭",
+   "text": "모든 송신 안테나는 GPS 마스트에서 250 mm 이상 (표 참조). A8·HM30 이더넷 케이블에 페라이트 코어 1개씩. 첫 시운전 때 HM30·O4 송신을 켜고 끄며 GPS 위성 수와 신호 세기를 비교"
+  },
+  {
+   "topic": "컴패니언 (옵션)",
+   "text": "Pi Zero 2 W: 5 V 3 A 전용 BEC, FC 와 UART(MAVLink, mavlink-router). A8 영상을 Pi 에서 처리하려면 HM30 앞에 소형 이더넷 스위치(약 10 g) 추가"
+  },
+  {
+   "topic": "방열",
+   "text": "HM30 팬은 위쪽 공간을 향하게. 턱 창(개구부)으로 바깥 공기가 들어오고, 해치 앞쪽의 뒤로 향한 배기구 Ø8 × 4 로 빠지게"
+  },
+  {
+   "topic": "정비",
+   "text": "짐벌 칸은 앞 해치(윗면)로 접근. 짐벌은 마운트판 볼트 4개 + 커넥터 3개 (전원·UART·이더넷)만 풀면 분리"
+  }
+ ],
+ "ardupilot": {
+  "MNT1_TYPE": 8,
+  "SERIALx_PROTOCOL (짐벌)": 8,
+  "MNT1_PITCH_MIN": -90,
+  "MNT1_PITCH_MAX": 25,
+  "MNT1_YAW_MIN": -135,
+  "MNT1_YAW_MAX": 135,
+  "CAM1_TYPE": 4,
+  "SERIALy_PROTOCOL (HM30 텔레메트리)": 2,
+  "SERIALz_PROTOCOL (O4 OSD)": 42,
+  "OSD_TYPE": 5
+ }
+}

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>해석 파일 내보내기</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--mute:#5d6878;--line:#d9dee6;--acc:#0f6e8c;--acc2:#e6f2f6;--warn:#9a5b00;--warnbg:#fff4e0;--ok:#1d7a3a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14181e;--card:#1c222a;--ink:#e4e8ee;--mute:#9aa6b6;--line:#2e3743;--acc:#4fb3d3;--acc2:#1d3540;--warn:#f0b65a;--warnbg:#3a2c12;--ok:#5fcf86}}
+:root[data-theme="dark"]{--bg:#14181e;--card:#1c222a;--ink:#e4e8ee;--mute:#9aa6b6;--line:#2e3743;--acc:#4fb3d3;--acc2:#1d3540;--warn:#f0b65a;--warnbg:#3a2c12;--ok:#5fcf86}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:22px;margin:4px 0 2px}
+h2{font-size:17px;margin:0 0 10px}
+.sub{color:var(--mute);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 14px}
+label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:4px}
+input,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;min-width:0}
+button{font:inherit;cursor:pointer;border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:6px;padding:7px 12px}
+button.ghost{background:transparent;color:var(--acc)}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.files{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px}
+.file{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.file b{font-weight:600;word-break:break-all;font-size:14px}
+.file small{display:block;color:var(--mute);font-size:12px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.kpi div{background:var(--acc2);border-radius:8px;padding:8px 10px}
+.kpi span{display:block;font-size:12px;color:var(--mute)}
+.kpi strong{font-size:17px;font-variant-numeric:tabular-nums}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto;max-height:340px;font:12px/1.45 Consolas,"D2Coding",monospace;white-space:pre}
+.note{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:8px 12px;font-size:14px}
+.ok{color:var(--ok)}
+ol{padding-left:20px;margin:6px 0}
+li{margin:3px 0}
+code{font:13px Consolas,"D2Coding",monospace;background:var(--acc2);padding:1px 5px;border-radius:4px;word-break:break-all}
+details summary{cursor:pointer;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+  <h1>해석 파일 내보내기 (AVL · XFLR5 · OpenVSP)</h1>
+  <p class="sub">설계도 계산(<code>computeDesign</code>)의 형상과 무게예산을 해석 프로그램 입력 파일로 바꿉니다. 좌표 원점은 동체 코 끝이고, x는 뒤쪽, y는 오른쪽 날개, z는 위쪽이 + 방향입니다.</p>
+
+  <section class="card">
+    <h2>입력</h2>
+    <div class="grid">
+      <label>날개폭 b (mm)<input id="b" type="number" value="1800" step="50" min="800" max="4000"></label>
+      <label>VTOL 무게 (kg)<input id="mVtol" type="number" value="3.3" step="0.05"></label>
+      <label>비행기 무게 (kg)<input id="mPlane" type="number" value="2.3" step="0.05"></label>
+      <label>무게 자동<select id="auto"><option value="0">입력값 사용</option><option value="1">b에 맞춰 자동</option></select></label>
+      <label>꼬리 형식<select id="tail"><option value="pi">∩ (수평꼬리가 위)</option><option value="U">U (붐 높이)</option></select></label>
+      <label>프린터<select id="printer"><option value="x1c">Bambu X1C</option><option value="p1s">Bambu P1S</option><option value="a1">Bambu A1/P1P</option><option value="mk4">Prusa MK4</option><option value="e3">Ender-3</option></select></label>
+      <label>질량 구성<select id="cfg"><option value="vtol">VTOL 전체</option><option value="plane">비행기 모드 (VTOL 전용 제외)</option></select></label>
+      <label>탑재물 (g)<input id="payG" type="number" value="0" step="10" min="0"></label>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button id="go">파일 만들기</button>
+      <button class="ghost" id="recon" title="payload_report.html 표준 구성: SIYI A8 mini + HM30 에어유닛 + DJI O4 Lite + 배선 (261.5 g). 위치는 배터리 칸으로 근사 — 실제는 코 짐벌칸, 배터리로 CG 재조정">정찰 탑재물 262 g 넣기</button>
+      <label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="body"> AVL 동체(BODY) 켜기</label>
+      <label style="flex-direction:row;align-items:center;gap:6px">설계 파일 다시 읽기 <input type="file" id="reload" accept=".html"></label>
+    </div>
+    <p class="sub" id="coreInfo" style="margin:10px 0 0;font-size:13px"></p>
+  </section>
+
+  <section class="card" id="sumCard" hidden>
+    <h2>주요 수치</h2>
+    <div class="kpi" id="kpi"></div>
+    <p class="note" id="warn" hidden></p>
+  </section>
+
+  <section class="card" id="fileCard" hidden>
+    <div class="row" style="justify-content:space-between;margin-bottom:10px">
+      <h2 style="margin:0">내려받기</h2>
+      <button id="zip">모두 받기 (.zip)</button>
+    </div>
+    <div class="files" id="files"></div>
+    <details style="margin-top:12px"><summary>파일 미리보기</summary>
+      <div class="row" style="margin:8px 0"><select id="pv"></select></div>
+      <pre id="pre"></pre>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2>파일 여는 방법</h2>
+    <h3 style="font-size:15px;margin:8px 0 2px">1. AVL (와류격자법: 안정성·트림)</h3>
+    <ol>
+      <li><code>.avl</code>, <code>.mass</code>, <code>_avl_cmd.txt</code>를 <code>avl352.exe</code>와 같은 폴더에 둡니다 (<code>design\analysis\tools</code>).</li>
+      <li>명령창에서 <code>avl352.exe &lt; quadplane_b1800_avl_cmd.txt</code>를 실행합니다. 순항속도에서 수평비행 트림(승강타로 Cm=0)을 잡은 뒤 안정미계수를 출력합니다.</li>
+      <li>직접 입력할 때는 <code>LOAD 파일.avl</code> → <code>MASS 파일.mass</code> → <code>MSET 0</code> → <code>OPER</code> → <code>C1</code> → <code>V 속도</code> → 엔터 → <code>D2 PM 0</code> → <code>X</code> → <code>ST</code> 순서입니다.</li>
+      <li>확인할 값은 <b>Xnp</b>(중립점, mm), <b>Cma</b>(음수여야 세로 안정), <b>Cnb</b>(양수여야 방향 안정), <b>Clb</b>(음수여야 가로 안정), 트림 결과의 <b>Alpha</b>와 <b>elevator</b>입니다.</li>
+      <li>AVL은 동체 효과를 빼고 계산합니다. 손계산의 동체 보정 ΔFus를 AVL 중립점에서 빼서 비교하세요. 동체(BODY)는 기본으로 꺼져 있습니다. 작은 기체에서는 켜면 계산이 발산할 수 있습니다.</li>
+    </ol>
+    <h3 style="font-size:15px;margin:12px 0 2px">2. XFLR5 (v6.4x 이상)</h3>
+    <ol>
+      <li>File &gt; Open으로 <code>sd7062.dat</code>와 <code>naca00xx.dat</code>를 엽니다. 익형 이름이 XML에 적힌 이름(SD7062, NACA 0009 등)과 같아야 날개에 연결됩니다.</li>
+      <li>XFoil Direct Analysis &gt; Batch analysis로 두 익형의 폴라를 만듭니다. Type 1, Re 40k~400k, α −6°~14°로 설정합니다.</li>
+      <li>Wing and Plane Design 화면에서 Plane &gt; Import Plane from XML file을 실행해 <code>_xflr5.xml</code>을 엽니다.</li>
+      <li>Define an Analysis에서 VLM2를 고르고 "Use plane inertia"를 체크합니다. Cm–α 기울기와 트림 받음각을 확인하고, Type 7(Stability)로 고유모드를 봅니다.</li>
+      <li>수직꼬리는 "Double fin"으로 붐 위(y = ±붐 위치)에 들어갑니다.</li>
+    </ol>
+    <h3 style="font-size:15px;margin:12px 0 2px">3. OpenVSP (3.3x 이상, 3.53.1에서 검증)</h3>
+    <ol>
+      <li><b>주의:</b> OpenVSP는 경로에 한글이 있으면 파일을 저장하지 못합니다. <code>.vspscript</code>를 <code>C:\vsp</code> 같은 영문 폴더에 복사한 뒤 실행하세요.</li>
+      <li>vsp.exe에서 File &gt; Run Script…를 열거나, 명령창에서 <code>vspscript.exe -script 파일.vspscript</code>를 실행합니다. 같은 폴더에 <code>.vsp3</code>가 저장됩니다.</li>
+      <li>주익, 동체 포드(S0~S11 단면), 붐 2개, 수평꼬리, 수직꼬리 2개, 프롭 디스크 5개가 만들어집니다. 단위는 mm입니다.</li>
+      <li>공력은 Analysis &gt; VSPAERO(VLM 또는 Panel)로 확인합니다. 프롭 디스크는 해석 Set에서 빼세요. 정밀 CFD(OpenFOAM, SU2)를 할 때는 File &gt; Export &gt; STL로 표면을 내보냅니다.</li>
+    </ol>
+    <p class="sub" style="margin:8px 0 0;font-size:13px">질량은 무게예산 추정값(±20 %)입니다. 실기의 무게와 CG를 잰 뒤 <code>.mass</code>를 고쳐서 다시 계산하세요. 와류격자법으로는 실속을 볼 수 없으므로, 실속속도와 CLmax는 XFOIL 폴라나 비행시험으로 확인합니다.</p>
+  </section>
+</main>
+
+<script src="design_core.js"></script>
+<script src="exporters.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+"use strict";
+let core = window.DesignCore || null, files = null;
+const $ = id => document.getElementById(id);
+const fmt = (v, d) => Number(v).toFixed(d == null ? 0 : d);
+$('coreInfo').textContent = core ? '설계 계산 코드: design_core.js (airframe_design.html 사본). 설계를 바꿨다면 "설계 파일 다시 읽기"로 airframe_design.html을 고르세요.' : 'design_core.js 를 못 읽었습니다. "설계 파일 다시 읽기"로 airframe_design.html 을 고르세요.';
+
+$('reload').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const html = String(rd.result), i0 = html.indexOf('<script>');
+      let i1 = html.indexOf('/* ===================== 공용 형상 생성', i0); if (i1 < 0) i1 = html.indexOf('</' + 'script>', i0);
+      const js = html.slice(i0 + 8, i1).replace(/^\s*"use strict";/, '');
+      core = new Function(js + '\nreturn {computeDesign, autoMass, SD7062, naca00};')();
+      $('coreInfo').innerHTML = '<span class="ok">설계 파일을 다시 읽었습니다: ' + f.name + '</span>';
+      run();
+    } catch (err) { $('coreInfo').textContent = '읽기 실패: ' + err.message; }
+  };
+  rd.readAsText(f, 'utf-8');
+});
+$('recon').addEventListener('click', () => { $('payG').value = 262; run(); });
+$('go').addEventListener('click', run);
+
+function run() {
+  if (!core) return;
+  const inp = { b: +$('b').value, tail: $('tail').value, printer: $('printer').value };
+  if ($('auto').value === '1') { Object.assign(inp, core.autoMass({ b: inp.b, tail: inp.tail, printer: inp.printer })); $('mVtol').value = inp.mVtol; $('mPlane').value = inp.mPlane; }
+  else { inp.mVtol = +$('mVtol').value; inp.mPlane = +$('mPlane').value; }
+  const G = core.computeDesign(inp);
+  const pg = +$('payG').value || 0, pay = G.fus.comp.pay;
+  const opt = { name: 'quadplane_b' + G.wing.b, cfg: $('cfg').value, body: $('body').checked,
+    payload: pg > 0 ? { g: pg, x: (pay.x1 + pay.x2) / 2, z: G.fus.zbMin + 20, n: '탑재물 (정찰 카메라 등)' } : null };
+  const ex = Exporters.exportAll(G, opt); files = ex.files;
+  const W = G.wing, A = G.aero, m = ex.mass;
+  const k = [['날개 면적', fmt(W.S / 1e4, 1) + ' dm²'], ['MAC', fmt(W.MAC, 1) + ' mm'], ['AR', fmt(W.AR, 2)], ['주익 LE x', W.xLE + ' mm'],
+    ['설계 CG x', A.xCG + ' mm'], ['손계산 중립점 x', fmt(A.xNP, 1) + ' mm'], ['손계산 SM', fmt(100 * A.SM, 1) + ' %'], ['동체 보정 ΔFus', fmt(100 * A.dFus, 1) + ' %MAC'],
+    ['질량 파일 합계', fmt(m.m) + ' g'], ['질량 파일 CG x / z', fmt(m.x, 1) + ' / ' + fmt(m.z, 1)], ['Ixx / Iyy / Izz', fmt(m.Ixx, 3) + ' / ' + fmt(m.Iyy, 3) + ' / ' + fmt(m.Izz, 3) + ' kg·m²'], ['순항속도', fmt(A.Vcr, 1) + ' m/s']];
+  $('kpi').innerHTML = k.map(([a, b]) => '<div><span>' + a + '</span><strong>' + b + '</strong></div>').join('');
+  const dx = m.x - A.xCG;
+  $('warn').hidden = Math.abs(dx) < 3;
+  $('warn').textContent = '질량 파일 CG가 설계 CG보다 ' + fmt(Math.abs(dx), 1) + ' mm ' + (dx < 0 ? '앞' : '뒤') + '에 있습니다 (탑재물 또는 비행기 모드 때문). 실제로는 배터리 위치로 설계 CG에 맞춥니다. AVL 기준점(Xref)은 질량 파일 CG를 씁니다.';
+  $('sumCard').hidden = false; $('fileCard').hidden = false;
+  const desc = f => /\.avl$/.test(f) ? 'AVL 기하' : /\.mass$/.test(f) ? 'AVL 질량' : /_fus\.dat$/.test(f) ? 'AVL 동체 (선택)' : /_cmd\.txt$/.test(f) ? 'AVL 실행 명령' :
+    /xflr5\.xml$/.test(f) ? 'XFLR5 비행기' : /\.dat$/.test(f) ? '익형 좌표 (XFLR5·XFOIL)' : /vspscript$/.test(f) ? 'OpenVSP 스크립트' : '열기 안내';
+  $('files').innerHTML = Object.keys(files).map(f => '<div class="file"><div><b>' + f + '</b><small>' + desc(f) + ' · ' + (files[f].length / 1024).toFixed(1) + ' KB</small></div><button class="ghost" data-f="' + f + '">받기</button></div>').join('');
+  $('pv').innerHTML = Object.keys(files).map(f => '<option>' + f + '</option>').join('');
+  showPv();
+}
+function showPv() { if (files) $('pre').textContent = files[$('pv').value] || ''; }
+$('pv').addEventListener('change', showPv);
+function save(name, data, type) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(data instanceof Blob ? data : new Blob([data], { type: type || 'text/plain;charset=utf-8' }));
+  a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+$('files').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) save(b.dataset.f, files[b.dataset.f]); });
+$('zip').addEventListener('click', async () => {
+  if (!files) return;
+  if (!window.JSZip) { alert('ZIP 라이브러리를 못 불러왔습니다 (인터넷 필요). 파일을 하나씩 받으세요.'); return; }
+  const z = new JSZip(); Object.entries(files).forEach(([f, t]) => z.file(f, t));
+  save('quadplane_b' + $('b').value + '_analysis.zip', await z.generateAsync({ type: 'blob' }));
+});
+if (core) run();
+</script>
+</body>
+</html>

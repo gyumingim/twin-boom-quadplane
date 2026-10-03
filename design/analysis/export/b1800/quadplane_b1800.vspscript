@@ -1,0 +1,111 @@
+// quadplane_b1800  b=1800 mm — airframe_design.html computeDesign() 자동 생성
+// 실행: vspscript.exe -script quadplane_b1800.vspscript   또는  vsp.exe 메뉴 File > Run Script...
+// 단위 mm, 원점 = 동체 코 끝, x 뒤 +, y 오른쪽 +, z 위 +.  실행하면 같은 폴더에 quadplane_b1800.vsp3 저장
+
+void SetP(string id, string parm, string grp, double v) { SetParmVal(id, parm, grp, v); }
+void SetX(string xs, string parm, double v) { string p = GetXSecParm(xs, parm); if (p.length() > 0) SetParmVal(p, v); else Print("parm 없음: " + parm); }
+void Place(string id, double x, double y, double z) { SetP(id,"X_Rel_Location","XForm",x); SetP(id,"Y_Rel_Location","XForm",y); SetP(id,"Z_Rel_Location","XForm",z); }
+
+void main()
+{
+    ClearVSPModel();
+    SetVSP3FileName("quadplane_b1800.vsp3");
+    array<vec3d> sdUp, sdLo;
+    sdUp.push_back(vec3d(0.00027,-0.00327,0)); sdUp.push_back(vec3d(0.00103,0.00711,0)); sdUp.push_back(vec3d(0.00562,0.01871,0)); sdUp.push_back(vec3d(0.0141,0.03081,0)); sdUp.push_back(vec3d(0.0265,0.043,0)); sdUp.push_back(vec3d(0.04272,0.05491,0)); sdUp.push_back(vec3d(0.06269,0.06616,0)); sdUp.push_back(vec3d(0.08637,0.07647,0)); sdUp.push_back(vec3d(0.11363,0.08562,0)); sdUp.push_back(vec3d(0.14432,0.0934,0)); sdUp.push_back(vec3d(0.17825,0.09965,0)); sdUp.push_back(vec3d(0.21521,0.10428,0)); sdUp.push_back(vec3d(0.25496,0.10722,0)); sdUp.push_back(vec3d(0.2972,0.10846,0)); sdUp.push_back(vec3d(0.34159,0.10801,0)); sdUp.push_back(vec3d(0.38779,0.10592,0)); sdUp.push_back(vec3d(0.4354,0.10229,0)); sdUp.push_back(vec3d(0.48402,0.09723,0)); sdUp.push_back(vec3d(0.53322,0.09089,0)); sdUp.push_back(vec3d(0.58254,0.08347,0)); sdUp.push_back(vec3d(0.63154,0.07517,0)); sdUp.push_back(vec3d(0.67973,0.06626,0)); sdUp.push_back(vec3d(0.72662,0.05702,0)); sdUp.push_back(vec3d(0.77166,0.04778,0)); sdUp.push_back(vec3d(0.81427,0.03885,0)); sdUp.push_back(vec3d(0.85381,0.03049,0)); sdUp.push_back(vec3d(0.88967,0.02289,0)); sdUp.push_back(vec3d(0.92127,0.01615,0)); sdUp.push_back(vec3d(0.94818,0.01036,0)); sdUp.push_back(vec3d(0.97004,0.00571,0)); sdUp.push_back(vec3d(0.98634,0.00242,0)); sdUp.push_back(vec3d(0.99652,0.00057,0)); sdUp.push_back(vec3d(1,0,0));
+    sdLo.push_back(vec3d(0.00027,-0.00327,0)); sdLo.push_back(vec3d(0.00425,-0.01115,0)); sdLo.push_back(vec3d(0.01414,-0.01701,0)); sdLo.push_back(vec3d(0.02991,-0.02205,0)); sdLo.push_back(vec3d(0.05099,-0.02623,0)); sdLo.push_back(vec3d(0.0771,-0.02948,0)); sdLo.push_back(vec3d(0.10798,-0.03179,0)); sdLo.push_back(vec3d(0.14328,-0.03319,0)); sdLo.push_back(vec3d(0.18265,-0.03367,0)); sdLo.push_back(vec3d(0.2257,-0.03327,0)); sdLo.push_back(vec3d(0.27199,-0.03206,0)); sdLo.push_back(vec3d(0.32105,-0.0301,0)); sdLo.push_back(vec3d(0.37238,-0.02747,0)); sdLo.push_back(vec3d(0.42547,-0.02426,0)); sdLo.push_back(vec3d(0.47979,-0.02064,0)); sdLo.push_back(vec3d(0.53477,-0.0168,0)); sdLo.push_back(vec3d(0.58975,-0.01295,0)); sdLo.push_back(vec3d(0.64403,-0.00927,0)); sdLo.push_back(vec3d(0.69692,-0.00593,0)); sdLo.push_back(vec3d(0.74768,-0.00307,0)); sdLo.push_back(vec3d(0.79557,-0.00079,0)); sdLo.push_back(vec3d(0.8399,0.00087,0)); sdLo.push_back(vec3d(0.87998,0.00189,0)); sdLo.push_back(vec3d(0.91518,0.0023,0)); sdLo.push_back(vec3d(0.94491,0.00216,0)); sdLo.push_back(vec3d(0.96864,0.00163,0)); sdLo.push_back(vec3d(0.98593,0.00092,0)); sdLo.push_back(vec3d(0.99646,0.00027,0)); sdLo.push_back(vec3d(1,0,0));
+
+    //==== 주익 (SD7062, 중앙 직사각형 + 외측 테이퍼, LE 직선) ====
+    string wid = AddGeom("WING", "");
+    SetGeomName(wid, "MainWing");
+    InsertXSec(wid, 1, XS_FILE_AIRFOIL);
+    Place(wid, 510.0000, 0, 71.9952);
+    SetDriverGroup(wid, 1, SPAN_WSECT_DRIVER, ROOTC_WSECT_DRIVER, TIPC_WSECT_DRIVER);
+    SetP(wid,"Span","XSec_1",300.0000); SetP(wid,"Root_Chord","XSec_1",245.0000); SetP(wid,"Tip_Chord","XSec_1",245.0000);
+    SetP(wid,"Sweep","XSec_1",0); SetP(wid,"Sweep_Location","XSec_1",0); SetP(wid,"Dihedral","XSec_1",0.0000);
+    SetP(wid,"Twist","XSec_1",2.5000); SetP(wid,"Twist_Location","XSec_1",0.25);
+    Update();
+    SetDriverGroup(wid, 2, SPAN_WSECT_DRIVER, ROOTC_WSECT_DRIVER, TIPC_WSECT_DRIVER);
+    SetP(wid,"Span","XSec_2",600.0000); SetP(wid,"Root_Chord","XSec_2",245.0000); SetP(wid,"Tip_Chord","XSec_2",245.0000);
+    SetP(wid,"Sweep","XSec_2",0); SetP(wid,"Sweep_Location","XSec_2",0); SetP(wid,"Dihedral","XSec_2",2.0000);
+    SetP(wid,"Twist","XSec_2",-1.5000); SetP(wid,"Twist_Location","XSec_2",0.25);
+    Update();
+    SetP(wid,"Twist","XSec_0",2.5000); SetP(wid,"Twist_Location","XSec_0",0.25);
+    string wsurf = GetXSecSurf(wid, 0);
+    for (int i = 0; i < 3; i++) { ChangeXSecShape(wsurf, i, XS_FILE_AIRFOIL); SetAirfoilPnts(GetXSec(wsurf, i), sdUp, sdLo); }
+    Update();
+
+    //==== 동체 포드 (설계 단면표 S0~S11, 둥근 사각형) ====
+    string fid = AddGeom("FUSELAGE", "");
+    SetGeomName(fid, "Pod");
+    SetP(fid,"Length","Design",800.0000);
+    string fsurf = GetXSecSurf(fid, 0);
+    while (GetNumXSec(fsurf) < 12) InsertXSec(fid, 1, XS_ROUNDED_RECTANGLE);
+    array<double> fx = {0.0000,0.0187,0.0500,0.1000,0.3750,0.4625,0.5875,0.7125,0.7875,0.8625,0.9375,1.0000};
+    array<double> fz = {-0.0063,-0.0063,-0.0063,-0.0050,-0.0019,-0.0006,-0.0006,-0.0006,0.0025,0.0138,0.0269,0.0362};
+    array<double> fw = {0.0000,70.0000,104.0000,124.0000,130.0000,130.0000,130.0000,130.0000,126.0000,104.0000,80.0000,60.0000};
+    array<double> fh = {0.0000,60.0000,90.0000,112.0000,123.0000,125.0000,125.0000,125.0000,120.0000,102.0000,79.0000,62.0000};
+    array<double> fr = {0.0000,30.0000,43.0000,48.0000,43.0000,38.0000,38.0000,38.0000,36.0000,33.0000,30.0000,24.0000};
+    int nfs = 12;
+    for (int pass = 0; pass < 3; pass++) {                // 이웃 단면 제한 때문에 앞→뒤, 뒤→앞으로 반복
+        for (int i = 1; i < nfs - 1; i++) SetParmVal(GetXSecParm(GetXSec(fsurf, i), "XLocPercent"), fx[i]);
+        for (int i = nfs - 2; i >= 1; i--) SetParmVal(GetXSecParm(GetXSec(fsurf, i), "XLocPercent"), fx[i]);
+        Update(); }
+    for (int i = 0; i < nfs; i++) {
+        if (i == 0) { ChangeXSecShape(fsurf, 0, XS_POINT); }
+        else { ChangeXSecShape(fsurf, i, XS_ROUNDED_RECTANGLE); string xs = GetXSec(fsurf, i);
+            SetX(xs, "RoundedRect_Width", fw[i]); SetX(xs, "RoundedRect_Height", fh[i]); SetX(xs, "RoundRectXSec_Radius", fr[i]); }
+        SetParmVal(GetXSecParm(GetXSec(fsurf, i), "ZLocPercent"), fz[i]);
+        if (i > 0) { SetXSecContinuity(GetXSec(fsurf, i), 1); SetXSecTanAngles(GetXSec(fsurf, i), XSEC_BOTH_SIDES, 0); SetXSecTanStrengths(GetXSec(fsurf, i), XSEC_BOTH_SIDES, 0.25); }
+    }
+    SetXSecTanAngles(GetXSec(fsurf, 0), XSEC_BOTH_SIDES, 90);   // 둥근 코
+    Update();
+
+    //==== 붐 2개 (카본 Ø20, y=±300) ====
+    string bid = AddGeom("FUSELAGE", "");
+    SetGeomName(bid, "Boom");
+    SetP(bid,"Length","Design",1341.0000);
+    string bsurf = GetXSecSurf(bid, 0);
+    for (int i = 0; i < GetNumXSec(bsurf); i++) { ChangeXSecShape(bsurf, i, XS_CIRCLE); string xs = GetXSec(bsurf, i); SetX(xs, "Circle_Diameter", 20.0000); SetXSecTanAngles(xs, XSEC_BOTH_SIDES, 0); SetXSecTanStrengths(xs, XSEC_BOTH_SIDES, 0); }
+    Place(bid, 99.0000, 300.0000, 50.0000);
+    SetP(bid,"Sym_Planar_Flag","Sym",SYM_XZ);
+    Update();
+
+    //==== 수평꼬리 (NACA 0010, 폭 600, 시위 140) ====
+    string hid = AddGeom("WING", "");
+    SetGeomName(hid, "HTail");
+    SetDriverGroup(hid, 1, SPAN_WSECT_DRIVER, ROOTC_WSECT_DRIVER, TIPC_WSECT_DRIVER);
+    SetP(hid,"Span","XSec_1",300.0000); SetP(hid,"Root_Chord","XSec_1",140.0000); SetP(hid,"Tip_Chord","XSec_1",140.0000);
+    SetP(hid,"Sweep","XSec_1",0); SetP(hid,"Sweep_Location","XSec_1",0);
+    Place(hid, 1300.0000, 0, 237.0000); SetP(hid,"Y_Rel_Rotation","XForm",0.0000);
+    Update();
+    string hsurf = GetXSecSurf(hid, 0);
+    for (int i = 0; i < 2; i++) { ChangeXSecShape(hsurf, i, XS_FOUR_SERIES); SetX(GetXSec(hsurf, i), "Camber", 0); SetX(GetXSec(hsurf, i), "ThickChord", 0.1000); }
+    Update();
+
+    //==== 수직꼬리 2장 (NACA 0009, 붐 위, 높이 177) : 날개를 x축으로 90° 세움 + XZ 대칭 ====
+    string vid = AddGeom("WING", "");
+    SetGeomName(vid, "Fin");
+    SetDriverGroup(vid, 1, SPAN_WSECT_DRIVER, ROOTC_WSECT_DRIVER, TIPC_WSECT_DRIVER);
+    SetP(vid,"Span","XSec_1",177.0000); SetP(vid,"Root_Chord","XSec_1",158.8889); SetP(vid,"Tip_Chord","XSec_1",139.2222);
+    SetP(vid,"Sweep","XSec_1",6.3402); SetP(vid,"Sweep_Location","XSec_1",0);
+    SetP(vid,"Sym_Planar_Flag","Sym",0);
+    Place(vid, 1281.1111, 300.0000, 60.0000); SetP(vid,"X_Rel_Rotation","XForm",90);
+    SetP(vid,"Sym_Planar_Flag","Sym",SYM_XZ);
+    Update();
+    string vsurf = GetXSecSurf(vid, 0);
+    for (int i = 0; i < 2; i++) { ChangeXSecShape(vsurf, i, XS_FOUR_SERIES); SetX(GetXSec(vsurf, i), "Camber", 0); SetX(GetXSec(vsurf, i), "ThickChord", 0.0900); }
+    Update();
+
+    //==== 프롭 디스크 (리프트 13" ×4 위향, 푸셔 10") ====
+    { string pid = AddGeom("PROP", ""); SetGeomName(pid, "LiftFront"); SetP(pid,"Diameter","Design",330.2000);
+      Place(pid, 134.0000, 300.0000, 100.0000); SetP(pid,"Y_Rel_Rotation","XForm",-90); SetP(pid,"Sym_Planar_Flag","Sym",SYM_XZ); }
+    { string pid = AddGeom("PROP", ""); SetGeomName(pid, "LiftRear"); SetP(pid,"Diameter","Design",330.2000);
+      Place(pid, 1034.0000, 300.0000, 100.0000); SetP(pid,"Y_Rel_Rotation","XForm",-90); SetP(pid,"Sym_Planar_Flag","Sym",SYM_XZ); }
+    { string pid = AddGeom("PROP", ""); SetGeomName(pid, "Pusher"); SetP(pid,"Diameter","Design",254.0000);
+      Place(pid, 820.0000, 0, 29.0000); }
+    Update();
+
+    WriteVSPFile(GetVSPFileName(), SET_ALL);
+    Print("저장: " + GetVSPFileName());
+    while (GetNumTotalErrors() > 0) { ErrorObj err = PopLastError(); Print(err.GetErrorString()); }
+}

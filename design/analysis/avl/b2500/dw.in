@@ -1,0 +1,16 @@
+PLOP
+G F
+
+LOAD plane.avl
+OPER
+A A 0
+X
+FS fs_a0.txt
+A A 4
+X
+FS fs_a4.txt
+
+
+
+
+QUIT

@@ -1,0 +1,458 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE explane>
+<explane version="1.0">
+    <Units>
+        <length_unit_to_meter>1</length_unit_to_meter>
+        <mass_unit_to_kg>1</mass_unit_to_kg>
+    </Units>
+    <Plane>
+        <Name>Quadplane b1200</Name>
+        <Description>airframe_design.html 자동 생성. b=1200 mm, 원점=코 끝, x 뒤+, z 위+. 익형 SD7062 / NACA 0009 를 먼저 불러올 것.</Description>
+        <Inertia>
+            <Point_Mass>
+                <Tag>동체 외피 출력물</Tag>
+                <Mass>0.10400</Mass>
+                <coordinates>0.32400, 0.00000, 0.00000</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>동체 내부 프레임·트레이·너트블록 (PETG)</Tag>
+                <Mass>0.06000</Mass>
+                <coordinates>0.32400, 0.00000, -0.02100</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>붐 리브(노드블록) ×2 R</Tag>
+                <Mass>0.05150</Mass>
+                <coordinates>0.51700, 0.20000, 0.04000</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>붐 리브(노드블록) ×2 L</Tag>
+                <Mass>0.05150</Mass>
+                <coordinates>0.51700, -0.20000, 0.04000</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>붐-핀 조인트블록 ×2 R</Tag>
+                <Mass>0.01850</Mass>
+                <coordinates>1.21000, 0.20000, 0.03300</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>붐-핀 조인트블록 ×2 L</Tag>
+                <Mass>0.01850</Mass>
+                <coordinates>1.21000, -0.20000, 0.03300</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>푸셔 방화벽</Tag>
+                <Mass>0.00600</Mass>
+                <coordinates>0.65300, 0.00000, 0.02000</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>기타 출력물 (서보커버·혼·마스트)</Tag>
+                <Mass>0.01400</Mass>
+                <coordinates>0.32800, 0.00000, 0.00000</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>리프트 모터 마운트 ×4 앞 R</Tag>
+                <Mass>0.01125</Mass>
+                <coordinates>0.13500, 0.20000, 0.04000</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>리프트 모터 마운트 ×4 앞 L</Tag>
+                <Mass>0.01125</Mass>
+                <coordinates>0.13500, -0.20000, 0.04000</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>리프트 모터 마운트 ×4 뒤 R</Tag>
+                <Mass>0.01125</Mass>
+                <coordinates>0.84500, 0.20000, 0.04000</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>리프트 모터 마운트 ×4 뒤 L</Tag>
+                <Mass>0.01125</Mass>
+                <coordinates>0.84500, -0.20000, 0.04000</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>카본: 붐 Ø14×12 ×2, 길이 1140 (주익 LE 뒤 부분) R</Tag>
+                <Mass>0.05150</Mass>
+                <coordinates>0.83300, 0.20000, 0.03300</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>카본: 붐 Ø14×12 ×2, 길이 1140 (주익 LE 뒤 부분) L</Tag>
+                <Mass>0.05150</Mass>
+                <coordinates>0.83300, -0.20000, 0.03300</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>카본: 붐 앞 연장부 (VTOL 전용) R</Tag>
+                <Mass>0.02050</Mass>
+                <coordinates>0.26300, 0.20000, 0.03300</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>카본: 붐 앞 연장부 (VTOL 전용) L</Tag>
+                <Mass>0.02050</Mass>
+                <coordinates>0.26300, -0.20000, 0.03300</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>수평꼬리 스파 R1</Tag>
+                <Mass>0.00240</Mass>
+                <coordinates>1.15250, 0.03333, 0.15863</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>수평꼬리 스파 L1</Tag>
+                <Mass>0.00240</Mass>
+                <coordinates>1.15250, -0.03333, 0.15863</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>수평꼬리 스파 R2</Tag>
+                <Mass>0.00240</Mass>
+                <coordinates>1.15250, 0.10000, 0.15863</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>수평꼬리 스파 L2</Tag>
+                <Mass>0.00240</Mass>
+                <coordinates>1.15250, -0.10000, 0.15863</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>수평꼬리 스파 R3</Tag>
+                <Mass>0.00240</Mass>
+                <coordinates>1.15250, 0.16667, 0.15863</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>수평꼬리 스파 L3</Tag>
+                <Mass>0.00240</Mass>
+                <coordinates>1.15250, -0.16667, 0.15863</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>핀 스파 R</Tag>
+                <Mass>0.00330</Mass>
+                <coordinates>1.15250, 0.20000, 0.09300</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>핀 스파 L</Tag>
+                <Mass>0.00330</Mass>
+                <coordinates>1.15250, -0.20000, 0.09300</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>카본: 보조익·승강타 토크봉 Ø2</Tag>
+                <Mass>0.00500</Mass>
+                <coordinates>0.85600, 0.00000, 0.05700</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>카본: 랜딩기어 카본판 15×2 ×2 R</Tag>
+                <Mass>0.01500</Mass>
+                <coordinates>0.49000, 0.10750, -0.06800</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>카본: 랜딩기어 카본판 15×2 ×2 L</Tag>
+                <Mass>0.01500</Mass>
+                <coordinates>0.49000, -0.10750, -0.06800</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>접착제·볼트·인서트 (구조의 8 %)</Tag>
+                <Mass>0.07000</Mass>
+                <coordinates>0.58900, 0.00000, 0.03800</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>푸셔 모터</Tag>
+                <Mass>0.07000</Mass>
+                <coordinates>0.66500, 0.00000, 0.02000</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>푸셔 프롭 + 어댑터</Tag>
+                <Mass>0.00800</Mass>
+                <coordinates>0.67500, 0.00000, 0.02000</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>푸셔 ESC</Tag>
+                <Mass>0.03300</Mass>
+                <coordinates>0.58000, 0.00000, 0.02000</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>보조익 서보 R</Tag>
+                <Mass>0.01400</Mass>
+                <coordinates>0.52200, 0.39900, 0.06405</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>보조익 서보 L</Tag>
+                <Mass>0.01400</Mass>
+                <coordinates>0.52200, -0.39900, 0.06405</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>승강타 1 + 방향타 2 서보 (핀 안) + 링키지 R</Tag>
+                <Mass>0.02100</Mass>
+                <coordinates>1.14600, 0.20000, 0.08100</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>승강타 1 + 방향타 2 서보 (핀 안) + 링키지 L</Tag>
+                <Mass>0.02100</Mass>
+                <coordinates>1.14600, -0.20000, 0.08100</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>FC·GPS·수신기·대기속도계·전원모듈</Tag>
+                <Mass>0.07000</Mass>
+                <coordinates>0.49000, 0.00000, 0.02100</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>배선·커넥터·잡자재</Tag>
+                <Mass>0.06000</Mass>
+                <coordinates>0.32800, 0.00000, 0.00000</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>리프트 모터 ×4 앞 R</Tag>
+                <Mass>0.06975</Mass>
+                <coordinates>0.13500, 0.20000, 0.05300</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>리프트 모터 ×4 앞 L</Tag>
+                <Mass>0.06975</Mass>
+                <coordinates>0.13500, -0.20000, 0.05300</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>리프트 모터 ×4 뒤 R</Tag>
+                <Mass>0.06975</Mass>
+                <coordinates>0.84500, 0.20000, 0.05300</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>리프트 모터 ×4 뒤 L</Tag>
+                <Mass>0.06975</Mass>
+                <coordinates>0.84500, -0.20000, 0.05300</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>리프트 프롭 ×4 앞 R</Tag>
+                <Mass>0.01200</Mass>
+                <coordinates>0.13500, 0.20000, 0.06500</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>리프트 프롭 ×4 앞 L</Tag>
+                <Mass>0.01200</Mass>
+                <coordinates>0.13500, -0.20000, 0.06500</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>리프트 프롭 ×4 뒤 R</Tag>
+                <Mass>0.01200</Mass>
+                <coordinates>0.84500, 0.20000, 0.06500</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>리프트 프롭 ×4 뒤 L</Tag>
+                <Mass>0.01200</Mass>
+                <coordinates>0.84500, -0.20000, 0.06500</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>리프트 ESC ×4 앞 R</Tag>
+                <Mass>0.02300</Mass>
+                <coordinates>0.13500, 0.20000, 0.04000</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>리프트 ESC ×4 앞 L</Tag>
+                <Mass>0.02300</Mass>
+                <coordinates>0.13500, -0.20000, 0.04000</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>리프트 ESC ×4 뒤 R</Tag>
+                <Mass>0.02300</Mass>
+                <coordinates>0.84500, 0.20000, 0.04000</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>리프트 ESC ×4 뒤 L</Tag>
+                <Mass>0.02300</Mass>
+                <coordinates>0.84500, -0.20000, 0.04000</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>리프트 전원선 (붐 내부) R</Tag>
+                <Mass>0.07850</Mass>
+                <coordinates>0.49000, 0.20000, 0.03300</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>리프트 전원선 (붐 내부) L</Tag>
+                <Mass>0.07850</Mass>
+                <coordinates>0.49000, -0.20000, 0.03300</coordinates>
+            </Point_Mass>
+            <Point_Mass>
+                <Tag>배터리 LiPo 4S 3500 mAh</Tag>
+                <Mass>0.34300</Mass>
+                <coordinates>0.11500, 0.00000, -0.02200</coordinates>
+            </Point_Mass>
+        </Inertia>
+        <has_body>false</has_body>
+        <wing>
+            <Name>Main Wing</Name>
+            <Type>MAINWING</Type>
+            <Color>
+                <red>186</red>
+                <green>206</green>
+                <blue>250</blue>
+                <alpha>255</alpha>
+            </Color>
+            <Description>중앙 직사각형 + 외측 테이퍼, 상반각 외측만 2°, 설치각 2.5° → 끝 -1.5°</Description>
+            <Position>0.42500, 0.00000, 0.05077</Position>
+            <Tilt_angle>0.000</Tilt_angle>
+            <Symetric>true</Symetric>
+            <isFin>false</isFin>
+            <isDoubleFin>false</isDoubleFin>
+            <isSymFin>false</isSymFin>
+            <Inertia>
+                <Volume_Mass>0.2520</Volume_Mass>
+            </Inertia>
+            <Sections>
+                <Section>
+                    <y_position>0.00000</y_position>
+                    <Chord>0.21500</Chord>
+                    <xOffset>0.00000</xOffset>
+                    <Dihedral>0.000</Dihedral>
+                    <Twist>2.500</Twist>
+                    <x_number_of_panels>13</x_number_of_panels>
+                    <x_panel_distribution>COSINE</x_panel_distribution>
+                    <y_number_of_panels>10</y_number_of_panels>
+                    <y_panel_distribution>UNIFORM</y_panel_distribution>
+                    <Left_Side_FoilName>SD7062</Left_Side_FoilName>
+                    <Right_Side_FoilName>SD7062</Right_Side_FoilName>
+                </Section>
+                <Section>
+                    <y_position>0.20000</y_position>
+                    <Chord>0.21500</Chord>
+                    <xOffset>0.00000</xOffset>
+                    <Dihedral>2.000</Dihedral>
+                    <Twist>2.500</Twist>
+                    <x_number_of_panels>13</x_number_of_panels>
+                    <x_panel_distribution>COSINE</x_panel_distribution>
+                    <y_number_of_panels>2</y_number_of_panels>
+                    <y_panel_distribution>UNIFORM</y_panel_distribution>
+                    <Left_Side_FoilName>SD7062</Left_Side_FoilName>
+                    <Right_Side_FoilName>SD7062</Right_Side_FoilName>
+                </Section>
+                <Section>
+                    <y_position>0.24000</y_position>
+                    <Chord>0.21500</Chord>
+                    <xOffset>0.00000</xOffset>
+                    <Dihedral>2.000</Dihedral>
+                    <Twist>2.100</Twist>
+                    <x_number_of_panels>13</x_number_of_panels>
+                    <x_panel_distribution>COSINE</x_panel_distribution>
+                    <y_number_of_panels>16</y_number_of_panels>
+                    <y_panel_distribution>UNIFORM</y_panel_distribution>
+                    <Left_Side_FoilName>SD7062</Left_Side_FoilName>
+                    <Right_Side_FoilName>SD7062</Right_Side_FoilName>
+                </Section>
+                <Section>
+                    <y_position>0.55800</y_position>
+                    <Chord>0.21500</Chord>
+                    <xOffset>0.00000</xOffset>
+                    <Dihedral>2.000</Dihedral>
+                    <Twist>-1.080</Twist>
+                    <x_number_of_panels>13</x_number_of_panels>
+                    <x_panel_distribution>COSINE</x_panel_distribution>
+                    <y_number_of_panels>2</y_number_of_panels>
+                    <y_panel_distribution>INVERSE SINE</y_panel_distribution>
+                    <Left_Side_FoilName>SD7062</Left_Side_FoilName>
+                    <Right_Side_FoilName>SD7062</Right_Side_FoilName>
+                </Section>
+                <Section>
+                    <y_position>0.60000</y_position>
+                    <Chord>0.21500</Chord>
+                    <xOffset>0.00000</xOffset>
+                    <Dihedral>0.000</Dihedral>
+                    <Twist>-1.500</Twist>
+                    <x_number_of_panels>13</x_number_of_panels>
+                    <x_panel_distribution>COSINE</x_panel_distribution>
+                    <y_number_of_panels>1</y_number_of_panels>
+                    <y_panel_distribution>UNIFORM</y_panel_distribution>
+                    <Left_Side_FoilName>SD7062</Left_Side_FoilName>
+                    <Right_Side_FoilName>SD7062</Right_Side_FoilName>
+                </Section>
+            </Sections>
+        </wing>
+        <wing>
+            <Name>Elevator</Name>
+            <Type>ELEVATOR</Type>
+            <Color>
+                <red>228</red>
+                <green>208</green>
+                <blue>160</blue>
+                <alpha>255</alpha>
+            </Color>
+            <Description>∩ 꼬리: 수직꼬리 위, 폭 = 붐 간격</Description>
+            <Position>1.11500, 0.00000, 0.15863</Position>
+            <Tilt_angle>0.000</Tilt_angle>
+            <Symetric>true</Symetric>
+            <isFin>false</isFin>
+            <isDoubleFin>false</isDoubleFin>
+            <isSymFin>false</isSymFin>
+            <Inertia>
+                <Volume_Mass>0.0340</Volume_Mass>
+            </Inertia>
+            <Sections>
+                <Section>
+                    <y_position>0.00000</y_position>
+                    <Chord>0.12500</Chord>
+                    <xOffset>0.00000</xOffset>
+                    <Dihedral>0.000</Dihedral>
+                    <Twist>0.000</Twist>
+                    <x_number_of_panels>9</x_number_of_panels>
+                    <x_panel_distribution>COSINE</x_panel_distribution>
+                    <y_number_of_panels>8</y_number_of_panels>
+                    <y_panel_distribution>UNIFORM</y_panel_distribution>
+                    <Left_Side_FoilName>NACA 0009</Left_Side_FoilName>
+                    <Right_Side_FoilName>NACA 0009</Right_Side_FoilName>
+                </Section>
+                <Section>
+                    <y_position>0.20000</y_position>
+                    <Chord>0.12500</Chord>
+                    <xOffset>0.00000</xOffset>
+                    <Dihedral>0.000</Dihedral>
+                    <Twist>0.000</Twist>
+                    <x_number_of_panels>9</x_number_of_panels>
+                    <x_panel_distribution>COSINE</x_panel_distribution>
+                    <y_number_of_panels>1</y_number_of_panels>
+                    <y_panel_distribution>UNIFORM</y_panel_distribution>
+                    <Left_Side_FoilName>NACA 0009</Left_Side_FoilName>
+                    <Right_Side_FoilName>NACA 0009</Right_Side_FoilName>
+                </Section>
+            </Sections>
+        </wing>
+        <wing>
+            <Name>Fin</Name>
+            <Type>FIN</Type>
+            <Color>
+                <red>200</red>
+                <green>160</green>
+                <blue>160</blue>
+                <alpha>255</alpha>
+            </Color>
+            <Description>쌍수직꼬리 (붐 위 y=±200 mm)</Description>
+            <Position>1.09617, 0.20000, 0.04000</Position>
+            <Tilt_angle>0.000</Tilt_angle>
+            <Symetric>true</Symetric>
+            <isFin>true</isFin>
+            <isDoubleFin>true</isDoubleFin>
+            <isSymFin>false</isSymFin>
+            <Inertia>
+                <Volume_Mass>0.0200</Volume_Mass>
+            </Inertia>
+            <Sections>
+                <Section>
+                    <y_position>0.00000</y_position>
+                    <Chord>0.14383</Chord>
+                    <xOffset>0.00000</xOffset>
+                    <Dihedral>0.000</Dihedral>
+                    <Twist>0.000</Twist>
+                    <x_number_of_panels>9</x_number_of_panels>
+                    <x_panel_distribution>COSINE</x_panel_distribution>
+                    <y_number_of_panels>6</y_number_of_panels>
+                    <y_panel_distribution>UNIFORM</y_panel_distribution>
+                    <Left_Side_FoilName>NACA 0009</Left_Side_FoilName>
+                    <Right_Side_FoilName>NACA 0009</Right_Side_FoilName>
+                </Section>
+                <Section>
+                    <y_position>0.11863</y_position>
+                    <Chord>0.12406</Chord>
+                    <xOffset>0.01977</xOffset>
+                    <Dihedral>0.000</Dihedral>
+                    <Twist>0.000</Twist>
+                    <x_number_of_panels>9</x_number_of_panels>
+                    <x_panel_distribution>COSINE</x_panel_distribution>
+                    <y_number_of_panels>1</y_number_of_panels>
+                    <y_panel_distribution>UNIFORM</y_panel_distribution>
+                    <Left_Side_FoilName>NACA 0009</Left_Side_FoilName>
+                    <Right_Side_FoilName>NACA 0009</Right_Side_FoilName>
+                </Section>
+            </Sections>
+        </wing>
+    </Plane>
+</explane>

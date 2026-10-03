@@ -1,0 +1,14 @@
+LOAD quadplane_b1200.avl
+MASS quadplane_b1200.mass
+MSET
+0
+OPER
+C1
+V 17.7
+
+D2 PM 0
+X
+ST
+
+
+QUIT
