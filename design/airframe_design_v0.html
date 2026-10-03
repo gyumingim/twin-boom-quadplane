@@ -1,0 +1,990 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>쿼드플레인 기체 설계도</title>
+<style>
+:root{--bg:#f3f5f8;--card:#ffffff;--ink:#1f2937;--mut:#6b7280;--line:#d7dce4;--acc:#1d4ed8;--g:#15803d;--gb:#dcfce7;--a:#b45309;--ab:#fef3c7;--r:#b91c1c;--rb:#fee2e2}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;line-height:1.55;font-size:15px}
+#bar{position:sticky;top:0;z-index:10;background:#0f172a;color:#e5e7eb;padding:8px 16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+#bar b{color:#fff;font-size:16px}
+#bar label{display:flex;align-items:center;gap:6px;font-size:14px}
+#bar input,#bar select{width:84px;padding:4px 6px;border-radius:5px;border:1px solid #475569;background:#1e293b;color:#fff;font-size:14px}
+#bar select{width:auto}
+#bar details{position:relative}
+#bar summary{cursor:pointer;font-size:14px;color:#93c5fd}
+#adv{position:absolute;top:28px;left:0;background:#1e293b;border:1px solid #475569;border-radius:8px;padding:12px;display:grid;grid-template-columns:auto auto;gap:8px 12px;min-width:330px}
+#bar button{background:#2563eb;color:#fff;border:0;border-radius:5px;padding:5px 10px;cursor:pointer;font-size:13px}
+nav{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px}
+nav a{color:#93c5fd;text-decoration:none}
+main{max-width:1200px;margin:0 auto;padding:16px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 22px}
+h1{font-size:24px;margin:6px 0 4px}
+h2{font-size:21px;margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid #e5e7eb}
+h3{font-size:17px;margin:20px 0 8px;color:#1e3a8a}
+p.note,.note{color:var(--mut);font-size:13.5px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:10px}
+.card{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fafbfc;border-left:5px solid #94a3b8}
+.card .k{font-size:12.5px;color:var(--mut)}
+.card .v{font-size:21px;font-weight:700}
+.card .s{font-size:12px;color:var(--mut)}
+.card.g{border-left-color:var(--g)}.card.a{border-left-color:#f59e0b}.card.r{border-left-color:var(--r)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;margin:6px 0 12px}
+th,td{border:1px solid var(--line);padding:4px 7px;text-align:right;white-space:nowrap}
+th{background:#eef2f7;text-align:center}
+td.l,th.l{text-align:left;white-space:normal}
+.tw{overflow-x:auto}
+.st{display:inline-block;min-width:44px;text-align:center;border-radius:12px;padding:1px 8px;font-weight:700;font-size:12px}
+.st.g{background:var(--gb);color:var(--g)}.st.a{background:var(--ab);color:var(--a)}.st.r{background:var(--rb);color:var(--r)}
+.dwg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:8px;margin:8px auto 4px}
+.cap{font-size:13px;color:var(--mut);margin:0 0 14px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:#374151;margin:4px 0 8px}
+.legend span i{display:inline-block;width:22px;height:10px;margin-right:5px;vertical-align:middle;border:1px solid #555}
+ol.steps>li{margin:0 0 7px}
+ol.steps li code,.mono{font-family:Consolas,"D2Coding",monospace;background:#f1f5f9;padding:0 4px;border-radius:4px;font-size:13px}
+.part{border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:12px 0;background:#fcfdff}
+.part h3{margin-top:6px}
+.btns button{margin:3px 6px 3px 0;background:#e0e7ff;border:1px solid #6366f1;color:#3730a3;border-radius:6px;padding:5px 10px;cursor:pointer;font-size:13px}
+.formula{font-family:Consolas,monospace;font-size:13px;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:8px;padding:8px 12px;white-space:pre-wrap}
+#err{color:#b91c1c;font-weight:700}
+/* ---- drawing styles ---- */
+.dwg text{font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.ol{fill:none;stroke:#1f2937;stroke-width:1.6}
+.fus{fill:#e5e7eb;stroke:#374151;stroke-width:1.7}
+.fusg{fill:none;stroke:#6b7280;stroke-width:1.2;stroke-dasharray:6 4}
+.wing{fill:#dbeafe;fill-opacity:.92;stroke:#1e3a8a;stroke-width:1.7}
+.wingg{fill:none;stroke:#1e3a8a;stroke-width:1.2;stroke-dasharray:6 4}
+.ctrl{fill:#93c5fd;stroke:#1e3a8a;stroke-width:1.2}
+.tail{fill:#ccfbf1;stroke:#115e59;stroke-width:1.7}
+.tctrl{fill:#5eead4;stroke:#115e59;stroke-width:1.2}
+.boom{fill:#4b5563;stroke:#111827;stroke-width:1}
+.boomh{fill:none;stroke:#4b5563;stroke-width:1.2;stroke-dasharray:6 4}
+.node{fill:#fde68a;stroke:#92400e;stroke-width:1.3}
+.motor{fill:#9ca3af;stroke:#111827;stroke-width:1.1}
+.prop{fill:rgba(234,88,12,.07);stroke:#ea580c;stroke-width:1.5;stroke-dasharray:7 4}
+.propl{fill:none;stroke:#ea580c;stroke-width:3.2}
+.cl{fill:none;stroke:#64748b;stroke-width:1;stroke-dasharray:16 4 3 4}
+.hid{fill:none;stroke:#6b7280;stroke-width:1.1;stroke-dasharray:5 4}
+.spar{fill:none;stroke:#7c3aed;stroke-width:2.2;stroke-dasharray:9 4}
+.sparh{fill:#ede9fe;stroke:#6d28d9;stroke-width:1.5}
+.hinge{fill:none;stroke:#1e40af;stroke-width:1.3;stroke-dasharray:3 3}
+.cut{fill:none;stroke:#dc2626;stroke-width:1.5;stroke-dasharray:11 3 2 3}
+.cutt{fill:#dc2626;font-size:12px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.dimln{fill:none;stroke:#b45309;stroke-width:1}
+.dimext{fill:none;stroke:#d97706;stroke-width:.8}
+.dimar{fill:#b45309}
+.dimt{fill:#92400e;font-size:13.5px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.lbl{fill:#111827;font-size:13px;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
+.lbls{fill:#374151;font-size:11.5px;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.ttl{fill:#0f172a;font-size:16px;font-weight:700}
+.lead{fill:none;stroke:#334155;stroke-width:.9}
+.ground{fill:none;stroke:#64748b;stroke-width:1.4}
+.gear{fill:none;stroke:#111827;stroke-width:3.2;stroke-linecap:round}
+.box{fill:#fef9c3;stroke:#a16207;stroke-width:1.2}
+.bat{fill:#dcfce7;stroke:#15803d;stroke-width:1.4}
+.esc{fill:#fee2e2;stroke:#b91c1c;stroke-width:1.2}
+.hatch{fill:none;stroke:#0369a1;stroke-width:3}
+.sta{fill:none;stroke:#94a3b8;stroke-width:.8}
+.cgr{fill:none;stroke:#15803d;stroke-width:2}
+.axis{fill:none;stroke:#0f766e;stroke-width:1.2}
+.axist{fill:#0f766e;font-size:12px;font-weight:700}
+.chord{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:4 3}
+.clr{fill:none;stroke:#16a34a;stroke-width:1.2}
+.clrt{fill:#15803d;font-size:13px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.clrtr{fill:#b91c1c;font-size:13px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:4px}
+@media (max-width:700px){main{padding:8px}section{padding:12px}.card .v{font-size:18px}#adv{position:fixed;left:8px;right:8px;top:auto;min-width:0}}
+@media print{#bar{position:static}section{break-inside:avoid-page}}
+</style>
+</head>
+<body>
+<div id="bar">
+  <b>쿼드플레인 설계도</b>
+  <label>날개폭 b <input id="in_b" type="number" value="1800" step="50" min="800" max="4000"> mm</label>
+  <label>비행기 무게 <input id="in_mp" type="number" value="2.3" step="0.1" min="0.3"> kg</label>
+  <label>VTOL 무게 <input id="in_mv" type="number" value="3.3" step="0.1" min="0.4"> kg</label>
+  <label>꼬리 <select id="in_tail"><option value="pi" selected>∩ (역U, GV400식)</option><option value="U">U (붐 높이 수평판)</option></select></label>
+  <details><summary>고급 입력 ▾</summary>
+    <div id="adv">
+      <label>목표 실속속도 (m/s)</label><input id="in_vs" type="number" value="9.8" step="0.1">
+      <label>최대 양력계수 CLmax</label><input id="in_cl" type="number" value="1.25" step="0.05">
+      <label>테이퍼비 ct/cr</label><input id="in_taper" type="number" value="0.65" step="0.01" min="0.3" max="1">
+      <label>붐 간격 / 날개폭</label><input id="in_boom" type="number" value="0.3333" step="0.01" min="0.2" max="0.5">
+      <label>프린터 베드 X=Y (mm)</label><input id="in_bedxy" type="number" value="256" step="1">
+      <label>프린터 높이 Z (mm)</label><input id="in_bedz" type="number" value="256" step="1">
+      <label>무게 자동 추정</label><button id="btn_mass" type="button">b에 맞춰 무게 채우기</button>
+    </div>
+  </details>
+  <nav><a href="#s0">0 요약</a><a href="#s1">1 3면도</a><a href="#s2">2 동체</a><a href="#s3">3 날개</a><a href="#s4">4 꼬리</a><a href="#s5">5 붐·모터</a><a href="#s6">6 Fusion 순서</a><a href="#s7">공식</a></nav>
+  <span id="err"></span>
+</div>
+
+<main>
+  <h1>트윈붐 쿼드플레인 (리프트 4 + 푸셔 1, ∩ 꼬리) 변수형 설계도</h1>
+  <p class="note">위쪽 막대에서 날개폭·무게를 바꾸면 모든 그림과 표가 즉시 다시 계산됩니다. 단위는 mm, 각도는 °입니다. 좌표 기준: <b>x = 0 은 동체 코 끝, +x 는 뒤쪽</b> · <b>y = 날개폭 방향(+우측)</b> · <b>z = 위쪽, z = 0 은 동체 기준선</b>. 그림의 치수는 계산값을 반올림한 것이므로 모델링할 때는 표의 숫자를 그대로 입력하면 됩니다.</p>
+
+  <section id="s0"><h2>0. 입력값 · 핵심 수치 · 설계 검증</h2><div id="c0"></div></section>
+  <section id="s1"><h2>1. 전체 3면도</h2><div id="c1"></div></section>
+  <section id="s2"><h2>2. 동체 (포드)</h2><div id="c2"></div></section>
+  <section id="s3"><h2>3. 날개</h2><div id="c3"></div></section>
+  <section id="s4"><h2>4. 꼬리</h2><div id="c4"></div></section>
+  <section id="s5"><h2>5. 붐 · 리프트 모터 · 푸셔</h2><div id="c5"></div></section>
+  <section id="s6"><h2>6. Fusion 360 모델링 순서</h2><div id="c6"></div></section>
+  <section id="s7"><h2>부록. 사용한 공식</h2><div id="c7"></div></section>
+</main>
+
+<script>
+"use strict";
+/* =====================================================================
+   0. 기본 데이터 : SD7062 (14%) 좌표 (Selig 형식, TE→윗면→LE→아랫면→TE)
+   ===================================================================== */
+const SD7062 = [[1.00000,0.0],[0.99652,0.00057],[0.98634,0.00242],[0.97004,0.00571],[0.94818,0.01036],[0.92127,0.01615],[0.88967,0.02289],[0.85381,0.03049],[0.81427,0.03885],[0.77166,0.04778],[0.72662,0.05702],[0.67973,0.06626],[0.63154,0.07517],[0.58254,0.08347],[0.53322,0.09089],[0.48402,0.09723],[0.43540,0.10229],[0.38779,0.10592],[0.34159,0.10801],[0.29720,0.10846],[0.25496,0.10722],[0.21521,0.10428],[0.17825,0.09965],[0.14432,0.09340],[0.11363,0.08562],[0.08637,0.07647],[0.06269,0.06616],[0.04272,0.05491],[0.02650,0.04300],[0.01410,0.03081],[0.00562,0.01871],[0.00103,0.00711],[0.00027,-0.00327],[0.00425,-0.01115],[0.01414,-0.01701],[0.02991,-0.02205],[0.05099,-0.02623],[0.07710,-0.02948],[0.10798,-0.03179],[0.14328,-0.03319],[0.18265,-0.03367],[0.22570,-0.03327],[0.27199,-0.03206],[0.32105,-0.03010],[0.37238,-0.02747],[0.42547,-0.02426],[0.47979,-0.02064],[0.53477,-0.01680],[0.58975,-0.01295],[0.64403,-0.00927],[0.69692,-0.00593],[0.74768,-0.00307],[0.79557,-0.00079],[0.83990,0.00087],[0.87998,0.00189],[0.91518,0.00230],[0.94491,0.00216],[0.96864,0.00163],[0.98593,0.00092],[0.99646,0.00027],[1.00000,0.00000]];
+const _iLE = SD7062.reduce((bi,p,i,a)=>p[0]<a[bi][0]?i:bi,0);
+const AF_UP = SD7062.slice(0,_iLE+1).reverse();   // x 증가 순 윗면
+const AF_LO = SD7062.slice(_iLE);                  // x 증가 순 아랫면
+function interpArr(a,x){ if(x<=a[0][0]) return a[0][1]; for(let i=1;i<a.length;i++){ if(x<=a[i][0]){ const t=(x-a[i-1][0])/((a[i][0]-a[i-1][0])||1e-9); return a[i-1][1]+t*(a[i][1]-a[i-1][1]); } } return a[a.length-1][1]; }
+const sdUp=x=>interpArr(AF_UP,x), sdLo=x=>interpArr(AF_LO,x);
+const sdT=x=>sdUp(x)-sdLo(x), sdCam=x=>(sdUp(x)+sdLo(x))/2;
+/** NACA 00tt 대칭익형, 단위 시위, TE→윗면→LE→아랫면→TE */
+function naca00(t,n){ n=n||40; const up=[],lo=[]; for(let i=0;i<=n;i++){ const x=(1-Math.cos(Math.PI*i/n))/2; const yt=5*t*(0.2969*Math.sqrt(x)-0.1260*x-0.3516*x*x+0.2843*x*x*x-0.1036*x*x*x*x); up.push([x,yt]); lo.push([x,-yt]); } return up.reverse().concat(lo.slice(1)); }
+
+/* ===================== 수치 유틸 ===================== */
+const G=9.81, RHO=1.225, IN=25.4, DEG=Math.PI/180;
+const r5=v=>Math.round(v/5)*5, ceil5=v=>Math.ceil(v/5)*5, rnd=v=>Math.round(v);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+/** 단조 3차 보간(PCHIP) – 동체 단면표를 매끈하게 잇는 데 사용 */
+function pchip(xs,ys){ const n=xs.length,h=[],d=[],m=new Array(n);
+  for(let i=0;i<n-1;i++){h[i]=xs[i+1]-xs[i]; d[i]=(ys[i+1]-ys[i])/h[i];}
+  m[0]=d[0]; m[n-1]=d[n-2];
+  for(let i=1;i<n-1;i++){ if(d[i-1]*d[i]<=0) m[i]=0; else { const w1=2*h[i]+h[i-1], w2=h[i]+2*h[i-1]; m[i]=(w1+w2)/(w1/d[i-1]+w2/d[i]); } }
+  return x=>{ if(x<=xs[0])return ys[0]; if(x>=xs[n-1])return ys[n-1]; let i=0; while(x>xs[i+1])i++; const t=(x-xs[i])/h[i],t2=t*t,t3=t2*t; return (2*t3-3*t2+1)*ys[i]+(t3-2*t2+t)*h[i]*m[i]+(-2*t3+3*t2)*ys[i+1]+(t3-t2)*h[i]*m[i+1]; }; }
+/** 표준 카본 튜브 선택: 굽힘모멘트 M[N·mm], 허용응력 sig[MPa] → 만족하는 가장 가는 튜브 */
+const TUBES=[6,8,10,12,14,16,18,20,22,25,28,30,32,35,40];
+function tubeProps(D){ const t=D<=10?1:(D<=22?1:1.5), d=D-2*t, I=Math.PI*(D**4-d**4)/64; return {D,t,d,I,Z:I/(D/2)}; }
+function pickTube(M,sig,minD){ for(const D of TUBES){ if(D<(minD||0)) continue; const p=tubeProps(D); if(M/p.Z<=sig) return Object.assign(p,{sig:M/p.Z}); } const p=tubeProps(40); return Object.assign(p,{sig:M/p.Z}); }
+const PROPS_IN=[5,6,7,8,9,10,11,12,13,14,15,16,17,18,20,22,24,26,28,30,32];
+const nearestProp=v=>PROPS_IN.reduce((a,c)=>Math.abs(c-v)<Math.abs(a-v)?c:a,PROPS_IN[0]);
+const floorProp=v=>PROPS_IN.filter(c=>c<=v+1e-9).pop()||PROPS_IN[0];
+function segCuts(y0,y1,maxLen){ const n=Math.max(1,Math.ceil((y1-y0)/maxLen)); const out=[]; for(let i=1;i<n;i++) out.push(rnd(y0+(y1-y0)*i/n)); return {n,cuts:out,len:(y1-y0)/n}; }
+
+/* =====================================================================
+   computeDesign(inputs) : 모든 치수·공식이 여기 한 곳에 있음 (테스트 가능)
+   inputs = {b, mPlane, mVtol, Vs, CLmax, taper, boomRatio, tail:'pi'|'U', bedXY, bedZ}
+   반환: geometry 객체 (mm, kg, m/s, °)
+   ===================================================================== */
+function computeDesign(inp){
+  const I=Object.assign({b:1800,mPlane:2.3,mVtol:3.3,Vs:9.8,CLmax:1.25,taper:0.65,boomRatio:1/3,tail:'pi',bedXY:256,bedZ:256},inp||{});
+  const b=I.b, lam=I.taper, mV=I.mVtol, mP=I.mPlane, k=b/1800;   // k = 1800mm 기준 축척
+  const D={I,k};
+
+  /* ---------- 1. 주익 평면형 ----------
+     중앙부(붐 사이, 직사각형) + 외측 테이퍼 패널. LE 직선, TE만 테이퍼.
+     S = cr·bc + (b−bc)·(cr+ct)/2  →  cr = S_req / [bc + (b−bc)(1+λ)/2]
+     S_req = 2·m_vtol·g / (ρ·Vs²·CLmax)                                     */
+  const bc=r5(I.boomRatio*b), yb=bc/2, so=(b-bc)/2;
+  const Sreq=2*mV*G/(RHO*I.Vs*I.Vs*I.CLmax)*1e6;               // mm²
+  const cr=ceil5(Sreq/(bc+(b-bc)*(1+lam)/2));
+  const ct=rnd(lam*cr);
+  const Sh=cr*yb+so*(cr+ct)/2, S=2*Sh;                           // 반날개, 전체 면적 mm²
+  const Ic2=cr*cr*yb+so*(cr*cr+cr*ct+ct*ct)/3;                   // ∫c² dy (반쪽)
+  const kk=(cr-ct)/so;
+  const Icy=cr*yb*yb/2+cr*yb*so+cr*so*so/2-kk*yb*so*so/2-kk*so**3/3; // ∫c·y dy (반쪽)
+  const MAC=Ic2/Sh, yMAC=Icy/Sh, AR=b*b/S;
+  const chord=y=>{const a=Math.abs(y); return a<=yb?cr:cr-kk*(a-yb);};
+  const inc0=2.5, incTip=-1.5, dih=2;
+  const incAt=y=>{const a=Math.abs(y); return a<=yb?inc0:inc0+(incTip-inc0)*(a-yb)/so;};
+
+  /* ---------- 2. 동체 ----------
+     L = 0.35b (단, 푸셔 프롭면 = 주익 TE + 35 가 모터면 + 스탠드오프 g 와 맞도록 최소길이 보정)
+     W = 0.072b, H = 0.069b, 주익 LE x = 0.54L                                         */
+  const gMot=clamp(0.014*b,20,45);                                // 모터면→프롭면 길이(모터+어댑터)
+  const L=Math.max(r5(0.35*b), ceil5((cr+35-gMot)/0.46));
+  const Wf=r5(0.072*b), Hf=r5(0.069*b);
+  const xLE=r5(0.54*L);
+  const kx=L/630, kw=(Wf/2)/65, kh=Hf/125;
+  //            x(630기준) 반폭  z윗면 z아랫면 모서리R계수
+  const ST0=[[0,0,-5,-5,1],[15,35,25,-35,1],[40,52,40,-50,.95],[80,62,52,-60,.85],[130,65,60,-63,.7],[200,65,62,-63,.6],[300,65,62,-63,.6],[400,65,62,-63,.6],[460,63,62,-58,.6],[520,52,62,-40,.65],[580,40,61,-18,.75],[630,30,60,-2,.8]];
+  const st=ST0.map((r,i)=>{const x=rnd(r[0]*kx), w=rnd(r[1]*kw), zt=rnd(r[2]*kh), zb=rnd(r[3]*kh); const hh=(zt-zb)/2; return {i,x,w,zt,zb,zc:(zt+zb)/2,hh,rc:rnd(r[4]*Math.min(w,hh)),rcf:r[4]};});
+  const x1=st[1].x, sub=st.slice(1);
+  const pW=pchip(sub.map(s=>s.x),sub.map(s=>s.w)), pT=pchip(sub.map(s=>s.x),sub.map(s=>s.zt)), pB=pchip(sub.map(s=>s.x),sub.map(s=>s.zb));
+  const nose=(x,f,v0,v1)=>v0+(v1-v0)*Math.sqrt(Math.max(0,x)/x1);
+  const wAt=x=>x<x1?nose(x,0,0,st[1].w):pW(x), ztAt=x=>x<x1?nose(x,0,st[0].zt,st[1].zt):pT(x), zbAt=x=>x<x1?nose(x,0,st[0].zb,st[1].zb):pB(x);
+  const zSad=st[5].zt, xSad0=st[5].x, xBel0=st[4].x, xBel1=st[8].x, zbMin=Math.min(...st.map(s=>s.zb));
+
+  /* ---------- 3. 주익 높이·스파 ----------
+     주 스파: x = xLE + 0.25·cr 직선, 모든 단면은 스파 튜브 중심을 축으로 비틀림(워시아웃)
+     루트 단면의 가장 낮은 점이 동체 평평한 상면 z_saddle 에 닿도록 튜브 높이를 결정       */
+  const xTube=xLE+0.25*cr;
+  const secLocal=(c,fs,inc)=>{const a=inc*DEG,ca=Math.cos(a),sa=Math.sin(a),cam=sdCam(fs)*c; return SD7062.map(([px,pz])=>{const X=px*c-fs*c, Z=pz*c-cam; return [X*ca+Z*sa, -X*sa+Z*ca];});};
+  const rootLoc=secLocal(cr,0.25,inc0);
+  const zTube0=zSad-Math.min(...rootLoc.map(p=>p[1]));
+  const zTubeAt=y=>{const a=Math.abs(y); return zTube0+Math.max(0,a-yb)*Math.tan(dih*DEG);};
+  const sec=y=>{const c=chord(y), fs=(xTube-xLE)/c, inc=incAt(y), zt=zTubeAt(y); const pts=secLocal(c,fs,inc).map(p=>[xTube+p[0],zt+p[1]]); return {y,c,fs,inc,zTube:zt,pts,zMax:Math.max(...pts.map(p=>p[1])),zMin:Math.min(...pts.map(p=>p[1]))};};
+  const sRoot=sec(0);
+  const padLE=sRoot.pts.reduce((m,p)=>p[0]<m[0]?p:m)[1]-zSad;          // 중앙날개 하면 패드 앞쪽 두께
+  const zWingTop=sRoot.zMax;
+
+  /* ---------- 4. 무게·공력 ---------- */
+  const Sm2=S/1e6, MACm=MAC/1000;
+  const Vs_v=Math.sqrt(2*mV*G/(RHO*Sm2*I.CLmax)), Vs_p=Math.sqrt(2*mP*G/(RHO*Sm2*I.CLmax));
+  const WL_v=mV*1000/(S/1e4), WL_p=mP*1000/(S/1e4);           // g/dm²
+  const xCG=rnd(xLE+0.30*MAC), xACw=xLE+0.25*MAC;
+
+  /* ---------- 5. 붐 튜브 ---------- */
+  const yB=yb;
+  /* ---------- 6. 리프트 프롭·모터 위치 ----------
+     프롭 지름: 호버 디스크하중 DL ≈ 94.5 N/m² (3.3 kg → 13") 기준, 기하 제약으로 상한           */
+  const Thov=mV*G/4, DLlift=94.5;
+  const DliftReq=Math.sqrt(4*Thov/(Math.PI*DLlift))*1000/IN;
+  const RmaxGeo=Math.min(yb-Wf/2-20, yb-10);
+  let liftIn=nearestProp(DliftReq); if(liftIn*IN/2>RmaxGeo) liftIn=floorProp(2*RmaxGeo/IN);
+  const R=liftIn*IN/2;
+  // 푸셔 프롭: 정추력 ≈ 0.5·m_vtol·g, 디스크하중 320 N/m² (3.3 kg → 10")
+  const xPP=Math.max(xLE+cr+35, L+20);                          // 푸셔 프롭면 = 주익 TE+35 (모터 스탠드오프 최소 20 보장)
+  const Tpush=0.5*mV*G, DLp=320;
+  const DpReq=Math.sqrt(4*Tpush/(Math.PI*DLp))*1000/IN;
+  // 붐 지름 (b 비례 + 굽힘 검토)
+  const d0=r5(0.25*b);
+  const dMinRear=xPP+40+R-xCG, dMinFront=xCG-xLE+R+15;
+  const dArm=ceil5(Math.max(d0,dMinRear,dMinFront));
+  const xf=xCG-dArm, xr=xCG+dArm;
+  const TmaxEach=2*mV*G/4;                                       // 추력/무게 2.0 → 모터당 최대추력 N
+  const Mboom=TmaxEach*dArm;                                     // 붐 뿌리 굽힘 N·mm
+  const boomT=pickTube(Mboom,150,Math.max(10,TUBES.find(t=>t>=0.011*b-0.5)||40));
+  const rB=boomT.D/2;
+  const zB=zSad-rB-2;
+  let pushIn=nearestProp(DpReq); const RpMax=yb-rB-15; if(pushIn*IN/2>RpMax) pushIn=floorProp(2*RpMax/IN);
+  const Rp=pushIn*IN/2;
+  const zThr=st[11].zc;                                          // 추력선 = 모터면 중심
+  const hMot=r5(clamp(0.022*b,25,60));                           // 붐 윗면→프롭면 (모터+마운트)
+  const zProp=zB+rB+hMot;
+  const motorD=rnd(clamp(liftIn*IN*0.11,22,70));                // 리프트 모터 외경(표시용)
+  const pMotD=rnd(clamp(pushIn*IN*0.13,22,60));
+
+  /* ---------- 7. 꼬리 ----------
+     수평판: 폭 = 붐 간격, LE x = xLE + 3.22·MAC, 시위 = Vh 0.60 이 되도록 2차식 풀이
+     Vh = Sh·lh/(S·MAC),  lh = (xs + 0.25ch) − (xLE + 0.25 MAC)                        */
+  let xs=r5(xLE+3.22*MAC), ch=0, xsShift=0;
+  const VhT=0.60;
+  for(let it=0;it<5;it++){                                      // 뒤 리프트 프롭과 핀 LE 간섭 시 꼬리를 뒤로 이동
+    const A2=0.25*bc, B2=bc*(xs-xACw), C2=-VhT*S*MAC;
+    ch=r5((-B2+Math.sqrt(B2*B2-4*A2*C2))/(2*A2));
+    const finLE=xs+ch-r5(1.15*ch), need=xr+R+25;
+    if(finLE>=need) break; const dx=ceil5(need-finLE); xs+=dx; xsShift+=dx;
+  }
+  const Sht=bc*ch, lh=xs+0.25*ch-xACw, Vh=Sht*lh/(S*MAC), ARt=bc/ch;
+  const hf=r5(0.10*b), cfr=r5(1.15*ch), cft=ch;
+  const xFinTE=xs+ch, xFinLE=xFinTE-cfr;
+  const Sv=2*hf*(cfr+cft)/2, cmf=2/3*(cfr+cft-cfr*cft/(cfr+cft)), xACf=xFinTE-0.75*cmf, lv=xACf-xACw, Vv=Sv*lv/(S*b);
+  const tS=0.09*ch, tFr=0.09*cfr, tFt=0.09*cft;
+  const isPi=I.tail!=='U';
+  const zStabUnder=isPi?zB+hf:zB-tS/2, zStabCL=isPi?zB+hf+tS/2:zB, zFinTop=zB+hf;
+  const zTop=Math.max(isPi?zStabUnder+tS:zFinTop, zProp, zWingTop);
+  const elevC=0.35*ch, rudC=0.35*ch;
+  const stabRod=Math.max(3,Math.min(8,Math.floor(tS-6))), finRod=Math.max(3,Math.min(8,Math.floor(tFt-6)));
+  const xStabRod=xs+0.30*ch;
+
+  /* ---------- 8. 정안정 (중립점) ----------
+     a = 2πAR/(AR+2),  NP/MAC = 0.25 + Vh·0.9·(a_t/a_w)·(1 − 2a_w/(πAR)) − 0.05(동체)        */
+  const aw=2*Math.PI*AR/(AR+2), at=2*Math.PI*ARt/(ARt+2), deps=2*aw/(Math.PI*AR);
+  const NPf=0.25+Vh*0.9*(at/aw)*(1-deps)-0.05, xNP=xLE+NPf*MAC, SM=NPf-0.30;
+
+  /* ---------- 9. 붐 길이·노드 ---------- */
+  const xB0=xf-35, xB1=xFinTE, Lboom=xB1-xB0;
+  const xRear=xLE+0.60*cr;
+
+  /* ---------- 10. 스파 강도 (극한하중 6g = 4g × 1.5) ----------
+     외측 패널 양력 = n·m·g·(S_외/S), 모멘트 팔 = 사다리꼴 도심
+     루트 모멘트 = n·m·g/2 · ȳ(반날개 면적도심),  주스파 분담 85%, 허용 350 MPa         */
+  const nU=6, sigA=350;
+  const Lout=nU*mV*G*(so*(cr+ct)/2)/S, armOut=so*(cr+2*ct)/(3*(cr+ct));
+  const Mjoin=Lout*armOut, Mroot=nU*mV*G/2*yMAC;
+  const yEnd=yb+0.85*so;
+  const fitAt=y=>{const c=chord(y), fs=(xTube-xLE)/c; return c*sdT(fs)-4;};   // 튜브가 들어갈 수 있는 두께 (외피 2mm×2)
+  const spO=pickTube(0.85*Mjoin,sigA,8);
+  const spC=pickTube(0.85*Mroot,sigA,spO.D);
+  const ins=Math.max(30,rnd(3*spC.D));                          // 노드블록 소켓 깊이
+  const wBlk=2*ins+6, lBlk=Math.max(50,spC.D+30);
+  const rearRod=[3,4,5,6,8,10].find(v=>v>=0.4*spO.D)||10;
+  const spar={nU,sigA,Mjoin,Mroot,outer:spO,centre:spC,yEnd,LenO:rnd(yEnd-(yb+3)),LenC:bc-6,ins,wBlk,lBlk,rearRod,fitEnd:fitAt(yEnd),fitRoot:cr*sdT(0.25)-4,blockFit:cr*sdT(0.25)-2-(spC.D+6)};
+
+  /* ---------- 11. 랜딩기어 ---------- */
+  const track=r5(0.18*b), xg1=r5(0.33*L), xg2=r5(0.72*L);
+  const hG=Math.max(r5(0.04*b), ceil5(zbMin-(zThr-Rp-30)));
+  const zG=zbMin-hG;
+
+  /* ---------- 12. 내부 배치 ---------- */
+  const Lbay=r5(0.30*L), bay={x1:rnd(xCG-0.55*Lbay),x2:rnd(xCG+0.45*Lbay)}; bay.x1=Math.max(bay.x1,xBel0); bay.x2=Math.min(bay.x2,xBel1);
+  const cgRange=r5(0.06*L);
+  const hatch={x1:r5(0.13*L),x2:xLE-10};
+  const comp={
+    fc:{x1:rnd(xCG-0.07*L),x2:rnd(xCG+0.07*L),z1:rnd(0.20*Hf),z2:rnd(0.30*Hf)},
+    bat:{x1:bay.x1,x2:bay.x2,z1:rnd(zbMin+5),z2:rnd(0.12*Hf)},
+    rx:{x1:rnd(0.20*L),x2:rnd(0.30*L),z1:rnd(-0.1*Hf),z2:rnd(0.15*Hf)},
+    esc:{x1:rnd(0.80*L),x2:rnd(0.90*L),z1:rnd(zThr-0.12*Hf),z2:rnd(zThr+0.12*Hf)},
+    gps:{x:rnd(xLE+0.55*cr),h:r5(clamp(0.035*b,40,90))},
+    pay:{x1:rnd(0.03*L),x2:rnd(0.13*L)}
+  };
+  const bolts=[[xLE+0.12*cr,0.3*Wf],[xLE+0.70*cr,0.3*Wf]].map(p=>[rnd(p[0]),rnd(p[1])]);
+
+  /* ---------- 13. 출력 분할 ---------- */
+  const segMax=I.bedZ-10;
+  const cutsC=segCuts(-yb,yb,segMax), cutsO=segCuts(yb,b/2,segMax), cutsF=segCuts(0,L,segMax), cutsS=segCuts(-yb,yb,segMax);
+  const bedDiag=Math.hypot(I.bedXY,I.bedXY);
+
+  /* ---------- 14. 간섭·여유 ---------- */
+  const clr={
+    rearDiskPusher:(xr-R)-xPP, diskFus:yb-R-Wf/2, frontDiskLE:xLE-(xf+R), rearDiskTE:(xr-R)-(xLE+cr),
+    rearDiskFin:(xFinLE)-(xr+R), diskLR:2*yb-2*R, diskFR:2*dArm-2*R, pushBoom:yb-rB-Rp,
+    pushGround:(zThr-Rp)-zG, stabPush:zStabUnder-(zThr+Rp), standoff:xPP-L, liftCG:(xf+xr)/2-xCG
+  };
+
+  Object.assign(D,{
+    wing:{b,bc,yb,so,cr,ct,lam,S,Sdm2:S/1e4,AR,MAC,yMAC,xLE,xTE:xLE+cr,xTEtip:xLE+ct,xTube,xRear,inc0,incTip,dih,zTube0,zSad,padLE,zWingTop,chord,incAt,zTubeAt,sec,
+      ail:{y1:rnd(0.40*b/2),y2:rnd(0.93*b/2),hinge:0.75},cuts:{c:cutsC,o:cutsO},Sreq},
+    fus:{L,W:Wf,H:Hf,st,wAt,ztAt,zbAt,zSad,xSad0,xBel0,xBel1,zbMin,hatch,bay,cgRange,comp,bolts,cuts:cutsF,
+      gear:{track,x1:xg1,x2:xg2,h:hG,zG},mount:{x:L,zc:zThr,standoff:xPP-L,gMot}},
+    aero:{Vs_v,Vs_p,WL_v,WL_p,xCG,xACw,aw,at,deps,NPf,xNP,SM,Vh,Vv,lh,lv},
+    tail:{type:isPi?'pi':'U',xs,xsShift,xs0:r5(xLE+3.22*MAC),ch,bs:bc,Sht,ARt,Vh,lh,hf,cfr,cft,xFinLE,xFinTE,Sv,Vv,lv,tS,tFr,tFt,zStabUnder,zStabCL,zFinTop,elevC,rudC,stabRod,finRod,xStabRod,cuts:cutsS},
+    boom:{OD:boomT.D,t:boomT.t,ID:boomT.d,r:rB,y:yB,z:zB,x0:xB0,x1:xB1,L:Lboom,M:Mboom,sig:boomT.sig,
+      nodes:[{n:'N1 앞 리프트모터 마운트',x:xf},{n:'N2 주날개 노드블록(주스파)',x:rnd(xTube)},{n:'N3 뒤 날개 클램프(뒤스파)',x:rnd(xRear)},{n:'N4 뒤 리프트모터 마운트',x:xr},{n:'N5 붐-핀 조인트블록',x:xFinLE}]},
+    lift:{inch:liftIn,R,D:2*R,reqIn:DliftReq,d:dArm,d0,dMinRear,dMinFront,xf,xr,zProp,hMot,motorD,Thov,Tmax:TmaxEach,DL:Thov/(Math.PI*(R/1000)**2)},
+    push:{inch:pushIn,R:Rp,reqIn:DpReq,x:xPP,z:zThr,T:Tpush,motorD:pMotD,RpMax},
+    spar,zTop,segMax,bedDiag,clr
+  });
+  D.overall={len:xB1-Math.min(0,xB0), lenProps:Math.max(xB1,xr+R)-Math.min(0,xB0,xf-R), height:zTop-zG};
+  D.checks=makeChecks(D);
+  return D;
+}
+
+/** 규칙별 초록/노랑/빨강 판정 */
+function makeChecks(D){
+  const W=D.wing,A=D.aero,T=D.tail,L=D.lift,C=D.clr,S=D.spar,F=D.fus,I=D.I;
+  const rng=(v,g0,g1,a0,a1)=>(v>=g0&&v<=g1)?'g':((v>=a0&&v<=a1)?'a':'r');
+  const ge=(v,g,a)=>v>=g?'g':(v>=a?'a':'r');
+  const c=[];
+  const add=(name,val,rule,st)=>c.push({name,val,rule,st});
+  add('실속속도 (VTOL 무게)',A.Vs_v.toFixed(2)+' m/s','목표 '+I.Vs+' m/s 이하',A.Vs_v<=I.Vs+0.3?'g':(A.Vs_v<=I.Vs+1.5?'a':'r'));
+  add('실속속도 (비행기 무게)',A.Vs_p.toFixed(2)+' m/s','참고값',A.Vs_p<=I.Vs+0.3?'g':'a');
+  add('날개하중 (VTOL)',A.WL_v.toFixed(0)+' g/dm²','3D프린트 기체 ≤ 80 권장',A.WL_v<=80?'g':(A.WL_v<=110?'a':'r'));
+  add('가로세로비 AR',W.AR.toFixed(2),'6 ~ 10',rng(W.AR,6,10,5,12));
+  add('정안정 여유 SM',(A.SM*100).toFixed(1)+' %MAC','10 ~ 20 %',rng(A.SM*100,10,20,5,25));
+  add('수평꼬리 용적 Vh',A.Vh.toFixed(3),'0.50 ~ 0.70',rng(A.Vh,0.5,0.7,0.4,0.8));
+  add('수직꼬리 용적 Vv',A.Vv.toFixed(3),'0.035 ~ 0.070',rng(A.Vv,0.035,0.07,0.025,0.09));
+  add('리프트 모터 중심 − CG',C.liftCG.toFixed(1)+' mm','|Δ| ≤ 2 mm',Math.abs(C.liftCG)<=2?'g':(Math.abs(C.liftCG)<=10?'a':'r'));
+  add('뒤 리프트 디스크 ↔ 푸셔 프롭면',C.rearDiskPusher.toFixed(0)+' mm','≥ 40 mm',ge(C.rearDiskPusher,40,20));
+  add('리프트 디스크 ↔ 동체 측면',C.diskFus.toFixed(0)+' mm','≥ 20 mm',ge(C.diskFus,20,10));
+  add('앞 리프트 디스크 ↔ 주익 LE',C.frontDiskLE.toFixed(0)+' mm','≥ 15 mm',ge(C.frontDiskLE,15,0));
+  add('뒤 리프트 디스크 ↔ 주익 TE',C.rearDiskTE.toFixed(0)+' mm','≥ 15 mm',ge(C.rearDiskTE,15,0));
+  add('뒤 리프트 디스크 ↔ 수직꼬리 LE',C.rearDiskFin.toFixed(0)+' mm','≥ 20 mm',ge(C.rearDiskFin,20,0));
+  add('좌우 리프트 디스크 간격',C.diskLR.toFixed(0)+' mm','≥ 20 mm',ge(C.diskLR,20,5));
+  add('푸셔 프롭 팁 ↔ 붐',C.pushBoom.toFixed(0)+' mm','≥ 15 mm',ge(C.pushBoom,15,5));
+  add('푸셔 프롭 팁 ↔ 지면',C.pushGround.toFixed(0)+' mm','≥ 30 mm',ge(C.pushGround,30,15));
+  if(T.type==='pi') add('수평꼬리 ↔ 푸셔 후류(팁 위)',C.stabPush.toFixed(0)+' mm','≥ 20 mm (∩ 꼬리)',ge(C.stabPush,20,0));
+  else add('수평꼬리 위치 (U)','붐 높이','푸셔 후류 안에 들어감 → 피치 트림 변화 주의','a');
+  add('푸셔 모터 스탠드오프',C.standoff.toFixed(0)+' mm','15 ~ 50 mm (모터면→프롭면)',rng(C.standoff,15,50,5,70));
+  add('리프트 프롭 크기',L.inch+'" (요구 '+L.reqIn.toFixed(1)+'")','디스크하중 기준 · 기하 상한 내',L.inch>=L.reqIn-0.8?'g':(L.inch>=L.reqIn-2.5?'a':'r'));
+  add('주스파 응력 (외측, 6g)',S.outer.sig.toFixed(0)+' MPa','≤ '+S.sigA+' MPa',S.outer.sig<=S.sigA?'g':(S.outer.sig<=1.2*S.sigA?'a':'r'));
+  add('주스파 응력 (중앙, 6g)',S.centre.sig.toFixed(0)+' MPa','≤ '+S.sigA+' MPa',S.centre.sig<=S.sigA?'g':(S.centre.sig<=1.2*S.sigA?'a':'r'));
+  add('외측 스파 튜브가 날개 두께 안에',S.outer.D+' mm / 여유 '+(S.fitEnd-S.outer.D).toFixed(1)+' mm','튜브 끝 위치 두께 − 4mm 이내',S.fitEnd-S.outer.D>=0?'g':(S.fitEnd-S.outer.D>=-2?'a':'r'));
+  add('노드블록이 날개 두께 안에',(S.blockFit).toFixed(1)+' mm 여유','소켓 벽 3mm 포함',S.blockFit>=0?'g':(S.blockFit>=-4?'a':'r'));
+  add('붐 굽힘응력 (최대추력)',D.boom.sig.toFixed(0)+' MPa','≤ 150 MPa (진동 고려)',D.boom.sig<=150?'g':'a');
+  add('CG가 두 랜딩기어 사이',F.gear.x1+' < '+D.aero.xCG+' < '+F.gear.x2,'앞뒤 모두 여유 ≥ 0.05L',(D.aero.xCG-F.gear.x1>0.05*F.L&&F.gear.x2-D.aero.xCG>0.05*F.L)?'g':'a');
+  add('보조익 시작이 붐 바깥',W.ail.y1+' mm','≥ 붐 y + 20 ('+(W.yb+20)+')',W.ail.y1>=W.yb+20?'g':'r');
+  add('뿌리 시위 출력 가능',W.cr+' mm','≤ 베드 대각선×0.9 ('+(D.bedDiag*0.9).toFixed(0)+'), 넘으면 시위방향(LE/TE) 2분할 출력',W.cr<=D.bedDiag*0.9?'g':'a');
+  if(T.xsShift>0) add('수평꼬리 위치 보정',T.xs+' mm (+'+T.xsShift+')','뒤 리프트 프롭이 핀에 닿지 않게 3.22·MAC 기준보다 뒤로 이동','a');
+  return c;
+}
+
+/* =====================================================================
+   SVG 도면 도구
+   ===================================================================== */
+const f=v=>(Math.round(v*10)/10);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+class V{
+  /* u: 가로 월드좌표, v: 세로 월드좌표 (vDown=false 면 위쪽이 +) */
+  constructor(o){ const p=this.p=Object.assign({l:50,r:50,t:44,b:50},o.pad||{});
+    Object.assign(this,{u0:o.u0,u1:o.u1,v0:o.v0,v1:o.v1,down:!!o.vDown});
+    this.s=o.s||((o.W||1100)-p.l-p.r)/(o.u1-o.u0);
+    this.W=(o.u1-o.u0)*this.s+p.l+p.r; this.H=(o.v1-o.v0)*this.s+p.t+p.b; this.e=[]; this.title=o.title||''; }
+  X(u){return this.p.l+(u-this.u0)*this.s}
+  Y(v){return this.down?this.p.t+(v-this.v0)*this.s:this.p.t+(this.v1-v)*this.s}
+  add(s){this.e.push(s);return this}
+  line(u1,v1,u2,v2,c){return this.add(`<line class="${c||'ol'}" x1="${f(this.X(u1))}" y1="${f(this.Y(v1))}" x2="${f(this.X(u2))}" y2="${f(this.Y(v2))}"/>`)}
+  pl(pts,c,close){ if(!pts.length) return this; const d=pts.map((q,i)=>(i?'L':'M')+f(this.X(q[0]))+' '+f(this.Y(q[1]))).join('')+(close?'Z':''); return this.add(`<path class="${c||'ol'}" d="${d}"/>`)}
+  rect(u1,v1,u2,v2,c){return this.pl([[u1,v1],[u2,v1],[u2,v2],[u1,v2]],c,true)}
+  circ(u,v,r,c){return this.add(`<circle class="${c||'ol'}" cx="${f(this.X(u))}" cy="${f(this.Y(v))}" r="${f(Math.max(r*this.s,0.5))}"/>`)}
+  txt(u,v,s,o){o=o||{}; const x=this.X(u)+(o.dx||0), y=this.Y(v)+(o.dy||0); const rot=o.rot?` transform="rotate(${o.rot} ${f(x)} ${f(y)})"`:''; return this.add(`<text class="${o.c||'lbl'}" x="${f(x)}" y="${f(y)}" text-anchor="${o.a||'middle'}" dominant-baseline="${o.b||'middle'}"${o.size?` style="font-size:${o.size}px"`:''}${rot}>${esc(s)}</text>`)}
+  /* 화면좌표 치수선: 대상점 A,B 에서 치수선 위치 L1,L2 로 보조선 */
+  dimS(ax,ay,bx,by,l1x,l1y,l2x,l2y,label,vert){
+    const e=[]; const ext=(px,py,qx,qy)=>{const dx=qx-px,dy=qy-py,L=Math.hypot(dx,dy); if(L<1)return; const ux=dx/L,uy=dy/L; e.push(`<line class="dimext" x1="${f(px+ux*3)}" y1="${f(py+uy*3)}" x2="${f(qx+ux*6)}" y2="${f(qy+uy*6)}"/>`);};
+    ext(ax,ay,l1x,l1y); ext(bx,by,l2x,l2y);
+    const dx=l2x-l1x,dy=l2y-l1y,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,nx=-uy,ny=ux;
+    const ar=(x,y,dir)=>{const tx=x+ux*9*dir, ty=y+uy*9*dir; e.push(`<path class="dimar" d="M${f(x)} ${f(y)}L${f(tx+nx*3.2)} ${f(ty+ny*3.2)}L${f(tx-nx*3.2)} ${f(ty-ny*3.2)}Z"/>`);};
+    const short=L<34;
+    e.push(`<line class="dimln" x1="${f(l1x-(short?ux*14:0))}" y1="${f(l1y-(short?uy*14:0))}" x2="${f(l2x+(short?ux*14:0))}" y2="${f(l2y+(short?uy*14:0))}"/>`);
+    if(short){ar(l1x,l1y,-1);ar(l2x,l2y,1);} else {ar(l1x,l1y,1);ar(l2x,l2y,-1);}
+    let mx=(l1x+l2x)/2, my=(l1y+l2y)/2; const lab=esc(label);
+    const tw=[...String(label)].reduce((a,ch)=>a+(/[\u1100-\uFFFF]/.test(ch)?13.5:7.7),0)+8;
+    const bg=(x,y,anchor,rot)=>e.push(`<rect x="${f(anchor==='start'?x-3:x-tw/2)}" y="${f(y-9)}" width="${f(tw)}" height="18" rx="3" fill="#fff" fill-opacity=".92"${rot?` transform="rotate(-90 ${f(x)} ${f(y)})"`:''}/>`);
+    if(vert){ if(short){ const yy=Math.min(l1y,l2y)-26; bg(mx,yy,'middle'); e.push(`<text class="dimt" x="${f(mx)}" y="${f(yy)}" text-anchor="middle" dominant-baseline="middle">${lab}</text>`); }
+      else { bg(mx,my,'middle',true); e.push(`<text class="dimt" x="${f(mx)}" y="${f(my)}" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 ${f(mx)} ${f(my)})">${lab}</text>`); } }
+    else { if(short){ mx=Math.max(l1x,l2x)+18; bg(mx,my,'start'); e.push(`<text class="dimt" x="${f(mx)}" y="${f(my)}" text-anchor="start" dominant-baseline="middle">${lab}</text>`);} else { bg(mx,my,'middle'); e.push(`<text class="dimt" x="${f(mx)}" y="${f(my)}" text-anchor="middle" dominant-baseline="middle">${lab}</text>`);} }
+    return this.add(e.join(''));
+  }
+  /* 가로 치수: 점(u1,v1),(u2,v2) 의 u 간격, 치수선 높이 vLine */
+  dimH(u1,v1,u2,v2,vLine,label){return this.dimS(this.X(u1),this.Y(v1),this.X(u2),this.Y(v2),this.X(u1),this.Y(vLine),this.X(u2),this.Y(vLine),label??fmt(Math.abs(u2-u1)),false)}
+  /* 세로 치수: 점의 v 간격, 치수선 위치 uLine */
+  dimV(u1,v1,u2,v2,uLine,label){return this.dimS(this.X(u1),this.Y(v1),this.X(u2),this.Y(v2),this.X(uLine),this.Y(v1),this.X(uLine),this.Y(v2),label??fmt(Math.abs(v2-v1)),true)}
+  /* 화면 픽셀 오프셋 → 월드 거리 */
+  pv(px){return px/this.s}
+  /* 지시선 + 설명 */
+  note(u,v,dx,dy,text,c){const x=this.X(u),y=this.Y(v); this.add(`<circle cx="${f(x)}" cy="${f(y)}" r="2.6" fill="#334155"/><polyline class="lead" points="${f(x)},${f(y)} ${f(x+dx)},${f(y+dy)} ${f(x+dx+(dx>=0?10:-10))},${f(y+dy)}"/>`); return this.add(`<text class="${c||'lbl'}" x="${f(x+dx+(dx>=0?13:-13))}" y="${f(y+dy)}" text-anchor="${dx>=0?'start':'end'}" dominant-baseline="middle">${esc(text)}</text>`)}
+  cg(u,v,lab){const x=this.X(u),y=this.Y(v),r=9; return this.add(`<g><circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="#fff" stroke="#000" stroke-width="1.5"/><path d="M${f(x)} ${f(y)}L${f(x+r)} ${f(y)}A${r} ${r} 0 0 1 ${f(x)} ${f(y+r)}Z M${f(x)} ${f(y)}L${f(x-r)} ${f(y)}A${r} ${r} 0 0 1 ${f(x)} ${f(y-r)}Z" fill="#000"/><text class="lbl" x="${f(x+13)}" y="${f(y-12)}" style="font-weight:700">${esc(lab||'CG')}</text></g>`)}
+  axes(u,v,lu,lv,len){const x=this.X(u),y=this.Y(v); const L=len||46; const dv=this.down?1:-1;
+    return this.add(`<g><line class="axis" x1="${f(x)}" y1="${f(y)}" x2="${f(x+L)}" y2="${f(y)}"/><path d="M${f(x+L)} ${f(y)}l-7 -3.5v7z" fill="#0f766e"/><line class="axis" x1="${f(x)}" y1="${f(y)}" x2="${f(x)}" y2="${f(y+dv*L)}"/><path d="M${f(x)} ${f(y+dv*L)}l-3.5 ${-dv*7}h7z" fill="#0f766e"/><text class="axist" x="${f(x+L+4)}" y="${f(y+4)}">${lu}</text><text class="axist" x="${f(x+5)}" y="${f(y+dv*L+(dv>0?10:-2))}">${lv}</text><circle cx="${f(x)}" cy="${f(y)}" r="3" fill="#0f766e"/></g>`)}
+  svg(){return `<svg class="dwg" viewBox="0 0 ${f(this.W)} ${f(this.H)}" style="max-width:${Math.ceil(this.W)}px" xmlns="http://www.w3.org/2000/svg">${this.title?`<text class="ttl" x="14" y="24">${esc(this.title)}</text>`:''}${this.e.join('')}</svg>`}
+}
+const fmt=(v,d)=>{d=d||0; const r=Number(v).toFixed(d); return r==='-0'?'0':r;};
+
+/* ===================== 공용 형상 생성 ===================== */
+function fusSidePts(F,step){step=step||4; const t=[],bt=[]; for(let x=0;x<=F.L+0.01;x+=step){t.push([x,F.ztAt(x)]);bt.push([x,F.zbAt(x)]);} t.push([F.L,F.ztAt(F.L)]); bt.push([F.L,F.zbAt(F.L)]); return t.concat(bt.reverse());}
+function fusTopPts(F,step,sign){step=step||4; const a=[],c=[]; for(let x=0;x<=F.L+0.01;x+=step){a.push([x,F.wAt(x)]);c.push([x,-F.wAt(x)]);} a.push([F.L,F.wAt(F.L)]); c.push([F.L,-F.wAt(F.L)]); return a.concat(c.reverse());}
+function rrect(cu,w,zt,zb,r,n){ n=n||8; const pts=[]; const hh=(zt-zb)/2, zc=(zt+zb)/2; r=Math.min(r,w,hh); const corners=[[cu+w-r,zc+hh-r,0],[cu-w+r,zc+hh-r,90],[cu-w+r,zc-hh+r,180],[cu+w-r,zc-hh+r,270]]; for(const [x,z,a0] of corners){ for(let i=0;i<=n;i++){const a=(a0+90*i/n)*DEG; pts.push([x+r*Math.cos(a),z+r*Math.sin(a)]);} } return pts;}
+function wingFrontPts(D){ const W=D.wing; const ys=[]; const N=24; for(let i=0;i<=N;i++) ys.push(-W.b/2+(W.b/2-W.yb)*i/N); ys.push(-W.yb,0,W.yb); for(let i=0;i<=N;i++) ys.push(W.yb+(W.b/2-W.yb)*i/N); ys.sort((a,b)=>a-b); const s=ys.map(y=>W.sec(y)); return s.map(q=>[q.y,q.zMax]).concat(s.reverse().map(q=>[q.y,q.zMin]));}
+function stabSecPts(D){const T=D.tail; return naca00(0.09,30).map(([x,z])=>[T.xs+x*T.ch,T.zStabCL+z*T.ch]);}
+function finPoly(D){const T=D.tail,B=D.boom; const zr=B.z+B.r+2; return [[T.xFinLE+(T.cfr-T.cft)*(zr-B.z)/T.hf,zr],[T.xFinTE,zr],[T.xFinTE,T.zFinTop],[T.xs,T.zFinTop]];}
+
+/* ===================== 섹션 0 : 요약 ===================== */
+function sec0(D){
+  const W=D.wing,A=D.aero,T=D.tail,L=D.lift,P=D.push,F=D.fus,B=D.boom,C=D.checks;
+  const st=n=>{const c=C.find(x=>x.name.startsWith(n)); return c?c.st:'';};
+  const card=(k,v,s,cls)=>`<div class="card ${cls||''}"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s||''}</div></div>`;
+  let h=`<div class="cards">`+
+   card('날개 면적 S',fmt(W.Sdm2,1)+' dm²','필요 '+fmt(W.Sreq/1e4,1)+' dm²')+
+   card('가로세로비 AR',fmt(W.AR,2),'b²/S',st('가로세로비'))+
+   card('평균공력시위 MAC',fmt(W.MAC,1)+' mm','y = '+fmt(W.yMAC)+' mm')+
+   card('뿌리 / 끝 시위',W.cr+' / '+W.ct+' mm','테이퍼 '+W.lam)+
+   card('무게중심 CG','x = '+A.xCG+' mm','30% MAC (LE 뒤 '+(A.xCG-W.xLE)+')','g')+
+   card('실속속도',fmt(A.Vs_v,2)+' m/s','비행기 무게: '+fmt(A.Vs_p,2)+' m/s',st('실속속도 (VTOL'))+
+   card('날개하중',fmt(A.WL_v,0)+' g/dm²','비행기 무게: '+fmt(A.WL_p,0),st('날개하중'))+
+   card('수평꼬리 용적 Vh',fmt(A.Vh,3),'lh = '+fmt(A.lh)+' mm',st('수평꼬리'))+
+   card('수직꼬리 용적 Vv',fmt(A.Vv,3),'핀 2장 합계',st('수직꼬리'))+
+   card('정안정 여유',fmt(A.SM*100,1)+' %','NP x = '+fmt(A.xNP)+' mm',st('정안정'))+
+   card('전장',fmt(D.overall.len)+' mm','프롭 포함 '+fmt(D.overall.lenProps)+' · 높이 '+fmt(D.overall.height))+
+   card('붐 길이',fmt(B.L)+' mm','Ø'+B.OD+'×'+B.t+' 카본튜브 2개')+
+   card('리프트 프롭',L.inch+' in','모터 간격 2×'+L.d+' mm',st('리프트 프롭'))+
+   card('푸셔 프롭',P.inch+' in','추력선 z = '+fmt(P.z)+' mm')+
+   `</div>`;
+  h+=`<h3>설계 규칙 검증 (자동)</h3><div class="tw"><table><tr><th class="l">항목</th><th>값</th><th class="l">기준</th><th>판정</th></tr>`+
+    C.map(c=>`<tr><td class="l">${c.name}</td><td>${c.val}</td><td class="l">${c.rule}</td><td><span class="st ${c.st}">${{g:'양호',a:'주의',r:'불량'}[c.st]}</span></td></tr>`).join('')+`</table></div>`;
+  h+=`<p class="note">초록=규칙 만족, 노랑=허용 범위이지만 확인 필요, 빨강=규칙 위반(입력값 조정 필요). 무게중심(CG)·중립점·스파 강도는 손계산 추정식이므로 첫 비행 전 실제 무게중심을 저울로 맞추고 지상 점검을 하세요.</p>`;
+  const row=(a,b,c)=>`<tr><td class="l">${a}</td><td>${b}</td><td class="l">${c||''}</td></tr>`;
+  h+=`<h3>주요 치수표</h3><div class="tw"><table><tr><th class="l">부위</th><th>값 (mm)</th><th class="l">비고</th></tr>`+
+   row('날개폭 b',W.b)+row('중앙날개 폭 = 붐 간격',W.bc,'붐 중심 y = ±'+W.yb)+row('외측 패널 폭 (한쪽)',W.so)+
+   row('주익 LE 위치',W.xLE,'코에서')+row('주익 TE (뿌리/끝)',W.xTE+' / '+W.xTEtip)+row('주 스파 x (직선)',fmt(W.xTube,1),'뿌리 25%, 끝 '+fmt((W.xTube-W.xLE)/W.ct*100,1)+'%')+
+   row('설치각 중앙 / 끝',W.inc0+'° / '+W.incTip+'°','외측 패널 선형 워시아웃')+row('상반각 중앙 / 외측','0° / '+W.dih+'°')+
+   row('보조익 y',W.ail.y1+' ~ '+W.ail.y2,'힌지 75% 시위')+
+   row('동체 길이 / 폭 / 높이',F.L+' / '+F.W+' / '+F.H)+row('수평꼬리 LE x / 폭 / 시위',T.xs+' / '+T.bs+' / '+T.ch,'NACA 0009')+
+   row('수직꼬리 높이 / 뿌리 / 윗시위',T.hf+' / '+T.cfr+' / '+T.cft,'붐 중심선→수평판 아랫면')+
+   row('앞 / 뒤 리프트 모터 x',L.xf+' / '+L.xr,'CG ∓ '+L.d)+row('붐 시작 / 끝 x',B.x0+' / '+B.x1,'길이 '+B.L)+row('붐 중심 z',fmt(B.z,1),'날개 하면 − 반지름 − 2')+
+   row('푸셔 프롭면 x',fmt(P.x),'max(주익 TE + 35, 동체 끝 + 20)')+row('랜딩기어 x / 폭 / 높이',F.gear.x1+', '+F.gear.x2+' / '+F.gear.track+' / '+F.gear.h)+
+   `</table></div>`;
+  return h;
+}
+
+/* ===================== 섹션 1 : 3면도 ===================== */
+function sec1(D){
+  const W=D.wing,F=D.fus,T=D.tail,B=D.boom,L=D.lift,P=D.push,A=D.aero;
+  const uMax=W.b/2+150; const s=(1100-80)/(2*uMax);
+  const legend=`<div class="legend"><span><i style="background:#dbeafe"></i>주익</span><span><i style="background:#e5e7eb"></i>동체</span><span><i style="background:#ccfbf1"></i>꼬리</span><span><i style="background:#4b5563"></i>붐</span><span><i style="background:#fff;border:1.5px dashed #ea580c"></i>프롭 회전면</span><span><i style="background:#93c5fd"></i>보조익/조종면</span><span><i style="background:#fde68a"></i>노드블록</span></div>`;
+  // ---- 평면도
+  const v0=Math.min(B.x0,L.xf-L.R)-60, v1=Math.max(B.x1,L.xr+L.R)+40;
+  const t=new V({u0:-uMax,u1:uMax,v0,v1,s,vDown:true,pad:{l:40,r:40,t:120,b:70},title:'평면도 (위에서 본 모습, 코가 위쪽)'});
+  t.pl(fusTopPts(F).map(p=>[p[1],p[0]]),'fus',true);
+  for(const sy of[-1,1]) t.rect(sy*W.yb-B.r,B.x0,sy*W.yb+B.r,B.x1,'boom');
+  if(T.type==='pi'){ for(const sy of[-1,1]) t.rect(sy*W.yb-T.tFr/2,T.xFinLE,sy*W.yb+T.tFr/2,T.xFinTE,'tail'); t.rect(-W.yb-T.tFt/2,T.xs,W.yb+T.tFt/2,T.xs+T.ch,'tail'); t.rect(-W.yb+T.tFt/2,T.xs+T.ch-T.elevC,W.yb-T.tFt/2,T.xs+T.ch,'tctrl'); }
+  else { t.rect(-W.yb,T.xs,W.yb,T.xs+T.ch,'tail'); t.rect(-W.yb+T.tFt/2,T.xs+T.ch-T.elevC,W.yb-T.tFt/2,T.xs+T.ch,'tctrl'); for(const sy of[-1,1]) t.rect(sy*W.yb-T.tFr/2,T.xFinLE,sy*W.yb+T.tFr/2,T.xFinTE,'tail'); }
+  const wp=[[-W.b/2,W.xLE],[W.b/2,W.xLE],[W.b/2,W.xLE+W.ct],[W.yb,W.xLE+W.cr],[-W.yb,W.xLE+W.cr],[-W.b/2,W.xLE+W.ct]];
+  t.pl(wp,'wing',true);
+  for(const sy of[-1,1]){ const a=W.ail; t.pl([[sy*a.y1,W.xLE+0.75*W.chord(a.y1)],[sy*a.y2,W.xLE+0.75*W.chord(a.y2)],[sy*a.y2,W.xLE+W.chord(a.y2)],[sy*a.y1,W.xLE+W.chord(a.y1)]],'ctrl',true); t.line(sy*W.yb,W.xLE,sy*W.yb,W.xLE+W.cr,'ol'); }
+  t.line(-D.spar.yEnd,W.xTube,D.spar.yEnd,W.xTube,'spar');
+  for(const xm of[L.xf,L.xr]) for(const sy of[-1,1]){ t.circ(sy*W.yb,xm,L.R,'prop'); t.circ(sy*W.yb,xm,L.motorD/2,'motor'); }
+  t.rect(-P.motorD/2,F.L,P.motorD/2,P.x-3,'motor'); t.line(-P.R,P.x,P.R,P.x,'propl');
+  t.line(0,v0+10,0,v1-10,'cl');
+  t.cg(0,A.xCG);
+  t.axes(-uMax+20,v0+5,'+y','+x',40);
+  // 치수
+  t.dimH(-W.b/2,W.xLE,W.b/2,W.xLE,v0-t.pv(70),'날개폭 '+W.b);
+  t.dimH(-W.yb,B.x0,W.yb,B.x0,v0-t.pv(36),'붐 간격 '+W.bc);
+  t.dimV(W.b/2,W.xLE,W.b/2,W.xLE+W.ct,W.b/2+t.pv(22),'끝 '+W.ct);
+  t.dimV(-W.yb,W.xLE,-W.yb,W.xLE+W.cr,-W.yb-t.pv(20),'뿌리 '+W.cr);
+  t.line(-uMax+t.pv(8),0,-F.wAt(5),0,'cl'); t.txt(-uMax+t.pv(8),0,'x=0 (코 끝)',{a:'start',dy:-10,c:'lbls'});
+  t.dimV(-uMax+t.pv(20),0,-W.b/2,W.xLE,-W.b/2-t.pv(16),'LE '+W.xLE);
+  t.dimV(-uMax+t.pv(20),0,-W.b/2,A.xCG,-W.b/2-t.pv(44),'CG '+A.xCG);
+  t.dimV(-uMax+t.pv(20),0,-W.yb,T.xs,-W.b/2-t.pv(72),'수평꼬리 LE '+T.xs);
+  t.dimV(-uMax+t.pv(20),0,-W.yb,B.x1,-W.b/2-t.pv(100),'붐 끝 '+B.x1);
+  t.dimV(W.yb+L.R,L.xf,W.yb+L.R,L.xr,W.yb+L.R+t.pv(18),'리프트 모터 간격 '+(2*L.d));
+  t.dimV(W.b/2,L.xf,W.b/2,B.x0,W.b/2+t.pv(40),'붐 앞끝 '+B.x0);
+  t.dimH(-W.yb-L.R,L.xf,-W.yb+L.R,L.xf,L.xf-L.R-t.pv(14),'Ø'+fmt(2*L.R));
+  t.txt(-W.yb,L.xf-L.R-t.pv(36),'리프트 프롭 '+L.inch+'"',{c:'lbl'});
+  t.note(P.R*0.7,P.x,40,30,'푸셔 '+P.inch+'" (x='+fmt(P.x)+')');
+  t.note(W.yb*1.0+W.so*0.6,W.xLE+0.85*W.chord(W.yb+W.so*0.6),30,40,'보조익');
+  t.note(-W.yb*0.3,W.xTube,-40,-60,'주 스파 (직선)');
+  // ---- 측면도
+  const zTopV=D.zTop+30, zBot=F.gear.zG-30;
+  const sx0=Math.min(B.x0,L.xf-L.R,0)-50, sx1=Math.max(B.x1,L.xr+L.R)+60;
+  const sd=new V({u0:sx0,u1:sx1,v0:zBot,v1:zTopV,s,pad:{l:40,r:110,t:84,b:80},title:'측면도 (오른쪽에서 본 모습)'});
+  sd.line(sx0,F.gear.zG,sx1,F.gear.zG,'ground');
+  sd.pl(fusSidePts(F),'fus',true);
+  for(const xg of[F.gear.x1,F.gear.x2]) sd.line(xg,F.zbAt(xg),xg,F.gear.zG,'gear');
+  sd.pl(W.sec(0).pts,'wing',true);
+  sd.rect(B.x0,B.z-B.r,B.x1,B.z+B.r,'boom');
+  for(const xm of[L.xf,L.xr]){ sd.rect(xm-L.motorD/2,B.z+B.r,xm+L.motorD/2,L.zProp-4,'motor'); sd.line(xm-L.R,L.zProp,xm+L.R,L.zProp,'propl'); }
+  sd.rect(T.xFinLE,B.z-B.r-3,T.xFinTE,B.z+B.r+3,'node');
+  sd.pl(finPoly(D),'tail',true); sd.pl(stabSecPts(D),'tail',true);
+  sd.rect(F.L,P.z-P.motorD/2,P.x-3,P.z+P.motorD/2,'motor'); sd.line(P.x,P.z-P.R,P.x,P.z+P.R,'propl');
+  sd.line(sx0+10,0,sx1-10,0,'cl'); sd.txt(sx0+12,0,'z=0',{a:'start',dy:-9,c:'lbls'});
+  sd.cg(A.xCG,0);
+  sd.axes(sx0+15,zTopV-sd.pv(10),'+x','+z',36);
+  const yl=zBot-sd.pv(20);
+  sd.dimH(0,0,F.L,0,zBot-sd.pv(18),'동체 '+F.L);
+  sd.dimH(B.x0,B.z,B.x1,B.z,zBot-sd.pv(46),'붐 '+B.L);
+  sd.dimH(Math.min(0,B.x0),0,B.x1,B.z,zBot-sd.pv(72),'전장 '+fmt(D.overall.len));
+  sd.dimV(B.x1,F.gear.zG,B.x1,D.zTop,sx1+sd.pv(60),'높이 '+fmt(D.overall.height));
+  sd.dimV(T.xFinTE,B.z,T.xFinTE,T.zFinTop,T.xFinTE+sd.pv(26),'핀 '+T.hf);
+  sd.dimV(P.x,F.gear.zG,P.x,P.z-P.R,P.x+sd.pv(24),null);
+  sd.note(W.xLE+W.cr*0.5,W.sec(0).zMax,30,-26,'설치각 +'+W.inc0+'°');
+  // ---- 정면도
+  const fv=new V({u0:-uMax,u1:uMax,v0:zBot,v1:zTopV,s,pad:{l:40,r:40,t:60,b:90},title:'정면도 (앞에서 본 모습)'});
+  fv.line(-uMax,F.gear.zG,uMax,F.gear.zG,'ground');
+  fv.circ(0,P.z,P.R,'prop');
+  const g=F.gear, wb=F.W*0.32;
+  fv.add(`<path class="gear" d="M${f(fv.X(-g.track/2))} ${f(fv.Y(g.zG))} Q${f(fv.X(-g.track/2))} ${f(fv.Y(F.zbMin))} ${f(fv.X(-wb))} ${f(fv.Y(F.zbMin))} L${f(fv.X(wb))} ${f(fv.Y(F.zbMin))} Q${f(fv.X(g.track/2))} ${f(fv.Y(F.zbMin))} ${f(fv.X(g.track/2))} ${f(fv.Y(g.zG))}"/>`);
+  const sm=F.st[6]; fv.pl(rrect(0,sm.w,sm.zt,sm.zb,sm.rc),'fus',true);
+  fv.pl(wingFrontPts(D),'wing',true);
+  for(const sy of[-1,1]){ const u=sy*W.yb;
+    fv.rect(u-T.tFr/2,B.z,u+T.tFr/2,T.zFinTop,'tail');
+    fv.circ(u,B.z,B.r+3,'node'); fv.circ(u,B.z,B.r,'boom');
+    fv.rect(u-L.motorD/2,B.z+B.r,u+L.motorD/2,L.zProp-4,'motor'); fv.line(u-L.R,L.zProp,u+L.R,L.zProp,'propl'); }
+  if(T.type==='pi') fv.rect(-W.yb-T.tFt/2,T.zStabUnder,W.yb+T.tFt/2,T.zStabUnder+T.tS,'tail'); else fv.rect(-W.yb,B.z-T.tS/2,W.yb,B.z+T.tS/2,'tail');
+  fv.line(0,zBot+10,0,zTopV-10,'cl');
+  fv.dimH(-W.b/2,W.sec(W.b/2).zMin,W.b/2,W.sec(W.b/2).zMin,g.zG-fv.pv(52),'날개폭 '+W.b);
+  fv.dimH(-W.yb,T.zFinTop,W.yb,T.zFinTop,D.zTop+fv.pv(22),'붐 간격 '+W.bc);
+  fv.dimH(-g.track/2,g.zG,g.track/2,g.zG,g.zG-fv.pv(26),'기어 폭 '+g.track);
+  fv.dimV(W.yb,B.z,W.yb,T.zFinTop,W.yb+fv.pv(30),'핀 '+T.hf);
+  fv.note(W.b/2-W.so*0.3,W.zTubeAt(W.b/2-W.so*0.3)+8,10,-40,'외측 상반각 '+W.dih+'°');
+  fv.note(-P.R*0.7,P.z+P.R*0.7,-60,-40,'푸셔 Ø'+fmt(2*P.R));
+  return legend+t.svg()+`<p class="cap">평면도: 점선 원 = 리프트 프롭 회전면 (${L.inch}"), 주황 굵은선 = 푸셔 프롭 회전면, 보라 점선 = 주 스파 튜브. ● CG = x ${A.xCG} mm (30% MAC), 리프트 모터 4개의 중심이 정확히 CG 위에 옵니다.</p>`+sd.svg()+`<p class="cap">측면도: 지면선은 랜딩기어 바닥(z = ${fmt(F.gear.zG)}). 푸셔 프롭 팁의 지면 여유 ${fmt(D.clr.pushGround)} mm.</p>`+fv.svg();
+}
+
+/* ===================== 섹션 2 : 동체 ===================== */
+function sec2(D){
+  const W=D.wing,F=D.fus,A=D.aero,P=D.push,c=F.comp,T=D.tail;
+  const sR=W.sec(0);
+  const u0=-40,u1=Math.max(F.L,P.x)+70;
+  const v1=Math.max(sR.zMax,F.zSad+c.gps.h)+20, v0=F.zbMin-20;
+  const sd=new V({u0,u1,v0,v1,W:1100,pad:{l:30,r:40,t:120,b:150},title:'동체 측면도 · 내부 배치 (단위 mm, z=0 기준선)'});
+  sd.rect(F.xSad0,F.zSad,W.xLE+W.cr,F.zSad+2,'box');
+  sd.pl(fusSidePts(F,3),'fus',true);
+  for(const s of F.st){ if(s.i===0) continue; sd.line(s.x,s.zb,s.x,s.zt,'sta'); }
+  F.st.forEach(s=>sd.txt(s.x,v1,'S'+s.i,{dy:-6,c:'lbls'}));
+  // 구성품
+  const bx=c.bat; sd.rect(bx.x1,bx.z1,bx.x2,bx.z2,'bat'); sd.txt((bx.x1+bx.x2)/2,(bx.z1+bx.z2)/2,'배터리 베이',{c:'lbls'});
+  sd.rect(c.fc.x1,c.fc.z1,c.fc.x2,c.fc.z2,'box'); sd.txt((c.fc.x1+c.fc.x2)/2,(c.fc.z1+c.fc.z2)/2,'FC',{c:'lbls'});
+  sd.rect(c.rx.x1,c.rx.z1,c.rx.x2,c.rx.z2,'box'); sd.txt((c.rx.x1+c.rx.x2)/2,(c.rx.z1+c.rx.z2)/2,'RX/텔레메트리',{c:'lbls'});
+  sd.rect(c.esc.x1,c.esc.z1,c.esc.x2,c.esc.z2,'esc'); sd.txt((c.esc.x1+c.esc.x2)/2,(c.esc.z1+c.esc.z2)/2,'ESC',{c:'lbls'});
+  sd.rect(c.pay.x1,F.zbAt((c.pay.x1+c.pay.x2)/2)+6,c.pay.x2,F.ztAt(c.pay.x1)-6,'hid');
+  sd.rect(F.L-4,F.st[11].zb+3,F.L,F.st[11].zt-3,'node');
+  sd.rect(F.L,P.z-P.motorD/2,P.x-3,P.z+P.motorD/2,'motor'); sd.line(P.x,P.z-P.R*0.5,P.x,P.z+P.R*0.5,'propl');
+  sd.pl(sR.pts,'wingg',true);
+  sd.circ(W.xTube,sR.zTube,D.spar.centre.D/2,'sparh');
+  sd.line(c.gps.x,F.zSad+(sR.zMax-F.zSad),c.gps.x,F.zSad+c.gps.h,'ol'); sd.rect(c.gps.x-20,F.zSad+c.gps.h,c.gps.x+20,F.zSad+c.gps.h+10,'box');
+  sd.line(F.hatch.x1,F.ztAt(F.hatch.x1)+1,F.hatch.x1,F.ztAt(F.hatch.x1)-6,'hatch');
+  const hp=[]; for(let x=F.hatch.x1;x<=F.hatch.x2;x+=4) hp.push([x,F.ztAt(x)]); sd.pl(hp,'hatch');
+  for(const xg of[F.gear.x1,F.gear.x2]) { sd.rect(xg-15,F.zbAt(xg),xg+15,F.zbAt(xg)+4,'node'); sd.line(xg,F.zbAt(xg),xg,F.zbAt(xg)-25,'gear'); }
+  for(const xc of F.cuts.cuts){ sd.line(xc,F.zbAt(xc)-12,xc,F.ztAt(xc)+12,'cut'); sd.txt(xc,F.ztAt(xc)+20,'분할 '+xc,{c:'cutt'}); }
+  for(const b of F.bolts) sd.line(b[0],F.zSad-12,b[0],F.zSad+6,'hid');
+  sd.line(u0+5,0,u1-5,0,'cl');
+  sd.cg(A.xCG,0);
+  sd.line(A.xCG-F.cgRange,F.zbMin-6,A.xCG+F.cgRange,F.zbMin-6,'cgr'); sd.txt(A.xCG,F.zbMin-6,'CG 허용 ±'+F.cgRange,{dy:13,c:'lbls'});
+  sd.note(F.hatch.x1+(F.hatch.x2-F.hatch.x1)*0.45,F.ztAt(F.hatch.x1+(F.hatch.x2-F.hatch.x1)*0.45),-40,-38,'윗 해치 (자석 고정)');
+  sd.note(c.gps.x,F.zSad+c.gps.h+10,30,-10,'GPS 마스트 (날개 위)');
+  sd.note(W.xLE+W.cr*0.8,F.zSad+1,40,-46,'날개 새들 (평평, z='+F.zSad+')');
+  sd.note((c.pay.x1+c.pay.x2)/2,F.zbAt((c.pay.x1+c.pay.x2)/2)+8,-10,40,'카메라/페이로드');
+  sd.note(F.L-2,F.st[11].zt-6,26,-26,'모터 마운트 판 (x='+F.L+')');
+  sd.note(F.gear.x1,F.zbAt(F.gear.x1)-20,-40,24,'기어 하드포인트');
+  // 치수 행 (아래)
+  const row=i=>v0-sd.pv(24+i*28);
+  sd.dimH(0,0,F.gear.x1,F.zbAt(F.gear.x1),row(0),'기어 '+F.gear.x1); sd.dimH(F.gear.x1,F.zbAt(F.gear.x1),F.gear.x2,F.zbAt(F.gear.x2),row(0),'기어 간격 '+(F.gear.x2-F.gear.x1));
+  sd.dimH(0,0,bx.x1,bx.z1,row(1),'베이 시작 '+bx.x1); sd.dimH(bx.x1,bx.z1,bx.x2,bx.z1,row(1),'배터리 베이 '+(bx.x2-bx.x1));
+  sd.dimH(0,0,F.xBel0,F.zbAt(F.xBel0),row(2),'평평한 바닥 시작 '+F.xBel0); sd.dimH(F.xBel0,F.zbMin,F.xBel1,F.zbMin,row(2),'평평한 바닥 '+(F.xBel1-F.xBel0));
+  sd.dimH(0,0,F.L,0,row(3),'동체 길이 '+F.L); sd.dimH(F.L,P.z,P.x,P.z,row(3),'스탠드오프 '+fmt(F.mount.standoff));
+  // 치수 행 (위)
+  const rowU=i=>v1+sd.pv(20+i*28);
+  sd.dimH(0,0,F.hatch.x1,F.ztAt(F.hatch.x1),rowU(0),'해치 '+F.hatch.x1); sd.dimH(F.hatch.x1,F.ztAt(F.hatch.x1),F.hatch.x2,F.ztAt(F.hatch.x2),rowU(0),'해치 길이 '+(F.hatch.x2-F.hatch.x1));
+  sd.dimH(0,0,F.xSad0,F.zSad,rowU(1),'새들 시작 '+F.xSad0); sd.dimH(0,0,W.xLE,sR.zMax,rowU(2),'주익 LE '+W.xLE);
+  sd.dimH(W.xLE,sR.zMax,W.xLE+W.cr,sR.zMax,rowU(2),'뿌리 시위 '+W.cr);
+  sd.dimV(F.st[6].x,F.st[6].zb,F.st[6].x,F.st[6].zt,F.st[6].x+sd.pv(18),'높이 '+(F.st[6].zt-F.st[6].zb));
+  sd.dimV(F.L,0,F.L,P.z,F.L-sd.pv(16),null);
+  // ---- 평면 윤곽
+  const tv=new V({u0,u1,v0:-F.W/2-20,v1:F.W/2+20,W:1100,pad:{l:30,r:40,t:70,b:50},title:'동체 평면도 (위에서)'});
+  tv.pl(fusTopPts(F,3),'fus',true);
+  for(const s of F.st){ if(s.i===0) continue; tv.line(s.x,-s.w,s.x,s.w,'sta'); }
+  tv.rect(W.xLE,-F.wAt(W.xLE),W.xLE+W.cr,F.wAt(W.xLE),'wingg');
+  const hw=x=>Math.max(0,F.wAt(x)-6);
+  const hpp=[]; for(let x=F.hatch.x1;x<=F.hatch.x2;x+=4) hpp.push([x,hw(x)]); for(let x=F.hatch.x2;x>=F.hatch.x1;x-=4) hpp.push([x,-hw(x)]); tv.pl(hpp,'hatch',true);
+  for(const b of F.bolts) for(const sy of[-1,1]) tv.circ(b[0],sy*b[1],2.5,'ol');
+  for(const xg of[F.gear.x1,F.gear.x2]) tv.rect(xg-15,-F.wAt(xg)+8,xg+15,F.wAt(xg)-8,'hid');
+  for(const xc of F.cuts.cuts) tv.line(xc,-F.wAt(xc)-10,xc,F.wAt(xc)+10,'cut');
+  tv.line(u0+5,0,u1-5,0,'cl');
+  tv.dimV(F.st[6].x,-F.st[6].w,F.st[6].x,F.st[6].w,F.st[6].x+tv.pv(16),'폭 '+(2*F.st[6].w));
+  tv.dimV(F.st[2].x,-F.st[2].w,F.st[2].x,F.st[2].w,F.st[2].x+tv.pv(16),null);
+  tv.dimV(F.L,-F.st[11].w,F.L,F.st[11].w,F.L+tv.pv(18),null);
+  tv.note(F.bolts[1][0],F.bolts[1][1],30,-30,'날개 고정 볼트 4개 (M4 나일론)');
+  tv.note(W.xLE+10,-F.wAt(W.xLE),20,30,'주익 자리');
+  // ---- 단면표
+  let tb=`<div class="tw"><table><tr><th>단면</th><th>x</th><th>반폭 w</th><th>z 윗면</th><th>z 아랫면</th><th>폭 2w</th><th>높이</th><th>중심 z</th><th>모서리 R</th></tr>`;
+  for(const s of F.st) tb+=`<tr><td>S${s.i}</td><td><b>${s.x}</b></td><td>${s.w}</td><td>${s.zt}</td><td>${s.zb}</td><td>${2*s.w}</td><td>${s.zt-s.zb}</td><td>${fmt(s.zc,1)}</td><td>${s.rc}</td></tr>`;
+  tb+=`</table></div>`;
+  // ---- 단면 4개
+  const pick=[3,5,7,10].map(i=>F.st[i]);
+  const gap=F.W*0.95, span=pick.length*(F.W+gap);
+  const cs=new V({u0:-F.W/2-gap*0.5,u1:-F.W/2-gap*0.5+span,v0:F.zbMin-30,v1:F.zSad+30,W:1100,pad:{l:20,r:20,t:60,b:40},title:'동체 단면 (앞에서 본 모습, 모서리 둥근 사각형)'});
+  pick.forEach((s,j)=>{ const cu=j*(F.W+gap);
+    cs.line(cu-F.W/2-gap*0.35,0,cu+F.W/2+gap*0.35,0,'cl'); cs.line(cu,s.zb-15,cu,s.zt+15,'cl');
+    cs.pl(rrect(cu,s.w,s.zt,s.zb,s.rc),'fus',true);
+    cs.pl(rrect(cu,Math.max(1,s.w-1.2),s.zt-1.2,s.zb+1.2,Math.max(0,s.rc-1.2)),'hid',true);
+    cs.txt(cu,F.zSad+26,'S'+s.i+'  x = '+s.x,{c:'lbl',size:14});
+    cs.dimH(cu-s.w,s.zb,cu+s.w,s.zb,F.zbMin-cs.pv(22),''+2*s.w);
+    cs.dimV(cu+s.w,s.zb,cu+s.w,s.zt,cu+s.w+cs.pv(18),''+(s.zt-s.zb));
+    cs.txt(cu-s.w-cs.pv(6),s.zt,'z '+s.zt,{a:'end',c:'lbls'}); cs.txt(cu-s.w-cs.pv(6),s.zb,'z '+s.zb,{a:'end',c:'lbls'});
+    cs.txt(cu,s.zc,'R'+s.rc,{c:'lbls'}); });
+  const lay=`<div class="tw"><table><tr><th class="l">구성품</th><th>x 범위</th><th>z 범위</th><th class="l">메모</th></tr>
+   <tr><td class="l">배터리 베이</td><td>${c.bat.x1} ~ ${c.bat.x2}</td><td>${c.bat.z1} ~ ${c.bat.z2}</td><td class="l">배터리 중심을 CG(${A.xCG}) ±${F.cgRange} 안에서 밀어서 무게중심 조정. 벨크로+스트랩.</td></tr>
+   <tr><td class="l">FC (비행제어기)</td><td>${c.fc.x1} ~ ${c.fc.x2}</td><td>${c.fc.z1} ~ ${c.fc.z2}</td><td class="l">배터리 위 선반, CG 근처, 방진 마운트</td></tr>
+   <tr><td class="l">GPS/나침반</td><td>${c.gps.x}</td><td>새들 + ${c.gps.h}</td><td class="l">날개 윗면 마스트 (전원선·배터리에서 멀리)</td></tr>
+   <tr><td class="l">수신기/텔레메트리</td><td>${c.rx.x1} ~ ${c.rx.x2}</td><td>${c.rx.z1} ~ ${c.rx.z2}</td><td class="l">해치 아래, 안테나는 동체 밖</td></tr>
+   <tr><td class="l">푸셔 ESC</td><td>${c.esc.x1} ~ ${c.esc.x2}</td><td>${c.esc.z1} ~ ${c.esc.z2}</td><td class="l">꼬리콘 안, 냉각 공기구멍</td></tr>
+   <tr><td class="l">리프트 ESC 4개</td><td colspan="2">붐 위 각 모터 마운트 아래</td><td class="l">동체에는 배터리 → 붐 전원선만</td></tr>
+   <tr><td class="l">윗 해치</td><td>${F.hatch.x1} ~ ${F.hatch.x2}</td><td>윗면</td><td class="l">테두리 6 mm 안쪽으로 잘라냄, 자석 4개</td></tr>
+   <tr><td class="l">날개 새들</td><td>${F.xSad0} ~ ${F.L}</td><td>z = ${F.zSad}</td><td class="l">평평한 윗면. 중앙날개 아래에 쐐기 패드(앞 ${fmt(W.padLE,1)} → 뒤 0 mm) 일체 출력</td></tr>
+   <tr><td class="l">날개 고정 볼트</td><td>${F.bolts.map(b=>b[0]).join(', ')}</td><td>y ±${F.bolts[0][1]}</td><td class="l">동체 안쪽에 M4 너트 매립 블록</td></tr>
+   <tr><td class="l">랜딩기어 하드포인트</td><td>${F.gear.x1}, ${F.gear.x2}</td><td>바닥</td><td class="l">30 × ${F.W-16} mm 합판/카본판 매립, M3 볼트 2개씩</td></tr>
+   <tr><td class="l">모터 마운트 판</td><td>${F.L-4} ~ ${F.L}</td><td>추력선 z = ${fmt(P.z,1)}</td><td class="l">4 mm 합판/카본, 다운·사이드 스러스트 0°</td></tr>
+   <tr><td class="l">출력 분할선</td><td colspan="2">${F.cuts.cuts.join(', ')} (${F.cuts.n}조각)</td><td class="l">조각마다 10 mm 겹침 칼라(턱) 두고 CA/에폭시 접착</td></tr></table></div>`;
+  return sd.svg()+`<p class="cap">회색 세로선 = 단면 위치(S0~S11). 빨간 일점쇄선 = 출력 분할선. 초록 막대 = CG 허용 범위. 점선 = 주익 뿌리 단면(동체 위에 얹힘).</p>`+tv.svg()+`<h3>단면표 (Fusion에 그대로 입력)</h3>`+tb+cs.svg()+`<p class="cap">단면은 <b>폭 2w × 높이, 모서리 R</b>의 둥근 사각형이며 중심이 z = 중심 z 에 놓입니다. 안쪽 점선 = 벽 두께 1.2 mm (셸).</p><h3>내부 배치</h3>`+lay;
+}
+
+/* ===================== 섹션 3 : 날개 ===================== */
+function sec3(D){
+  const W=D.wing,S=D.spar,F=D.fus,B=D.boom;
+  const v0=W.xLE-110, v1=W.xLE+W.cr+70;
+  const pv=new V({u0:-40,u1:W.b/2+90,v0,v1,W:1100,pad:{l:20,r:30,t:70,b:60},vDown:true,title:'오른쪽 날개 평면도 (중앙 반쪽 + 외측 패널)'});
+  pv.rect(0,W.xLE,F.W/2,W.xLE+W.cr,'fusg');
+  pv.rect(W.yb-B.r,W.xLE-40,W.yb+B.r,W.xLE+W.cr+40,'boomh');
+  pv.pl([[0,W.xLE],[W.b/2,W.xLE],[W.b/2,W.xLE+W.ct],[W.yb,W.xLE+W.cr],[0,W.xLE+W.cr]],'wing',true);
+  const a=W.ail; pv.pl([[a.y1,W.xLE+0.75*W.chord(a.y1)],[a.y2,W.xLE+0.75*W.chord(a.y2)],[a.y2,W.xLE+W.chord(a.y2)],[a.y1,W.xLE+W.chord(a.y1)]],'ctrl',true);
+  pv.line(W.yb,W.xLE+0.75*W.cr,W.b/2,W.xLE+0.75*W.ct,'hinge');
+  pv.rect(W.yb-S.wBlk/2,W.xTube-S.lBlk/2,W.yb+S.wBlk/2,W.xTube+S.lBlk/2,'node');
+  pv.line(0,W.xTube,W.yb-3,W.xTube,'spar'); pv.line(W.yb+3,W.xTube,S.yEnd,W.xTube,'spar');
+  pv.line(0,W.xRear,W.yb,W.xRear,'hid'); pv.line(W.yb,W.xLE+0.6*W.cr,S.yEnd,W.xLE+0.6*W.chord(S.yEnd),'hid');
+  const cuts=W.cuts.c.cuts.filter(y=>y>0).concat(W.cuts.o.cuts);
+  for(const y of cuts){ pv.line(y,W.xLE-8,y,W.xLE+W.chord(y)+8,'cut'); pv.txt(y,W.xLE+W.chord(y)+18,''+y,{c:'cutt'}); }
+  const ym=(a.y1+a.y2)/2; pv.rect(ym-12,W.xLE+0.45*W.chord(ym),ym+12,W.xLE+0.45*W.chord(ym)+23,'box');
+  pv.line(0,v0+10,0,v1-5,'cl');
+  pv.dimH(0,W.xLE,W.yb,W.xLE,W.xLE-pv.pv(28),'붐 y '+W.yb);
+  pv.dimH(W.yb,W.xLE,W.b/2,W.xLE,W.xLE-pv.pv(28),'외측 패널 '+W.so);
+  pv.dimH(0,W.xLE,W.b/2,W.xLE,W.xLE-pv.pv(58),'반 날개폭 '+(W.b/2));
+  pv.dimH(0,W.xLE+W.cr,a.y1,W.xLE+W.chord(a.y1),v1-pv.pv(4),'보조익 시작 '+a.y1);
+  pv.dimH(a.y1,W.xLE+W.chord(a.y1),a.y2,W.xLE+W.chord(a.y2),v1-pv.pv(4),'보조익 '+(a.y2-a.y1));
+  pv.dimV(W.b/2,W.xLE,W.b/2,W.xLE+W.ct,W.b/2+pv.pv(22),'끝 시위 '+W.ct);
+  pv.dimV(-10,W.xLE,-10,W.xLE+W.cr,-10-pv.pv(10),'뿌리 '+W.cr);
+  pv.dimV(W.yb*0.45,W.xLE,W.yb*0.45,W.xTube,W.yb*0.45,'스파 '+fmt(W.xTube-W.xLE,1));
+  pv.dimV(W.yb*0.75,W.xLE,W.yb*0.75,W.xRear,W.yb*0.75,'뒤스파 '+fmt(W.xRear-W.xLE));
+  pv.note(W.yb+S.wBlk/2,W.xTube-S.lBlk/2,40,-20,'노드블록 '+S.wBlk+'×'+S.lBlk);
+  pv.note(ym,W.xLE+0.45*W.chord(ym)+12,-50,46,'보조익 서보');
+  pv.note((W.yb+S.yEnd)/2,W.xTube,20,-26,'외측 스파 Ø'+S.outer.D+' ('+S.LenO+')');
+  pv.note(W.yb/2,W.xTube,-10,40,'중앙 스파 Ø'+S.centre.D+' (길이 '+S.LenC+')');
+  pv.note(W.b/2*0.97,W.xLE+0.75*W.chord(W.b/2*0.97),20,30,'힌지선 75%');
+  // ---- 정면 (상반각)
+  const fv=new V({u0:-W.b/2-30,u1:W.b/2+30,v0:W.zTube0-40,v1:W.zTubeAt(W.b/2)+45,W:1100,pad:{l:20,r:20,t:50,b:40},title:'날개 정면도 (상반각)'});
+  fv.pl(wingFrontPts(D),'wing',true);
+  for(const sy of[-1,1]){ fv.line(sy*W.yb,W.zTube0-25,sy*W.yb,W.zTube0+30,'cut'); fv.circ(sy*W.yb,D.boom.z,D.boom.r,'boom'); }
+  fv.line(-W.yb,W.zTube0,W.yb,W.zTube0,'spar'); fv.line(W.yb,W.zTube0,S.yEnd,W.zTubeAt(S.yEnd),'spar'); fv.line(-W.yb,W.zTube0,-S.yEnd,W.zTubeAt(S.yEnd),'spar');
+  fv.line(W.yb,W.zTube0,W.b/2,W.zTube0,'chord');
+  fv.dimV(W.b/2,W.zTube0,W.b/2,W.zTubeAt(W.b/2),W.b/2+fv.pv(10),'+'+fmt(W.zTubeAt(W.b/2)-W.zTube0,1));
+  fv.note(W.yb+W.so*0.55,W.zTubeAt(W.yb+W.so*0.55),-20,-30,'외측 '+W.dih+'°');
+  fv.note(0,W.zTube0,0,-30,'중앙 0°');
+  // ---- 단면표
+  const ys=[0].concat(W.cuts.c.cuts.filter(y=>y>0),[W.yb],W.cuts.o.cuts,[W.ail.y1,S.yEnd,W.ail.y2,W.b/2]).sort((p,q)=>p-q).filter((y,i,a)=>i===0||Math.abs(y-a[i-1])>0.5);
+  const lab=y=>y===0?'뿌리(중심)':(y===W.yb?'붐/접합':(y===W.b/2?'날개 끝':(y===W.ail.y1?'보조익 시작':(y===W.ail.y2?'보조익 끝':(Math.abs(y-S.yEnd)<1?'외측 스파 끝':'출력 분할')))));
+  let tb=`<div class="tw"><table><tr><th>y</th><th class="l">구분</th><th>시위</th><th>LE x</th><th>TE x</th><th>설치각°</th><th>주스파 %c</th><th>튜브중심 z</th><th>LE z</th><th>최대두께</th></tr>`;
+  for(const y of ys){ const q=W.sec(y); const le=q.pts.reduce((m,p)=>p[0]<m[0]?p:m); tb+=`<tr><td><b>${fmt(y)}</b></td><td class="l">${lab(y)}</td><td>${fmt(q.c,1)}</td><td>${W.xLE}</td><td>${fmt(W.xLE+q.c,1)}</td><td>${fmt(q.inc,2)}</td><td>${fmt(q.fs*100,1)}</td><td>${fmt(q.zTube,1)}</td><td>${fmt(le[1],1)}</td><td>${fmt(q.c*0.14,1)}</td></tr>`; }
+  tb+=`</table></div>`;
+  // ---- 익형 단면
+  const sc=(1100-140)/W.cr;
+  const airf=(y,title,tubeD,showRear)=>{ const c=W.chord(y), fs=(W.xTube-W.xLE)/c, cam=sdCam(fs)*c;
+    const v=new V({u0:-20,u1:c+20,v0:-0.035*c-48/sc,v1:0.11*c+(showRear?66:44)/sc,s:sc,pad:{l:60,r:60,t:44,b:16},title});
+    const pts=SD7062.map(p=>[p[0]*c,p[1]*c]); v.pl(pts,'wing',true);
+    v.line(0,0,c,0,'chord');
+    v.line(0.75*c,sdLo(0.75)*c-6,0.75*c,sdUp(0.75)*c+6,'hinge');
+    if(tubeD) v.circ(fs*c,cam,tubeD/2,'sparh'); else v.circ(fs*c,cam,S.outer.D/2,'hid');
+    const xr=0.6*c, cr2=sdCam(0.6)*c; if(showRear) v.circ(xr,cr2,S.rearRod/2,'sparh');
+    v.dimH(0,0,c,0,-0.035*c-v.pv(26),'시위 '+fmt(c,1));
+    v.dimH(0,0,fs*c,cam,0.11*c+v.pv(14),'스파 '+fmt(fs*c,1));
+    if(showRear) v.dimH(0,0,xr,cr2,0.11*c+v.pv(40),'뒤스파 '+fmt(xr,1));
+    v.dimH(0.75*c,0,c,0,sdLo(0.75)*c-v.pv(16),'보조익 '+fmt(0.25*c,1));
+    const xt=0.30*c; v.dimV(xt,sdLo(0.3)*c,xt,sdUp(0.3)*c,xt-v.pv(30),'두께 '+fmt(sdT(0.3)*c,1));
+    v.dimV(fs*c+tubeD/2+4,0,fs*c,cam,fs*c+v.pv(36),'↑'+fmt(cam,1));
+    v.note(fs*c,cam,40,-34,(tubeD?'스파 구멍 Ø'+(tubeD+0.3).toFixed(1):'스파 관통선 위치 (튜브 없음)'));
+    return v.svg(); };
+  const spT=`<div class="tw"><table><tr><th class="l">부재</th><th>규격 (외경×벽)</th><th>길이</th><th>위치</th><th>응력 (6g)</th><th class="l">메모</th></tr>
+   <tr><td class="l">중앙 주스파</td><td>Ø${S.centre.D}×${S.centre.t} 카본튜브</td><td>${S.LenC}</td><td>x ${fmt(W.xTube,1)}, z ${fmt(W.zTube0,1)}</td><td>${fmt(S.centre.sig)} MPa</td><td class="l">양 끝이 노드블록 소켓에 ${S.ins} mm 삽입</td></tr>
+   <tr><td class="l">외측 주스파 ×2</td><td>Ø${S.outer.D}×${S.outer.t} 카본튜브</td><td>${S.LenO}</td><td>y ${W.yb+3} ~ ${fmt(S.yEnd)}, 상반각 ${W.dih}°</td><td>${fmt(S.outer.sig)} MPa</td><td class="l">외측 패널에 접착, 노드블록 소켓에 ${S.ins} mm 꽂고 M3 볼트로 고정 (분리식)</td></tr>
+   <tr><td class="l">뒤 스파 (회전 방지)</td><td>Ø${S.rearRod} 카본봉</td><td>패널별</td><td>60% 시위선</td><td>–</td><td class="l">노드블록 뒤쪽 핀 구멍에 끼움</td></tr>
+   <tr><td class="l">노드블록 ×2</td><td>${S.wBlk}(폭)×${S.lBlk}(시위) PETG/PA-CF</td><td>–</td><td>y = ±${W.yb}</td><td>–</td><td class="l">중앙/외측 스파 소켓(외측은 ${W.dih}° 위로) + 아래쪽 붐 클램프 일체</td></tr></table></div>
+   <p class="note">스파 하중: 극한 ${S.nU}g, 주스파가 굽힘의 85% 부담, 허용응력 ${S.sigA} MPa. 접합부 모멘트 ${fmt(S.Mjoin/1000,1)} N·m, 루트 모멘트 ${fmt(S.Mroot/1000,1)} N·m. 튜브 끝 위치 날개 두께 여유 ${fmt(S.fitEnd-S.outer.D,1)} mm.</p>`;
+  return pv.svg()+`<p class="cap">빨간 일점쇄선 = 출력 조각 분할선 (y 값 표시, 조각 최대 ${D.segMax} mm). 굵은 검은선 y=${W.yb} = 중앙날개/외측패널 접합 (붐 위치). 보라 점선 = 주 스파 튜브, 회색 점선 = 뒤 스파(60%), 파란 점선 = 보조익 힌지(75%).</p>`+fv.svg()+`<h3>단면 위치별 치수·비틀림표</h3>`+tb+`<p class="note">설치각은 기준선(z=0) 대비. 모든 단면은 <b>주 스파 튜브 중심</b>을 축으로 회전시켜 놓습니다(튜브가 똑바로 관통). LE x는 비틀림 때문에 표시값과 0.5 mm 이내로 다를 수 있습니다.</p><h3>SD7062 단면 (실제 좌표, 시위선 수평으로 그림)</h3>`+
+    airf(0,'뿌리 단면 y=0 (중앙날개, 설치각 +'+W.inc0+'°)',S.centre.D,true)+airf(W.yb+0.01,'외측 패널 뿌리 y='+W.yb+' (설치각 +'+W.inc0+'°)',S.outer.D,true)+airf(W.b/2,'날개 끝 y='+(W.b/2)+' (설치각 '+W.incTip+'°)',0,false)+`<h3>스파 · 노드블록</h3>`+spT;
+}
+
+/* ===================== 섹션 4 : 꼬리 ===================== */
+function sec4(D){
+  const W=D.wing,T=D.tail,B=D.boom,P=D.push;
+  const isPi=T.type==='pi';
+  const zMin=Math.min(B.z-B.r-30,P.z-P.R-10), zMax=(isPi?T.zStabUnder+T.tS:T.zFinTop)+40;
+  const fv=new V({u0:-W.yb-110,u1:W.yb+110,v0:zMin,v1:zMax,W:1000,pad:{l:20,r:20,t:60,b:50},title:isPi?'∩ 꼬리 정면도 (뒤에서 본 모습)':'U 꼬리 정면도 (뒤에서 본 모습)'});
+  fv.circ(0,P.z,P.R,'prop');
+  for(const sy of[-1,1]){ const u=sy*W.yb; fv.circ(u,B.z,B.r+3,'node'); fv.circ(u,B.z,B.r,'boom');
+    fv.pl([[u-T.tFr/2,B.z+B.r+2],[u+T.tFr/2,B.z+B.r+2],[u+T.tFt/2,T.zFinTop],[u-T.tFt/2,T.zFinTop]],'tail',true); }
+  if(isPi) fv.rect(-W.yb-T.tFt/2,T.zStabUnder,W.yb+T.tFt/2,T.zStabUnder+T.tS,'tail'); else fv.rect(-W.yb,B.z-T.tS/2,W.yb,B.z+T.tS/2,'tail');
+  const zr=isPi?T.zStabUnder+T.tS/2:B.z; fv.line(-W.yb,zr,W.yb,zr,'spar');
+  fv.line(0,zMin+5,0,zMax-5,'cl');
+  fv.dimH(-W.yb,zMax,W.yb,zMax,zMax-fv.pv(8),'붐 간격 = 수평판 폭 '+T.bs);
+  fv.dimV(W.yb,B.z,W.yb,T.zFinTop,W.yb+fv.pv(40),'핀 높이 '+T.hf);
+  if(isPi) fv.dimV(0,P.z+P.R,0,T.zStabUnder,fv.pv(30),'여유 '+fmt(D.clr.stabPush));
+  fv.note(W.yb*0.5,zr,10,isPi?-36:36,'수평판 카본봉 Ø'+T.stabRod+' (핀 윗부분까지 관통)');
+  fv.note(-W.yb,B.z,-30,40,'붐-핀 조인트블록');
+  // 수평판 평면
+  const sp=new V({u0:-W.yb-60,u1:W.yb+60,v0:T.xs-60,v1:T.xs+T.ch+60,W:1000,pad:{l:60,r:30,t:60,b:20},vDown:true,title:'수평꼬리 평면도 (위에서)'});
+  sp.rect(-W.yb,T.xs,W.yb,T.xs+T.ch,'tail');
+  sp.rect(-W.yb+T.tFt/2+1,T.xs+T.ch-T.elevC,W.yb-T.tFt/2-1,T.xs+T.ch,'tctrl');
+  sp.line(-W.yb,T.xs+T.ch-T.elevC,W.yb,T.xs+T.ch-T.elevC,'hinge');
+  sp.line(-W.yb,T.xStabRod,W.yb,T.xStabRod,'spar');
+  for(const sy of[-1,1]) sp.rect(sy*W.yb-T.tFt/2,T.xs,sy*W.yb+T.tFt/2,T.xs+T.ch,'boom');
+  for(const y of T.cuts.cuts) sp.line(y,T.xs-8,y,T.xs+T.ch+8,'cut');
+  sp.line(0,T.xs-50,0,T.xs+T.ch+50,'cl');
+  sp.dimH(-W.yb,T.xs,W.yb,T.xs,T.xs-sp.pv(28),'폭 '+T.bs);
+  sp.dimV(W.yb,T.xs,W.yb,T.xs+T.ch,W.yb+sp.pv(26),'시위 '+T.ch);
+  sp.dimV(-W.yb,T.xs+T.ch-T.elevC,-W.yb,T.xs+T.ch,-W.yb-sp.pv(26),'승강타 '+fmt(T.elevC,1));
+  sp.dimV(-W.yb*0.6,T.xs,-W.yb*0.6,T.xStabRod,-W.yb*0.6,fmt(0.3*T.ch,1));
+  sp.txt(0,T.xs+T.ch*0.15,'LE x = '+T.xs+',  NACA 0009 (두께 '+fmt(T.tS,1)+')',{c:'lbl'});
+  // 핀 측면
+  const zt=isPi?T.zStabUnder+T.tS:T.zFinTop;
+  const fs=new V({u0:T.xFinLE-90,u1:T.xFinTE+90,v0:B.z-B.r-40,v1:zt+50,W:800,pad:{l:20,r:20,t:60,b:50},title:'수직꼬리 측면도 (오른쪽 핀)'});
+  fs.rect(T.xFinLE-80,B.z-B.r,T.xFinTE,B.z+B.r,'boom');
+  fs.rect(T.xFinLE,B.z-B.r-3,T.xFinTE,B.z+B.r+3,'node');
+  const fp=finPoly(D); fs.pl(fp,'tail',true);
+  const xh=T.xFinTE-T.rudC; fs.pl([[xh,fp[0][1]],[T.xFinTE,fp[0][1]],[T.xFinTE,T.zFinTop],[xh,T.zFinTop]],'tctrl',true);
+  fs.line(xh,fp[0][1]-4,xh,T.zFinTop+4,'hinge');
+  fs.line(T.xStabRod,B.z,T.xStabRod,T.zFinTop,'spar');
+  if(isPi) fs.pl(stabSecPts(D),'tail',true);
+  fs.line(T.xFinLE-80,B.z,T.xFinTE+60,B.z,'cl');
+  fs.dimH(T.xFinLE,B.z,T.xFinTE,B.z,B.z-B.r-fs.pv(24),'핀 뿌리 '+T.cfr+' = 블록 길이');
+  fs.dimH(T.xs,T.zFinTop,T.xFinTE,T.zFinTop,zt+fs.pv(22),'윗 시위 '+T.cft);
+  fs.dimV(T.xFinTE,B.z,T.xFinTE,T.zFinTop,T.xFinTE+fs.pv(30),'높이 '+T.hf);
+  fs.dimH(xh,T.zFinTop*0.5+B.z*0.5,T.xFinTE,T.zFinTop*0.5+B.z*0.5,T.zFinTop*0.5+B.z*0.5,'방향타 '+fmt(T.rudC,1));
+  fs.note(T.xStabRod,(B.z+T.zFinTop)/2,-60,-20,'핀 카본봉 Ø'+T.finRod);
+  fs.note(T.xFinLE,B.z-B.r-3,-30,26,'붐 끝 삽입 '+T.cfr+' (M3×2)');
+  fs.txt(T.xFinLE-40,B.z+B.r+10,'뒤로 '+(T.cfr-T.cft)+' 경사',{c:'lbls'});
+  // NACA 단면
+  const sc=Math.min(5,(1000-120)/T.ch);
+  const nv=new V({u0:-15,u1:T.ch+15,v0:-0.045*T.ch-46/sc,v1:0.045*T.ch+40/sc,s:sc,pad:{l:60,r:60,t:46,b:14},title:'수평꼬리 단면 NACA 0009'});
+  nv.pl(naca00(0.09,40).map(p=>[p[0]*T.ch,p[1]*T.ch]),'tail',true);
+  nv.line(0,0,T.ch,0,'chord'); nv.line(T.ch-T.elevC,-0.04*T.ch-4,T.ch-T.elevC,0.04*T.ch+4,'hinge');
+  nv.circ(0.3*T.ch,0,T.stabRod/2,'sparh');
+  nv.dimH(0,0,T.ch,0,-0.045*T.ch-nv.pv(18),'시위 '+T.ch);
+  nv.dimH(0,0,0.3*T.ch,0,0.045*T.ch+nv.pv(16),'봉 '+fmt(0.3*T.ch,1));
+  nv.dimH(T.ch-T.elevC,0,T.ch,0,0.045*T.ch+nv.pv(16),'승강타 '+fmt(T.elevC,1));
+  const tb=`<div class="tw"><table><tr><th class="l">항목</th><th>값</th><th class="l">메모</th></tr>
+   <tr><td class="l">수평판 폭 × 시위 / 면적</td><td>${T.bs} × ${T.ch} / ${fmt(T.Sht/1e4,1)} dm²</td><td class="l">AR ${fmt(T.ARt,2)}, 설치각 0°, Vh ${fmt(T.Vh,3)}</td></tr>
+   <tr><td class="l">수평판 LE x / 꼬리 모멘트암 lh</td><td>${T.xs} / ${fmt(T.lh)}</td><td class="l">주익 AC → 꼬리 AC</td></tr>
+   <tr><td class="l">핀 (2장) 높이 / 뿌리 / 윗 시위</td><td>${T.hf} / ${T.cfr} / ${T.cft}</td><td class="l">TE 수직, LE ${T.cfr-T.cft} mm 경사, 면적 합 ${fmt(T.Sv/1e4,1)} dm², Vv ${fmt(T.Vv,3)}</td></tr>
+   <tr><td class="l">승강타 / 방향타 시위</td><td>${fmt(T.elevC,1)} / ${fmt(T.rudC,1)}</td><td class="l">35% (일정 시위, 힌지선 직선)</td></tr>
+   <tr><td class="l">수평판 z</td><td>${isPi?'아랫면 '+fmt(T.zStabUnder,1):'중심 '+fmt(B.z,1)}</td><td class="l">${isPi?'핀 꼭대기에 얹힘 (∩)':'붐 높이 (U)'}</td></tr>
+   <tr><td class="l">카본봉</td><td>수평판 Ø${T.stabRod}, 핀 Ø${T.finRod}</td><td class="l">수평판 봉은 30% 시위, 핀 봉은 x=${fmt(T.xStabRod,1)} 수직</td></tr>
+   <tr><td class="l">붐-핀 조인트블록</td><td>길이 ${T.cfr}, 구멍 Ø${B.OD+0.2}, 외경 Ø${B.OD+6}</td><td class="l">붐 끝을 블록 전체 길이만큼 삽입, M3 볼트 2개</td></tr>
+   <tr><td class="l">출력 분할 (수평판)</td><td>${T.cuts.n}조각</td><td class="l">${T.cuts.cuts.join(', ')||'분할 없음'}</td></tr>
+   <tr><td class="l">서보</td><td colspan="2" class="l">방향타: 각 핀 뿌리 블록 위 (핀 두께 ${fmt(T.tFr,1)} mm → 슬림 서보) · 승강타: 수평판 두께 ${fmt(T.tS,1)} mm이므로 한쪽 핀 윗부분 내부 서보 + 짧은 푸시로드 권장</td></tr></table></div>`;
+  return fv.svg()+sp.svg()+fs.svg()+nv.svg()+tb;
+}
+
+/* ===================== 섹션 5 : 붐·모터 ===================== */
+function sec5(D){
+  const W=D.wing,F=D.fus,T=D.tail,B=D.boom,L=D.lift,P=D.push,A=D.aero,C=D.clr;
+  const u0=Math.min(L.xf-L.R,0)-50, u1=Math.max(B.x1,L.xr+L.R)+50;
+  const pv=new V({u0,u1,v0:-30,v1:W.yb+L.R+50,W:1100,pad:{l:20,r:20,t:60,b:60},title:'붐·리프트 프롭 평면도 (오른쪽 절반, 위에서)'});
+  pv.pl(fusTopPts(F).filter(p=>p[1]>=0).concat([[F.L,0],[0,0]]),'fus',true);
+  pv.pl([[W.xLE,0],[W.xLE,W.yb+150],[W.xLE+W.chord(W.yb+150),W.yb+150],[W.xLE+W.cr,W.yb],[W.xLE+W.cr,0]],'wing',true);
+  pv.rect(T.xs,0,T.xs+T.ch,W.yb,'tail');
+  pv.rect(B.x0,W.yb-B.r,B.x1,W.yb+B.r,'boom');
+  for(const n of B.nodes) pv.rect(n.x-14,W.yb-B.r-4,n.x+14,W.yb+B.r+4,'node');
+  for(const xm of[L.xf,L.xr]){ pv.circ(xm,W.yb,L.R,'prop'); pv.circ(xm,W.yb,L.motorD/2,'motor'); }
+  pv.line(P.x,0,P.x,P.R,'propl');
+  pv.line(u0+5,0,u1-5,0,'cl'); pv.line(A.xCG,-25,A.xCG,W.yb+L.R+30,'cl'); pv.cg(A.xCG,0);
+  // 여유 치수(초록)
+  const clrDim=(x1,y1,x2,y2,val,vert,off)=>{ if(vert) pv.dimV(x1,y1,x2,y2,off,'여유 '+fmt(val)); else pv.dimH(x1,y1,x2,y2,off,'여유 '+fmt(val)); };
+  clrDim(P.x,P.R*0.4,L.xr-L.R,W.yb,C.rearDiskPusher,false,W.yb*0.25);
+  pv.line(u0+5,F.W/2,u1-5,F.W/2,'hid'); pv.txt(u1-8,F.W/2,'동체 최대 반폭 y='+F.W/2,{a:'end',dy:-9,c:'lbls'});
+  clrDim(L.xf,F.W/2,L.xf,W.yb-L.R,C.diskFus,true,L.xf);
+  clrDim(L.xf+L.R,W.yb,W.xLE,W.yb,C.frontDiskLE,false,W.yb+pv.pv(-12));
+  clrDim(L.xr+L.R,W.yb,T.xFinLE,W.yb,C.rearDiskFin,false,W.yb+L.R*0.55);
+  clrDim(P.x,P.R,P.x,W.yb-B.r,C.pushBoom,true,P.x+pv.pv(14));
+  pv.dimH(L.xf,W.yb,A.xCG,W.yb,W.yb+L.R+pv.pv(20),'d = '+L.d);
+  pv.dimH(A.xCG,W.yb,L.xr,W.yb,W.yb+L.R+pv.pv(20),'d = '+L.d);
+  pv.note(L.xf,W.yb+L.R*0.7,-30,-20,'Ø'+fmt(2*L.R)+' ('+L.inch+'")');
+  // 측면 (붐 따라)
+  const zt=Math.max(D.zTop,L.zProp)+40;
+  const sv=new V({u0,u1,v0:B.z-B.r-60,v1:zt,W:1100,pad:{l:20,r:20,t:60,b:90},title:'붐 측면도 · 노드블록 위치 (x는 코 기준)'});
+  sv.pl(W.sec(W.yb).pts,'wingg',true);
+  sv.rect(B.x0,B.z-B.r,B.x1,B.z+B.r,'boom');
+  sv.pl(finPoly(D),'tail',true); if(T.type==='pi') sv.pl(stabSecPts(D),'tail',true);
+  for(const xm of[L.xf,L.xr]){ sv.rect(xm-L.motorD/2,B.z+B.r+3,xm+L.motorD/2,L.zProp-4,'motor'); sv.line(xm-L.R,L.zProp,xm+L.R,L.zProp,'propl'); }
+  B.nodes.forEach((n,i)=>{ const w=i===4?0:14; if(i<4) sv.rect(n.x-w,B.z-B.r-4,n.x+w,B.z+B.r+4,'node'); else sv.rect(T.xFinLE,B.z-B.r-3,T.xFinTE,B.z+B.r+3,'node'); sv.txt(n.x,B.z-B.r-14,'N'+(i+1),{c:'lbl'}); });
+  sv.line(A.xCG,B.z-B.r-50,A.xCG,zt-10,'cl'); sv.txt(A.xCG,zt-14,'CG x='+A.xCG,{c:'lbl'});
+  const r=i=>B.z-B.r-sv.pv(36+i*26);
+  sv.dimH(B.x0,B.z,L.xf,B.z,r(0),'35'); sv.dimH(L.xf,B.z,A.xCG,B.z,r(0),'CG−'+L.d); sv.dimH(A.xCG,B.z,L.xr,B.z,r(0),'CG+'+L.d); sv.dimH(L.xr,B.z,B.x1,B.z,r(0),fmt(B.x1-L.xr));
+  sv.dimH(B.x0,B.z,B.x1,B.z,r(1),'붐 길이 '+B.L+'  (x '+B.x0+' → '+B.x1+')');
+  sv.dimV(L.xr+L.R,B.z,L.xr+L.R,L.zProp,L.xr+L.R+sv.pv(16),'프롭면 +'+fmt(L.zProp-B.z));
+  let tb=`<div class="tw"><table><tr><th class="l">노드</th><th>x (코 기준)</th><th>x − CG</th><th class="l">구조</th></tr>`;
+  const role=['모터 마운트 (붐 클램프 + ESC 자리), 붐 앞끝에서 35 mm','주스파 노드블록 아래 붐 클램프 (리프트 하중 → 주스파)','뒤 스파 위치 붐 클램프 (날개 하면에 볼트)','모터 마운트 (붐 클램프 + ESC 자리)','붐 끝 삽입 소켓 + 핀 뿌리'];
+  B.nodes.forEach((n,i)=>tb+=`<tr><td class="l">${n.n}</td><td>${n.x}</td><td>${fmt(n.x-A.xCG)}</td><td class="l">${role[i]}</td></tr>`);
+  tb+=`</table></div>`;
+  const t2=`<div class="tw"><table><tr><th class="l">항목</th><th>값</th><th class="l">근거</th></tr>
+   <tr><td class="l">붐 튜브</td><td>Ø${B.OD}×${B.t} (내경 ${B.ID}) × ${B.L} mm, 2개</td><td class="l">최대추력 시 뿌리 굽힘 ${fmt(B.M/1000,2)} N·m → ${fmt(B.sig)} MPa</td></tr>
+   <tr><td class="l">붐 중심 y / z</td><td>±${W.yb} / ${fmt(B.z,1)}</td><td class="l">날개 하면 z ${W.zSad} − r ${B.r} − 2</td></tr>
+   <tr><td class="l">리프트 모터 간격 d</td><td>${L.d}</td><td class="l">기본 0.25b = ${L.d0}, 푸셔 여유 최소 ${fmt(L.dMinRear)}, LE 여유 최소 ${fmt(L.dMinFront)} 중 최대</td></tr>
+   <tr><td class="l">리프트 프롭</td><td>${L.inch}" ×4</td><td class="l">호버 모터당 ${fmt(L.Thov/G*1000)} g, 최대 ${fmt(L.Tmax/G*1000)} g (추력비 2.0), 디스크하중 ${fmt(L.DL)} N/m²</td></tr>
+   <tr><td class="l">리프트 프롭면 z</td><td>${fmt(L.zProp,1)}</td><td class="l">붐 윗면 + 모터·마운트 ${L.hMot}</td></tr>
+   <tr><td class="l">푸셔 프롭</td><td>${P.inch}" (요구 ${fmt(P.reqIn,1)}", 상한 ${fmt(2*P.RpMax/IN,1)}")</td><td class="l">정추력 목표 ${fmt(P.T/G*1000)} g (VTOL 무게의 50%)</td></tr>
+   <tr><td class="l">푸셔 프롭면 x / 추력선 z</td><td>${fmt(P.x)} / ${fmt(P.z,1)}</td><td class="l">max(주익 TE + 35, 동체 끝 + 20), 모터면 중심</td></tr></table></div>`;
+  return pv.svg()+`<p class="cap">초록이 아닌 주황 치수 중 “여유”가 붙은 값이 간섭 여유입니다. 값은 섹션 0의 검증표와 같습니다.</p>`+sv.svg()+tb+t2;
+}
+
+/* ===================== 섹션 6 : Fusion 360 ===================== */
+function sec6(D){
+  const W=D.wing,F=D.fus,T=D.tail,B=D.boom,L=D.lift,P=D.push,S=D.spar,A=D.aero;
+  const c=v=>`<code>${typeof v==='number'?fmt(v,Number.isInteger(v)?0:1):v}</code>`;
+  const params=[['b',W.b,'날개폭'],['bc',W.bc,'중앙날개 폭 = 붐 간격'],['yb',W.yb,'붐 y'],['cr',W.cr,'뿌리 시위'],['ct',W.ct,'끝 시위'],['xLE',W.xLE,'주익 LE x'],['xSpar',+fmt(W.xTube,1),'주스파 x'],['zTube',+fmt(W.zTube0,1),'스파 중심 z (중앙)'],['inc0',W.inc0+' deg','중앙 설치각'],['incTip',W.incTip+' deg','끝 설치각'],['dih',W.dih+' deg','외측 상반각'],['Lf',F.L,'동체 길이'],['Wf',F.W,'동체 폭'],['Hf',F.H,'동체 높이'],['zSad',F.zSad,'새들 높이'],['dSparC',S.centre.D,'중앙 스파 외경'],['dSparO',S.outer.D,'외측 스파 외경'],['dBoom',B.OD,'붐 외경'],['zBoom',+fmt(B.z,1),'붐 중심 z'],['xBoom0',B.x0,'붐 앞끝'],['Lboom',B.L,'붐 길이'],['xMotF',L.xf,'앞 모터 x'],['xMotR',L.xr,'뒤 모터 x'],['xs',T.xs,'수평판 LE'],['ch',T.ch,'수평판 시위'],['hf',T.hf,'핀 높이'],['cfr',T.cfr,'핀 뿌리 시위'],['xPush',+fmt(P.x,1),'푸셔 프롭면'],['zThr',+fmt(P.z,1),'추력선 z']];
+  let h=`<p class="note">아래 숫자는 위 입력값으로 자동 계산된 값입니다. 날개폭을 바꾸면 이 순서표의 숫자도 바뀝니다. Fusion은 <b>환경설정 → 일반 → 디자인 → 기본 모델링 방향 = “Z up”</b>으로 두고 시작하세요. 그러면 XY 평면 = 평면도, XZ 평면 = 측면도, YZ 평면 = 정면도이고, 이 문서의 x(뒤쪽+), y(오른쪽+), z(위+)와 그대로 맞습니다.</p>`;
+  h+=`<div class="part"><h3>A. 사용자 파라미터 만들기 (수정 → 매개변수 변경 → 사용자 매개변수 +)</h3><div class="tw"><table><tr><th class="l">이름</th><th>값</th><th class="l">설명</th></tr>${params.map(p=>`<tr><td class="l mono">${p[0]}</td><td>${p[1]}</td><td class="l">${p[2]}</td></tr>`).join('')}</table></div><p class="note">스케치 치수 입력 시 숫자 대신 이름(예: <span class="mono">cr</span>)을 쓰면 나중에 값만 바꿔 형상이 따라옵니다.</p></div>`;
+  h+=`<div class="part"><h3>B. 익형 좌표 CSV 받기</h3><p>Fusion에는 .dat 가져오기가 없으므로 <b>유틸리티 → 추가 기능 → 스크립트 및 추가 기능 → ImportSplineCSV</b> 스크립트로 3D 위치까지 들어간 곡선을 불러옵니다. 아래 버튼의 CSV는 이미 시위·비틀림·높이·상반각이 적용된 <b>실제 3D 위치</b>입니다 (Fusion API 내부 단위인 cm, 한 줄 = x,y,z).</p><div class="btns">
+   <button data-csv="root">주익 뿌리 y=0</button><button data-csv="join">주익 접합 y=${W.yb}</button><button data-csv="end">외측 스파 끝 y=${fmt(S.yEnd)}</button><button data-csv="tip">주익 끝 y=${W.b/2}</button><button data-csv="stab">수평판 단면 y=0</button><button data-csv="finR">핀 뿌리 단면</button><button data-csv="finT">핀 윗 단면</button><button data-csv="mm">(참고) 모든 단면 mm 단위 txt</button></div>
+   <p class="note">ImportSplineCSV가 열린 곡선을 만들면 TE 두 점을 선으로 이어 닫으세요. 좌측 날개는 대칭(Mirror)으로 만듭니다.</p></div>`;
+  const step=(t,items)=>`<div class="part"><h3>${t}</h3><ol class="steps">${items.map(i=>`<li>${i}</li>`).join('')}</ol></div>`;
+  const st=F.st;
+  h+=step('C. 동체 (포드)',[
+    `새 컴포넌트 “Fuselage”. <b>구성 → 평면 간격띄우기</b>로 YZ 평면에서 x = ${st.slice(1).map(s=>c(s.x)).join(', ')} 위치에 평면 ${st.length-1}개를 만듭니다.`,
+    `각 평면에 스케치: <b>중심 사각형</b>을 원점 위 (y=0, z=중심 z)에 그리고 폭 = 2w, 높이 = z윗면 − z아랫면 입력 → 네 모서리에 <b>모깎기 R</b>. 숫자는 섹션 2의 단면표를 그대로 사용 (예: S6 폭 ${c(2*st[6].w)}, 높이 ${c(st[6].zt-st[6].zb)}, 중심 z ${c(st[6].zc)}, R ${c(st[6].rc)}).`,
+    `코 끝: XZ 평면 스케치에 점 하나를 (x=0, z=${st[0].zt})에 찍습니다.`,
+    `<b>로프트</b>: 코 끝 점 → S1 → … → S11 순서로 선택, 첫 프로파일 조건을 “점(뾰족)” 대신 <b>“접선(Tangent)”</b> 으로 두면 둥근 달걀형 코가 됩니다. 모양이 울면 XZ 평면에 윗/아랫 윤곽 스플라인을 그려 <b>레일</b>로 지정하세요.`,
+    `윗면이 평평한지 확인: x ${c(F.xSad0)} ~ ${c(F.L)} 에서 z = ${c(F.zSad)} (새들). 필요하면 z=${F.zSad} 평면으로 <b>분할 바디</b> 후 위쪽 조각 삭제.`,
+    `<b>셸</b> 1.2 mm (모터면 S11 면은 열지 않음). LW-PLA는 슬라이서에서 벽 2줄로 출력.`,
+    `모터 마운트 판: S11 면 안쪽에 4 mm 두께 판 돌출, 모터 볼트 패턴 구멍. 추력선 = (x ${c(F.L)}, z ${c(P.z)}), 다운/사이드 스러스트 0°.`,
+    `해치: XY 평면 스케치로 x ${c(F.hatch.x1)} ~ ${c(F.hatch.x2)}, 동체 테두리에서 6 mm 안쪽 윤곽 → 위로 <b>돌출(새 바디)</b>해서 동체와 교차시켜 <b>분할 바디</b>.`,
+    `배터리 베이 바닥 선반 x ${c(F.bay.x1)} ~ ${c(F.bay.x2)}, 랜딩기어 하드포인트 x ${c(F.gear.x1)}, ${c(F.gear.x2)}에 30 mm 폭 보강 리브, 날개 볼트 구멍 x ${F.bolts.map(b=>c(b[0])).join(', ')}, y ±${c(F.bolts[0][1])}.`,
+    `출력 분할: YZ 평면 간격띄우기 x = ${F.cuts.cuts.map(c).join(', ')} 로 <b>분할 바디</b>, 각 경계에 10 mm 겹침 턱(안쪽 0.4 mm 오프셋) 추가.`]);
+  const sR=W.sec(0), sT=W.sec(W.b/2);
+  h+=step('D. 주익',[
+    `새 컴포넌트 “Wing”. B단계의 <b>뿌리 y=0</b>, <b>접합 y=${W.yb}</b>, <b>끝 y=${W.b/2}</b> CSV를 ImportSplineCSV로 불러옵니다 (각각 이미 설치각 ${W.inc0}° / ${W.inc0}° / ${W.incTip}°, 상반각 높이 반영).`,
+    `직접 그리려면: XZ 평면에 SD7062 (시위 ${c(W.cr)}) 를 그리고, 스파 튜브 중심 (x ${c(W.xTube)}, z ${c(W.zTube0)}) 을 회전 중심으로 <b>${W.inc0}° 기수 올림</b> 회전. 끝 단면은 y=${W.b/2} 평면에 시위 ${c(W.ct)}, 같은 x ${c(W.xTube)}를 축으로 ${W.incTip}°, 튜브 중심 z ${c(W.zTubeAt(W.b/2))}.`,
+    `중앙날개: 뿌리 → 접합 단면 <b>로프트</b> (단면이 같으므로 직선 돌출과 같음). 외측 패널: 접합 → 끝 단면 <b>로프트</b>, 레일 없이 직선.`,
+    `주스파 구멍: 중앙은 <b>XZ 평면</b>(측면)에서 원 Ø${c(S.centre.D+0.3)}을 (x ${c(W.xTube)}, z ${c(W.zTube0)})에 그려 양방향 <b>돌출 잘라내기</b> 길이 ${c(W.bc)}. 외측은 접합면 위 원 Ø${c(S.outer.D+0.3)}을 <b>${W.dih}° 위로 기운 선</b>을 따라 <b>스윕 잘라내기</b> (길이 ${c(S.LenO)}).`,
+    `뒤 스파 Ø${c(S.rearRod+0.3)}: 60% 시위 위치 (중앙 x ${c(W.xRear)}) 를 같은 방법으로 잘라냄.`,
+    `보조익: y ${c(W.ail.y1)} ~ ${c(W.ail.y2)}, 힌지선 = 75% 시위선 (뿌리쪽 x ${c(W.xLE+0.75*W.chord(W.ail.y1))}, 끝쪽 x ${c(W.xLE+0.75*W.chord(W.ail.y2))}). 이 두 점을 지나는 수직 평면으로 <b>분할 바디</b>, 양 끝은 y 평면으로 분할. 힌지 쪽에 1 mm 틈 + 경사 45°(아래로 꺾임 여유).`,
+    `노드블록 자리: y = ${c(W.yb)} 중심, 폭 ${c(S.wBlk)}, 시위방향 ${c(S.lBlk)} 포켓을 중앙날개·외측패널에 반씩 잘라냄.`,
+    `중앙날개 아래 쐐기 패드: 동체 폭 ${c(F.W)} 범위에서 날개 하면을 z = ${c(F.zSad)} 평면까지 채움 (앞쪽 두께 ${c(W.padLE)}).`,
+    `출력 분할: y = ${W.cuts.c.cuts.concat(W.cuts.o.cuts).map(c).join(', ')} 평면으로 <b>분할 바디</b>. 조각은 뿌리면을 바닥에 세워 출력 (최대 높이 ${D.segMax}).`,
+    `오른쪽 완성 후 XZ 평면 기준 <b>대칭 복사</b>.`]);
+  h+=step('E. 꼬리',[
+    `수평판: XZ 평면에 NACA 0009 (시위 ${c(T.ch)}, LE x ${c(T.xs)}, 시위선 z ${c(T.zStabCL)}) → y 양방향 <b>대칭 돌출</b> 총 ${c(T.bs+T.tFt)} (핀 윗면 두께 포함).`,
+    `승강타: x ${c(T.xs+T.ch-T.elevC)} 수직 평면으로 분할 (35%). 카본봉 Ø${c(T.stabRod)} 구멍 x ${c(T.xStabRod)} 관통.`,
+    `핀: y = ${c(W.yb)} 평면 아래 단면 (붐 위 z ${c(B.z+B.r+2)}) 시위 ${c(T.cfr)}, LE x ${c(finPoly(D)[0][0])} / 윗 단면 z ${c(T.zFinTop)} 시위 ${c(T.cft)}, LE x ${c(T.xs)}. 두 단면 모두 TE x = ${c(T.xFinTE)}. <b>로프트</b>.`,
+    `방향타: x ${c(T.xFinTE-T.rudC)} 수직 평면 분할. 핀 카본봉 Ø${c(T.finRod)} 수직 구멍 x ${c(T.xStabRod)}.`,
+    `붐-핀 조인트블록: YZ 평면(정면)을 x ${c(T.xFinLE)} 로 간격띄우기 한 평면에 원 Ø${c(B.OD+6)} (y ${c(W.yb)}, z ${c(B.z)}) → x ${c(T.xFinLE)} ~ ${c(T.xFinTE)} 돌출, 안쪽 Ø${c(B.OD+0.2)} 구멍, 핀과 <b>결합</b>.`,
+    `반대쪽 핀은 대칭 복사.`]);
+  h+=step('F. 붐 · 모터 마운트 · 노드블록',[
+    `붐: YZ 평면 원 Ø${c(B.OD)} 중심 (y ${c(W.yb)}, z ${c(B.z)}), x ${c(B.x0)} 에서 길이 ${c(B.L)} 돌출 (실물은 카본튜브 구입 후 절단).`,
+    `리프트 모터 마운트: x ${c(L.xf)}, ${c(L.xr)} 에서 붐을 감싸는 클램프 (길이 28, 벽 3, 구멍 Ø${c(B.OD+0.2)}) + 위쪽 모터판. 모터판 윗면 z ≈ ${c(B.z+B.r+5)}, 모터를 올린 프롭면 z ≈ ${c(L.zProp)} (붐 윗면 + ${L.hMot}).`,
+    `날개 노드블록: y ${c(W.yb)} 중심, 폭 ${c(S.wBlk)}, 시위방향 ${c(S.lBlk)}. 안쪽 소켓 Ø${c(S.centre.D+0.2)} 깊이 ${c(S.ins)} (수평), 바깥 소켓 Ø${c(S.outer.D+0.2)} 깊이 ${c(S.ins)} (${W.dih}° 위로). 아래로 붐 클램프 (Ø${c(B.OD+0.2)}) 일체.`,
+    `뒤 클램프: x ${c(W.xRear)} 에서 붐 클램프 + 날개 하면 볼트 2개.`,
+    `<b>조립 확인</b>: 검사 → 간섭 으로 프롭 회전면 원판(두께 1 mm 바디로 만들어 둠)과 날개·동체·꼬리가 겹치지 않는지 확인.`]);
+  h+=step('G. 랜딩기어',[
+    `YZ 평면(정면)을 간격띄우기 한 x = ${c(F.gear.x1)}, ${c(F.gear.x2)} 평면에 아치 스케치: 바닥 z ${c(F.zbMin)} 에서 폭 ${c(F.W*0.64)} 평평한 부분 → 반지름 곡선으로 내려가 지면 z ${c(F.gear.zG)}, 발 사이 폭 ${c(F.gear.track)}.`,
+    `단면 20×2.5 mm (카본 판) 로 <b>스윕</b>. 동체 하드포인트에 M3 볼트 2개.`]);
+  return h;
+}
+
+/* ===================== 부록 : 공식 ===================== */
+function sec7(D){
+  const W=D.wing,A=D.aero,T=D.tail;
+  return `<div class="formula">// 모두 computeDesign(inputs) 안에 있음 (이 페이지의 &lt;script&gt;)
+날개면적   S_req = 2·m_vtol·g / (ρ·Vs²·CLmax)            ρ=1.225, g=9.81
+평면형     S = cr·bc + (b−bc)·(cr+ct)/2,  cr = ceil5( S_req / [bc + (b−bc)(1+λ)/2] ),  ct = λ·cr
+MAC        = (2/S)∫c² dy ,  y_MAC = (2/S)∫c·y dy       (중앙 직사각형 + 외측 사다리꼴, 해석적 적분)
+AR         = b²/S
+동체       L = max(0.35b, (cr+35−g)/0.46),  W = 0.072b,  H = 0.069b,  주익 LE = 0.54L
+CG         x = xLE + 0.30·MAC
+수평꼬리   xs = xLE + 3.22·MAC (뒤 리프트 프롭 끝+25 가 핀 LE 보다 뒤면 뒤로 이동),  Vh = bc·ch·lh/(S·MAC) = 0.60 → ch (2차식),  lh = xs+0.25ch − (xLE+0.25MAC)
+수직꼬리   hf = 0.10b, 뿌리 1.15·ch, 윗시위 ch,  Vv = Sv·lv/(S·b)
+중립점     a = 2πAR/(AR+2),  NP/MAC = 0.25 + Vh·0.9·(a_t/a_w)·(1 − 2a_w/(πAR)) − 0.05
+           SM = NP − 0.30  (현재 ${fmt(A.SM*100,1)} %)
+리프트 프롭 D = √(4·T_hover/(π·94.5)),  T_hover = m_vtol·g/4  → 인치 반올림, 동체 여유 20 mm 로 상한
+모터 간격  d = max(0.25b, x_pusher+40+R−xCG, xCG−xLE+R+15),  앞 = xCG−d, 뒤 = xCG+d
+푸셔 프롭  D = √(4·0.5·m_vtol·g/(π·320)),  반지름 ≤ yb − r_boom − 15
+붐         OD ≥ 0.011b 이고 σ = T_max·d / Z ≤ 150 MPa,  T_max = 2·m_vtol·g/4
+스파       M_join = 6g·m·g·(S_외/S)·ȳ_외,  M_root = 6g·m·g/2·y_MAC,  주스파 85%, σ ≤ 350 MPa
+랜딩기어   폭 0.18b, 높이 = max(0.04b, 바닥 − (추력선 − R_push − 30))
+출력분할   조각 길이 ≤ 프린터 Z − 10</div>
+<p class="note">기준 데이터: 상용 쿼드플레인 78종 중앙값 — 동체/날개폭 0.344, 붐간격/날개폭 0.322, 테이퍼 0.64, 리프트모터 앞뒤간격/날개폭 0.31, 수직꼬리높이/날개폭 0.069 (이 설계는 핀을 0.10b로 키워 ∩ 수평판을 푸셔 후류 위로 올림).</p>`;
+}
+
+/* ===================== CSV 내보내기 ===================== */
+function sectionCSV(D,key,unit){
+  const W=D.wing,T=D.tail,B=D.boom; const k=unit==='mm'?1:0.1; let pts=[];
+  const ws=y=>{const q=W.sec(y); return q.pts.map(p=>[p[0],y,p[1]]);};
+  if(key==='root') pts=ws(0); else if(key==='join') pts=ws(W.yb); else if(key==='end') pts=ws(D.spar.yEnd); else if(key==='tip') pts=ws(W.b/2);
+  else if(key==='stab') pts=naca00(0.09,40).map(([x,z])=>[T.xs+x*T.ch,0,T.zStabCL+z*T.ch]);
+  else if(key==='finR'||key==='finT'){ const fp=finPoly(D); const top=key==='finT'; const xl=top?fp[3][0]:fp[0][0], c=T.xFinTE-xl, z=top?T.zFinTop:fp[0][1]; pts=naca00(0.09,40).map(([x,yy])=>[xl+x*c,W.yb+yy*c,z]); }
+  return pts.map(p=>p.map(v=>(v*k).toFixed(4)).join(',')).join('\n');
+}
+function download(name,text){ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'})); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},500); }
+
+/* ===================== 화면 갱신 ===================== */
+if(typeof document!=='undefined'){
+  const $=id=>document.getElementById(id);
+  const ids=['in_b','in_mp','in_mv','in_tail','in_vs','in_cl','in_taper','in_boom','in_bedxy','in_bedz'];
+  const readInputs=()=>({b:+$('in_b').value,mPlane:+$('in_mp').value,mVtol:+$('in_mv').value,tail:$('in_tail').value,Vs:+$('in_vs').value,CLmax:+$('in_cl').value,taper:+$('in_taper').value,boomRatio:+$('in_boom').value,bedXY:+$('in_bedxy').value,bedZ:+$('in_bedz').value});
+  let D=null;
+  function render(){
+    try{ const I=readInputs(); if(!(I.b>=600&&I.mVtol>0&&I.mPlane>0&&I.taper>0.2&&I.boomRatio>0.1)) throw new Error('입력값 확인');
+      D=computeDesign(I); window.__D=D;
+      $('c0').innerHTML=sec0(D); $('c1').innerHTML=sec1(D); $('c2').innerHTML=sec2(D); $('c3').innerHTML=sec3(D); $('c4').innerHTML=sec4(D); $('c5').innerHTML=sec5(D); $('c6').innerHTML=sec6(D); $('c7').innerHTML=sec7(D);
+      $('err').textContent='';
+    }catch(e){ $('err').textContent='오류: '+e.message; console.error(e); }
+  }
+  ids.forEach(id=>$(id).addEventListener('input',render));
+  $('btn_mass').addEventListener('click',()=>{ const k=(+$('in_b').value)/1800; $('in_mv').value=(3.3*Math.pow(k,2.2)).toFixed(2); $('in_mp').value=(2.3*Math.pow(k,2.2)).toFixed(2); render(); });
+  document.addEventListener('click',e=>{ const b=e.target.closest('[data-csv]'); if(!b||!D) return; const k=b.dataset.csv;
+    if(k==='mm'){ const all=['root','join','end','tip','stab','finR','finT'].map(n=>'# '+n+' (x,y,z mm)\n'+sectionCSV(D,n,'mm')).join('\n\n'); download('sections_b'+D.I.b+'_mm.txt',all); }
+    else download(k+'_b'+D.I.b+'_cm.csv',sectionCSV(D,k,'cm')); });
+  try{ const q=new URLSearchParams(location.search); const map={b:'in_b',mp:'in_mp',mv:'in_mv',tail:'in_tail',vs:'in_vs',taper:'in_taper',boom:'in_boom'}; for(const k in map) if(q.has(k)) $(map[k]).value=q.get(k); }catch(e){}
+  render();
+}
+if(typeof module!=='undefined') module.exports={computeDesign,sectionCSV,sec0,sec1,sec2,sec3,sec4,sec5,sec6,sec7};
+</script>
+</body>
+</html>
