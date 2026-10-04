@@ -1,0 +1,531 @@
+{
+ "rows": [
+  [
+   "wing_C2",
+   "LW",
+   "shell",
+   [
+    227.15,
+    73.37,
+    228.0
+   ],
+   55.5,
+   {
+    "insert M3 insert (segment joint)": 4,
+    "screw M3x20 SHCS wing saddle bolt (head seat 10 above wing lower surface)": 4,
+    "bore centre spar Ø16 (Ø16.2, slip fit, no glue)": 1,
+    "bore rear rod Ø4 (Ø4.2)": 1
+   },
+   true,
+   true
+  ],
+  [
+   "wing_C3",
+   "LW",
+   "shell",
+   [
+    227.73,
+    74.68,
+    228.0
+   ],
+   47.3,
+   {
+    "screw M3x10 SHCS (segment joint, head in lower-surface pocket)": 2,
+    "bore centre spar Ø16 (Ø16.2)": 1
+   },
+   true,
+   true
+  ],
+  [
+   "wing_C1",
+   "LW",
+   "shell",
+   [
+    227.53,
+    66.25,
+    228.0
+   ],
+   47.3,
+   {
+    "screw M3x10 SHCS (segment joint, head in lower-surface pocket)": 2,
+    "bore centre spar Ø16 (Ø16.2)": 1
+   },
+   true,
+   true
+  ],
+  [
+   "wing_OR1",
+   "LW",
+   "shell",
+   [
+    182.28,
+    158.25,
+    185.5
+   ],
+   46.3,
+   {
+    "screw M3x10 SHCS (segment joint, head in lower-surface pocket)": 2,
+    "insert M3 insert (segment joint)": 2,
+    "bore outer spar Ø10 (Ø10.2, slip fit, blind end y 810)": 1,
+    "bore rear rod Ø4 (Ø4.2)": 1,
+    "bore aileron hinge rod Ø3.0 bearing (Ø3.2)": 1
+   },
+   true,
+   true
+  ],
+  [
+   "wing_OR2",
+   "LW",
+   "shell",
+   [
+    174.88,
+    39.78,
+    186.0
+   ],
+   55.6,
+   {
+    "screw M3x10 SHCS (segment joint, head in lower-surface pocket)": 2,
+    "insert M3 insert (segment joint)": 2,
+    "insert M3 insert (servo cover)": 4,
+    "hole servo bay (frame integral), M2 servo-tab pilots Ø1.6 x2 (servo hardware)": 1,
+    "bore outer spar Ø10 (Ø10.2, slip fit, blind end y 810)": 1,
+    "bore rear rod Ø4 (Ø4.2)": 1
+   },
+   true,
+   true
+  ],
+  [
+   "wing_OR3",
+   "LW",
+   "shell",
+   [
+    180.52,
+    161.22,
+    186.0
+   ],
+   43.4,
+   {
+    "screw M3x10 SHCS (segment joint, head in lower-surface pocket)": 2,
+    "bore outer spar Ø10 (Ø10.2, slip fit, blind end y 810)": 1,
+    "bore rear rod Ø4 (Ø4.2)": 1,
+    "bore aileron hinge rod Ø3.0 bearing (Ø3.2)": 1
+   },
+   true,
+   true
+  ],
+  [
+   "ail_R1",
+   "LW",
+   "vase",
+   [
+    65.14,
+    25.92,
+    236.81
+   ],
+   9.6,
+   {
+    "bore hinge rod Ø3.0 (Ø3.2, free rotation)": 1,
+    "dowel coupling pin Ø3.0x30.0 carbon (both halves turn together)": 1
+   },
+   true,
+   true
+  ],
+  [
+   "ail_R2",
+   "LW",
+   "vase",
+   [
+    65.36,
+    35.32,
+    239.81
+   ],
+   9.8,
+   {
+    "bore hinge rod Ø3.0 (Ø3.2, free rotation)": 1,
+    "dowel coupling pin Ø3.0x30.0 carbon (both halves turn together)": 1,
+    "hole integral horn, pushrod hole Ø1.6": 1
+   },
+   true,
+   true
+  ],
+  [
+   "servo_cover_R",
+   "PLA",
+   "solid",
+   [
+    54.0,
+    50.5,
+    4.4
+   ],
+   3.6,
+   {
+    "screw M3x10 SHCS (servo cover)": 4
+   },
+   true,
+   true
+  ],
+  [
+   "wing_OL1",
+   "LW",
+   "shell",
+   [
+    185.0,
+    154.03,
+    185.5
+   ],
+   46.3,
+   {
+    "screw M3x10 SHCS (segment joint, head in lower-surface pocket)": 2,
+    "insert M3 insert (segment joint)": 2,
+    "bore outer spar Ø10 (Ø10.2, slip fit, blind end y 810)": 1,
+    "bore rear rod Ø4 (Ø4.2)": 1,
+    "bore aileron hinge rod Ø3.0 bearing (Ø3.2)": 1
+   },
+   true,
+   true
+  ],
+  [
+   "wing_OL2",
+   "LW",
+   "shell",
+   [
+    174.88,
+    39.78,
+    186.0
+   ],
+   55.6,
+   {
+    "screw M3x10 SHCS (segment joint, head in lower-surface pocket)": 2,
+    "insert M3 insert (segment joint)": 2,
+    "insert M3 insert (servo cover)": 4,
+    "hole servo bay (frame integral), M2 servo-tab pilots Ø1.6 x2 (servo hardware)": 1,
+    "bore outer spar Ø10 (Ø10.2, slip fit, blind end y 810)": 1,
+    "bore rear rod Ø4 (Ø4.2)": 1
+   },
+   true,
+   true
+  ],
+  [
+   "wing_OL3",
+   "LW",
+   "shell",
+   [
+    182.07,
+    160.25,
+    186.0
+   ],
+   43.4,
+   {
+    "screw M3x10 SHCS (segment joint, head in lower-surface pocket)": 2,
+    "bore outer spar Ø10 (Ø10.2, slip fit, blind end y 810)": 1,
+    "bore rear rod Ø4 (Ø4.2)": 1,
+    "bore aileron hinge rod Ø3.0 bearing (Ø3.2)": 1
+   },
+   true,
+   true
+  ],
+  [
+   "ail_L1",
+   "LW",
+   "vase",
+   [
+    65.14,
+    25.92,
+    236.81
+   ],
+   9.6,
+   {
+    "bore hinge rod Ø3.0 (Ø3.2, free rotation)": 1,
+    "dowel coupling pin Ø3.0x30.0 carbon (both halves turn together)": 1
+   },
+   true,
+   true
+  ],
+  [
+   "ail_L2",
+   "LW",
+   "vase",
+   [
+    65.36,
+    35.32,
+    239.81
+   ],
+   9.8,
+   {
+    "bore hinge rod Ø3.0 (Ø3.2, free rotation)": 1,
+    "dowel coupling pin Ø3.0x30.0 carbon (both halves turn together)": 1,
+    "hole integral horn, pushrod hole Ø1.6": 1
+   },
+   true,
+   true
+  ],
+  [
+   "servo_cover_L",
+   "PLA",
+   "solid",
+   [
+    54.0,
+    50.5,
+    4.4
+   ],
+   3.6,
+   {
+    "screw M3x10 SHCS (servo cover)": 4
+   },
+   true,
+   true
+  ]
+ ],
+ "info": {
+  "centre": {
+   "time": 1.0,
+   "saddle": [
+    {
+     "x": 508,
+     "y": 39,
+     "z_lower": 63.51,
+     "z_upper": 91.45,
+     "z_seat": 73.51
+    },
+    {
+     "x": 508,
+     "y": -39,
+     "z_lower": 63.51,
+     "z_upper": 91.45,
+     "z_seat": 73.51
+    },
+    {
+     "x": 645,
+     "y": 39,
+     "z_lower": 63.84,
+     "z_upper": 79.72,
+     "z_seat": 73.84
+    },
+    {
+     "x": 645,
+     "y": -39,
+     "z_lower": 63.84,
+     "z_upper": 79.72,
+     "z_seat": 73.84
+    }
+   ],
+   "joint_y": 114.0,
+   "joint_sites": [
+    [
+     505.0,
+     77.21
+    ],
+    [
+     595.0,
+     76.39
+    ]
+   ]
+  },
+  "panel": {
+   "servo": {
+    "servo": "13 g급 메탈기어 (예: Corona DS-939MG)",
+    "cavity_uvw": [
+     36.5,
+     33.0,
+     14.2
+    ],
+    "cover_t": 2.0,
+    "arm_slot": [
+     24,
+     4
+    ],
+    "arm_v": 14.5,
+    "w_servo_axis": 9.1
+   },
+   "plane": {
+    "origin": [
+     585.75,
+     598.5,
+     74.62
+    ],
+    "u": [
+     0.9985,
+     0.0,
+     0.055
+    ],
+    "w": [
+     -0.0549,
+     -0.0402,
+     0.9977
+    ]
+   },
+   "hinge": {
+    "x": 656.25,
+    "pA": [
+     656.25,
+     341.5,
+     72.48
+    ],
+    "pB": [
+     656.25,
+     852.0,
+     97.26
+    ],
+    "nose_r": 6.48
+   },
+   "root_bolts": [
+    [
+     560.0,
+     342,
+     79.72
+    ],
+    [
+     600.0,
+     342,
+     77.78
+    ]
+   ],
+   "joint_sites": {
+    "528.0": [
+     [
+      505.0,
+      84.34
+     ],
+     [
+      595.0,
+      85.81
+     ]
+    ],
+    "714.0": [
+     [
+      505.0,
+      90.15
+     ],
+     [
+      595.0,
+      93.49
+     ]
+    ]
+   },
+   "rear_axis": {
+    "zA": 76.874,
+    "slope": 0.034921
+   }
+  },
+  "aileron": {
+   "hinge_x": 656.25,
+   "nose_r": 6.48,
+   "horn": {
+    "x": 659.25,
+    "y": 613.0,
+    "z": 71.18,
+    "below_hinge": 14.48
+   },
+   "pin": [
+    668.25,
+    597.0,
+    83.81
+   ]
+  },
+  "time_s": 4.1
+ },
+ "deviations": [
+  "M3 규칙값: 인서트 Ø4.2×6.7 + 1×45° 챔퍼, 통과 Ø3.5, 카운터보어 Ø6.0×3.2. 구입 카본 구멍 = 공칭 + 0.2",
+  "분할: geom print.cuts (C ±100, O 500/700, A 519/678) 대신 C ±114 / O 528, 714 / A 597 — 중앙날개가 노드블록을 감싸고 (y 342 까지) 외측 패널 뿌리를 평평한 리브로, 보조익 3 → 2 조각 (모두 240 이하)",
+  "날개 고정볼트: 부싱(PETG 접착) 없앰 → 날개 속 기둥 Ø11 + 깊은 머리 자리 Ø6.0, 머리 자리 = 아랫면 위 10 mm, M3×20 4개. 동체 새들 인서트 자리 (508, ±39), (645, ±39) 그대로",
+  "쐐기 패드 없앰: 동체 등 페어링·새들이 날개 아랫면(SD7062) −0.5 를 따라감",
+  "외측 패널 고정: 노드블록 위 수직 M3×30(스파 관통) 대신 패널 뿌리 리브 → 노드블록 바깥면 인서트 M3×10 2개 (x 560 / 600, z = y 342 캠버 중간, −y 방향). 노드블록 쪽에 인서트 2개 필요 (parts_nodes 소유)",
+  "서보 프레임(PETG 접착) 없앰 → 외측 패널 OR2 에 프레임 일체. 덮개 PLA, M3×10 (인서트 구멍 아래 Ø3.5 연장)",
+  "보조익: 테이프 힌지·토크봉 Ø2 → Ø3 카본 힌지봉 (뿌리면에서 넣고 바깥 끝은 막힌 구멍, 안쪽 끝은 중앙날개 C3 뒤 혼이 막음 = 나사 고정된 파트가 끝 마개). 혼 접착 → 일체형 혼. 두 조각 Ø3×30 연결 핀",
+  "서보 탭은 서보 부속 M2 태핑 나사 (서보 구입품) — 기체 체결은 M3 만"
+ ],
+ "interfaces": {
+  "saddle_bolts": {
+   "pos": [
+    {
+     "x": 508,
+     "y": 39,
+     "z_lower": 63.51,
+     "z_upper": 91.45,
+     "z_seat": 73.51
+    },
+    {
+     "x": 508,
+     "y": -39,
+     "z_lower": 63.51,
+     "z_upper": 91.45,
+     "z_seat": 73.51
+    },
+    {
+     "x": 645,
+     "y": 39,
+     "z_lower": 63.84,
+     "z_upper": 79.72,
+     "z_seat": 73.84
+    },
+    {
+     "x": 645,
+     "y": -39,
+     "z_lower": 63.84,
+     "z_upper": 79.72,
+     "z_seat": 73.84
+    }
+   ],
+   "screw": "M3x20",
+   "head_seat_above_wing_lower": 10.0,
+   "fuselage_needs": "M3 인서트 (508, ±39), (645, ±39), 볼트 축 수직; 날개 아랫면 SD7062 그대로 (패드 없음)"
+  },
+  "node_block_outer_face": {
+   "y": 342,
+   "inserts": [
+    [
+     560.0,
+     342,
+     79.72
+    ],
+    [
+     600.0,
+     342,
+     77.78
+    ]
+   ],
+   "dir": [
+    0,
+    -1,
+    0
+   ],
+   "screw": "M3x10",
+   "panel_root_y": 342.5
+  },
+  "centre_wraps_node_block": {
+   "notch_x": [
+    520.5,
+    639.5
+   ],
+   "notch_y": [
+    257.5,
+    342
+   ]
+  },
+  "cuts": {
+   "C": [
+    -114.0,
+    114.0
+   ],
+   "O": [
+    528.0,
+    714.0
+   ],
+   "A": 597.0
+  },
+  "hinge": {
+   "x": 656.25,
+   "pA": [
+    656.25,
+    341.5,
+    72.48
+   ],
+   "pB": [
+    656.25,
+    852.0,
+    97.26
+   ],
+   "nose_r": 6.48
+  }
+ }
+}

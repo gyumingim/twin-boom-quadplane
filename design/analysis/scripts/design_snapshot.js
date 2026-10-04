@@ -105,7 +105,7 @@ function chordPieces(c,t,P){ if(fitsBed(c,t,P)) return {n:1,at:[]};
    반환: geometry 객체 (mm, kg, m/s, °)
    ===================================================================== */
 function computeDesign(inp){
-  const I=Object.assign({b:1800,mPlane:2.3,mVtol:3.3,Vs:9.8,CLmax:1.25,taper:1,boomRatio:1/3,tail:'pi',printer:'x1c',bedX:256,bedY:256,bedZ:256,noseExt:'auto',gear:'arch',VD:28},inp||{});
+  const I=Object.assign({b:1800,mPlane:2.3,mVtol:3.3,Vs:10.1,CLmax:1.25,taper:1,boomRatio:1/3,tail:'pi',printer:'x1c',bedX:256,bedY:256,bedZ:256,noseExt:'auto',gear:'arch',VD:28},inp||{});
   /* ---------- 0. 코 연장 자동 (배터리 CG 맞춤) : 같은 함수를 noseExt 숫자로 다시 호출 ---------- */
   if(I.noseExt==='auto'||I.noseExt==null||I.noseExt===''||!isFinite(+I.noseExt)){
     const run=e=>computeDesign(Object.assign({},I,{noseExt:e})), needOf=d=>d.parts.xBatMin-d.parts.xBat, eMax=r5(0.30*I.b);

@@ -3,3 +3,11 @@ vtol_docs/SMD_common/SMD_UAV_catalog_CN2025.pdf
 vtol_docs/SMD_common/SMD_UAV_catalog_EN2025.pdf
 desktop.ini
 Thumbs.db
+
+# build123d code-CAD
+design/cad/out/cache/
+design/cad/out/logs/
+__pycache__/
+*.pyc
+# >90 MB (GitHub 100 MB limit) — regenerate with: python build_all.py --skip-build
+design/cad/out/quadplane_assembly.step

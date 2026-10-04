@@ -1,0 +1,9055 @@
+{
+ "_about": "출력 파트 목록 (cadlib.export_part). STL = 출력 방향, 베드 원점; STEP = 기체 좌표(조립 확인용).",
+ "parts": {
+  "_selftest_block": {
+   "name": "_selftest_block",
+   "material": "PETG",
+   "material_name": "PETG",
+   "rho": 1.27,
+   "construction": "solid",
+   "construction_note": "솔리드 구조 출력 (PETG/PA-CF 등, 벽·채움으로 출력) — 질량 = 부피 × ρ × fill",
+   "fill": 0.8,
+   "wall": null,
+   "orientation": "Z",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     -30.0,
+     -20.0,
+     -10.0
+    ],
+    "max": [
+     30.0,
+     20.0,
+     10.0
+    ],
+    "size": [
+     60.0,
+     40.0,
+     20.0
+    ]
+   },
+   "bbox_print": [
+    60.0,
+    40.0,
+    20.0
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 46658.9,
+   "area_mm2": 10005.9,
+   "est_mass_g": 47.4,
+   "hardware": {
+    "insert M3 insert": 2,
+    "screw M3 screw": 1,
+    "bore Ø4 carbon rod": 1
+   },
+   "hardware_detail": [
+    {
+     "kind": "insert",
+     "pos": [
+      -15.0,
+      0.0,
+      10.0
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "label": "M3 insert",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      15.0,
+      0.0,
+      10.0
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "label": "M3 screw",
+     "d": 3.5,
+     "length": 20,
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      30.0,
+      10.0,
+      0.0
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "label": "M3 insert",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      -30.0,
+      -12.0,
+      0.0
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "label": "Ø4 carbon rod",
+     "d": 4.2,
+     "length": 60,
+     "teardrop": true
+    }
+   ],
+   "stl": "stl/_selftest_block.stl",
+   "step": "step/_selftest_block.step",
+   "time": "2026-10-04T07:55:35",
+   "meta": {
+    "note": "cadlib 자체 시험 블록 — 인서트 2, M3 볼트 1, Ø4 봉 구멍"
+   }
+  },
+  "tail_stab_L": {
+   "name": "tail_stab_L",
+   "material": "LW",
+   "material_name": "LW-PLA (발포)",
+   "rho": 0.6,
+   "construction": "solid",
+   "construction_note": "솔리드 구조 출력 (PETG/PA-CF 등, 벽·채움으로 출력) — 질량 = 부피 × ρ × fill",
+   "fill": 0.302,
+   "wall": null,
+   "orientation": "Y",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     1235.0,
+     -306.08,
+     229.91
+    ],
+    "max": [
+     1370.0,
+     -100.0,
+     243.59
+    ],
+    "size": [
+     135.0,
+     206.08,
+     13.68
+    ]
+   },
+   "bbox_print": [
+    135.0,
+    13.68,
+    206.08
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 193938.5,
+   "area_mm2": 54303.7,
+   "est_mass_g": 35.1,
+   "hardware": {
+    "bore Ø10 수평 스파 (|y|≤290, 바깥 조각은 막힘)": 1,
+    "bore Ø3 승강타 힌지봉 (|y|≤289.5)": 1,
+    "insert M3 insert 분할면": 2,
+    "screw M3×16 수평꼬리→핀 (윗면 카운터보어)": 2,
+    "bore Ø8 핀 스파 소켓 (z 240 까지)": 1
+   },
+   "hardware_detail": [
+    {
+     "kind": "bore",
+     "pos": [
+      1275.5,
+      -0.0,
+      236.75
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "Ø10 수평 스파 (|y|≤290, 바깥 조각은 막힘)",
+     "d": 10.2
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      1322.75,
+      -0.0,
+      236.75
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "Ø3 승강타 힌지봉 (|y|≤289.5)",
+     "d": 3.2
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      1252.0,
+      -100.0,
+      236.75
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "M3 insert 분할면",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      1292.0,
+      -100.0,
+      236.75
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "M3 insert 분할면",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      1252.0,
+      -300.0,
+      242.451
+     ],
+     "dir": [
+      0.0,
+      -0.0,
+      -1.0
+     ],
+     "label": "M3×16 수평꼬리→핀 (윗면 카운터보어)",
+     "d": 3.5,
+     "length": 11.401777197231524,
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      1292.0,
+      -300.0,
+      243.172
+     ],
+     "dir": [
+      0.0,
+      -0.0,
+      -1.0
+     ],
+     "label": "M3×16 수평꼬리→핀 (윗면 카운터보어)",
+     "d": 3.5,
+     "length": 12.844992572879278,
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      1275.5,
+      -300.0,
+      228.999
+     ],
+     "dir": [
+      0.0,
+      -0.0,
+      1.0
+     ],
+     "label": "Ø8 핀 스파 소켓 (z 240 까지)",
+     "d": 8.2,
+     "length": 11.00079429432165,
+     "teardrop": false
+    }
+   ],
+   "stl": "stl/tail_stab_L.stl",
+   "step": "step/tail_stab_L.step",
+   "time": "2026-10-04T13:34:22",
+   "meta": {
+    "what": "수평꼬리 바깥 L (y 100..306.1, 예전 코너블록 합침) — 핀 위에 M3×16 2",
+    "construction": "LW-PLA 2줄 벽 + 채움 5 % (gyroid). 인서트·나사·스파 구멍 둘레 10 mm 는 슬라이서 보강(100 %) — 단일 벽 vase 는 인서트를 못 받으므로 안 씀",
+    "mirror_of": "tail_stab_R",
+    "module": "parts_tail.py",
+    "qty": 1
+   }
+  },
+  "tail_stab_C": {
+   "name": "tail_stab_C",
+   "material": "LW",
+   "material_name": "LW-PLA (발포)",
+   "rho": 0.6,
+   "construction": "solid",
+   "construction_note": "솔리드 구조 출력 (PETG/PA-CF 등, 벽·채움으로 출력) — 질량 = 부피 × ρ × fill",
+   "fill": 0.33,
+   "wall": null,
+   "orientation": "Y",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     1235.0,
+     -100.0,
+     229.91
+    ],
+    "max": [
+     1327.37,
+     100.0,
+     243.59
+    ],
+    "size": [
+     92.37,
+     200.0,
+     13.68
+    ]
+   },
+   "bbox_print": [
+    92.37,
+    13.68,
+    200.0
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 166542.7,
+   "area_mm2": 51835.4,
+   "est_mass_g": 33.0,
+   "hardware": {
+    "bore Ø10 수평 스파 (|y|≤290, 바깥 조각은 막힘)": 1,
+    "bore Ø3 승강타 힌지봉 (|y|≤289.5)": 1,
+    "screw M3×10 분할면 (머리 = 아랫면 접근창)": 4,
+    "pocket 승강타 서보 포켓 (아랫면)": 1
+   },
+   "hardware_detail": [
+    {
+     "kind": "bore",
+     "pos": [
+      1275.5,
+      0.0,
+      236.75
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "Ø10 수평 스파 (|y|≤290, 바깥 조각은 막힘)",
+     "d": 10.2
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      1322.75,
+      0.0,
+      236.75
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "Ø3 승강타 힌지봉 (|y|≤289.5)",
+     "d": 3.2
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      1252.0,
+      96.0,
+      236.75
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "M3×10 분할면 (머리 = 아랫면 접근창)",
+     "d": 3.5,
+     "length": 4.0,
+     "counterbore": null
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      1292.0,
+      96.0,
+      236.75
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "M3×10 분할면 (머리 = 아랫면 접근창)",
+     "d": 3.5,
+     "length": 4.0,
+     "counterbore": null
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      1252.0,
+      -96.0,
+      236.75
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "M3×10 분할면 (머리 = 아랫면 접근창)",
+     "d": 3.5,
+     "length": 4.0,
+     "counterbore": null
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      1292.0,
+      -96.0,
+      236.75
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "M3×10 분할면 (머리 = 아랫면 접근창)",
+     "d": 3.5,
+     "length": 4.0,
+     "counterbore": null
+    },
+    {
+     "kind": "pocket",
+     "pos": [
+      1299.426,
+      0.0,
+      240.436
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "승강타 서보 포켓 (아랫면)",
+     "size": [
+      34,
+      21,
+      8.771509610216384
+     ],
+     "servo": "슬림 윙서보 두께 8 mm (예: KST X08급)"
+    }
+   ],
+   "stl": "stl/tail_stab_C.stl",
+   "step": "step/tail_stab_C.step",
+   "time": "2026-10-04T13:34:21",
+   "meta": {
+    "what": "수평꼬리 가운데 (y ±100) + 승강타 힌지 너클 2 + 승강타 서보 포켓",
+    "construction": "LW-PLA 2줄 벽 + 채움 5 % (gyroid). 인서트·나사·스파 구멍 둘레 10 mm 는 슬라이서 보강(100 %) — 단일 벽 vase 는 인서트를 못 받으므로 안 씀",
+    "hinge_x": 1322.75,
+    "module": "parts_tail.py",
+    "qty": 1
+   }
+  },
+  "tail_stab_R": {
+   "name": "tail_stab_R",
+   "material": "LW",
+   "material_name": "LW-PLA (발포)",
+   "rho": 0.6,
+   "construction": "solid",
+   "construction_note": "솔리드 구조 출력 (PETG/PA-CF 등, 벽·채움으로 출력) — 질량 = 부피 × ρ × fill",
+   "fill": 0.302,
+   "wall": null,
+   "orientation": "Y",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     1235.0,
+     100.0,
+     229.91
+    ],
+    "max": [
+     1370.0,
+     306.08,
+     243.59
+    ],
+    "size": [
+     135.0,
+     206.08,
+     13.68
+    ]
+   },
+   "bbox_print": [
+    135.0,
+    13.68,
+    206.08
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 193938.5,
+   "area_mm2": 54303.7,
+   "est_mass_g": 35.1,
+   "hardware": {
+    "bore Ø10 수평 스파 (|y|≤290, 바깥 조각은 막힘)": 1,
+    "bore Ø3 승강타 힌지봉 (|y|≤289.5)": 1,
+    "insert M3 insert 분할면": 2,
+    "screw M3×16 수평꼬리→핀 (윗면 카운터보어)": 2,
+    "bore Ø8 핀 스파 소켓 (z 240 까지)": 1
+   },
+   "hardware_detail": [
+    {
+     "kind": "bore",
+     "pos": [
+      1275.5,
+      0.0,
+      236.75
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "Ø10 수평 스파 (|y|≤290, 바깥 조각은 막힘)",
+     "d": 10.2
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      1322.75,
+      0.0,
+      236.75
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "Ø3 승강타 힌지봉 (|y|≤289.5)",
+     "d": 3.2
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      1252.0,
+      100.0,
+      236.75
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "M3 insert 분할면",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      1292.0,
+      100.0,
+      236.75
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "M3 insert 분할면",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      1252.0,
+      300.0,
+      242.451
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "label": "M3×16 수평꼬리→핀 (윗면 카운터보어)",
+     "d": 3.5,
+     "length": 11.401777197231524,
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      1292.0,
+      300.0,
+      243.172
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "label": "M3×16 수평꼬리→핀 (윗면 카운터보어)",
+     "d": 3.5,
+     "length": 12.844992572879278,
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      1275.5,
+      300.0,
+      228.999
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "Ø8 핀 스파 소켓 (z 240 까지)",
+     "d": 8.2,
+     "length": 11.00079429432165,
+     "teardrop": false
+    }
+   ],
+   "stl": "stl/tail_stab_R.stl",
+   "step": "step/tail_stab_R.step",
+   "time": "2026-10-04T13:34:22",
+   "meta": {
+    "what": "수평꼬리 바깥 R (y 100..306.1, 예전 코너블록 합침) — 핀 위에 M3×16 2",
+    "construction": "LW-PLA 2줄 벽 + 채움 5 % (gyroid). 인서트·나사·스파 구멍 둘레 10 mm 는 슬라이서 보강(100 %) — 단일 벽 vase 는 인서트를 못 받으므로 안 씀",
+    "mirror_of": null,
+    "module": "parts_tail.py",
+    "qty": 1
+   }
+  },
+  "tail_elev_L": {
+   "name": "tail_elev_L",
+   "material": "LW",
+   "material_name": "LW-PLA (발포)",
+   "rho": 0.6,
+   "construction": "solid",
+   "construction_note": "솔리드 구조 출력 (PETG/PA-CF 등, 벽·채움으로 출력) — 질량 = 부피 × ρ × fill",
+   "fill": 0.484,
+   "wall": null,
+   "orientation": "Y",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     1318.13,
+     -269.0,
+     231.93
+    ],
+    "max": [
+     1370.0,
+     -100.5,
+     241.57
+    ],
+    "size": [
+     51.87,
+     168.5,
+     9.64
+    ]
+   },
+   "bbox_print": [
+    51.87,
+    9.64,
+    168.5
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 46640.7,
+   "area_mm2": 22512.1,
+   "est_mass_g": 13.5,
+   "hardware": {
+    "bore Ø3 힌지봉 (돎)": 1,
+    "bore Ø3 D컷 토크봉 (평면 2.5)": 1
+   },
+   "hardware_detail": [
+    {
+     "kind": "bore",
+     "pos": [
+      1322.75,
+      -0.0,
+      236.75
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "Ø3 힌지봉 (돎)",
+     "d": 3.2
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      1329.75,
+      -0.0,
+      236.75
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "Ø3 D컷 토크봉 (평면 2.5)",
+     "d": 3.2
+    }
+   ],
+   "stl": "stl/tail_elev_L.stl",
+   "step": "step/tail_elev_L.step",
+   "time": "2026-10-04T13:34:22",
+   "meta": {
+    "what": "승강타 바깥 L",
+    "hinge_x": 1322.75,
+    "construction": "LW-PLA 2줄 벽 + 채움 5 % (gyroid). 인서트·나사·스파 구멍 둘레 10 mm 는 슬라이서 보강(100 %) — 단일 벽 vase 는 인서트를 못 받으므로 안 씀",
+    "module": "parts_tail.py",
+    "qty": 1
+   }
+  },
+  "tail_elev_C": {
+   "name": "tail_elev_C",
+   "material": "LW",
+   "material_name": "LW-PLA (발포)",
+   "rho": 0.6,
+   "construction": "solid",
+   "construction_note": "솔리드 구조 출력 (PETG/PA-CF 등, 벽·채움으로 출력) — 질량 = 부피 × ρ × fill",
+   "fill": 0.489,
+   "wall": null,
+   "orientation": "Y",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     1318.13,
+     -89.5,
+     213.13
+    ],
+    "max": [
+     1370.0,
+     89.5,
+     241.57
+    ],
+    "size": [
+     51.87,
+     179.0,
+     28.44
+    ]
+   },
+   "bbox_print": [
+    51.87,
+    28.44,
+    179.0
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 50253.5,
+   "area_mm2": 24534.4,
+   "est_mass_g": 14.7,
+   "hardware": {
+    "bore Ø3 힌지봉 (돎)": 1,
+    "bore Ø3 D컷 토크봉 (평면 2.5)": 1
+   },
+   "hardware_detail": [
+    {
+     "kind": "bore",
+     "pos": [
+      1322.75,
+      0.0,
+      236.75
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "Ø3 힌지봉 (돎)",
+     "d": 3.2
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      1329.75,
+      0.0,
+      236.75
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "Ø3 D컷 토크봉 (평면 2.5)",
+     "d": 3.2
+    }
+   ],
+   "stl": "stl/tail_elev_C.stl",
+   "step": "step/tail_elev_C.step",
+   "time": "2026-10-04T13:34:22",
+   "meta": {
+    "what": "승강타 가운데 + 혼 일체 (아랫면)",
+    "hinge_x": 1322.75,
+    "deflect": "±25°",
+    "construction": "LW-PLA 2줄 벽 + 채움 5 % (gyroid). 인서트·나사·스파 구멍 둘레 10 mm 는 슬라이서 보강(100 %) — 단일 벽 vase 는 인서트를 못 받으므로 안 씀 / 혼 부분은 100 %",
+    "module": "parts_tail.py",
+    "qty": 1
+   }
+  },
+  "tail_elev_R": {
+   "name": "tail_elev_R",
+   "material": "LW",
+   "material_name": "LW-PLA (발포)",
+   "rho": 0.6,
+   "construction": "solid",
+   "construction_note": "솔리드 구조 출력 (PETG/PA-CF 등, 벽·채움으로 출력) — 질량 = 부피 × ρ × fill",
+   "fill": 0.484,
+   "wall": null,
+   "orientation": "Y",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     1318.13,
+     100.5,
+     231.93
+    ],
+    "max": [
+     1370.0,
+     269.0,
+     241.57
+    ],
+    "size": [
+     51.87,
+     168.5,
+     9.64
+    ]
+   },
+   "bbox_print": [
+    51.87,
+    9.64,
+    168.5
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 46640.7,
+   "area_mm2": 22512.1,
+   "est_mass_g": 13.5,
+   "hardware": {
+    "bore Ø3 힌지봉 (돎)": 1,
+    "bore Ø3 D컷 토크봉 (평면 2.5)": 1
+   },
+   "hardware_detail": [
+    {
+     "kind": "bore",
+     "pos": [
+      1322.75,
+      0.0,
+      236.75
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "Ø3 힌지봉 (돎)",
+     "d": 3.2
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      1329.75,
+      0.0,
+      236.75
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "Ø3 D컷 토크봉 (평면 2.5)",
+     "d": 3.2
+    }
+   ],
+   "stl": "stl/tail_elev_R.stl",
+   "step": "step/tail_elev_R.step",
+   "time": "2026-10-04T13:34:22",
+   "meta": {
+    "what": "승강타 바깥 R",
+    "hinge_x": 1322.75,
+    "construction": "LW-PLA 2줄 벽 + 채움 5 % (gyroid). 인서트·나사·스파 구멍 둘레 10 mm 는 슬라이서 보강(100 %) — 단일 벽 vase 는 인서트를 못 받으므로 안 씀",
+    "module": "parts_tail.py",
+    "qty": 1
+   }
+  },
+  "tail_fin_R": {
+   "name": "tail_fin_R",
+   "material": "LW",
+   "material_name": "LW-PLA (발포)",
+   "rho": 0.6,
+   "construction": "solid",
+   "construction_note": "솔리드 구조 출력 (PETG/PA-CF 등, 벽·채움으로 출력) — 질량 = 부피 × ρ × fill",
+   "fill": 0.313,
+   "wall": null,
+   "orientation": "Z",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     1216.48,
+     292.99,
+     62.0
+    ],
+    "max": [
+     1327.02,
+     307.01,
+     235.45
+    ],
+    "size": [
+     110.54,
+     14.01,
+     173.45
+    ]
+   },
+   "bbox_print": [
+    110.54,
+    14.01,
+    173.45
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 157115.1,
+   "area_mm2": 45893.0,
+   "est_mass_g": 29.5,
+   "hardware": {
+    "bore Ø8 핀 스파 (관통)": 1,
+    "bore 조인트 보스 구멍": 1,
+    "bore Ø3 방향타 힌지봉": 1,
+    "insert M3 insert 뿌리 (조인트 M3×35)": 2,
+    "insert M3 insert 꼭대기 (수평꼬리 M3×16)": 2,
+    "pocket 방향타 서보 포켓 (안쪽 면)": 1
+   },
+   "hardware_detail": [
+    {
+     "kind": "bore",
+     "pos": [
+      1275.5,
+      300.0,
+      62.0
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "Ø8 핀 스파 (관통)",
+     "d": 8.2,
+     "length": 300,
+     "teardrop": false
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      1275.5,
+      300.0,
+      62.0
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "조인트 보스 구멍",
+     "d": 12.578,
+     "length": 25.5,
+     "teardrop": false
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      1322.75,
+      300.0,
+      300.0
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "label": "Ø3 방향타 힌지봉",
+     "d": 3.2,
+     "length": 250,
+     "teardrop": false
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      1240.0,
+      300.0,
+      63.3
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3 insert 뿌리 (조인트 M3×35)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      1290.0,
+      300.0,
+      63.3
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3 insert 뿌리 (조인트 M3×35)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      1252.0,
+      300.0,
+      231.049
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "label": "M3 insert 꼭대기 (수평꼬리 M3×16)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      1292.0,
+      300.0,
+      230.328
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "label": "M3 insert 꼭대기 (수평꼬리 M3×16)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "pocket",
+     "pos": [
+      1252.5,
+      293.565,
+      109.5
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "방향타 서보 포켓 (안쪽 면)",
+     "size": [
+      34,
+      21,
+      9.7
+     ],
+     "servo": "슬림 윙서보 두께 8 mm (예: KST X08급)"
+    }
+   ],
+   "stl": "stl/tail_fin_R.stl",
+   "step": "step/tail_fin_R.step",
+   "time": "2026-10-04T13:34:22",
+   "meta": {
+    "what": "수직꼬리 고정면 R (위 = 수평꼬리 아랫면, 방향타 너클 3)",
+    "hinge_x": 1322.75,
+    "construction": "LW-PLA 2줄 벽 + 채움 5 % (gyroid). 인서트·나사·스파 구멍 둘레 10 mm 는 슬라이서 보강(100 %) — 단일 벽 vase 는 인서트를 못 받으므로 안 씀",
+    "module": "parts_tail.py",
+    "qty": 1
+   }
+  },
+  "tail_rudder_R": {
+   "name": "tail_rudder_R",
+   "material": "LW",
+   "material_name": "LW-PLA (발포)",
+   "rho": 0.6,
+   "construction": "solid",
+   "construction_note": "솔리드 구조 출력 (PETG/PA-CF 등, 벽·채움으로 출력) — 질량 = 부피 × ρ × fill",
+   "fill": 0.487,
+   "wall": null,
+   "orientation": "Z",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     1318.48,
+     276.26,
+     64.0
+    ],
+    "max": [
+     1370.0,
+     304.47,
+     231.23
+    ],
+    "size": [
+     51.52,
+     28.22,
+     167.23
+    ]
+   },
+   "bbox_print": [
+    51.52,
+    28.22,
+    167.23
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 42322.2,
+   "area_mm2": 20551.7,
+   "est_mass_g": 12.4,
+   "hardware": {
+    "bore Ø3 방향타 힌지봉 (돎)": 1,
+    "hole 혼 구멍 Ø1.6 ×3 (푸시로드 Ø1.5 Z벤드)": 1
+   },
+   "hardware_detail": [
+    {
+     "kind": "bore",
+     "pos": [
+      1322.75,
+      300.0,
+      64.0
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "Ø3 방향타 힌지봉 (돎)",
+     "d": 3.2
+    },
+    {
+     "kind": "hole",
+     "pos": [
+      1322.75,
+      282.756,
+      109.5
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "혼 구멍 Ø1.6 ×3 (푸시로드 Ø1.5 Z벤드)",
+     "d": 1.6
+    }
+   ],
+   "stl": "stl/tail_rudder_R.stl",
+   "step": "step/tail_rudder_R.step",
+   "time": "2026-10-04T13:34:22",
+   "meta": {
+    "what": "방향타 R z 64.0..231.2 + 혼 일체 (안쪽 면)",
+    "deflect": "±30°",
+    "construction": "LW-PLA 2줄 벽 + 채움 5 % (gyroid). 인서트·나사·스파 구멍 둘레 10 mm 는 슬라이서 보강(100 %) — 단일 벽 vase 는 인서트를 못 받으므로 안 씀 / 혼 아래 45° 받침",
+    "module": "parts_tail.py",
+    "qty": 1
+   }
+  },
+  "tail_joint_R": {
+   "name": "tail_joint_R",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "solid",
+   "construction_note": "솔리드 구조 출력 (PETG/PA-CF 등, 벽·채움으로 출력) — 질량 = 부피 × ρ × fill",
+   "fill": 0.7,
+   "wall": null,
+   "orientation": "Z",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     1214.33,
+     286.9,
+     31.2
+    ],
+    "max": [
+     1372.0,
+     313.1,
+     87.0
+    ],
+    "size": [
+     157.67,
+     26.2,
+     55.8
+    ]
+   },
+   "bbox_print": [
+    157.67,
+    26.2,
+    55.8
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 43394.4,
+   "area_mm2": 28164.7,
+   "est_mass_g": 37.7,
+   "hardware": {
+    "bore Ø20 붐 (끝막이 2)": 1,
+    "bore Ø8 핀 스파 소켓 25": 1,
+    "screw M3×35 조인트→붐→핀 (아래 카운터보어)": 2
+   },
+   "hardware_detail": [
+    {
+     "kind": "bore",
+     "pos": [
+      1214.333,
+      300.0,
+      50.0
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "label": "Ø20 붐 (끝막이 2)",
+     "d": 20.2,
+     "length": 155.66666666666674,
+     "teardrop": true
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      1275.5,
+      300.0,
+      87.0
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "label": "Ø8 핀 스파 소켓 25",
+     "d": 8.2,
+     "length": 25,
+     "teardrop": false
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      1240.0,
+      300.0,
+      31.2
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3×35 조인트→붐→핀 (아래 카운터보어)",
+     "d": 3.5,
+     "length": 32.89999999999999,
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      1290.0,
+      300.0,
+      31.2
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3×35 조인트→붐→핀 (아래 카운터보어)",
+     "d": 3.5,
+     "length": 32.89999999999999,
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    }
+   ],
+   "stl": "stl/tail_joint_R.stl",
+   "step": "step/tail_joint_R.step",
+   "time": "2026-10-04T13:34:22",
+   "meta": {
+    "what": "붐-핀 조인트 R: 슬리브 + 핀 스파 보스 + 용골",
+    "construction": "PLA 벽 4 + 채움 40 % (붐 축 수평, 용골 바닥이 베드)",
+    "module": "parts_tail.py",
+    "qty": 1
+   }
+  },
+  "tail_fin_L": {
+   "name": "tail_fin_L",
+   "material": "LW",
+   "material_name": "LW-PLA (발포)",
+   "rho": 0.6,
+   "construction": "solid",
+   "construction_note": "솔리드 구조 출력 (PETG/PA-CF 등, 벽·채움으로 출력) — 질량 = 부피 × ρ × fill",
+   "fill": 0.313,
+   "wall": null,
+   "orientation": "Z",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     1216.48,
+     -307.01,
+     62.0
+    ],
+    "max": [
+     1327.02,
+     -292.99,
+     235.45
+    ],
+    "size": [
+     110.54,
+     14.01,
+     173.45
+    ]
+   },
+   "bbox_print": [
+    110.54,
+    14.01,
+    173.45
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 157115.1,
+   "area_mm2": 45893.0,
+   "est_mass_g": 29.5,
+   "hardware": {
+    "bore Ø8 핀 스파 (관통)": 1,
+    "bore 조인트 보스 구멍": 1,
+    "bore Ø3 방향타 힌지봉": 1,
+    "insert M3 insert 뿌리 (조인트 M3×35)": 2,
+    "insert M3 insert 꼭대기 (수평꼬리 M3×16)": 2,
+    "pocket 방향타 서보 포켓 (안쪽 면)": 1
+   },
+   "hardware_detail": [
+    {
+     "kind": "bore",
+     "pos": [
+      1275.5,
+      -300.0,
+      62.0
+     ],
+     "dir": [
+      0.0,
+      -0.0,
+      1.0
+     ],
+     "label": "Ø8 핀 스파 (관통)",
+     "d": 8.2,
+     "length": 300,
+     "teardrop": false
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      1275.5,
+      -300.0,
+      62.0
+     ],
+     "dir": [
+      0.0,
+      -0.0,
+      1.0
+     ],
+     "label": "조인트 보스 구멍",
+     "d": 12.578,
+     "length": 25.5,
+     "teardrop": false
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      1322.75,
+      -300.0,
+      300.0
+     ],
+     "dir": [
+      0.0,
+      -0.0,
+      -1.0
+     ],
+     "label": "Ø3 방향타 힌지봉",
+     "d": 3.2,
+     "length": 250,
+     "teardrop": false
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      1240.0,
+      -300.0,
+      63.3
+     ],
+     "dir": [
+      0.0,
+      -0.0,
+      1.0
+     ],
+     "label": "M3 insert 뿌리 (조인트 M3×35)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      1290.0,
+      -300.0,
+      63.3
+     ],
+     "dir": [
+      0.0,
+      -0.0,
+      1.0
+     ],
+     "label": "M3 insert 뿌리 (조인트 M3×35)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      1252.0,
+      -300.0,
+      231.049
+     ],
+     "dir": [
+      0.0,
+      -0.0,
+      -1.0
+     ],
+     "label": "M3 insert 꼭대기 (수평꼬리 M3×16)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      1292.0,
+      -300.0,
+      230.328
+     ],
+     "dir": [
+      0.0,
+      -0.0,
+      -1.0
+     ],
+     "label": "M3 insert 꼭대기 (수평꼬리 M3×16)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "pocket",
+     "pos": [
+      1252.5,
+      -293.565,
+      109.5
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "방향타 서보 포켓 (안쪽 면)",
+     "size": [
+      34,
+      21,
+      9.7
+     ],
+     "servo": "슬림 윙서보 두께 8 mm (예: KST X08급)"
+    }
+   ],
+   "stl": "stl/tail_fin_L.stl",
+   "step": "step/tail_fin_L.step",
+   "time": "2026-10-04T13:34:23",
+   "meta": {
+    "what": "수직꼬리 고정면 L (위 = 수평꼬리 아랫면, 방향타 너클 3)",
+    "hinge_x": 1322.75,
+    "construction": "LW-PLA 2줄 벽 + 채움 5 % (gyroid). 인서트·나사·스파 구멍 둘레 10 mm 는 슬라이서 보강(100 %) — 단일 벽 vase 는 인서트를 못 받으므로 안 씀",
+    "module": "parts_tail.py",
+    "qty": 1
+   }
+  },
+  "tail_rudder_L": {
+   "name": "tail_rudder_L",
+   "material": "LW",
+   "material_name": "LW-PLA (발포)",
+   "rho": 0.6,
+   "construction": "solid",
+   "construction_note": "솔리드 구조 출력 (PETG/PA-CF 등, 벽·채움으로 출력) — 질량 = 부피 × ρ × fill",
+   "fill": 0.487,
+   "wall": null,
+   "orientation": "Z",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     1318.48,
+     -304.47,
+     64.0
+    ],
+    "max": [
+     1370.0,
+     -276.26,
+     231.23
+    ],
+    "size": [
+     51.52,
+     28.22,
+     167.23
+    ]
+   },
+   "bbox_print": [
+    51.52,
+    28.22,
+    167.23
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 42322.2,
+   "area_mm2": 20551.7,
+   "est_mass_g": 12.4,
+   "hardware": {
+    "bore Ø3 방향타 힌지봉 (돎)": 1,
+    "hole 혼 구멍 Ø1.6 ×3 (푸시로드 Ø1.5 Z벤드)": 1
+   },
+   "hardware_detail": [
+    {
+     "kind": "bore",
+     "pos": [
+      1322.75,
+      -300.0,
+      64.0
+     ],
+     "dir": [
+      0.0,
+      -0.0,
+      1.0
+     ],
+     "label": "Ø3 방향타 힌지봉 (돎)",
+     "d": 3.2
+    },
+    {
+     "kind": "hole",
+     "pos": [
+      1322.75,
+      -282.756,
+      109.5
+     ],
+     "dir": [
+      0.0,
+      -0.0,
+      1.0
+     ],
+     "label": "혼 구멍 Ø1.6 ×3 (푸시로드 Ø1.5 Z벤드)",
+     "d": 1.6
+    }
+   ],
+   "stl": "stl/tail_rudder_L.stl",
+   "step": "step/tail_rudder_L.step",
+   "time": "2026-10-04T13:34:23",
+   "meta": {
+    "what": "방향타 L z 64.0..231.2 + 혼 일체 (안쪽 면)",
+    "deflect": "±30°",
+    "construction": "LW-PLA 2줄 벽 + 채움 5 % (gyroid). 인서트·나사·스파 구멍 둘레 10 mm 는 슬라이서 보강(100 %) — 단일 벽 vase 는 인서트를 못 받으므로 안 씀 / 혼 아래 45° 받침",
+    "module": "parts_tail.py",
+    "qty": 1
+   }
+  },
+  "tail_joint_L": {
+   "name": "tail_joint_L",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "solid",
+   "construction_note": "솔리드 구조 출력 (PETG/PA-CF 등, 벽·채움으로 출력) — 질량 = 부피 × ρ × fill",
+   "fill": 0.7,
+   "wall": null,
+   "orientation": "Z",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     1214.33,
+     -313.1,
+     31.2
+    ],
+    "max": [
+     1372.0,
+     -286.9,
+     87.0
+    ],
+    "size": [
+     157.67,
+     26.2,
+     55.8
+    ]
+   },
+   "bbox_print": [
+    157.67,
+    26.2,
+    55.8
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 43394.4,
+   "area_mm2": 28164.7,
+   "est_mass_g": 37.7,
+   "hardware": {
+    "bore Ø20 붐 (끝막이 2)": 1,
+    "bore Ø8 핀 스파 소켓 25": 1,
+    "screw M3×35 조인트→붐→핀 (아래 카운터보어)": 2
+   },
+   "hardware_detail": [
+    {
+     "kind": "bore",
+     "pos": [
+      1214.333,
+      -300.0,
+      50.0
+     ],
+     "dir": [
+      1.0,
+      -0.0,
+      0.0
+     ],
+     "label": "Ø20 붐 (끝막이 2)",
+     "d": 20.2,
+     "length": 155.66666666666674,
+     "teardrop": true
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      1275.5,
+      -300.0,
+      87.0
+     ],
+     "dir": [
+      0.0,
+      -0.0,
+      -1.0
+     ],
+     "label": "Ø8 핀 스파 소켓 25",
+     "d": 8.2,
+     "length": 25,
+     "teardrop": false
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      1240.0,
+      -300.0,
+      31.2
+     ],
+     "dir": [
+      0.0,
+      -0.0,
+      1.0
+     ],
+     "label": "M3×35 조인트→붐→핀 (아래 카운터보어)",
+     "d": 3.5,
+     "length": 32.89999999999999,
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      1290.0,
+      -300.0,
+      31.2
+     ],
+     "dir": [
+      0.0,
+      -0.0,
+      1.0
+     ],
+     "label": "M3×35 조인트→붐→핀 (아래 카운터보어)",
+     "d": 3.5,
+     "length": 32.89999999999999,
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    }
+   ],
+   "stl": "stl/tail_joint_L.stl",
+   "step": "step/tail_joint_L.step",
+   "time": "2026-10-04T13:34:23",
+   "meta": {
+    "what": "붐-핀 조인트 L: 슬리브 + 핀 스파 보스 + 용골",
+    "construction": "PLA 벽 4 + 채움 40 % (붐 축 수평, 용골 바닥이 베드)",
+    "module": "parts_tail.py",
+    "qty": 1
+   }
+  },
+  "node_block_R": {
+   "name": "node_block_R",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "solid",
+   "construction_note": "솔리드 구조 출력 (PETG/PA-CF 등, 벽·채움으로 출력) — 질량 = 부피 × ρ × fill",
+   "fill": 0.5,
+   "wall": null,
+   "orientation": "X",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     521.0,
+     258.0,
+     50.0
+    ],
+    "max": [
+     639.0,
+     342.0,
+     96.41
+    ],
+    "size": [
+     118.0,
+     84.0,
+     46.41
+    ]
+   },
+   "bbox_print": [
+    46.41,
+    84.0,
+    118.0
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 271676.9,
+   "area_mm2": 42205.0,
+   "est_mass_g": 168.4,
+   "hardware": {
+    "bore boom Ø20 clamp": 1,
+    "insert M3 insert (boom clamp)": 4,
+    "bore centre spar Ø16 socket (slip fit, M3 cross-bolt, no glue)": 1,
+    "bore outer spar Ø10 socket 2° (slip fit)": 1,
+    "bore rear rod Ø4 inner socket": 1,
+    "bore rear rod Ø4 outer socket (slope 2.00°)": 1,
+    "wire wire pass Ø10 (y) + Ø8 up at y 288": 1,
+    "screw M3x25 SHCS centre-spar cross-bolt, head recessed below (drill spar Ø3.2)": 1,
+    "insert M3 insert (retention, pressed from top, flush)": 1,
+    "insert M3 insert (outer panel root, M3x10 from wing rib)": 2
+   },
+   "hardware_detail": [
+    {
+     "kind": "bore",
+     "pos": [
+      521.0,
+      300.0,
+      50.0
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "label": "boom Ø20 clamp",
+     "d": 20.2,
+     "length": 25
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      538.75,
+      286.0,
+      50.0
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3 insert (boom clamp)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      538.75,
+      314.0,
+      50.0
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3 insert (boom clamp)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      621.0,
+      286.0,
+      50.0
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3 insert (boom clamp)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      621.0,
+      314.0,
+      50.0
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3 insert (boom clamp)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      538.75,
+      258.0,
+      78.507
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "centre spar Ø16 socket (slip fit, M3 cross-bolt, no glue)",
+     "d": 16.2,
+     "length": 48,
+     "teardrop": true
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      538.75,
+      342.0,
+      79.974
+     ],
+     "dir": [
+      0.0,
+      -0.9994,
+      -0.0349
+     ],
+     "label": "outer spar Ø10 socket 2° (slip fit)",
+     "d": 10.2,
+     "length": 30,
+     "teardrop": true
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      621.0,
+      258.0,
+      74.266
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "rear rod Ø4 inner socket",
+     "d": 4.2,
+     "length": 39,
+     "teardrop": true
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      621.0,
+      342.0,
+      78.34
+     ],
+     "dir": [
+      0.0,
+      -0.9994,
+      -0.0349
+     ],
+     "label": "rear rod Ø4 outer socket (slope 2.00°)",
+     "d": 4.2,
+     "length": 39,
+     "teardrop": true
+    },
+    {
+     "kind": "wire",
+     "pos": [
+      579.875,
+      258.0,
+      77.296
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "wire pass Ø10 (y) + Ø8 up at y 288"
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      538.75,
+      268.0,
+      62.121
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3x25 SHCS centre-spar cross-bolt, head recessed below (drill spar Ø3.2)",
+     "d": 3.5,
+     "length": 31.73938956391619,
+     "counterbore": [
+      6.0,
+      7.239389563916191
+     ]
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      538.75,
+      268.0,
+      94.86
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "label": "M3 insert (retention, pressed from top, flush)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      560.0,
+      342.0,
+      79.722
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "M3 insert (outer panel root, M3x10 from wing rib)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      600.0,
+      342.0,
+      77.778
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "M3 insert (outer panel root, M3x10 from wing rib)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    }
+   ],
+   "stl": "stl/node_block_R.stl",
+   "step": "step/node_block_R.step",
+   "time": "2026-10-04T15:08:32",
+   "meta": {
+    "source": "modules/parts.js P1 K.node",
+    "construction_choice": "솔리드 하중 파트, 일반 PLA (벽 5줄 + 채움 45 % 자이로이드 — PA-CF 대신 PLA 라 벽·채움을 올림, fill 0.5 로 질량 추정). PLA 는 55 °C 근처에서 물러지므로 뙤약볕 차 안 보관 금지",
+    "print_note": "앞면(x 최소, 평면)을 베드에, +x 위 — y 방향 구멍은 +x 티어드롭",
+    "deviations": [
+     "M3 인서트 Ø4.2×6.7+1×45° 챔퍼 / 볼트 통과 Ø3.5 / 카운터보어 Ø6.0×3.2 사용 (parts.js 의 Ø4.0×6, Ø3.4, Ø6×2·Ø6.5 대신 규칙 값)",
+     "구입품 구멍은 모두 공칭+0.2: 외측 스파 Ø10.2 (parts.js 10.3), 외측 뒤봉 Ø4.2 (parts.js 4.3)",
+     "클램프 귀 볼트 간격 ±13.7 → 노드 ±14.0 (붐 구멍 Ø20.2 와 인서트 사이 벽 1.5 → 1.8, 규칙 ≥ 1.6), 리프트 마운트 ±17.0 (판 아래 모터볼트 머리 우물과 간섭 회피, 귀 끝 ±21.5)",
+     "위쪽 귀 높이 6 → 8 (인서트 깊이 6.7 수용), 캡 윗면 0.3 낮춤 (조임 틈) → 귀 볼트 M3×8 (parts.js M3×12 는 인서트 구멍 바닥에 닿음)",
+     "노드블록 외형을 y 300 단면 돌출 대신 실제 주익 로프트(y 258–342, y 300 꺾임)로 → 중앙/외측 외피와 단차 0",
+     "노드블록·마운트·방화벽은 솔리드 모델 (속 빈 상자 아님): 슬라이서 벽 4줄 + 채움 40 % 로 질량 추정",
+     "외측 패널 고정: y 315.75 Ø2.6 직접 탭 1개 → M3 2개 (x 538.75, y 322 / 336, 외측 스파 Ø3.2 관통), 윗면 인서트 + 아랫면 깊은 카운터보어(머리 숨김), M3×25. y 315.75 는 앞 클램프 귀 볼트(y 314)와 겹침",
+     "외측 뒤봉 소켓도 외측 주 스파와 평행하게 2° (평행해야 패널을 y 방향으로 끼울 수 있음). 축은 외측 뒤봉 구간 가운데(y 576) 단면의 x 657 중간점을 지남 → 외측 패널 모듈도 같은 축을 써야 함 (와시아웃 때문에 끝에서 단면 중간선과 약 ±2.5 mm 차이)",
+     "접착 없음 (개정 5): 중앙 스파 Ø16 소켓은 접착 대신 M3×25 관통 1개 (x 538.75, y ±268, 스파 Ø3.2 드릴), 뒤봉 Ø4 는 양쪽 노드블록 사이에 갇힘. 100 % PLA: 노드블록·캡 PLA, 벽 5줄 + 자이로이드 45 %",
+     "리프트 마운트: 모터 볼트 머리 우물 Ø6 이 붐 구멍으로 열림 → 모터를 마운트에 먼저 체결한 뒤 붐에 끼움. 모터 구멍 장공 ±1.0 (parts.js 3 mm)",
+     "리프트 마운트 냉각 구멍 4 → 2개 (±x, r 21), 판 아래 리브: y 방향 1개 + x 방향 2개(y ±16) — 붐 위로는 리브 못 내림",
+     "방화벽 모터 볼트: 앞면 보스 Ø9×3.2 안에 카운터보어 Ø6×3.2 (판 5 에 바로 파면 1.8 남음) → M3×8",
+     "방화벽 모터선 장공 중심 z 8.5 → 7.5 (아래 모터 볼트 보스와 겹침 방지)",
+     "방화벽 롱저론 소켓 Ø4.2: 앞쪽 보스(x 783–795)에서 깊이 15, 뒷면 2 mm 남김. 축은 parts.js 대로 x 평행 — 실제 롱저론 목표점(682, ±39)까지는 약 8° 틀어짐 → 확인 필요"
+    ],
+    "node_info": {
+     "ret": [
+      {
+       "x": 538.75,
+       "y": 268.0,
+       "z_top": 94.86,
+       "z_bot": 62.12,
+       "cbore_depth": 7.24,
+       "screw": "M3x25",
+       "spar_hole_z": 78.51
+      }
+     ],
+     "face_inserts": [
+      [
+       560.0,
+       342,
+       79.72
+      ],
+      [
+       600.0,
+       342,
+       77.78
+      ]
+     ],
+     "outer_spar_axis": {
+      "p_entry": [
+       538.75,
+       342.0,
+       79.97
+      ],
+      "dir": [
+       0.0,
+       -0.9994,
+       -0.0349
+      ]
+     },
+     "rear_outer_axis": {
+      "p_entry": [
+       621.0,
+       342.0,
+       78.34
+      ],
+      "dir": [
+       0.0,
+       -0.9994,
+       -0.0349
+      ],
+      "slope_deg": 2.0
+     },
+     "rear_inner_z": 74.27,
+     "insert_wall_ok": true
+    }
+   }
+  },
+  "node_block_L": {
+   "name": "node_block_L",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "solid",
+   "construction_note": "솔리드 구조 출력 (PETG/PA-CF 등, 벽·채움으로 출력) — 질량 = 부피 × ρ × fill",
+   "fill": 0.5,
+   "wall": null,
+   "orientation": "X",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     521.0,
+     -342.0,
+     50.0
+    ],
+    "max": [
+     639.0,
+     -258.0,
+     96.41
+    ],
+    "size": [
+     118.0,
+     84.0,
+     46.41
+    ]
+   },
+   "bbox_print": [
+    46.41,
+    84.0,
+    118.0
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 271676.9,
+   "area_mm2": 42205.0,
+   "est_mass_g": 168.4,
+   "hardware": {
+    "bore boom Ø20 clamp": 1,
+    "insert M3 insert (boom clamp)": 4,
+    "bore centre spar Ø16 socket (slip fit, M3 cross-bolt, no glue)": 1,
+    "bore outer spar Ø10 socket 2° (slip fit)": 1,
+    "bore rear rod Ø4 inner socket": 1,
+    "bore rear rod Ø4 outer socket (slope 2.00°)": 1,
+    "wire wire pass Ø10 (y) + Ø8 up at y 288": 1,
+    "screw M3x25 SHCS centre-spar cross-bolt, head recessed below (drill spar Ø3.2)": 1,
+    "insert M3 insert (retention, pressed from top, flush)": 1,
+    "insert M3 insert (outer panel root, M3x10 from wing rib)": 2
+   },
+   "hardware_detail": [
+    {
+     "kind": "bore",
+     "pos": [
+      521.0,
+      -300.0,
+      50.0
+     ],
+     "dir": [
+      1.0,
+      -0.0,
+      0.0
+     ],
+     "label": "boom Ø20 clamp",
+     "d": 20.2,
+     "length": 25
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      538.75,
+      -286.0,
+      50.0
+     ],
+     "dir": [
+      0.0,
+      -0.0,
+      1.0
+     ],
+     "label": "M3 insert (boom clamp)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      538.75,
+      -314.0,
+      50.0
+     ],
+     "dir": [
+      0.0,
+      -0.0,
+      1.0
+     ],
+     "label": "M3 insert (boom clamp)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      621.0,
+      -286.0,
+      50.0
+     ],
+     "dir": [
+      0.0,
+      -0.0,
+      1.0
+     ],
+     "label": "M3 insert (boom clamp)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      621.0,
+      -314.0,
+      50.0
+     ],
+     "dir": [
+      0.0,
+      -0.0,
+      1.0
+     ],
+     "label": "M3 insert (boom clamp)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      538.75,
+      -258.0,
+      78.507
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "centre spar Ø16 socket (slip fit, M3 cross-bolt, no glue)",
+     "d": 16.2,
+     "length": 48,
+     "teardrop": true
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      538.75,
+      -342.0,
+      79.974
+     ],
+     "dir": [
+      0.0,
+      0.9994,
+      -0.0349
+     ],
+     "label": "outer spar Ø10 socket 2° (slip fit)",
+     "d": 10.2,
+     "length": 30,
+     "teardrop": true
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      621.0,
+      -258.0,
+      74.266
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "rear rod Ø4 inner socket",
+     "d": 4.2,
+     "length": 39,
+     "teardrop": true
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      621.0,
+      -342.0,
+      78.34
+     ],
+     "dir": [
+      0.0,
+      0.9994,
+      -0.0349
+     ],
+     "label": "rear rod Ø4 outer socket (slope 2.00°)",
+     "d": 4.2,
+     "length": 39,
+     "teardrop": true
+    },
+    {
+     "kind": "wire",
+     "pos": [
+      579.875,
+      -258.0,
+      77.296
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "wire pass Ø10 (y) + Ø8 up at y 288"
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      538.75,
+      -268.0,
+      62.121
+     ],
+     "dir": [
+      0.0,
+      -0.0,
+      1.0
+     ],
+     "label": "M3x25 SHCS centre-spar cross-bolt, head recessed below (drill spar Ø3.2)",
+     "d": 3.5,
+     "length": 31.73938956391619,
+     "counterbore": [
+      6.0,
+      7.239389563916191
+     ]
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      538.75,
+      -268.0,
+      94.86
+     ],
+     "dir": [
+      0.0,
+      -0.0,
+      -1.0
+     ],
+     "label": "M3 insert (retention, pressed from top, flush)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      560.0,
+      -342.0,
+      79.722
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "M3 insert (outer panel root, M3x10 from wing rib)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      600.0,
+      -342.0,
+      77.778
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "M3 insert (outer panel root, M3x10 from wing rib)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    }
+   ],
+   "stl": "stl/node_block_L.stl",
+   "step": "step/node_block_L.step",
+   "time": "2026-10-04T15:08:32",
+   "meta": {
+    "source": "modules/parts.js P1 K.node",
+    "construction_choice": "솔리드 하중 파트, 일반 PLA (벽 5줄 + 채움 45 % 자이로이드 — PA-CF 대신 PLA 라 벽·채움을 올림, fill 0.5 로 질량 추정). PLA 는 55 °C 근처에서 물러지므로 뙤약볕 차 안 보관 금지",
+    "print_note": "앞면(x 최소, 평면)을 베드에, +x 위 — y 방향 구멍은 +x 티어드롭",
+    "deviations": [
+     "M3 인서트 Ø4.2×6.7+1×45° 챔퍼 / 볼트 통과 Ø3.5 / 카운터보어 Ø6.0×3.2 사용 (parts.js 의 Ø4.0×6, Ø3.4, Ø6×2·Ø6.5 대신 규칙 값)",
+     "구입품 구멍은 모두 공칭+0.2: 외측 스파 Ø10.2 (parts.js 10.3), 외측 뒤봉 Ø4.2 (parts.js 4.3)",
+     "클램프 귀 볼트 간격 ±13.7 → 노드 ±14.0 (붐 구멍 Ø20.2 와 인서트 사이 벽 1.5 → 1.8, 규칙 ≥ 1.6), 리프트 마운트 ±17.0 (판 아래 모터볼트 머리 우물과 간섭 회피, 귀 끝 ±21.5)",
+     "위쪽 귀 높이 6 → 8 (인서트 깊이 6.7 수용), 캡 윗면 0.3 낮춤 (조임 틈) → 귀 볼트 M3×8 (parts.js M3×12 는 인서트 구멍 바닥에 닿음)",
+     "노드블록 외형을 y 300 단면 돌출 대신 실제 주익 로프트(y 258–342, y 300 꺾임)로 → 중앙/외측 외피와 단차 0",
+     "노드블록·마운트·방화벽은 솔리드 모델 (속 빈 상자 아님): 슬라이서 벽 4줄 + 채움 40 % 로 질량 추정",
+     "외측 패널 고정: y 315.75 Ø2.6 직접 탭 1개 → M3 2개 (x 538.75, y 322 / 336, 외측 스파 Ø3.2 관통), 윗면 인서트 + 아랫면 깊은 카운터보어(머리 숨김), M3×25. y 315.75 는 앞 클램프 귀 볼트(y 314)와 겹침",
+     "외측 뒤봉 소켓도 외측 주 스파와 평행하게 2° (평행해야 패널을 y 방향으로 끼울 수 있음). 축은 외측 뒤봉 구간 가운데(y 576) 단면의 x 657 중간점을 지남 → 외측 패널 모듈도 같은 축을 써야 함 (와시아웃 때문에 끝에서 단면 중간선과 약 ±2.5 mm 차이)",
+     "접착 없음 (개정 5): 중앙 스파 Ø16 소켓은 접착 대신 M3×25 관통 1개 (x 538.75, y ±268, 스파 Ø3.2 드릴), 뒤봉 Ø4 는 양쪽 노드블록 사이에 갇힘. 100 % PLA: 노드블록·캡 PLA, 벽 5줄 + 자이로이드 45 %",
+     "리프트 마운트: 모터 볼트 머리 우물 Ø6 이 붐 구멍으로 열림 → 모터를 마운트에 먼저 체결한 뒤 붐에 끼움. 모터 구멍 장공 ±1.0 (parts.js 3 mm)",
+     "리프트 마운트 냉각 구멍 4 → 2개 (±x, r 21), 판 아래 리브: y 방향 1개 + x 방향 2개(y ±16) — 붐 위로는 리브 못 내림",
+     "방화벽 모터 볼트: 앞면 보스 Ø9×3.2 안에 카운터보어 Ø6×3.2 (판 5 에 바로 파면 1.8 남음) → M3×8",
+     "방화벽 모터선 장공 중심 z 8.5 → 7.5 (아래 모터 볼트 보스와 겹침 방지)",
+     "방화벽 롱저론 소켓 Ø4.2: 앞쪽 보스(x 783–795)에서 깊이 15, 뒷면 2 mm 남김. 축은 parts.js 대로 x 평행 — 실제 롱저론 목표점(682, ±39)까지는 약 8° 틀어짐 → 확인 필요"
+    ],
+    "node_info": {
+     "ret": [
+      {
+       "x": 538.75,
+       "y": 268.0,
+       "z_top": 94.86,
+       "z_bot": 62.12,
+       "cbore_depth": 7.24,
+       "screw": "M3x25",
+       "spar_hole_z": 78.51
+      }
+     ],
+     "face_inserts": [
+      [
+       560.0,
+       342,
+       79.72
+      ],
+      [
+       600.0,
+       342,
+       77.78
+      ]
+     ],
+     "outer_spar_axis": {
+      "p_entry": [
+       538.75,
+       342.0,
+       79.97
+      ],
+      "dir": [
+       0.0,
+       -0.9994,
+       -0.0349
+      ]
+     },
+     "rear_outer_axis": {
+      "p_entry": [
+       621.0,
+       342.0,
+       78.34
+      ],
+      "dir": [
+       0.0,
+       -0.9994,
+       -0.0349
+      ],
+      "slope_deg": 2.0
+     },
+     "rear_inner_z": 74.27,
+     "insert_wall_ok": true
+    }
+   }
+  },
+  "node_cap_front_R": {
+   "name": "node_cap_front_R",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "solid",
+   "construction_note": "솔리드 구조 출력 (PETG/PA-CF 등, 벽·채움으로 출력) — 질량 = 부피 × ρ × fill",
+   "fill": 0.5,
+   "wall": null,
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(180, 0, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     526.25,
+     281.5,
+     35.9
+    ],
+    "max": [
+     551.25,
+     318.5,
+     49.7
+    ],
+    "size": [
+     25.0,
+     37.0,
+     13.8
+    ]
+   },
+   "bbox_print": [
+    25.0,
+    37.0,
+    13.8
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 4891.4,
+   "area_mm2": 3140.9,
+   "est_mass_g": 3.0,
+   "hardware": {
+    "screw M3x8 SHCS (boom clamp)": 2
+   },
+   "hardware_detail": [
+    {
+     "kind": "screw",
+     "pos": [
+      538.75,
+      286.0,
+      44.0
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3x8 SHCS (boom clamp)",
+     "d": 3.5,
+     "length": 5.700000000000003,
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      538.75,
+      314.0,
+      44.0
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3x8 SHCS (boom clamp)",
+     "d": 3.5,
+     "length": 5.700000000000003,
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    }
+   ],
+   "stl": "stl/node_cap_front_R.stl",
+   "step": "step/node_cap_front_R.step",
+   "time": "2026-10-04T15:08:32",
+   "meta": {
+    "source": "modules/parts.js P1 K.node",
+    "construction_choice": "솔리드 하중 파트, 일반 PLA (벽 5줄 + 채움 45 % 자이로이드 — PA-CF 대신 PLA 라 벽·채움을 올림, fill 0.5 로 질량 추정). PLA 는 55 °C 근처에서 물러지므로 뙤약볕 차 안 보관 금지",
+    "print_note": "분할면(윗면)을 베드에 — 카운터보어 위쪽",
+    "deviations": [
+     "M3 인서트 Ø4.2×6.7+1×45° 챔퍼 / 볼트 통과 Ø3.5 / 카운터보어 Ø6.0×3.2 사용 (parts.js 의 Ø4.0×6, Ø3.4, Ø6×2·Ø6.5 대신 규칙 값)",
+     "구입품 구멍은 모두 공칭+0.2: 외측 스파 Ø10.2 (parts.js 10.3), 외측 뒤봉 Ø4.2 (parts.js 4.3)",
+     "클램프 귀 볼트 간격 ±13.7 → 노드 ±14.0 (붐 구멍 Ø20.2 와 인서트 사이 벽 1.5 → 1.8, 규칙 ≥ 1.6), 리프트 마운트 ±17.0 (판 아래 모터볼트 머리 우물과 간섭 회피, 귀 끝 ±21.5)",
+     "위쪽 귀 높이 6 → 8 (인서트 깊이 6.7 수용), 캡 윗면 0.3 낮춤 (조임 틈) → 귀 볼트 M3×8 (parts.js M3×12 는 인서트 구멍 바닥에 닿음)",
+     "노드블록 외형을 y 300 단면 돌출 대신 실제 주익 로프트(y 258–342, y 300 꺾임)로 → 중앙/외측 외피와 단차 0",
+     "노드블록·마운트·방화벽은 솔리드 모델 (속 빈 상자 아님): 슬라이서 벽 4줄 + 채움 40 % 로 질량 추정",
+     "외측 패널 고정: y 315.75 Ø2.6 직접 탭 1개 → M3 2개 (x 538.75, y 322 / 336, 외측 스파 Ø3.2 관통), 윗면 인서트 + 아랫면 깊은 카운터보어(머리 숨김), M3×25. y 315.75 는 앞 클램프 귀 볼트(y 314)와 겹침",
+     "외측 뒤봉 소켓도 외측 주 스파와 평행하게 2° (평행해야 패널을 y 방향으로 끼울 수 있음). 축은 외측 뒤봉 구간 가운데(y 576) 단면의 x 657 중간점을 지남 → 외측 패널 모듈도 같은 축을 써야 함 (와시아웃 때문에 끝에서 단면 중간선과 약 ±2.5 mm 차이)",
+     "접착 없음 (개정 5): 중앙 스파 Ø16 소켓은 접착 대신 M3×25 관통 1개 (x 538.75, y ±268, 스파 Ø3.2 드릴), 뒤봉 Ø4 는 양쪽 노드블록 사이에 갇힘. 100 % PLA: 노드블록·캡 PLA, 벽 5줄 + 자이로이드 45 %",
+     "리프트 마운트: 모터 볼트 머리 우물 Ø6 이 붐 구멍으로 열림 → 모터를 마운트에 먼저 체결한 뒤 붐에 끼움. 모터 구멍 장공 ±1.0 (parts.js 3 mm)",
+     "리프트 마운트 냉각 구멍 4 → 2개 (±x, r 21), 판 아래 리브: y 방향 1개 + x 방향 2개(y ±16) — 붐 위로는 리브 못 내림",
+     "방화벽 모터 볼트: 앞면 보스 Ø9×3.2 안에 카운터보어 Ø6×3.2 (판 5 에 바로 파면 1.8 남음) → M3×8",
+     "방화벽 모터선 장공 중심 z 8.5 → 7.5 (아래 모터 볼트 보스와 겹침 방지)",
+     "방화벽 롱저론 소켓 Ø4.2: 앞쪽 보스(x 783–795)에서 깊이 15, 뒷면 2 mm 남김. 축은 parts.js 대로 x 평행 — 실제 롱저론 목표점(682, ±39)까지는 약 8° 틀어짐 → 확인 필요"
+    ],
+    "node_info": {
+     "ret": [
+      {
+       "x": 538.75,
+       "y": 268.0,
+       "z_top": 94.86,
+       "z_bot": 62.12,
+       "cbore_depth": 7.24,
+       "screw": "M3x25",
+       "spar_hole_z": 78.51
+      }
+     ],
+     "face_inserts": [
+      [
+       560.0,
+       342,
+       79.72
+      ],
+      [
+       600.0,
+       342,
+       77.78
+      ]
+     ],
+     "outer_spar_axis": {
+      "p_entry": [
+       538.75,
+       342.0,
+       79.97
+      ],
+      "dir": [
+       0.0,
+       -0.9994,
+       -0.0349
+      ]
+     },
+     "rear_outer_axis": {
+      "p_entry": [
+       621.0,
+       342.0,
+       78.34
+      ],
+      "dir": [
+       0.0,
+       -0.9994,
+       -0.0349
+      ],
+      "slope_deg": 2.0
+     },
+     "rear_inner_z": 74.27,
+     "insert_wall_ok": true
+    }
+   }
+  },
+  "node_cap_front_L": {
+   "name": "node_cap_front_L",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "solid",
+   "construction_note": "솔리드 구조 출력 (PETG/PA-CF 등, 벽·채움으로 출력) — 질량 = 부피 × ρ × fill",
+   "fill": 0.5,
+   "wall": null,
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(180, 0, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     526.25,
+     -318.5,
+     35.9
+    ],
+    "max": [
+     551.25,
+     -281.5,
+     49.7
+    ],
+    "size": [
+     25.0,
+     37.0,
+     13.8
+    ]
+   },
+   "bbox_print": [
+    25.0,
+    37.0,
+    13.8
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 4891.4,
+   "area_mm2": 3140.9,
+   "est_mass_g": 3.0,
+   "hardware": {
+    "screw M3x8 SHCS (boom clamp)": 2
+   },
+   "hardware_detail": [
+    {
+     "kind": "screw",
+     "pos": [
+      538.75,
+      -286.0,
+      44.0
+     ],
+     "dir": [
+      0.0,
+      -0.0,
+      1.0
+     ],
+     "label": "M3x8 SHCS (boom clamp)",
+     "d": 3.5,
+     "length": 5.700000000000003,
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      538.75,
+      -314.0,
+      44.0
+     ],
+     "dir": [
+      0.0,
+      -0.0,
+      1.0
+     ],
+     "label": "M3x8 SHCS (boom clamp)",
+     "d": 3.5,
+     "length": 5.700000000000003,
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    }
+   ],
+   "stl": "stl/node_cap_front_L.stl",
+   "step": "step/node_cap_front_L.step",
+   "time": "2026-10-04T15:08:32",
+   "meta": {
+    "source": "modules/parts.js P1 K.node",
+    "construction_choice": "솔리드 하중 파트, 일반 PLA (벽 5줄 + 채움 45 % 자이로이드 — PA-CF 대신 PLA 라 벽·채움을 올림, fill 0.5 로 질량 추정). PLA 는 55 °C 근처에서 물러지므로 뙤약볕 차 안 보관 금지",
+    "print_note": "분할면(윗면)을 베드에 — 카운터보어 위쪽",
+    "deviations": [
+     "M3 인서트 Ø4.2×6.7+1×45° 챔퍼 / 볼트 통과 Ø3.5 / 카운터보어 Ø6.0×3.2 사용 (parts.js 의 Ø4.0×6, Ø3.4, Ø6×2·Ø6.5 대신 규칙 값)",
+     "구입품 구멍은 모두 공칭+0.2: 외측 스파 Ø10.2 (parts.js 10.3), 외측 뒤봉 Ø4.2 (parts.js 4.3)",
+     "클램프 귀 볼트 간격 ±13.7 → 노드 ±14.0 (붐 구멍 Ø20.2 와 인서트 사이 벽 1.5 → 1.8, 규칙 ≥ 1.6), 리프트 마운트 ±17.0 (판 아래 모터볼트 머리 우물과 간섭 회피, 귀 끝 ±21.5)",
+     "위쪽 귀 높이 6 → 8 (인서트 깊이 6.7 수용), 캡 윗면 0.3 낮춤 (조임 틈) → 귀 볼트 M3×8 (parts.js M3×12 는 인서트 구멍 바닥에 닿음)",
+     "노드블록 외형을 y 300 단면 돌출 대신 실제 주익 로프트(y 258–342, y 300 꺾임)로 → 중앙/외측 외피와 단차 0",
+     "노드블록·마운트·방화벽은 솔리드 모델 (속 빈 상자 아님): 슬라이서 벽 4줄 + 채움 40 % 로 질량 추정",
+     "외측 패널 고정: y 315.75 Ø2.6 직접 탭 1개 → M3 2개 (x 538.75, y 322 / 336, 외측 스파 Ø3.2 관통), 윗면 인서트 + 아랫면 깊은 카운터보어(머리 숨김), M3×25. y 315.75 는 앞 클램프 귀 볼트(y 314)와 겹침",
+     "외측 뒤봉 소켓도 외측 주 스파와 평행하게 2° (평행해야 패널을 y 방향으로 끼울 수 있음). 축은 외측 뒤봉 구간 가운데(y 576) 단면의 x 657 중간점을 지남 → 외측 패널 모듈도 같은 축을 써야 함 (와시아웃 때문에 끝에서 단면 중간선과 약 ±2.5 mm 차이)",
+     "접착 없음 (개정 5): 중앙 스파 Ø16 소켓은 접착 대신 M3×25 관통 1개 (x 538.75, y ±268, 스파 Ø3.2 드릴), 뒤봉 Ø4 는 양쪽 노드블록 사이에 갇힘. 100 % PLA: 노드블록·캡 PLA, 벽 5줄 + 자이로이드 45 %",
+     "리프트 마운트: 모터 볼트 머리 우물 Ø6 이 붐 구멍으로 열림 → 모터를 마운트에 먼저 체결한 뒤 붐에 끼움. 모터 구멍 장공 ±1.0 (parts.js 3 mm)",
+     "리프트 마운트 냉각 구멍 4 → 2개 (±x, r 21), 판 아래 리브: y 방향 1개 + x 방향 2개(y ±16) — 붐 위로는 리브 못 내림",
+     "방화벽 모터 볼트: 앞면 보스 Ø9×3.2 안에 카운터보어 Ø6×3.2 (판 5 에 바로 파면 1.8 남음) → M3×8",
+     "방화벽 모터선 장공 중심 z 8.5 → 7.5 (아래 모터 볼트 보스와 겹침 방지)",
+     "방화벽 롱저론 소켓 Ø4.2: 앞쪽 보스(x 783–795)에서 깊이 15, 뒷면 2 mm 남김. 축은 parts.js 대로 x 평행 — 실제 롱저론 목표점(682, ±39)까지는 약 8° 틀어짐 → 확인 필요"
+    ],
+    "node_info": {
+     "ret": [
+      {
+       "x": 538.75,
+       "y": 268.0,
+       "z_top": 94.86,
+       "z_bot": 62.12,
+       "cbore_depth": 7.24,
+       "screw": "M3x25",
+       "spar_hole_z": 78.51
+      }
+     ],
+     "face_inserts": [
+      [
+       560.0,
+       342,
+       79.72
+      ],
+      [
+       600.0,
+       342,
+       77.78
+      ]
+     ],
+     "outer_spar_axis": {
+      "p_entry": [
+       538.75,
+       342.0,
+       79.97
+      ],
+      "dir": [
+       0.0,
+       -0.9994,
+       -0.0349
+      ]
+     },
+     "rear_outer_axis": {
+      "p_entry": [
+       621.0,
+       342.0,
+       78.34
+      ],
+      "dir": [
+       0.0,
+       -0.9994,
+       -0.0349
+      ],
+      "slope_deg": 2.0
+     },
+     "rear_inner_z": 74.27,
+     "insert_wall_ok": true
+    }
+   }
+  },
+  "node_cap_rear_R": {
+   "name": "node_cap_rear_R",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "solid",
+   "construction_note": "솔리드 구조 출력 (PETG/PA-CF 등, 벽·채움으로 출력) — 질량 = 부피 × ρ × fill",
+   "fill": 0.5,
+   "wall": null,
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(180, 0, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     608.5,
+     281.5,
+     35.9
+    ],
+    "max": [
+     633.5,
+     318.5,
+     49.7
+    ],
+    "size": [
+     25.0,
+     37.0,
+     13.8
+    ]
+   },
+   "bbox_print": [
+    25.0,
+    37.0,
+    13.8
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 4891.4,
+   "area_mm2": 3140.9,
+   "est_mass_g": 3.0,
+   "hardware": {
+    "screw M3x8 SHCS (boom clamp)": 2
+   },
+   "hardware_detail": [
+    {
+     "kind": "screw",
+     "pos": [
+      621.0,
+      286.0,
+      44.0
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3x8 SHCS (boom clamp)",
+     "d": 3.5,
+     "length": 5.700000000000003,
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      621.0,
+      314.0,
+      44.0
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3x8 SHCS (boom clamp)",
+     "d": 3.5,
+     "length": 5.700000000000003,
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    }
+   ],
+   "stl": "stl/node_cap_rear_R.stl",
+   "step": "step/node_cap_rear_R.step",
+   "time": "2026-10-04T15:08:32",
+   "meta": {
+    "source": "modules/parts.js P1 K.node",
+    "construction_choice": "솔리드 하중 파트, 일반 PLA (벽 5줄 + 채움 45 % 자이로이드 — PA-CF 대신 PLA 라 벽·채움을 올림, fill 0.5 로 질량 추정). PLA 는 55 °C 근처에서 물러지므로 뙤약볕 차 안 보관 금지",
+    "print_note": "분할면(윗면)을 베드에 — 카운터보어 위쪽",
+    "deviations": [
+     "M3 인서트 Ø4.2×6.7+1×45° 챔퍼 / 볼트 통과 Ø3.5 / 카운터보어 Ø6.0×3.2 사용 (parts.js 의 Ø4.0×6, Ø3.4, Ø6×2·Ø6.5 대신 규칙 값)",
+     "구입품 구멍은 모두 공칭+0.2: 외측 스파 Ø10.2 (parts.js 10.3), 외측 뒤봉 Ø4.2 (parts.js 4.3)",
+     "클램프 귀 볼트 간격 ±13.7 → 노드 ±14.0 (붐 구멍 Ø20.2 와 인서트 사이 벽 1.5 → 1.8, 규칙 ≥ 1.6), 리프트 마운트 ±17.0 (판 아래 모터볼트 머리 우물과 간섭 회피, 귀 끝 ±21.5)",
+     "위쪽 귀 높이 6 → 8 (인서트 깊이 6.7 수용), 캡 윗면 0.3 낮춤 (조임 틈) → 귀 볼트 M3×8 (parts.js M3×12 는 인서트 구멍 바닥에 닿음)",
+     "노드블록 외형을 y 300 단면 돌출 대신 실제 주익 로프트(y 258–342, y 300 꺾임)로 → 중앙/외측 외피와 단차 0",
+     "노드블록·마운트·방화벽은 솔리드 모델 (속 빈 상자 아님): 슬라이서 벽 4줄 + 채움 40 % 로 질량 추정",
+     "외측 패널 고정: y 315.75 Ø2.6 직접 탭 1개 → M3 2개 (x 538.75, y 322 / 336, 외측 스파 Ø3.2 관통), 윗면 인서트 + 아랫면 깊은 카운터보어(머리 숨김), M3×25. y 315.75 는 앞 클램프 귀 볼트(y 314)와 겹침",
+     "외측 뒤봉 소켓도 외측 주 스파와 평행하게 2° (평행해야 패널을 y 방향으로 끼울 수 있음). 축은 외측 뒤봉 구간 가운데(y 576) 단면의 x 657 중간점을 지남 → 외측 패널 모듈도 같은 축을 써야 함 (와시아웃 때문에 끝에서 단면 중간선과 약 ±2.5 mm 차이)",
+     "접착 없음 (개정 5): 중앙 스파 Ø16 소켓은 접착 대신 M3×25 관통 1개 (x 538.75, y ±268, 스파 Ø3.2 드릴), 뒤봉 Ø4 는 양쪽 노드블록 사이에 갇힘. 100 % PLA: 노드블록·캡 PLA, 벽 5줄 + 자이로이드 45 %",
+     "리프트 마운트: 모터 볼트 머리 우물 Ø6 이 붐 구멍으로 열림 → 모터를 마운트에 먼저 체결한 뒤 붐에 끼움. 모터 구멍 장공 ±1.0 (parts.js 3 mm)",
+     "리프트 마운트 냉각 구멍 4 → 2개 (±x, r 21), 판 아래 리브: y 방향 1개 + x 방향 2개(y ±16) — 붐 위로는 리브 못 내림",
+     "방화벽 모터 볼트: 앞면 보스 Ø9×3.2 안에 카운터보어 Ø6×3.2 (판 5 에 바로 파면 1.8 남음) → M3×8",
+     "방화벽 모터선 장공 중심 z 8.5 → 7.5 (아래 모터 볼트 보스와 겹침 방지)",
+     "방화벽 롱저론 소켓 Ø4.2: 앞쪽 보스(x 783–795)에서 깊이 15, 뒷면 2 mm 남김. 축은 parts.js 대로 x 평행 — 실제 롱저론 목표점(682, ±39)까지는 약 8° 틀어짐 → 확인 필요"
+    ],
+    "node_info": {
+     "ret": [
+      {
+       "x": 538.75,
+       "y": 268.0,
+       "z_top": 94.86,
+       "z_bot": 62.12,
+       "cbore_depth": 7.24,
+       "screw": "M3x25",
+       "spar_hole_z": 78.51
+      }
+     ],
+     "face_inserts": [
+      [
+       560.0,
+       342,
+       79.72
+      ],
+      [
+       600.0,
+       342,
+       77.78
+      ]
+     ],
+     "outer_spar_axis": {
+      "p_entry": [
+       538.75,
+       342.0,
+       79.97
+      ],
+      "dir": [
+       0.0,
+       -0.9994,
+       -0.0349
+      ]
+     },
+     "rear_outer_axis": {
+      "p_entry": [
+       621.0,
+       342.0,
+       78.34
+      ],
+      "dir": [
+       0.0,
+       -0.9994,
+       -0.0349
+      ],
+      "slope_deg": 2.0
+     },
+     "rear_inner_z": 74.27,
+     "insert_wall_ok": true
+    }
+   }
+  },
+  "node_cap_rear_L": {
+   "name": "node_cap_rear_L",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "solid",
+   "construction_note": "솔리드 구조 출력 (PETG/PA-CF 등, 벽·채움으로 출력) — 질량 = 부피 × ρ × fill",
+   "fill": 0.5,
+   "wall": null,
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(180, 0, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     608.5,
+     -318.5,
+     35.9
+    ],
+    "max": [
+     633.5,
+     -281.5,
+     49.7
+    ],
+    "size": [
+     25.0,
+     37.0,
+     13.8
+    ]
+   },
+   "bbox_print": [
+    25.0,
+    37.0,
+    13.8
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 4891.4,
+   "area_mm2": 3140.9,
+   "est_mass_g": 3.0,
+   "hardware": {
+    "screw M3x8 SHCS (boom clamp)": 2
+   },
+   "hardware_detail": [
+    {
+     "kind": "screw",
+     "pos": [
+      621.0,
+      -286.0,
+      44.0
+     ],
+     "dir": [
+      0.0,
+      -0.0,
+      1.0
+     ],
+     "label": "M3x8 SHCS (boom clamp)",
+     "d": 3.5,
+     "length": 5.700000000000003,
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      621.0,
+      -314.0,
+      44.0
+     ],
+     "dir": [
+      0.0,
+      -0.0,
+      1.0
+     ],
+     "label": "M3x8 SHCS (boom clamp)",
+     "d": 3.5,
+     "length": 5.700000000000003,
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    }
+   ],
+   "stl": "stl/node_cap_rear_L.stl",
+   "step": "step/node_cap_rear_L.step",
+   "time": "2026-10-04T15:08:32",
+   "meta": {
+    "source": "modules/parts.js P1 K.node",
+    "construction_choice": "솔리드 하중 파트, 일반 PLA (벽 5줄 + 채움 45 % 자이로이드 — PA-CF 대신 PLA 라 벽·채움을 올림, fill 0.5 로 질량 추정). PLA 는 55 °C 근처에서 물러지므로 뙤약볕 차 안 보관 금지",
+    "print_note": "분할면(윗면)을 베드에 — 카운터보어 위쪽",
+    "deviations": [
+     "M3 인서트 Ø4.2×6.7+1×45° 챔퍼 / 볼트 통과 Ø3.5 / 카운터보어 Ø6.0×3.2 사용 (parts.js 의 Ø4.0×6, Ø3.4, Ø6×2·Ø6.5 대신 규칙 값)",
+     "구입품 구멍은 모두 공칭+0.2: 외측 스파 Ø10.2 (parts.js 10.3), 외측 뒤봉 Ø4.2 (parts.js 4.3)",
+     "클램프 귀 볼트 간격 ±13.7 → 노드 ±14.0 (붐 구멍 Ø20.2 와 인서트 사이 벽 1.5 → 1.8, 규칙 ≥ 1.6), 리프트 마운트 ±17.0 (판 아래 모터볼트 머리 우물과 간섭 회피, 귀 끝 ±21.5)",
+     "위쪽 귀 높이 6 → 8 (인서트 깊이 6.7 수용), 캡 윗면 0.3 낮춤 (조임 틈) → 귀 볼트 M3×8 (parts.js M3×12 는 인서트 구멍 바닥에 닿음)",
+     "노드블록 외형을 y 300 단면 돌출 대신 실제 주익 로프트(y 258–342, y 300 꺾임)로 → 중앙/외측 외피와 단차 0",
+     "노드블록·마운트·방화벽은 솔리드 모델 (속 빈 상자 아님): 슬라이서 벽 4줄 + 채움 40 % 로 질량 추정",
+     "외측 패널 고정: y 315.75 Ø2.6 직접 탭 1개 → M3 2개 (x 538.75, y 322 / 336, 외측 스파 Ø3.2 관통), 윗면 인서트 + 아랫면 깊은 카운터보어(머리 숨김), M3×25. y 315.75 는 앞 클램프 귀 볼트(y 314)와 겹침",
+     "외측 뒤봉 소켓도 외측 주 스파와 평행하게 2° (평행해야 패널을 y 방향으로 끼울 수 있음). 축은 외측 뒤봉 구간 가운데(y 576) 단면의 x 657 중간점을 지남 → 외측 패널 모듈도 같은 축을 써야 함 (와시아웃 때문에 끝에서 단면 중간선과 약 ±2.5 mm 차이)",
+     "접착 없음 (개정 5): 중앙 스파 Ø16 소켓은 접착 대신 M3×25 관통 1개 (x 538.75, y ±268, 스파 Ø3.2 드릴), 뒤봉 Ø4 는 양쪽 노드블록 사이에 갇힘. 100 % PLA: 노드블록·캡 PLA, 벽 5줄 + 자이로이드 45 %",
+     "리프트 마운트: 모터 볼트 머리 우물 Ø6 이 붐 구멍으로 열림 → 모터를 마운트에 먼저 체결한 뒤 붐에 끼움. 모터 구멍 장공 ±1.0 (parts.js 3 mm)",
+     "리프트 마운트 냉각 구멍 4 → 2개 (±x, r 21), 판 아래 리브: y 방향 1개 + x 방향 2개(y ±16) — 붐 위로는 리브 못 내림",
+     "방화벽 모터 볼트: 앞면 보스 Ø9×3.2 안에 카운터보어 Ø6×3.2 (판 5 에 바로 파면 1.8 남음) → M3×8",
+     "방화벽 모터선 장공 중심 z 8.5 → 7.5 (아래 모터 볼트 보스와 겹침 방지)",
+     "방화벽 롱저론 소켓 Ø4.2: 앞쪽 보스(x 783–795)에서 깊이 15, 뒷면 2 mm 남김. 축은 parts.js 대로 x 평행 — 실제 롱저론 목표점(682, ±39)까지는 약 8° 틀어짐 → 확인 필요"
+    ],
+    "node_info": {
+     "ret": [
+      {
+       "x": 538.75,
+       "y": 268.0,
+       "z_top": 94.86,
+       "z_bot": 62.12,
+       "cbore_depth": 7.24,
+       "screw": "M3x25",
+       "spar_hole_z": 78.51
+      }
+     ],
+     "face_inserts": [
+      [
+       560.0,
+       342,
+       79.72
+      ],
+      [
+       600.0,
+       342,
+       77.78
+      ]
+     ],
+     "outer_spar_axis": {
+      "p_entry": [
+       538.75,
+       342.0,
+       79.97
+      ],
+      "dir": [
+       0.0,
+       -0.9994,
+       -0.0349
+      ]
+     },
+     "rear_outer_axis": {
+      "p_entry": [
+       621.0,
+       342.0,
+       78.34
+      ],
+      "dir": [
+       0.0,
+       -0.9994,
+       -0.0349
+      ],
+      "slope_deg": 2.0
+     },
+     "rear_inner_z": 74.27,
+     "insert_wall_ok": true
+    }
+   }
+  },
+  "horn_ail": {
+   "name": "horn_ail",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "solid",
+   "construction_note": "솔리드 구조 출력 (PETG/PA-CF 등, 벽·채움으로 출력) — 질량 = 부피 × ρ × fill",
+   "fill": 1.0,
+   "wall": null,
+   "orientation": "Z",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     -3.5,
+     -8.5,
+     0.0
+    ],
+    "max": [
+     24.0,
+     8.5,
+     27.0
+    ],
+    "size": [
+     27.5,
+     17.0,
+     27.0
+    ]
+   },
+   "bbox_print": [
+    27.5,
+    17.0,
+    27.0
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 2863.7,
+   "area_mm2": 2076.4,
+   "est_mass_g": 3.6,
+   "hardware": {
+    "hole 푸시로드 Ø1.6 ×3": 1,
+    "screw M3×10 혼 → 보조익 인서트": 2
+   },
+   "hardware_detail": [
+    {
+     "kind": "hole",
+     "pos": [
+      0.0,
+      0.0,
+      20.5
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "푸시로드 Ø1.6 ×3",
+     "d": 1.6
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      13.0,
+      4.6,
+      6.5
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "label": "M3×10 혼 → 보조익 인서트",
+     "d": 3.5,
+     "length": 6.5,
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      13.0,
+      -4.6,
+      6.5
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "label": "M3×10 혼 → 보조익 인서트",
+     "d": 3.5,
+     "length": 6.5,
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    }
+   ],
+   "stl": "stl/horn_ail.stl",
+   "step": "step/horn_ail.step",
+   "time": "2026-10-04T13:38:20",
+   "meta": {
+    "what": "보조익 조종 혼 ×2 (같은 파트) — 국부 좌표 (x=0 힌지선, z=0 보조익 아랫면, 받침판 6.5)",
+    "local_coords": true,
+    "hole_height": 20.5,
+    "holes": [
+     17.5,
+     20.5,
+     23.5
+    ],
+    "screw_xy_from_hinge": [
+     [
+      13.0,
+      4.6
+     ],
+     [
+      13.0,
+      -4.6
+     ]
+    ],
+    "servo": "13 g급 메탈기어 (예: Corona DS-939MG)",
+    "pushrod": "Ø1.5 강선, 길이 ≈ 65 + 30",
+    "construction_choice": "PLA 100 % (받침판이 베드)",
+    "interface_wing": "보조익 아랫면 (힌지에서 뒤로 13, 스팬 ±4.6) M3 인서트 2 (Ø4.2 깊이 6.7, 면에 수직) — 접착 홈 대신",
+    "qty": 2,
+    "module": "parts_small.py"
+   }
+  },
+  "wing_C1": {
+   "name": "wing_C1",
+   "material": "LW",
+   "material_name": "LW-PLA (발포)",
+   "rho": 0.6,
+   "construction": "shell",
+   "construction_note": "실제 얇은 외피(0.8–1.2) + 리브 + 스파 튜브를 모델링 — 질량 = 부피 × ρ",
+   "fill": 1.0,
+   "wall": null,
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(-90, 0, 0))",
+   "rz": 17.5,
+   "bbox_datum": {
+    "min": [
+     479.7,
+     -342.0,
+     62.0
+    ],
+    "max": [
+     714.53,
+     -114.0,
+     95.07
+    ],
+    "size": [
+     234.83,
+     228.0,
+     33.08
+    ]
+   },
+   "bbox_print": [
+    227.53,
+    66.25,
+    228.0
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 78832.6,
+   "area_mm2": 232051.6,
+   "est_mass_g": 47.3,
+   "hardware": {
+    "screw M3x10 SHCS (segment joint, head in lower-surface pocket)": 2,
+    "bore centre spar Ø16 (Ø16.2)": 1
+   },
+   "hardware_detail": [
+    {
+     "kind": "screw",
+     "pos": [
+      505.0,
+      -118.0,
+      77.207
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "M3x10 SHCS (segment joint, head in lower-surface pocket)",
+     "d": 3.5,
+     "length": 4.0
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      595.0,
+      -118.0,
+      76.386
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "M3x10 SHCS (segment joint, head in lower-surface pocket)",
+     "d": 3.5,
+     "length": 4.0
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      538.75,
+      -114.0,
+      78.507
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "centre spar Ø16 (Ø16.2)",
+     "d": 16.2
+    }
+   ],
+   "stl": "stl/wing_C1.stl",
+   "step": "step/wing_C1.step",
+   "time": "2026-10-04T13:32:58",
+   "meta": {
+    "construction_choice": "shell: 외피 0.44 + 끝 리브 1.2 + 웨브 1.2 + 슬리브 1.2 + 보스/포켓 벽 1.6 를 모델링. LW-PLA, 벽 6줄(굵은 곳은 꽉 참)·채움 0 %, 끝 리브는 외피 사이 다리(≤33 mm) — 서포트 없음",
+    "print": "날개폭(y)을 위로 세워 출력 (분할면이 베드)",
+    "span": [
+     -342,
+     -114.0
+    ],
+    "notes": "C3 의 거울상",
+    "deviations": [
+     "M3 규칙값: 인서트 Ø4.2×6.7 + 1×45° 챔퍼, 통과 Ø3.5, 카운터보어 Ø6.0×3.2. 구입 카본 구멍 = 공칭 + 0.2",
+     "분할: geom print.cuts (C ±100, O 500/700, A 519/678) 대신 C ±114 / O 528, 714 / A 597 — 중앙날개가 노드블록을 감싸고 (y 342 까지) 외측 패널 뿌리를 평평한 리브로, 보조익 3 → 2 조각 (모두 240 이하)",
+     "날개 고정볼트: 부싱(PETG 접착) 없앰 → 날개 속 기둥 Ø11 + 깊은 머리 자리 Ø6.0, 머리 자리 = 아랫면 위 10 mm, M3×20 4개. 동체 새들 인서트 자리 (508, ±39), (645, ±39) 그대로",
+     "쐐기 패드 없앰: 동체 등 페어링·새들이 날개 아랫면(SD7062) −0.5 를 따라감",
+     "외측 패널 고정: 노드블록 위 수직 M3×30(스파 관통) 대신 패널 뿌리 리브 → 노드블록 바깥면 인서트 M3×10 2개 (x 560 / 600, z = y 342 캠버 중간, −y 방향). 노드블록 쪽에 인서트 2개 필요 (parts_nodes 소유)",
+     "서보 프레임(PETG 접착) 없앰 → 외측 패널 OR2 에 프레임 일체. 덮개 PLA, M3×10 (인서트 구멍 아래 Ø3.5 연장)",
+     "보조익: 테이프 힌지·토크봉 Ø2 → Ø3 카본 힌지봉 (뿌리면에서 넣고 바깥 끝은 막힌 구멍, 안쪽 끝은 중앙날개 C3 뒤 혼이 막음 = 나사 고정된 파트가 끝 마개). 혼 접착 → 일체형 혼. 두 조각 Ø3×30 연결 핀",
+     "서보 탭은 서보 부속 M2 태핑 나사 (서보 구입품) — 기체 체결은 M3 만"
+    ]
+   }
+  },
+  "wing_C2": {
+   "name": "wing_C2",
+   "material": "LW",
+   "material_name": "LW-PLA (발포)",
+   "rho": 0.6,
+   "construction": "shell",
+   "construction_note": "실제 얇은 외피(0.8–1.2) + 리브 + 스파 튜브를 모델링 — 질량 = 부피 × ρ",
+   "fill": 1.0,
+   "wall": null,
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(90, 0, 0))",
+   "rz": 12.5,
+   "bbox_datum": {
+    "min": [
+     479.7,
+     -114.0,
+     62.0
+    ],
+    "max": [
+     714.45,
+     114.0,
+     94.92
+    ],
+    "size": [
+     234.76,
+     228.0,
+     32.93
+    ]
+   },
+   "bbox_print": [
+    227.15,
+    73.37,
+    228.0
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 92492.7,
+   "area_mm2": 280385.0,
+   "est_mass_g": 55.5,
+   "hardware": {
+    "insert M3 insert (segment joint)": 4,
+    "screw M3x20 SHCS wing saddle bolt (head seat 10 above wing lower surface)": 4,
+    "bore centre spar Ø16 (Ø16.2, slip fit, no glue)": 1,
+    "bore rear rod Ø4 (Ø4.2)": 1
+   },
+   "hardware_detail": [
+    {
+     "kind": "insert",
+     "pos": [
+      505.0,
+      114.0,
+      77.207
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "M3 insert (segment joint)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      595.0,
+      114.0,
+      76.386
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "M3 insert (segment joint)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      505.0,
+      -114.0,
+      77.207
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "M3 insert (segment joint)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      595.0,
+      -114.0,
+      76.386
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "M3 insert (segment joint)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      508.0,
+      39.0,
+      73.512
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "label": "M3x20 SHCS wing saddle bolt (head seat 10 above wing lower surface)",
+     "d": 3.5,
+     "length": 10.0,
+     "counterbore": [
+      6.0,
+      17.94
+     ]
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      508.0,
+      -39.0,
+      73.512
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "label": "M3x20 SHCS wing saddle bolt (head seat 10 above wing lower surface)",
+     "d": 3.5,
+     "length": 10.0,
+     "counterbore": [
+      6.0,
+      17.94
+     ]
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      645.0,
+      39.0,
+      73.844
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "label": "M3x20 SHCS wing saddle bolt (head seat 10 above wing lower surface)",
+     "d": 3.5,
+     "length": 10.0,
+     "counterbore": [
+      6.0,
+      5.87
+     ]
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      645.0,
+      -39.0,
+      73.844
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "label": "M3x20 SHCS wing saddle bolt (head seat 10 above wing lower surface)",
+     "d": 3.5,
+     "length": 10.0,
+     "counterbore": [
+      6.0,
+      5.87
+     ]
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      538.75,
+      -114.0,
+      78.507
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "centre spar Ø16 (Ø16.2, slip fit, no glue)",
+     "d": 16.2
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      621.0,
+      -114.0,
+      74.266
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "rear rod Ø4 (Ø4.2)",
+     "d": 4.2
+    }
+   ],
+   "stl": "stl/wing_C2.stl",
+   "step": "step/wing_C2.step",
+   "time": "2026-10-04T13:32:55",
+   "meta": {
+    "construction_choice": "shell: 외피 0.44 + 끝 리브 1.2 + 웨브 1.2 + 슬리브 1.2 + 보스/포켓 벽 1.6 를 모델링. LW-PLA, 벽 6줄(굵은 곳은 꽉 참)·채움 0 %, 끝 리브는 외피 사이 다리(≤33 mm) — 서포트 없음",
+    "print": "날개폭(y)을 위로 세워 출력 (분할면이 베드)",
+    "span": [
+     -114.0,
+     114.0
+    ],
+    "notes": "양 끝 인서트 2+2, 날개 고정볼트 기둥 4 (M3×20, 머리 자리 깊이), 배선 슬롯",
+    "deviations": [
+     "M3 규칙값: 인서트 Ø4.2×6.7 + 1×45° 챔퍼, 통과 Ø3.5, 카운터보어 Ø6.0×3.2. 구입 카본 구멍 = 공칭 + 0.2",
+     "분할: geom print.cuts (C ±100, O 500/700, A 519/678) 대신 C ±114 / O 528, 714 / A 597 — 중앙날개가 노드블록을 감싸고 (y 342 까지) 외측 패널 뿌리를 평평한 리브로, 보조익 3 → 2 조각 (모두 240 이하)",
+     "날개 고정볼트: 부싱(PETG 접착) 없앰 → 날개 속 기둥 Ø11 + 깊은 머리 자리 Ø6.0, 머리 자리 = 아랫면 위 10 mm, M3×20 4개. 동체 새들 인서트 자리 (508, ±39), (645, ±39) 그대로",
+     "쐐기 패드 없앰: 동체 등 페어링·새들이 날개 아랫면(SD7062) −0.5 를 따라감",
+     "외측 패널 고정: 노드블록 위 수직 M3×30(스파 관통) 대신 패널 뿌리 리브 → 노드블록 바깥면 인서트 M3×10 2개 (x 560 / 600, z = y 342 캠버 중간, −y 방향). 노드블록 쪽에 인서트 2개 필요 (parts_nodes 소유)",
+     "서보 프레임(PETG 접착) 없앰 → 외측 패널 OR2 에 프레임 일체. 덮개 PLA, M3×10 (인서트 구멍 아래 Ø3.5 연장)",
+     "보조익: 테이프 힌지·토크봉 Ø2 → Ø3 카본 힌지봉 (뿌리면에서 넣고 바깥 끝은 막힌 구멍, 안쪽 끝은 중앙날개 C3 뒤 혼이 막음 = 나사 고정된 파트가 끝 마개). 혼 접착 → 일체형 혼. 두 조각 Ø3×30 연결 핀",
+     "서보 탭은 서보 부속 M2 태핑 나사 (서보 구입품) — 기체 체결은 M3 만"
+    ]
+   }
+  },
+  "wing_C3": {
+   "name": "wing_C3",
+   "material": "LW",
+   "material_name": "LW-PLA (발포)",
+   "rho": 0.6,
+   "construction": "shell",
+   "construction_note": "실제 얇은 외피(0.8–1.2) + 리브 + 스파 튜브를 모델링 — 질량 = 부피 × ρ",
+   "fill": 1.0,
+   "wall": null,
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(90, 0, 0))",
+   "rz": 12.5,
+   "bbox_datum": {
+    "min": [
+     479.7,
+     114.0,
+     62.0
+    ],
+    "max": [
+     714.53,
+     342.0,
+     95.07
+    ],
+    "size": [
+     234.83,
+     228.0,
+     33.08
+    ]
+   },
+   "bbox_print": [
+    227.73,
+    74.68,
+    228.0
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 78832.6,
+   "area_mm2": 232051.6,
+   "est_mass_g": 47.3,
+   "hardware": {
+    "screw M3x10 SHCS (segment joint, head in lower-surface pocket)": 2,
+    "bore centre spar Ø16 (Ø16.2)": 1
+   },
+   "hardware_detail": [
+    {
+     "kind": "screw",
+     "pos": [
+      505.0,
+      118.0,
+      77.207
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "M3x10 SHCS (segment joint, head in lower-surface pocket)",
+     "d": 3.5,
+     "length": 4.0
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      595.0,
+      118.0,
+      76.386
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "M3x10 SHCS (segment joint, head in lower-surface pocket)",
+     "d": 3.5,
+     "length": 4.0
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      538.75,
+      114.0,
+      78.507
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "centre spar Ø16 (Ø16.2)",
+     "d": 16.2
+    }
+   ],
+   "stl": "stl/wing_C3.stl",
+   "step": "step/wing_C3.step",
+   "time": "2026-10-04T13:32:57",
+   "meta": {
+    "construction_choice": "shell: 외피 0.44 + 끝 리브 1.2 + 웨브 1.2 + 슬리브 1.2 + 보스/포켓 벽 1.6 를 모델링. LW-PLA, 벽 6줄(굵은 곳은 꽉 참)·채움 0 %, 끝 리브는 외피 사이 다리(≤33 mm) — 서포트 없음",
+    "print": "날개폭(y)을 위로 세워 출력 (분할면이 베드)",
+    "span": [
+     114.0,
+     342
+    ],
+    "notes": "노드블록 홈(앞·뒤 혼 y 342 까지), 안쪽 끝 포켓 2 (M3×10 → C2)",
+    "deviations": [
+     "M3 규칙값: 인서트 Ø4.2×6.7 + 1×45° 챔퍼, 통과 Ø3.5, 카운터보어 Ø6.0×3.2. 구입 카본 구멍 = 공칭 + 0.2",
+     "분할: geom print.cuts (C ±100, O 500/700, A 519/678) 대신 C ±114 / O 528, 714 / A 597 — 중앙날개가 노드블록을 감싸고 (y 342 까지) 외측 패널 뿌리를 평평한 리브로, 보조익 3 → 2 조각 (모두 240 이하)",
+     "날개 고정볼트: 부싱(PETG 접착) 없앰 → 날개 속 기둥 Ø11 + 깊은 머리 자리 Ø6.0, 머리 자리 = 아랫면 위 10 mm, M3×20 4개. 동체 새들 인서트 자리 (508, ±39), (645, ±39) 그대로",
+     "쐐기 패드 없앰: 동체 등 페어링·새들이 날개 아랫면(SD7062) −0.5 를 따라감",
+     "외측 패널 고정: 노드블록 위 수직 M3×30(스파 관통) 대신 패널 뿌리 리브 → 노드블록 바깥면 인서트 M3×10 2개 (x 560 / 600, z = y 342 캠버 중간, −y 방향). 노드블록 쪽에 인서트 2개 필요 (parts_nodes 소유)",
+     "서보 프레임(PETG 접착) 없앰 → 외측 패널 OR2 에 프레임 일체. 덮개 PLA, M3×10 (인서트 구멍 아래 Ø3.5 연장)",
+     "보조익: 테이프 힌지·토크봉 Ø2 → Ø3 카본 힌지봉 (뿌리면에서 넣고 바깥 끝은 막힌 구멍, 안쪽 끝은 중앙날개 C3 뒤 혼이 막음 = 나사 고정된 파트가 끝 마개). 혼 접착 → 일체형 혼. 두 조각 Ø3×30 연결 핀",
+     "서보 탭은 서보 부속 M2 태핑 나사 (서보 구입품) — 기체 체결은 M3 만"
+    ]
+   }
+  },
+  "wing_OR1": {
+   "name": "wing_OR1",
+   "material": "LW",
+   "material_name": "LW-PLA (발포)",
+   "rho": 0.6,
+   "construction": "shell",
+   "construction_note": "실제 얇은 외피(0.8–1.2) + 리브 + 스파 튜브를 모델링 — 질량 = 부피 × ρ",
+   "fill": 1.0,
+   "wall": null,
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(90, 0, 0))",
+   "rz": 37.5,
+   "bbox_datum": {
+    "min": [
+     479.73,
+     342.5,
+     63.54
+    ],
+    "max": [
+     714.56,
+     528.0,
+     103.05
+    ],
+    "size": [
+     234.83,
+     185.5,
+     39.52
+    ]
+   },
+   "bbox_print": [
+    182.28,
+    158.25,
+    185.5
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 77098.6,
+   "area_mm2": 193873.9,
+   "est_mass_g": 46.3,
+   "hardware": {
+    "screw M3x10 SHCS (segment joint, head in lower-surface pocket)": 2,
+    "insert M3 insert (segment joint)": 2,
+    "bore outer spar Ø10 (Ø10.2, slip fit, blind end y 810)": 1,
+    "bore rear rod Ø4 (Ø4.2)": 1,
+    "bore aileron hinge rod Ø3.0 bearing (Ø3.2)": 1
+   },
+   "hardware_detail": [
+    {
+     "kind": "screw",
+     "pos": [
+      560.0,
+      346.5,
+      79.722
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "M3x10 SHCS (segment joint, head in lower-surface pocket)",
+     "d": 3.5,
+     "length": 4.0
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      600.0,
+      346.5,
+      77.778
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "M3x10 SHCS (segment joint, head in lower-surface pocket)",
+     "d": 3.5,
+     "length": 4.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      505.0,
+      528.0,
+      84.337
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "M3 insert (segment joint)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      595.0,
+      528.0,
+      85.807
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "M3 insert (segment joint)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      538.75,
+      342.5,
+      79.992
+     ],
+     "dir": [
+      0.0,
+      0.9994,
+      0.0349
+     ],
+     "label": "outer spar Ø10 (Ø10.2, slip fit, blind end y 810)",
+     "d": 10.2
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      621.0,
+      342.5,
+      78.358
+     ],
+     "dir": [
+      0.0,
+      0.9994,
+      0.0349
+     ],
+     "label": "rear rod Ø4 (Ø4.2)",
+     "d": 4.2
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      656.25,
+      343.5,
+      72.573
+     ],
+     "dir": [
+      0.0,
+      0.9988,
+      0.0485
+     ],
+     "label": "aileron hinge rod Ø3.0 bearing (Ø3.2)",
+     "d": 3.2
+    }
+   ],
+   "stl": "stl/wing_OR1.stl",
+   "step": "step/wing_OR1.step",
+   "time": "2026-10-04T13:32:59",
+   "meta": {
+    "construction_choice": "shell: 외피 0.44 + 끝 리브 1.2 + 웨브 1.2 + 슬리브 1.2 + 보스/포켓 벽 1.6 를 모델링. LW-PLA, 벽 6줄(굵은 곳은 꽉 참)·채움 0 %, 끝 리브는 외피 사이 다리(≤33 mm) — 서포트 없음",
+    "print": "날개폭(y)을 위로 세워 출력 (분할면이 베드)",
+    "span": [
+     342.5,
+     528.0
+    ],
+    "notes": "뿌리 리브 → 노드블록 M3×10 2 (아랫면 포켓), 힌지봉 입구 (C3 뒤 혼이 막음)",
+    "deviations": [
+     "M3 규칙값: 인서트 Ø4.2×6.7 + 1×45° 챔퍼, 통과 Ø3.5, 카운터보어 Ø6.0×3.2. 구입 카본 구멍 = 공칭 + 0.2",
+     "분할: geom print.cuts (C ±100, O 500/700, A 519/678) 대신 C ±114 / O 528, 714 / A 597 — 중앙날개가 노드블록을 감싸고 (y 342 까지) 외측 패널 뿌리를 평평한 리브로, 보조익 3 → 2 조각 (모두 240 이하)",
+     "날개 고정볼트: 부싱(PETG 접착) 없앰 → 날개 속 기둥 Ø11 + 깊은 머리 자리 Ø6.0, 머리 자리 = 아랫면 위 10 mm, M3×20 4개. 동체 새들 인서트 자리 (508, ±39), (645, ±39) 그대로",
+     "쐐기 패드 없앰: 동체 등 페어링·새들이 날개 아랫면(SD7062) −0.5 를 따라감",
+     "외측 패널 고정: 노드블록 위 수직 M3×30(스파 관통) 대신 패널 뿌리 리브 → 노드블록 바깥면 인서트 M3×10 2개 (x 560 / 600, z = y 342 캠버 중간, −y 방향). 노드블록 쪽에 인서트 2개 필요 (parts_nodes 소유)",
+     "서보 프레임(PETG 접착) 없앰 → 외측 패널 OR2 에 프레임 일체. 덮개 PLA, M3×10 (인서트 구멍 아래 Ø3.5 연장)",
+     "보조익: 테이프 힌지·토크봉 Ø2 → Ø3 카본 힌지봉 (뿌리면에서 넣고 바깥 끝은 막힌 구멍, 안쪽 끝은 중앙날개 C3 뒤 혼이 막음 = 나사 고정된 파트가 끝 마개). 혼 접착 → 일체형 혼. 두 조각 Ø3×30 연결 핀",
+     "서보 탭은 서보 부속 M2 태핑 나사 (서보 구입품) — 기체 체결은 M3 만"
+    ]
+   }
+  },
+  "wing_OR2": {
+   "name": "wing_OR2",
+   "material": "LW",
+   "material_name": "LW-PLA (발포)",
+   "rho": 0.6,
+   "construction": "shell",
+   "construction_note": "실제 얇은 외피(0.8–1.2) + 리브 + 스파 튜브를 모델링 — 질량 = 부피 × ρ",
+   "fill": 1.0,
+   "wall": null,
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(90, 0, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     479.89,
+     528.0,
+     70.03
+    ],
+    "max": [
+     654.77,
+     714.0,
+     109.81
+    ],
+    "size": [
+     174.88,
+     186.0,
+     39.78
+    ]
+   },
+   "bbox_print": [
+    174.88,
+    39.78,
+    186.0
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 92689.6,
+   "area_mm2": 196982.4,
+   "est_mass_g": 55.6,
+   "hardware": {
+    "screw M3x10 SHCS (segment joint, head in lower-surface pocket)": 2,
+    "insert M3 insert (segment joint)": 2,
+    "insert M3 insert (servo cover)": 4,
+    "hole servo bay (frame integral), M2 servo-tab pilots Ø1.6 x2 (servo hardware)": 1,
+    "bore outer spar Ø10 (Ø10.2, slip fit, blind end y 810)": 1,
+    "bore rear rod Ø4 (Ø4.2)": 1
+   },
+   "hardware_detail": [
+    {
+     "kind": "screw",
+     "pos": [
+      505.0,
+      532.0,
+      84.337
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "M3x10 SHCS (segment joint, head in lower-surface pocket)",
+     "d": 3.5,
+     "length": 4.0
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      595.0,
+      532.0,
+      85.807
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "M3x10 SHCS (segment joint, head in lower-surface pocket)",
+     "d": 3.5,
+     "length": 4.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      505.0,
+      714.0,
+      90.155
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "M3 insert (segment joint)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      595.0,
+      714.0,
+      93.49
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "M3 insert (segment joint)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      607.679,
+      618.807,
+      81.056
+     ],
+     "dir": [
+      -0.0549,
+      -0.0402,
+      0.9977
+     ],
+     "label": "M3 insert (servo cover)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      607.77,
+      577.84,
+      79.411
+     ],
+     "dir": [
+      -0.0549,
+      -0.0402,
+      0.9977
+     ],
+     "label": "M3 insert (servo cover)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      563.247,
+      618.807,
+      78.611
+     ],
+     "dir": [
+      -0.0549,
+      -0.0402,
+      0.9977
+     ],
+     "label": "M3 insert (servo cover)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      563.337,
+      577.84,
+      76.965
+     ],
+     "dir": [
+      -0.0549,
+      -0.0402,
+      0.9977
+     ],
+     "label": "M3 insert (servo cover)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "hole",
+     "pos": [
+      585.75,
+      598.5,
+      74.621
+     ],
+     "dir": [
+      -0.0549,
+      -0.0402,
+      0.9977
+     ],
+     "label": "servo bay (frame integral), M2 servo-tab pilots Ø1.6 x2 (servo hardware)"
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      538.75,
+      528.0,
+      86.469
+     ],
+     "dir": [
+      0.0,
+      0.9994,
+      0.0349
+     ],
+     "label": "outer spar Ø10 (Ø10.2, slip fit, blind end y 810)",
+     "d": 10.2
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      621.0,
+      528.0,
+      84.836
+     ],
+     "dir": [
+      0.0,
+      0.9994,
+      0.0349
+     ],
+     "label": "rear rod Ø4 (Ø4.2)",
+     "d": 4.2
+    }
+   ],
+   "stl": "stl/wing_OR2.stl",
+   "step": "step/wing_OR2.step",
+   "time": "2026-10-04T13:33:05",
+   "meta": {
+    "construction_choice": "shell: 외피 0.44 + 끝 리브 1.2 + 웨브 1.2 + 슬리브 1.2 + 보스/포켓 벽 1.6 를 모델링. LW-PLA, 벽 6줄(굵은 곳은 꽉 참)·채움 0 %, 끝 리브는 외피 사이 다리(≤33 mm) — 서포트 없음",
+    "print": "날개폭(y)을 위로 세워 출력 (분할면이 베드)",
+    "span": [
+     528.0,
+     714.0
+    ],
+    "notes": "서보 베이 일체 (덮개 인서트 4)",
+    "deviations": [
+     "M3 규칙값: 인서트 Ø4.2×6.7 + 1×45° 챔퍼, 통과 Ø3.5, 카운터보어 Ø6.0×3.2. 구입 카본 구멍 = 공칭 + 0.2",
+     "분할: geom print.cuts (C ±100, O 500/700, A 519/678) 대신 C ±114 / O 528, 714 / A 597 — 중앙날개가 노드블록을 감싸고 (y 342 까지) 외측 패널 뿌리를 평평한 리브로, 보조익 3 → 2 조각 (모두 240 이하)",
+     "날개 고정볼트: 부싱(PETG 접착) 없앰 → 날개 속 기둥 Ø11 + 깊은 머리 자리 Ø6.0, 머리 자리 = 아랫면 위 10 mm, M3×20 4개. 동체 새들 인서트 자리 (508, ±39), (645, ±39) 그대로",
+     "쐐기 패드 없앰: 동체 등 페어링·새들이 날개 아랫면(SD7062) −0.5 를 따라감",
+     "외측 패널 고정: 노드블록 위 수직 M3×30(스파 관통) 대신 패널 뿌리 리브 → 노드블록 바깥면 인서트 M3×10 2개 (x 560 / 600, z = y 342 캠버 중간, −y 방향). 노드블록 쪽에 인서트 2개 필요 (parts_nodes 소유)",
+     "서보 프레임(PETG 접착) 없앰 → 외측 패널 OR2 에 프레임 일체. 덮개 PLA, M3×10 (인서트 구멍 아래 Ø3.5 연장)",
+     "보조익: 테이프 힌지·토크봉 Ø2 → Ø3 카본 힌지봉 (뿌리면에서 넣고 바깥 끝은 막힌 구멍, 안쪽 끝은 중앙날개 C3 뒤 혼이 막음 = 나사 고정된 파트가 끝 마개). 혼 접착 → 일체형 혼. 두 조각 Ø3×30 연결 핀",
+     "서보 탭은 서보 부속 M2 태핑 나사 (서보 구입품) — 기체 체결은 M3 만"
+    ]
+   }
+  },
+  "wing_OR3": {
+   "name": "wing_OR3",
+   "material": "LW",
+   "material_name": "LW-PLA (발포)",
+   "rho": 0.6,
+   "construction": "shell",
+   "construction_note": "실제 얇은 외피(0.8–1.2) + 리브 + 스파 튜브를 모델링 — 질량 = 부피 × ρ",
+   "fill": 1.0,
+   "wall": null,
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(-90, 0, 0))",
+   "rz": 40.0,
+   "bbox_datum": {
+    "min": [
+     480.07,
+     714.0,
+     76.26
+    ],
+    "max": [
+     715.17,
+     900.0,
+     116.68
+    ],
+    "size": [
+     235.09,
+     186.0,
+     40.42
+    ]
+   },
+   "bbox_print": [
+    180.52,
+    161.22,
+    186.0
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 72296.2,
+   "area_mm2": 198294.1,
+   "est_mass_g": 43.4,
+   "hardware": {
+    "screw M3x10 SHCS (segment joint, head in lower-surface pocket)": 2,
+    "bore outer spar Ø10 (Ø10.2, slip fit, blind end y 810)": 1,
+    "bore rear rod Ø4 (Ø4.2)": 1,
+    "bore aileron hinge rod Ø3.0 bearing (Ø3.2)": 1
+   },
+   "hardware_detail": [
+    {
+     "kind": "screw",
+     "pos": [
+      505.0,
+      718.0,
+      90.155
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "M3x10 SHCS (segment joint, head in lower-surface pocket)",
+     "d": 3.5,
+     "length": 4.0
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      595.0,
+      718.0,
+      93.49
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "M3x10 SHCS (segment joint, head in lower-surface pocket)",
+     "d": 3.5,
+     "length": 4.0
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      538.75,
+      714.0,
+      92.965
+     ],
+     "dir": [
+      0.0,
+      0.9994,
+      0.0349
+     ],
+     "label": "outer spar Ø10 (Ø10.2, slip fit, blind end y 810)",
+     "d": 10.2
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      621.0,
+      714.0,
+      91.331
+     ],
+     "dir": [
+      0.0,
+      0.9994,
+      0.0349
+     ],
+     "label": "rear rod Ø4 (Ø4.2)",
+     "d": 4.2
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      656.25,
+      715.0,
+      90.607
+     ],
+     "dir": [
+      0.0,
+      0.9988,
+      0.0485
+     ],
+     "label": "aileron hinge rod Ø3.0 bearing (Ø3.2)",
+     "d": 3.2
+    }
+   ],
+   "stl": "stl/wing_OR3.stl",
+   "step": "step/wing_OR3.step",
+   "time": "2026-10-04T13:33:08",
+   "meta": {
+    "construction_choice": "shell: 외피 0.44 + 끝 리브 1.2 + 웨브 1.2 + 슬리브 1.2 + 보스/포켓 벽 1.6 를 모델링. LW-PLA, 벽 6줄(굵은 곳은 꽉 참)·채움 0 %, 끝 리브는 외피 사이 다리(≤33 mm) — 서포트 없음",
+    "print": "날개폭(y)을 위로 세워 출력 (분할면이 베드)",
+    "span": [
+     714.0,
+     900.0
+    ],
+    "notes": "날개 끝이 베드 (보조익 자리 위 오버행 없음). 스파·뒤봉 막힌 끝, 힌지봉 막힌 끝 y 852",
+    "deviations": [
+     "M3 규칙값: 인서트 Ø4.2×6.7 + 1×45° 챔퍼, 통과 Ø3.5, 카운터보어 Ø6.0×3.2. 구입 카본 구멍 = 공칭 + 0.2",
+     "분할: geom print.cuts (C ±100, O 500/700, A 519/678) 대신 C ±114 / O 528, 714 / A 597 — 중앙날개가 노드블록을 감싸고 (y 342 까지) 외측 패널 뿌리를 평평한 리브로, 보조익 3 → 2 조각 (모두 240 이하)",
+     "날개 고정볼트: 부싱(PETG 접착) 없앰 → 날개 속 기둥 Ø11 + 깊은 머리 자리 Ø6.0, 머리 자리 = 아랫면 위 10 mm, M3×20 4개. 동체 새들 인서트 자리 (508, ±39), (645, ±39) 그대로",
+     "쐐기 패드 없앰: 동체 등 페어링·새들이 날개 아랫면(SD7062) −0.5 를 따라감",
+     "외측 패널 고정: 노드블록 위 수직 M3×30(스파 관통) 대신 패널 뿌리 리브 → 노드블록 바깥면 인서트 M3×10 2개 (x 560 / 600, z = y 342 캠버 중간, −y 방향). 노드블록 쪽에 인서트 2개 필요 (parts_nodes 소유)",
+     "서보 프레임(PETG 접착) 없앰 → 외측 패널 OR2 에 프레임 일체. 덮개 PLA, M3×10 (인서트 구멍 아래 Ø3.5 연장)",
+     "보조익: 테이프 힌지·토크봉 Ø2 → Ø3 카본 힌지봉 (뿌리면에서 넣고 바깥 끝은 막힌 구멍, 안쪽 끝은 중앙날개 C3 뒤 혼이 막음 = 나사 고정된 파트가 끝 마개). 혼 접착 → 일체형 혼. 두 조각 Ø3×30 연결 핀",
+     "서보 탭은 서보 부속 M2 태핑 나사 (서보 구입품) — 기체 체결은 M3 만"
+    ]
+   }
+  },
+  "ail_R1": {
+   "name": "ail_R1",
+   "material": "LW",
+   "material_name": "LW-PLA (발포)",
+   "rho": 0.6,
+   "construction": "vase",
+   "construction_note": "솔리드 외형 + 스파 구멍; 단일 벽(vase/1줄 벽) 출력 — 질량 = 겉넓이 × 벽 × ρ (+ 내부 리브 별도)",
+   "fill": null,
+   "wall": 0.44,
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(90, 0, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     649.77,
+     360.19,
+     65.46
+    ],
+    "max": [
+     714.91,
+     597.0,
+     91.38
+    ],
+    "size": [
+     65.14,
+     236.81,
+     25.92
+    ]
+   },
+   "bbox_print": [
+    65.14,
+    25.92,
+    236.81
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 95332.0,
+   "area_mm2": 36252.2,
+   "est_mass_g": 9.6,
+   "hardware": {
+    "bore hinge rod Ø3.0 (Ø3.2, free rotation)": 1,
+    "dowel coupling pin Ø3.0x30.0 carbon (both halves turn together)": 1
+   },
+   "hardware_detail": [
+    {
+     "kind": "bore",
+     "pos": [
+      656.25,
+      360.5,
+      73.399
+     ],
+     "dir": [
+      0.0,
+      0.9988,
+      0.0485
+     ],
+     "label": "hinge rod Ø3.0 (Ø3.2, free rotation)",
+     "d": 3.2
+    },
+    {
+     "kind": "dowel",
+     "pos": [
+      668.25,
+      597.0,
+      83.806
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "coupling pin Ø3.0x30.0 carbon (both halves turn together)",
+     "d": 3.2,
+     "depth": 15.5
+    }
+   ],
+   "stl": "stl/ail_R1.stl",
+   "step": "step/ail_R1.step",
+   "time": "2026-10-04T13:33:08",
+   "meta": {
+    "construction_choice": "vase: 솔리드 외형 + 구멍, LW-PLA 벽 1줄(0.44)·채움 0 % — 힌지봉·핀 구멍 벽이 슬리브, 혼은 벽만으로 꽉 참",
+    "span": [
+     359.5,
+     597.0
+    ],
+    "hinge_x": 656.25,
+    "nose_r": 6.48,
+    "horn": {
+     "x": 659.25,
+     "y": 613.0,
+     "z": 71.18,
+     "below_hinge": 14.48
+    },
+    "pin": [
+     668.25,
+     597.0,
+     83.81
+    ],
+    "notes": "Ø3 힌지봉에 꿰어 끼움 (접착 없음). 두 조각은 Ø3×30 핀으로 같이 돎",
+    "deviations": [
+     "M3 규칙값: 인서트 Ø4.2×6.7 + 1×45° 챔퍼, 통과 Ø3.5, 카운터보어 Ø6.0×3.2. 구입 카본 구멍 = 공칭 + 0.2",
+     "분할: geom print.cuts (C ±100, O 500/700, A 519/678) 대신 C ±114 / O 528, 714 / A 597 — 중앙날개가 노드블록을 감싸고 (y 342 까지) 외측 패널 뿌리를 평평한 리브로, 보조익 3 → 2 조각 (모두 240 이하)",
+     "날개 고정볼트: 부싱(PETG 접착) 없앰 → 날개 속 기둥 Ø11 + 깊은 머리 자리 Ø6.0, 머리 자리 = 아랫면 위 10 mm, M3×20 4개. 동체 새들 인서트 자리 (508, ±39), (645, ±39) 그대로",
+     "쐐기 패드 없앰: 동체 등 페어링·새들이 날개 아랫면(SD7062) −0.5 를 따라감",
+     "외측 패널 고정: 노드블록 위 수직 M3×30(스파 관통) 대신 패널 뿌리 리브 → 노드블록 바깥면 인서트 M3×10 2개 (x 560 / 600, z = y 342 캠버 중간, −y 방향). 노드블록 쪽에 인서트 2개 필요 (parts_nodes 소유)",
+     "서보 프레임(PETG 접착) 없앰 → 외측 패널 OR2 에 프레임 일체. 덮개 PLA, M3×10 (인서트 구멍 아래 Ø3.5 연장)",
+     "보조익: 테이프 힌지·토크봉 Ø2 → Ø3 카본 힌지봉 (뿌리면에서 넣고 바깥 끝은 막힌 구멍, 안쪽 끝은 중앙날개 C3 뒤 혼이 막음 = 나사 고정된 파트가 끝 마개). 혼 접착 → 일체형 혼. 두 조각 Ø3×30 연결 핀",
+     "서보 탭은 서보 부속 M2 태핑 나사 (서보 구입품) — 기체 체결은 M3 만"
+    ]
+   }
+  },
+  "ail_R2": {
+   "name": "ail_R2",
+   "material": "LW",
+   "material_name": "LW-PLA (발포)",
+   "rho": 0.6,
+   "construction": "vase",
+   "construction_note": "솔리드 외형 + 스파 구멍; 단일 벽(vase/1줄 벽) 출력 — 질량 = 겉넓이 × 벽 × ρ (+ 내부 리브 별도)",
+   "fill": null,
+   "wall": 0.44,
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(90, 0, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     649.77,
+     597.0,
+     67.68
+    ],
+    "max": [
+     715.13,
+     836.81,
+     102.99
+    ],
+    "size": [
+     65.36,
+     239.81,
+     35.32
+    ]
+   },
+   "bbox_print": [
+    65.36,
+    35.32,
+    239.81
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 97687.0,
+   "area_mm2": 37160.5,
+   "est_mass_g": 9.8,
+   "hardware": {
+    "bore hinge rod Ø3.0 (Ø3.2, free rotation)": 1,
+    "dowel coupling pin Ø3.0x30.0 carbon (both halves turn together)": 1,
+    "hole integral horn, pushrod hole Ø1.6": 1
+   },
+   "hardware_detail": [
+    {
+     "kind": "bore",
+     "pos": [
+      656.25,
+      597.0,
+      84.879
+     ],
+     "dir": [
+      0.0,
+      0.9988,
+      0.0485
+     ],
+     "label": "hinge rod Ø3.0 (Ø3.2, free rotation)",
+     "d": 3.2
+    },
+    {
+     "kind": "dowel",
+     "pos": [
+      668.25,
+      597.0,
+      83.806
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "coupling pin Ø3.0x30.0 carbon (both halves turn together)",
+     "d": 3.2,
+     "depth": 15.5
+    },
+    {
+     "kind": "hole",
+     "pos": [
+      659.25,
+      613.0,
+      71.178
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "integral horn, pushrod hole Ø1.6",
+     "d": 1.6
+    }
+   ],
+   "stl": "stl/ail_R2.stl",
+   "step": "step/ail_R2.step",
+   "time": "2026-10-04T13:33:08",
+   "meta": {
+    "construction_choice": "vase: 솔리드 외형 + 구멍, LW-PLA 벽 1줄(0.44)·채움 0 % — 힌지봉·핀 구멍 벽이 슬리브, 혼은 벽만으로 꽉 참",
+    "span": [
+     597.0,
+     837.5
+    ],
+    "hinge_x": 656.25,
+    "nose_r": 6.48,
+    "horn": {
+     "x": 659.25,
+     "y": 613.0,
+     "z": 71.18,
+     "below_hinge": 14.48
+    },
+    "pin": [
+     668.25,
+     597.0,
+     83.81
+    ],
+    "notes": "Ø3 힌지봉에 꿰어 끼움 (접착 없음). 두 조각은 Ø3×30 핀으로 같이 돎",
+    "deviations": [
+     "M3 규칙값: 인서트 Ø4.2×6.7 + 1×45° 챔퍼, 통과 Ø3.5, 카운터보어 Ø6.0×3.2. 구입 카본 구멍 = 공칭 + 0.2",
+     "분할: geom print.cuts (C ±100, O 500/700, A 519/678) 대신 C ±114 / O 528, 714 / A 597 — 중앙날개가 노드블록을 감싸고 (y 342 까지) 외측 패널 뿌리를 평평한 리브로, 보조익 3 → 2 조각 (모두 240 이하)",
+     "날개 고정볼트: 부싱(PETG 접착) 없앰 → 날개 속 기둥 Ø11 + 깊은 머리 자리 Ø6.0, 머리 자리 = 아랫면 위 10 mm, M3×20 4개. 동체 새들 인서트 자리 (508, ±39), (645, ±39) 그대로",
+     "쐐기 패드 없앰: 동체 등 페어링·새들이 날개 아랫면(SD7062) −0.5 를 따라감",
+     "외측 패널 고정: 노드블록 위 수직 M3×30(스파 관통) 대신 패널 뿌리 리브 → 노드블록 바깥면 인서트 M3×10 2개 (x 560 / 600, z = y 342 캠버 중간, −y 방향). 노드블록 쪽에 인서트 2개 필요 (parts_nodes 소유)",
+     "서보 프레임(PETG 접착) 없앰 → 외측 패널 OR2 에 프레임 일체. 덮개 PLA, M3×10 (인서트 구멍 아래 Ø3.5 연장)",
+     "보조익: 테이프 힌지·토크봉 Ø2 → Ø3 카본 힌지봉 (뿌리면에서 넣고 바깥 끝은 막힌 구멍, 안쪽 끝은 중앙날개 C3 뒤 혼이 막음 = 나사 고정된 파트가 끝 마개). 혼 접착 → 일체형 혼. 두 조각 Ø3×30 연결 핀",
+     "서보 탭은 서보 부속 M2 태핑 나사 (서보 구입품) — 기체 체결은 M3 만"
+    ]
+   }
+  },
+  "servo_cover_R": {
+   "name": "servo_cover_R",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "solid",
+   "construction_note": "솔리드 구조 출력 (PETG/PA-CF 등, 벽·채움으로 출력) — 질량 = 부피 × ρ × fill",
+   "fill": 0.8,
+   "wall": null,
+   "orientation": "Location: (position=(-588.966, -599.717, -18.225), orientation=(-2.30386, 3.15026, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     558.63,
+     573.19,
+     72.12
+    ],
+    "max": [
+     612.76,
+     623.73,
+     81.33
+    ],
+    "size": [
+     54.14,
+     50.54,
+     9.2
+    ]
+   },
+   "bbox_print": [
+    54.0,
+    50.5,
+    4.4
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 3647.4,
+   "area_mm2": 4662.9,
+   "est_mass_g": 3.6,
+   "hardware": {
+    "screw M3x10 SHCS (servo cover)": 4
+   },
+   "hardware_detail": [
+    {
+     "kind": "screw",
+     "pos": [
+      607.921,
+      618.983,
+      76.666
+     ],
+     "dir": [
+      -0.0549,
+      -0.0402,
+      0.9977
+     ],
+     "label": "M3x10 SHCS (servo cover)",
+     "d": 3.5,
+     "length": 4.4,
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      608.012,
+      578.017,
+      75.021
+     ],
+     "dir": [
+      -0.0549,
+      -0.0402,
+      0.9977
+     ],
+     "label": "M3x10 SHCS (servo cover)",
+     "d": 3.5,
+     "length": 4.4,
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      563.488,
+      618.983,
+      74.221
+     ],
+     "dir": [
+      -0.0549,
+      -0.0402,
+      0.9977
+     ],
+     "label": "M3x10 SHCS (servo cover)",
+     "d": 3.5,
+     "length": 4.4,
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      563.579,
+      578.017,
+      72.575
+     ],
+     "dir": [
+      -0.0549,
+      -0.0402,
+      0.9977
+     ],
+     "label": "M3x10 SHCS (servo cover)",
+     "d": 3.5,
+     "length": 4.4,
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    }
+   ],
+   "stl": "stl/servo_cover_R.stl",
+   "step": "step/servo_cover_R.step",
+   "time": "2026-10-04T13:33:08",
+   "meta": {
+    "notes": "M3×10 4개 (카운터보어 Ø6×3.2), 서보 팔 슬롯. 서보를 베이에 눌러 잡음",
+    "print": "바깥면을 베드에",
+    "deviations": [
+     "M3 규칙값: 인서트 Ø4.2×6.7 + 1×45° 챔퍼, 통과 Ø3.5, 카운터보어 Ø6.0×3.2. 구입 카본 구멍 = 공칭 + 0.2",
+     "분할: geom print.cuts (C ±100, O 500/700, A 519/678) 대신 C ±114 / O 528, 714 / A 597 — 중앙날개가 노드블록을 감싸고 (y 342 까지) 외측 패널 뿌리를 평평한 리브로, 보조익 3 → 2 조각 (모두 240 이하)",
+     "날개 고정볼트: 부싱(PETG 접착) 없앰 → 날개 속 기둥 Ø11 + 깊은 머리 자리 Ø6.0, 머리 자리 = 아랫면 위 10 mm, M3×20 4개. 동체 새들 인서트 자리 (508, ±39), (645, ±39) 그대로",
+     "쐐기 패드 없앰: 동체 등 페어링·새들이 날개 아랫면(SD7062) −0.5 를 따라감",
+     "외측 패널 고정: 노드블록 위 수직 M3×30(스파 관통) 대신 패널 뿌리 리브 → 노드블록 바깥면 인서트 M3×10 2개 (x 560 / 600, z = y 342 캠버 중간, −y 방향). 노드블록 쪽에 인서트 2개 필요 (parts_nodes 소유)",
+     "서보 프레임(PETG 접착) 없앰 → 외측 패널 OR2 에 프레임 일체. 덮개 PLA, M3×10 (인서트 구멍 아래 Ø3.5 연장)",
+     "보조익: 테이프 힌지·토크봉 Ø2 → Ø3 카본 힌지봉 (뿌리면에서 넣고 바깥 끝은 막힌 구멍, 안쪽 끝은 중앙날개 C3 뒤 혼이 막음 = 나사 고정된 파트가 끝 마개). 혼 접착 → 일체형 혼. 두 조각 Ø3×30 연결 핀",
+     "서보 탭은 서보 부속 M2 태핑 나사 (서보 구입품) — 기체 체결은 M3 만"
+    ]
+   }
+  },
+  "wing_OL1": {
+   "name": "wing_OL1",
+   "material": "LW",
+   "material_name": "LW-PLA (발포)",
+   "rho": 0.6,
+   "construction": "shell",
+   "construction_note": "실제 얇은 외피(0.8–1.2) + 리브 + 스파 튜브를 모델링 — 질량 = 부피 × ρ",
+   "fill": 1.0,
+   "wall": null,
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(-90, 0, 0))",
+   "rz": 42.5,
+   "bbox_datum": {
+    "min": [
+     479.73,
+     -528.0,
+     63.54
+    ],
+    "max": [
+     714.56,
+     -342.5,
+     103.05
+    ],
+    "size": [
+     234.83,
+     185.5,
+     39.52
+    ]
+   },
+   "bbox_print": [
+    185.0,
+    154.03,
+    185.5
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 77098.6,
+   "area_mm2": 193873.9,
+   "est_mass_g": 46.3,
+   "hardware": {
+    "screw M3x10 SHCS (segment joint, head in lower-surface pocket)": 2,
+    "insert M3 insert (segment joint)": 2,
+    "bore outer spar Ø10 (Ø10.2, slip fit, blind end y 810)": 1,
+    "bore rear rod Ø4 (Ø4.2)": 1,
+    "bore aileron hinge rod Ø3.0 bearing (Ø3.2)": 1
+   },
+   "hardware_detail": [
+    {
+     "kind": "screw",
+     "pos": [
+      560.0,
+      -346.5,
+      79.722
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "M3x10 SHCS (segment joint, head in lower-surface pocket)",
+     "d": 3.5,
+     "length": 4.0
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      600.0,
+      -346.5,
+      77.778
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "M3x10 SHCS (segment joint, head in lower-surface pocket)",
+     "d": 3.5,
+     "length": 4.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      505.0,
+      -528.0,
+      84.337
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "M3 insert (segment joint)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      595.0,
+      -528.0,
+      85.807
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "M3 insert (segment joint)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      538.75,
+      -342.5,
+      79.992
+     ],
+     "dir": [
+      0.0,
+      -0.9994,
+      0.0349
+     ],
+     "label": "outer spar Ø10 (Ø10.2, slip fit, blind end y 810)",
+     "d": 10.2
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      621.0,
+      -342.5,
+      78.358
+     ],
+     "dir": [
+      0.0,
+      -0.9994,
+      0.0349
+     ],
+     "label": "rear rod Ø4 (Ø4.2)",
+     "d": 4.2
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      656.25,
+      -343.5,
+      72.573
+     ],
+     "dir": [
+      0.0,
+      -0.9988,
+      0.0485
+     ],
+     "label": "aileron hinge rod Ø3.0 bearing (Ø3.2)",
+     "d": 3.2
+    }
+   ],
+   "stl": "stl/wing_OL1.stl",
+   "step": "step/wing_OL1.step",
+   "time": "2026-10-04T13:33:09",
+   "meta": {
+    "construction_choice": "shell: 외피 0.44 + 끝 리브 1.2 + 웨브 1.2 + 슬리브 1.2 + 보스/포켓 벽 1.6 를 모델링. LW-PLA, 벽 6줄(굵은 곳은 꽉 참)·채움 0 %, 끝 리브는 외피 사이 다리(≤33 mm) — 서포트 없음",
+    "print": "날개폭(y)을 위로 세워 출력 (분할면이 베드)",
+    "span": [
+     -342.5,
+     -528.0
+    ],
+    "notes": "뿌리 리브 → 노드블록 M3×10 2 (아랫면 포켓), 힌지봉 입구 (C3 뒤 혼이 막음)",
+    "deviations": [
+     "M3 규칙값: 인서트 Ø4.2×6.7 + 1×45° 챔퍼, 통과 Ø3.5, 카운터보어 Ø6.0×3.2. 구입 카본 구멍 = 공칭 + 0.2",
+     "분할: geom print.cuts (C ±100, O 500/700, A 519/678) 대신 C ±114 / O 528, 714 / A 597 — 중앙날개가 노드블록을 감싸고 (y 342 까지) 외측 패널 뿌리를 평평한 리브로, 보조익 3 → 2 조각 (모두 240 이하)",
+     "날개 고정볼트: 부싱(PETG 접착) 없앰 → 날개 속 기둥 Ø11 + 깊은 머리 자리 Ø6.0, 머리 자리 = 아랫면 위 10 mm, M3×20 4개. 동체 새들 인서트 자리 (508, ±39), (645, ±39) 그대로",
+     "쐐기 패드 없앰: 동체 등 페어링·새들이 날개 아랫면(SD7062) −0.5 를 따라감",
+     "외측 패널 고정: 노드블록 위 수직 M3×30(스파 관통) 대신 패널 뿌리 리브 → 노드블록 바깥면 인서트 M3×10 2개 (x 560 / 600, z = y 342 캠버 중간, −y 방향). 노드블록 쪽에 인서트 2개 필요 (parts_nodes 소유)",
+     "서보 프레임(PETG 접착) 없앰 → 외측 패널 OR2 에 프레임 일체. 덮개 PLA, M3×10 (인서트 구멍 아래 Ø3.5 연장)",
+     "보조익: 테이프 힌지·토크봉 Ø2 → Ø3 카본 힌지봉 (뿌리면에서 넣고 바깥 끝은 막힌 구멍, 안쪽 끝은 중앙날개 C3 뒤 혼이 막음 = 나사 고정된 파트가 끝 마개). 혼 접착 → 일체형 혼. 두 조각 Ø3×30 연결 핀",
+     "서보 탭은 서보 부속 M2 태핑 나사 (서보 구입품) — 기체 체결은 M3 만"
+    ]
+   }
+  },
+  "wing_OL2": {
+   "name": "wing_OL2",
+   "material": "LW",
+   "material_name": "LW-PLA (발포)",
+   "rho": 0.6,
+   "construction": "shell",
+   "construction_note": "실제 얇은 외피(0.8–1.2) + 리브 + 스파 튜브를 모델링 — 질량 = 부피 × ρ",
+   "fill": 1.0,
+   "wall": null,
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(-90, 0, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     479.89,
+     -714.0,
+     70.03
+    ],
+    "max": [
+     654.77,
+     -528.0,
+     109.81
+    ],
+    "size": [
+     174.88,
+     186.0,
+     39.78
+    ]
+   },
+   "bbox_print": [
+    174.88,
+    39.78,
+    186.0
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 92689.6,
+   "area_mm2": 196982.4,
+   "est_mass_g": 55.6,
+   "hardware": {
+    "screw M3x10 SHCS (segment joint, head in lower-surface pocket)": 2,
+    "insert M3 insert (segment joint)": 2,
+    "insert M3 insert (servo cover)": 4,
+    "hole servo bay (frame integral), M2 servo-tab pilots Ø1.6 x2 (servo hardware)": 1,
+    "bore outer spar Ø10 (Ø10.2, slip fit, blind end y 810)": 1,
+    "bore rear rod Ø4 (Ø4.2)": 1
+   },
+   "hardware_detail": [
+    {
+     "kind": "screw",
+     "pos": [
+      505.0,
+      -532.0,
+      84.337
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "M3x10 SHCS (segment joint, head in lower-surface pocket)",
+     "d": 3.5,
+     "length": 4.0
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      595.0,
+      -532.0,
+      85.807
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "M3x10 SHCS (segment joint, head in lower-surface pocket)",
+     "d": 3.5,
+     "length": 4.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      505.0,
+      -714.0,
+      90.155
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "M3 insert (segment joint)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      595.0,
+      -714.0,
+      93.49
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "M3 insert (segment joint)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      607.679,
+      -618.807,
+      81.056
+     ],
+     "dir": [
+      -0.0549,
+      0.0402,
+      0.9977
+     ],
+     "label": "M3 insert (servo cover)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      607.77,
+      -577.84,
+      79.411
+     ],
+     "dir": [
+      -0.0549,
+      0.0402,
+      0.9977
+     ],
+     "label": "M3 insert (servo cover)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      563.247,
+      -618.807,
+      78.611
+     ],
+     "dir": [
+      -0.0549,
+      0.0402,
+      0.9977
+     ],
+     "label": "M3 insert (servo cover)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      563.337,
+      -577.84,
+      76.965
+     ],
+     "dir": [
+      -0.0549,
+      0.0402,
+      0.9977
+     ],
+     "label": "M3 insert (servo cover)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "hole",
+     "pos": [
+      585.75,
+      -598.5,
+      74.621
+     ],
+     "dir": [
+      -0.0549,
+      0.0402,
+      0.9977
+     ],
+     "label": "servo bay (frame integral), M2 servo-tab pilots Ø1.6 x2 (servo hardware)"
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      538.75,
+      -528.0,
+      86.469
+     ],
+     "dir": [
+      0.0,
+      -0.9994,
+      0.0349
+     ],
+     "label": "outer spar Ø10 (Ø10.2, slip fit, blind end y 810)",
+     "d": 10.2
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      621.0,
+      -528.0,
+      84.836
+     ],
+     "dir": [
+      0.0,
+      -0.9994,
+      0.0349
+     ],
+     "label": "rear rod Ø4 (Ø4.2)",
+     "d": 4.2
+    }
+   ],
+   "stl": "stl/wing_OL2.stl",
+   "step": "step/wing_OL2.step",
+   "time": "2026-10-04T13:33:14",
+   "meta": {
+    "construction_choice": "shell: 외피 0.44 + 끝 리브 1.2 + 웨브 1.2 + 슬리브 1.2 + 보스/포켓 벽 1.6 를 모델링. LW-PLA, 벽 6줄(굵은 곳은 꽉 참)·채움 0 %, 끝 리브는 외피 사이 다리(≤33 mm) — 서포트 없음",
+    "print": "날개폭(y)을 위로 세워 출력 (분할면이 베드)",
+    "span": [
+     -528.0,
+     -714.0
+    ],
+    "notes": "서보 베이 일체 (덮개 인서트 4)",
+    "deviations": [
+     "M3 규칙값: 인서트 Ø4.2×6.7 + 1×45° 챔퍼, 통과 Ø3.5, 카운터보어 Ø6.0×3.2. 구입 카본 구멍 = 공칭 + 0.2",
+     "분할: geom print.cuts (C ±100, O 500/700, A 519/678) 대신 C ±114 / O 528, 714 / A 597 — 중앙날개가 노드블록을 감싸고 (y 342 까지) 외측 패널 뿌리를 평평한 리브로, 보조익 3 → 2 조각 (모두 240 이하)",
+     "날개 고정볼트: 부싱(PETG 접착) 없앰 → 날개 속 기둥 Ø11 + 깊은 머리 자리 Ø6.0, 머리 자리 = 아랫면 위 10 mm, M3×20 4개. 동체 새들 인서트 자리 (508, ±39), (645, ±39) 그대로",
+     "쐐기 패드 없앰: 동체 등 페어링·새들이 날개 아랫면(SD7062) −0.5 를 따라감",
+     "외측 패널 고정: 노드블록 위 수직 M3×30(스파 관통) 대신 패널 뿌리 리브 → 노드블록 바깥면 인서트 M3×10 2개 (x 560 / 600, z = y 342 캠버 중간, −y 방향). 노드블록 쪽에 인서트 2개 필요 (parts_nodes 소유)",
+     "서보 프레임(PETG 접착) 없앰 → 외측 패널 OR2 에 프레임 일체. 덮개 PLA, M3×10 (인서트 구멍 아래 Ø3.5 연장)",
+     "보조익: 테이프 힌지·토크봉 Ø2 → Ø3 카본 힌지봉 (뿌리면에서 넣고 바깥 끝은 막힌 구멍, 안쪽 끝은 중앙날개 C3 뒤 혼이 막음 = 나사 고정된 파트가 끝 마개). 혼 접착 → 일체형 혼. 두 조각 Ø3×30 연결 핀",
+     "서보 탭은 서보 부속 M2 태핑 나사 (서보 구입품) — 기체 체결은 M3 만"
+    ]
+   }
+  },
+  "wing_OL3": {
+   "name": "wing_OL3",
+   "material": "LW",
+   "material_name": "LW-PLA (발포)",
+   "rho": 0.6,
+   "construction": "shell",
+   "construction_note": "실제 얇은 외피(0.8–1.2) + 리브 + 스파 튜브를 모델링 — 질량 = 부피 × ρ",
+   "fill": 1.0,
+   "wall": null,
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(90, 0, 0))",
+   "rz": 42.5,
+   "bbox_datum": {
+    "min": [
+     480.07,
+     -900.0,
+     76.26
+    ],
+    "max": [
+     715.17,
+     -714.0,
+     116.68
+    ],
+    "size": [
+     235.09,
+     186.0,
+     40.42
+    ]
+   },
+   "bbox_print": [
+    182.07,
+    160.25,
+    186.0
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 72296.2,
+   "area_mm2": 198294.1,
+   "est_mass_g": 43.4,
+   "hardware": {
+    "screw M3x10 SHCS (segment joint, head in lower-surface pocket)": 2,
+    "bore outer spar Ø10 (Ø10.2, slip fit, blind end y 810)": 1,
+    "bore rear rod Ø4 (Ø4.2)": 1,
+    "bore aileron hinge rod Ø3.0 bearing (Ø3.2)": 1
+   },
+   "hardware_detail": [
+    {
+     "kind": "screw",
+     "pos": [
+      505.0,
+      -718.0,
+      90.155
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "M3x10 SHCS (segment joint, head in lower-surface pocket)",
+     "d": 3.5,
+     "length": 4.0
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      595.0,
+      -718.0,
+      93.49
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "M3x10 SHCS (segment joint, head in lower-surface pocket)",
+     "d": 3.5,
+     "length": 4.0
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      538.75,
+      -714.0,
+      92.965
+     ],
+     "dir": [
+      0.0,
+      -0.9994,
+      0.0349
+     ],
+     "label": "outer spar Ø10 (Ø10.2, slip fit, blind end y 810)",
+     "d": 10.2
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      621.0,
+      -714.0,
+      91.331
+     ],
+     "dir": [
+      0.0,
+      -0.9994,
+      0.0349
+     ],
+     "label": "rear rod Ø4 (Ø4.2)",
+     "d": 4.2
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      656.25,
+      -715.0,
+      90.607
+     ],
+     "dir": [
+      0.0,
+      -0.9988,
+      0.0485
+     ],
+     "label": "aileron hinge rod Ø3.0 bearing (Ø3.2)",
+     "d": 3.2
+    }
+   ],
+   "stl": "stl/wing_OL3.stl",
+   "step": "step/wing_OL3.step",
+   "time": "2026-10-04T13:33:17",
+   "meta": {
+    "construction_choice": "shell: 외피 0.44 + 끝 리브 1.2 + 웨브 1.2 + 슬리브 1.2 + 보스/포켓 벽 1.6 를 모델링. LW-PLA, 벽 6줄(굵은 곳은 꽉 참)·채움 0 %, 끝 리브는 외피 사이 다리(≤33 mm) — 서포트 없음",
+    "print": "날개폭(y)을 위로 세워 출력 (분할면이 베드)",
+    "span": [
+     -714.0,
+     -900.0
+    ],
+    "notes": "날개 끝이 베드 (보조익 자리 위 오버행 없음). 스파·뒤봉 막힌 끝, 힌지봉 막힌 끝 y 852",
+    "deviations": [
+     "M3 규칙값: 인서트 Ø4.2×6.7 + 1×45° 챔퍼, 통과 Ø3.5, 카운터보어 Ø6.0×3.2. 구입 카본 구멍 = 공칭 + 0.2",
+     "분할: geom print.cuts (C ±100, O 500/700, A 519/678) 대신 C ±114 / O 528, 714 / A 597 — 중앙날개가 노드블록을 감싸고 (y 342 까지) 외측 패널 뿌리를 평평한 리브로, 보조익 3 → 2 조각 (모두 240 이하)",
+     "날개 고정볼트: 부싱(PETG 접착) 없앰 → 날개 속 기둥 Ø11 + 깊은 머리 자리 Ø6.0, 머리 자리 = 아랫면 위 10 mm, M3×20 4개. 동체 새들 인서트 자리 (508, ±39), (645, ±39) 그대로",
+     "쐐기 패드 없앰: 동체 등 페어링·새들이 날개 아랫면(SD7062) −0.5 를 따라감",
+     "외측 패널 고정: 노드블록 위 수직 M3×30(스파 관통) 대신 패널 뿌리 리브 → 노드블록 바깥면 인서트 M3×10 2개 (x 560 / 600, z = y 342 캠버 중간, −y 방향). 노드블록 쪽에 인서트 2개 필요 (parts_nodes 소유)",
+     "서보 프레임(PETG 접착) 없앰 → 외측 패널 OR2 에 프레임 일체. 덮개 PLA, M3×10 (인서트 구멍 아래 Ø3.5 연장)",
+     "보조익: 테이프 힌지·토크봉 Ø2 → Ø3 카본 힌지봉 (뿌리면에서 넣고 바깥 끝은 막힌 구멍, 안쪽 끝은 중앙날개 C3 뒤 혼이 막음 = 나사 고정된 파트가 끝 마개). 혼 접착 → 일체형 혼. 두 조각 Ø3×30 연결 핀",
+     "서보 탭은 서보 부속 M2 태핑 나사 (서보 구입품) — 기체 체결은 M3 만"
+    ]
+   }
+  },
+  "ail_L1": {
+   "name": "ail_L1",
+   "material": "LW",
+   "material_name": "LW-PLA (발포)",
+   "rho": 0.6,
+   "construction": "vase",
+   "construction_note": "솔리드 외형 + 스파 구멍; 단일 벽(vase/1줄 벽) 출력 — 질량 = 겉넓이 × 벽 × ρ (+ 내부 리브 별도)",
+   "fill": null,
+   "wall": 0.44,
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(-90, 0, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     649.77,
+     -597.0,
+     65.46
+    ],
+    "max": [
+     714.91,
+     -360.19,
+     91.38
+    ],
+    "size": [
+     65.14,
+     236.81,
+     25.92
+    ]
+   },
+   "bbox_print": [
+    65.14,
+    25.92,
+    236.81
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 95332.0,
+   "area_mm2": 36252.2,
+   "est_mass_g": 9.6,
+   "hardware": {
+    "bore hinge rod Ø3.0 (Ø3.2, free rotation)": 1,
+    "dowel coupling pin Ø3.0x30.0 carbon (both halves turn together)": 1
+   },
+   "hardware_detail": [
+    {
+     "kind": "bore",
+     "pos": [
+      656.25,
+      -360.5,
+      73.399
+     ],
+     "dir": [
+      0.0,
+      -0.9988,
+      0.0485
+     ],
+     "label": "hinge rod Ø3.0 (Ø3.2, free rotation)",
+     "d": 3.2
+    },
+    {
+     "kind": "dowel",
+     "pos": [
+      668.25,
+      -597.0,
+      83.806
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "coupling pin Ø3.0x30.0 carbon (both halves turn together)",
+     "d": 3.2,
+     "depth": 15.5
+    }
+   ],
+   "stl": "stl/ail_L1.stl",
+   "step": "step/ail_L1.step",
+   "time": "2026-10-04T13:33:17",
+   "meta": {
+    "construction_choice": "vase: 솔리드 외형 + 구멍, LW-PLA 벽 1줄(0.44)·채움 0 % — 힌지봉·핀 구멍 벽이 슬리브, 혼은 벽만으로 꽉 참",
+    "span": [
+     -359.5,
+     -597.0
+    ],
+    "hinge_x": 656.25,
+    "nose_r": 6.48,
+    "horn": {
+     "x": 659.25,
+     "y": 613.0,
+     "z": 71.18,
+     "below_hinge": 14.48
+    },
+    "pin": [
+     668.25,
+     597.0,
+     83.81
+    ],
+    "notes": "Ø3 힌지봉에 꿰어 끼움 (접착 없음). 두 조각은 Ø3×30 핀으로 같이 돎",
+    "deviations": [
+     "M3 규칙값: 인서트 Ø4.2×6.7 + 1×45° 챔퍼, 통과 Ø3.5, 카운터보어 Ø6.0×3.2. 구입 카본 구멍 = 공칭 + 0.2",
+     "분할: geom print.cuts (C ±100, O 500/700, A 519/678) 대신 C ±114 / O 528, 714 / A 597 — 중앙날개가 노드블록을 감싸고 (y 342 까지) 외측 패널 뿌리를 평평한 리브로, 보조익 3 → 2 조각 (모두 240 이하)",
+     "날개 고정볼트: 부싱(PETG 접착) 없앰 → 날개 속 기둥 Ø11 + 깊은 머리 자리 Ø6.0, 머리 자리 = 아랫면 위 10 mm, M3×20 4개. 동체 새들 인서트 자리 (508, ±39), (645, ±39) 그대로",
+     "쐐기 패드 없앰: 동체 등 페어링·새들이 날개 아랫면(SD7062) −0.5 를 따라감",
+     "외측 패널 고정: 노드블록 위 수직 M3×30(스파 관통) 대신 패널 뿌리 리브 → 노드블록 바깥면 인서트 M3×10 2개 (x 560 / 600, z = y 342 캠버 중간, −y 방향). 노드블록 쪽에 인서트 2개 필요 (parts_nodes 소유)",
+     "서보 프레임(PETG 접착) 없앰 → 외측 패널 OR2 에 프레임 일체. 덮개 PLA, M3×10 (인서트 구멍 아래 Ø3.5 연장)",
+     "보조익: 테이프 힌지·토크봉 Ø2 → Ø3 카본 힌지봉 (뿌리면에서 넣고 바깥 끝은 막힌 구멍, 안쪽 끝은 중앙날개 C3 뒤 혼이 막음 = 나사 고정된 파트가 끝 마개). 혼 접착 → 일체형 혼. 두 조각 Ø3×30 연결 핀",
+     "서보 탭은 서보 부속 M2 태핑 나사 (서보 구입품) — 기체 체결은 M3 만"
+    ]
+   }
+  },
+  "ail_L2": {
+   "name": "ail_L2",
+   "material": "LW",
+   "material_name": "LW-PLA (발포)",
+   "rho": 0.6,
+   "construction": "vase",
+   "construction_note": "솔리드 외형 + 스파 구멍; 단일 벽(vase/1줄 벽) 출력 — 질량 = 겉넓이 × 벽 × ρ (+ 내부 리브 별도)",
+   "fill": null,
+   "wall": 0.44,
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(-90, 0, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     649.77,
+     -836.81,
+     67.68
+    ],
+    "max": [
+     715.13,
+     -597.0,
+     102.99
+    ],
+    "size": [
+     65.36,
+     239.81,
+     35.32
+    ]
+   },
+   "bbox_print": [
+    65.36,
+    35.32,
+    239.81
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 97687.0,
+   "area_mm2": 37160.5,
+   "est_mass_g": 9.8,
+   "hardware": {
+    "bore hinge rod Ø3.0 (Ø3.2, free rotation)": 1,
+    "dowel coupling pin Ø3.0x30.0 carbon (both halves turn together)": 1,
+    "hole integral horn, pushrod hole Ø1.6": 1
+   },
+   "hardware_detail": [
+    {
+     "kind": "bore",
+     "pos": [
+      656.25,
+      -597.0,
+      84.879
+     ],
+     "dir": [
+      0.0,
+      -0.9988,
+      0.0485
+     ],
+     "label": "hinge rod Ø3.0 (Ø3.2, free rotation)",
+     "d": 3.2
+    },
+    {
+     "kind": "dowel",
+     "pos": [
+      668.25,
+      -597.0,
+      83.806
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "coupling pin Ø3.0x30.0 carbon (both halves turn together)",
+     "d": 3.2,
+     "depth": 15.5
+    },
+    {
+     "kind": "hole",
+     "pos": [
+      659.25,
+      -613.0,
+      71.178
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "integral horn, pushrod hole Ø1.6",
+     "d": 1.6
+    }
+   ],
+   "stl": "stl/ail_L2.stl",
+   "step": "step/ail_L2.step",
+   "time": "2026-10-04T13:33:17",
+   "meta": {
+    "construction_choice": "vase: 솔리드 외형 + 구멍, LW-PLA 벽 1줄(0.44)·채움 0 % — 힌지봉·핀 구멍 벽이 슬리브, 혼은 벽만으로 꽉 참",
+    "span": [
+     -597.0,
+     -837.5
+    ],
+    "hinge_x": 656.25,
+    "nose_r": 6.48,
+    "horn": {
+     "x": 659.25,
+     "y": 613.0,
+     "z": 71.18,
+     "below_hinge": 14.48
+    },
+    "pin": [
+     668.25,
+     597.0,
+     83.81
+    ],
+    "notes": "Ø3 힌지봉에 꿰어 끼움 (접착 없음). 두 조각은 Ø3×30 핀으로 같이 돎",
+    "deviations": [
+     "M3 규칙값: 인서트 Ø4.2×6.7 + 1×45° 챔퍼, 통과 Ø3.5, 카운터보어 Ø6.0×3.2. 구입 카본 구멍 = 공칭 + 0.2",
+     "분할: geom print.cuts (C ±100, O 500/700, A 519/678) 대신 C ±114 / O 528, 714 / A 597 — 중앙날개가 노드블록을 감싸고 (y 342 까지) 외측 패널 뿌리를 평평한 리브로, 보조익 3 → 2 조각 (모두 240 이하)",
+     "날개 고정볼트: 부싱(PETG 접착) 없앰 → 날개 속 기둥 Ø11 + 깊은 머리 자리 Ø6.0, 머리 자리 = 아랫면 위 10 mm, M3×20 4개. 동체 새들 인서트 자리 (508, ±39), (645, ±39) 그대로",
+     "쐐기 패드 없앰: 동체 등 페어링·새들이 날개 아랫면(SD7062) −0.5 를 따라감",
+     "외측 패널 고정: 노드블록 위 수직 M3×30(스파 관통) 대신 패널 뿌리 리브 → 노드블록 바깥면 인서트 M3×10 2개 (x 560 / 600, z = y 342 캠버 중간, −y 방향). 노드블록 쪽에 인서트 2개 필요 (parts_nodes 소유)",
+     "서보 프레임(PETG 접착) 없앰 → 외측 패널 OR2 에 프레임 일체. 덮개 PLA, M3×10 (인서트 구멍 아래 Ø3.5 연장)",
+     "보조익: 테이프 힌지·토크봉 Ø2 → Ø3 카본 힌지봉 (뿌리면에서 넣고 바깥 끝은 막힌 구멍, 안쪽 끝은 중앙날개 C3 뒤 혼이 막음 = 나사 고정된 파트가 끝 마개). 혼 접착 → 일체형 혼. 두 조각 Ø3×30 연결 핀",
+     "서보 탭은 서보 부속 M2 태핑 나사 (서보 구입품) — 기체 체결은 M3 만"
+    ]
+   }
+  },
+  "servo_cover_L": {
+   "name": "servo_cover_L",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "solid",
+   "construction_note": "솔리드 구조 출력 (PETG/PA-CF 등, 벽·채움으로 출력) — 질량 = 부피 × ρ × fill",
+   "fill": 0.8,
+   "wall": null,
+   "orientation": "Location: (position=(-588.966, 599.717, -18.225), orientation=(2.30386, 3.15026, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     558.63,
+     -623.73,
+     72.12
+    ],
+    "max": [
+     612.76,
+     -573.19,
+     81.33
+    ],
+    "size": [
+     54.14,
+     50.54,
+     9.2
+    ]
+   },
+   "bbox_print": [
+    54.0,
+    50.5,
+    4.4
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 3647.4,
+   "area_mm2": 4662.9,
+   "est_mass_g": 3.6,
+   "hardware": {
+    "screw M3x10 SHCS (servo cover)": 4
+   },
+   "hardware_detail": [
+    {
+     "kind": "screw",
+     "pos": [
+      607.921,
+      -618.983,
+      76.666
+     ],
+     "dir": [
+      -0.0549,
+      0.0402,
+      0.9977
+     ],
+     "label": "M3x10 SHCS (servo cover)",
+     "d": 3.5,
+     "length": 4.4,
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      608.012,
+      -578.017,
+      75.021
+     ],
+     "dir": [
+      -0.0549,
+      0.0402,
+      0.9977
+     ],
+     "label": "M3x10 SHCS (servo cover)",
+     "d": 3.5,
+     "length": 4.4,
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      563.488,
+      -618.983,
+      74.221
+     ],
+     "dir": [
+      -0.0549,
+      0.0402,
+      0.9977
+     ],
+     "label": "M3x10 SHCS (servo cover)",
+     "d": 3.5,
+     "length": 4.4,
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      563.579,
+      -578.017,
+      72.575
+     ],
+     "dir": [
+      -0.0549,
+      0.0402,
+      0.9977
+     ],
+     "label": "M3x10 SHCS (servo cover)",
+     "d": 3.5,
+     "length": 4.4,
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    }
+   ],
+   "stl": "stl/servo_cover_L.stl",
+   "step": "step/servo_cover_L.step",
+   "time": "2026-10-04T13:33:17",
+   "meta": {
+    "notes": "M3×10 4개 (카운터보어 Ø6×3.2), 서보 팔 슬롯. 서보를 베이에 눌러 잡음",
+    "print": "바깥면을 베드에",
+    "deviations": [
+     "M3 규칙값: 인서트 Ø4.2×6.7 + 1×45° 챔퍼, 통과 Ø3.5, 카운터보어 Ø6.0×3.2. 구입 카본 구멍 = 공칭 + 0.2",
+     "분할: geom print.cuts (C ±100, O 500/700, A 519/678) 대신 C ±114 / O 528, 714 / A 597 — 중앙날개가 노드블록을 감싸고 (y 342 까지) 외측 패널 뿌리를 평평한 리브로, 보조익 3 → 2 조각 (모두 240 이하)",
+     "날개 고정볼트: 부싱(PETG 접착) 없앰 → 날개 속 기둥 Ø11 + 깊은 머리 자리 Ø6.0, 머리 자리 = 아랫면 위 10 mm, M3×20 4개. 동체 새들 인서트 자리 (508, ±39), (645, ±39) 그대로",
+     "쐐기 패드 없앰: 동체 등 페어링·새들이 날개 아랫면(SD7062) −0.5 를 따라감",
+     "외측 패널 고정: 노드블록 위 수직 M3×30(스파 관통) 대신 패널 뿌리 리브 → 노드블록 바깥면 인서트 M3×10 2개 (x 560 / 600, z = y 342 캠버 중간, −y 방향). 노드블록 쪽에 인서트 2개 필요 (parts_nodes 소유)",
+     "서보 프레임(PETG 접착) 없앰 → 외측 패널 OR2 에 프레임 일체. 덮개 PLA, M3×10 (인서트 구멍 아래 Ø3.5 연장)",
+     "보조익: 테이프 힌지·토크봉 Ø2 → Ø3 카본 힌지봉 (뿌리면에서 넣고 바깥 끝은 막힌 구멍, 안쪽 끝은 중앙날개 C3 뒤 혼이 막음 = 나사 고정된 파트가 끝 마개). 혼 접착 → 일체형 혼. 두 조각 Ø3×30 연결 핀",
+     "서보 탭은 서보 부속 M2 태핑 나사 (서보 구입품) — 기체 체결은 M3 만"
+    ]
+   }
+  },
+  "gear_foot": {
+   "name": "gear_foot",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "solid",
+   "construction_note": "솔리드 구조 출력 (PETG/PA-CF 등, 벽·채움으로 출력) — 질량 = 부피 × ρ × fill",
+   "fill": 0.6,
+   "wall": null,
+   "orientation": "Z",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     442.0,
+     130.85,
+     -133.0
+    ],
+    "max": [
+     468.0,
+     171.93,
+     -104.7
+    ],
+    "size": [
+     26.0,
+     41.09,
+     28.3
+    ]
+   },
+   "bbox_print": [
+    26.0,
+    41.09,
+    28.3
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 15659.4,
+   "area_mm2": 5874.5,
+   "est_mass_g": 11.7,
+   "hardware": {
+    "insert M3 insert (발 위)": 1,
+    "screw M3×16 발 고정 (아래·바깥 카운터보어, 카본판 Ø3.2 관통)": 1
+   },
+   "hardware_detail": [
+    {
+     "kind": "insert",
+     "pos": [
+      455.0,
+      148.331,
+      -108.424
+     ],
+     "dir": [
+      0.0,
+      -0.4948,
+      -0.869
+     ],
+     "label": "M3 insert (발 위)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      455.0,
+      137.939,
+      -126.672
+     ],
+     "dir": [
+      -0.0,
+      0.4948,
+      0.869
+     ],
+     "label": "M3×16 발 고정 (아래·바깥 카운터보어, 카본판 Ø3.2 관통)",
+     "d": 3.5,
+     "length": 12.95,
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    }
+   ],
+   "stl": "stl/gear_foot.stl",
+   "step": "step/gear_foot.step",
+   "time": "2026-10-04T13:38:20",
+   "meta": {
+    "what": "랜딩기어 발 ×4 (앞·뒤·좌·우 같은 파트, 왼쪽은 z 축 180° 돌림)",
+    "leg_angle": [
+     27.8,
+     31.5
+    ],
+    "angle_used": 29.7,
+    "insert_wall_ok": true,
+    "slot": "20.4×2.9",
+    "construction_choice": "PLA 벽 3 + 채움 40 %, 바닥 평평 (z = zG) 이 베드",
+    "qty": 4,
+    "module": "parts_small.py"
+   }
+  },
+  "fus_shell_s0": {
+   "name": "fus_shell_s0",
+   "material": "LW",
+   "material_name": "LW-PLA (발포)",
+   "rho": 0.6,
+   "construction": "shell",
+   "construction_note": "실제 얇은 외피(0.8–1.2) + 리브 + 스파 튜브를 모델링 — 질량 = 부피 × ρ",
+   "fill": 1.0,
+   "wall": null,
+   "orientation": "Location: (position=(0, 0, 0), orientation=(0, 90, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     0.05,
+     -64.61,
+     -62.6
+    ],
+    "max": [
+     193.0,
+     64.61,
+     46.36
+    ],
+    "size": [
+     192.95,
+     129.22,
+     108.96
+    ]
+   },
+   "bbox_print": [
+    108.96,
+    129.22,
+    192.95
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 62441.5,
+   "area_mm2": 127807.7,
+   "est_mass_g": 37.5,
+   "hardware": {
+    "screw M3×8 분할면 이음 (머리 앞면 카운터보어)": 3,
+    "bore 이음 핀 소켓 Ø4.3×4.5": 2,
+    "screw M3×8 바닥 나사 (머리 Ø6×3.2 묻힘)": 1
+   },
+   "hardware_detail": [
+    {
+     "kind": "screw",
+     "pos": [
+      187.0,
+      58.723,
+      1.036
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "label": "M3×8 분할면 이음 (머리 앞면 카운터보어)",
+     "d": 3.5,
+     "length": 6.0,
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      187.0,
+      -58.723,
+      1.036
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "label": "M3×8 분할면 이음 (머리 앞면 카운터보어)",
+     "d": 3.5,
+     "length": 6.0,
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      187.0,
+      0.0,
+      -56.723
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "label": "M3×8 분할면 이음 (머리 앞면 카운터보어)",
+     "d": 3.5,
+     "length": 6.0,
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      193.0,
+      47.257,
+      -45.257
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "label": "이음 핀 소켓 Ø4.3×4.5",
+     "d": 4.3,
+     "length": 4.5
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      193.0,
+      -47.257,
+      -45.257
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "label": "이음 핀 소켓 Ø4.3×4.5",
+     "d": 4.3,
+     "length": 4.5
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      115.0,
+      0.0,
+      -61.124
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3×8 바닥 나사 (머리 Ø6×3.2 묻힘)",
+     "d": 3.5,
+     "length": 4.998236741260641,
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    }
+   ],
+   "stl": "stl/fus_shell_s0.stl",
+   "step": "step/fus_shell_s0.step",
+   "time": "2026-10-04T15:04:33",
+   "meta": {
+    "construction_choice": "shell — 실제 얇은 외피 tF 0.88 (LW-PLA 2줄 벽 0.44×2), 채움 없음. 내부 립·자석 패드·소켓·날개 뿌리 필렛 일체",
+    "print": "코가 위 (뒤 분할면을 베드에), 서포트 없음. 립/패드 아래 오버행 ≤ 4 mm",
+    "x_range": [
+     0.0,
+     193.0
+    ],
+    "notes": [
+     "해치 개구부 x 82–470 (동체 반폭 −6, 칼선 0.6), 립 8×1.6 (4 mm 걸침) 옆·뒤",
+     "코: 타원(달걀형) 닫힌 외피 — 카메라 구멍·턱 창 없음, 옆·위에서 접선 연속",
+     "x 193 이음 (앞 조각 뒤끝: M3×8 통과 3 (카운터보어) + 핀 소켓 2)",
+     "바닥 나사 패드 (115, 0) 두께 4.4"
+    ],
+    "check": {
+     "solids": 1,
+     "valid": true,
+     "open_edges": 0,
+     "inserts_wall_ok": null,
+     "holes_ok": true,
+     "dims": [
+      109.0,
+      129.2,
+      193.0
+     ],
+     "slack": 47.0
+    }
+   }
+  },
+  "fus_shell_s1": {
+   "name": "fus_shell_s1",
+   "material": "LW",
+   "material_name": "LW-PLA (발포)",
+   "rho": 0.6,
+   "construction": "shell",
+   "construction_note": "실제 얇은 외피(0.8–1.2) + 리브 + 스파 튜브를 모델링 — 질량 = 부피 × ρ",
+   "fill": 1.0,
+   "wall": null,
+   "orientation": "Location: (position=(0, 0, 0), orientation=(0, 90, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     189.0,
+     -65.02,
+     -63.02
+    ],
+    "max": [
+     385.0,
+     65.02,
+     57.85
+    ],
+    "size": [
+     196.0,
+     130.04,
+     120.86
+    ]
+   },
+   "bbox_print": [
+    120.86,
+    130.04,
+    196.0
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 99907.6,
+   "area_mm2": 154894.9,
+   "est_mass_g": 59.9,
+   "hardware": {
+    "magnet Ø6×3 N52 자석 포켓 Ø6.2×3.2 (동체)": 4,
+    "insert M3 인서트 분할면 이음": 3,
+    "screw M3×8 분할면 이음 (머리 앞면 카운터보어)": 3,
+    "bore 이음 핀 소켓 Ø4.3×4.5": 2,
+    "screw M3×8 바닥 나사 (머리 Ø6×3.2 묻힘)": 1
+   },
+   "hardware_detail": [
+    {
+     "kind": "magnet",
+     "pos": [
+      295.0,
+      54.0,
+      49.941
+     ],
+     "dir": [
+      -0.0,
+      -0.8316,
+      -0.5554
+     ],
+     "label": "Ø6×3 N52 자석 포켓 Ø6.2×3.2 (동체)"
+    },
+    {
+     "kind": "magnet",
+     "pos": [
+      295.0,
+      -54.0,
+      49.941
+     ],
+     "dir": [
+      -0.0,
+      0.8316,
+      -0.5554
+     ],
+     "label": "Ø6×3 N52 자석 포켓 Ø6.2×3.2 (동체)"
+    },
+    {
+     "kind": "magnet",
+     "pos": [
+      262.0,
+      53.996,
+      47.326
+     ],
+     "dir": [
+      -0.0,
+      -0.8403,
+      -0.5421
+     ],
+     "label": "Ø6×3 N52 자석 포켓 Ø6.2×3.2 (동체)"
+    },
+    {
+     "kind": "magnet",
+     "pos": [
+      262.0,
+      -53.996,
+      47.326
+     ],
+     "dir": [
+      -0.0,
+      0.8403,
+      -0.5421
+     ],
+     "label": "Ø6×3 N52 자석 포켓 Ø6.2×3.2 (동체)"
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      193.0,
+      58.723,
+      1.036
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "label": "M3 인서트 분할면 이음",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      193.0,
+      -58.723,
+      1.036
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "label": "M3 인서트 분할면 이음",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      193.0,
+      0.0,
+      -56.723
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "label": "M3 인서트 분할면 이음",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      379.0,
+      59.12,
+      4.294
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "label": "M3×8 분할면 이음 (머리 앞면 카운터보어)",
+     "d": 3.5,
+     "length": 6.0,
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      379.0,
+      -59.12,
+      4.294
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "label": "M3×8 분할면 이음 (머리 앞면 카운터보어)",
+     "d": 3.5,
+     "length": 6.0,
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      379.0,
+      0.0,
+      -57.12
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "label": "M3×8 분할면 이음 (머리 앞면 카운터보어)",
+     "d": 3.5,
+     "length": 6.0,
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      385.0,
+      49.712,
+      -47.712
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "label": "이음 핀 소켓 Ø4.3×4.5",
+     "d": 4.3,
+     "length": 4.5
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      385.0,
+      -49.712,
+      -47.712
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "label": "이음 핀 소켓 Ø4.3×4.5",
+     "d": 4.3,
+     "length": 4.5
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      265.0,
+      0.0,
+      -62.999
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3×8 바닥 나사 (머리 Ø6×3.2 묻힘)",
+     "d": 3.5,
+     "length": 4.902699476958745,
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    }
+   ],
+   "stl": "stl/fus_shell_s1.stl",
+   "step": "step/fus_shell_s1.step",
+   "time": "2026-10-04T15:04:40",
+   "meta": {
+    "construction_choice": "shell — 실제 얇은 외피 tF 0.88 (LW-PLA 2줄 벽 0.44×2), 채움 없음. 내부 립·자석 패드·소켓·날개 뿌리 필렛 일체",
+    "print": "코가 위 (뒤 분할면을 베드에), 서포트 없음. 립/패드 아래 오버행 ≤ 4 mm",
+    "x_range": [
+     193.0,
+     385.0
+    ],
+    "notes": [
+     "해치 개구부 x 82–470 (동체 반폭 −6, 칼선 0.6), 립 8×1.6 (4 mm 걸침) 옆·뒤",
+     "x 193 이음 (뒤 조각 앞끝: 인서트 3 + 핀 2)",
+     "x 385 이음 (앞 조각 뒤끝: M3×8 통과 3 (카운터보어) + 핀 소켓 2)",
+     "바닥 나사 패드 (265, 0) 두께 4.4"
+    ],
+    "trimmed_by": [
+     "fus_hatch_b (2.9 mm³)"
+    ],
+    "check": {
+     "solids": 1,
+     "valid": true,
+     "open_edges": 0,
+     "inserts_wall_ok": true,
+     "holes_ok": true,
+     "dims": [
+      120.9,
+      130.0,
+      196.0
+     ],
+     "slack": 44.0
+    }
+   }
+  },
+  "fus_shell_s2": {
+   "name": "fus_shell_s2",
+   "material": "LW",
+   "material_name": "LW-PLA (발포)",
+   "rho": 0.6,
+   "construction": "shell",
+   "construction_note": "실제 얇은 외피(0.8–1.2) + 리브 + 스파 튜브를 모델링 — 질량 = 부피 × ρ",
+   "fill": 1.0,
+   "wall": null,
+   "orientation": "Location: (position=(0, 0, 0), orientation=(0, 90, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     381.0,
+     -82.6,
+     -63.03
+    ],
+    "max": [
+     578.0,
+     82.6,
+     71.6
+    ],
+    "size": [
+     197.0,
+     165.2,
+     134.63
+    ]
+   },
+   "bbox_print": [
+    134.63,
+    165.2,
+    197.0
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 106531.7,
+   "area_mm2": 185115.6,
+   "est_mass_g": 63.9,
+   "hardware": {
+    "magnet Ø6×3 N52 자석 포켓 Ø6.2×3.2 (동체)": 2,
+    "insert M3 인서트 분할면 이음": 3,
+    "screw M3×8 분할면 이음 (머리 앞면 카운터보어)": 3,
+    "bore 이음 핀 소켓 Ø4.3×4.5": 2,
+    "screw M3 날개 볼트 통과 (머리는 날개 쪽 카운터보어)": 2,
+    "screw M3 기어 볼트 통과": 2
+   },
+   "hardware_detail": [
+    {
+     "kind": "magnet",
+     "pos": [
+      445.0,
+      54.0,
+      52.596
+     ],
+     "dir": [
+      -0.0,
+      -0.8152,
+      -0.5792
+     ],
+     "label": "Ø6×3 N52 자석 포켓 Ø6.2×3.2 (동체)"
+    },
+    {
+     "kind": "magnet",
+     "pos": [
+      445.0,
+      -54.0,
+      52.596
+     ],
+     "dir": [
+      -0.0,
+      0.8152,
+      -0.5792
+     ],
+     "label": "Ø6×3 N52 자석 포켓 Ø6.2×3.2 (동체)"
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      385.0,
+      59.12,
+      4.294
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "label": "M3 인서트 분할면 이음",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      385.0,
+      -59.12,
+      4.294
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "label": "M3 인서트 분할면 이음",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      385.0,
+      0.0,
+      -57.12
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "label": "M3 인서트 분할면 이음",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      572.0,
+      58.227,
+      14.919
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "label": "M3×8 분할면 이음 (머리 앞면 카운터보어)",
+     "d": 3.5,
+     "length": 6.0,
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      572.0,
+      -58.227,
+      14.919
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "label": "M3×8 분할면 이음 (머리 앞면 카운터보어)",
+     "d": 3.5,
+     "length": 6.0,
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      572.0,
+      0.0,
+      -54.795
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "label": "M3×8 분할면 이음 (머리 앞면 카운터보어)",
+     "d": 3.5,
+     "length": 6.0,
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      578.0,
+      49.191,
+      -45.758
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "label": "이음 핀 소켓 Ø4.3×4.5",
+     "d": 4.3,
+     "length": 4.5
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      578.0,
+      -49.191,
+      -45.758
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "label": "이음 핀 소켓 Ø4.3×4.5",
+     "d": 4.3,
+     "length": 4.5
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      508.0,
+      39.0,
+      63.51
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "label": "M3 날개 볼트 통과 (머리는 날개 쪽 카운터보어)",
+     "d": 3.5,
+     "length": 6,
+     "counterbore": null
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      508.0,
+      -39.0,
+      63.51
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "label": "M3 날개 볼트 통과 (머리는 날개 쪽 카운터보어)",
+     "d": 3.5,
+     "length": 6,
+     "counterbore": null
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      455.0,
+      -33.5,
+      -63.44
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3 기어 볼트 통과",
+     "d": 3.5,
+     "length": 6,
+     "counterbore": null
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      455.0,
+      33.5,
+      -63.44
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3 기어 볼트 통과",
+     "d": 3.5,
+     "length": 6,
+     "counterbore": null
+    }
+   ],
+   "stl": "stl/fus_shell_s2.stl",
+   "step": "step/fus_shell_s2.step",
+   "time": "2026-10-04T15:04:48",
+   "meta": {
+    "construction_choice": "shell — 실제 얇은 외피 tF 0.88 (LW-PLA 2줄 벽 0.44×2), 채움 없음. 내부 립·자석 패드·소켓·날개 뿌리 필렛 일체",
+    "print": "코가 위 (뒤 분할면을 베드에), 서포트 없음. 립/패드 아래 오버행 ≤ 4 mm",
+    "x_range": [
+     385.0,
+     578.0
+    ],
+    "notes": [
+     "Mugin 식 날개-동체 블렌드: 등 페어링이 코에서 날개 앞전 높이(z 71.6)까지 오르고, x 479.2–715.0 은 날개 아랫면 −0.5 로 잘린 새들 + 좌우 오목 필렛 R 9–26 (날개는 위로 들어 떼어냄)",
+     "해치 개구부 x 82–470 (동체 반폭 −6, 칼선 0.6), 립 8×1.6 (4 mm 걸침) 옆·뒤",
+     "x 385 이음 (뒤 조각 앞끝: 인서트 3 + 핀 2)",
+     "x 578 이음 (앞 조각 뒤끝: M3×8 통과 3 (카운터보어) + 핀 소켓 2)",
+     "배선 슬롯 x 553–613 × 16"
+    ],
+    "check": {
+     "solids": 1,
+     "valid": true,
+     "open_edges": 0,
+     "inserts_wall_ok": true,
+     "holes_ok": true,
+     "dims": [
+      134.6,
+      165.2,
+      197.0
+     ],
+     "slack": 43.0
+    }
+   }
+  },
+  "fus_shell_s3": {
+   "name": "fus_shell_s3",
+   "material": "LW",
+   "material_name": "LW-PLA (발포)",
+   "rho": 0.6,
+   "construction": "shell",
+   "construction_note": "실제 얇은 외피(0.8–1.2) + 리브 + 스파 튜브를 모델링 — 질량 = 부피 × ρ",
+   "fill": 1.0,
+   "wall": null,
+   "orientation": "Location: (position=(0, 0, 0), orientation=(0, 90, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     574.0,
+     -81.7,
+     -60.69
+    ],
+    "max": [
+     770.0,
+     81.7,
+     63.57
+    ],
+    "size": [
+     196.0,
+     163.4,
+     124.26
+    ]
+   },
+   "bbox_print": [
+    124.26,
+    163.4,
+    196.0
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 77155.5,
+   "area_mm2": 154000.7,
+   "est_mass_g": 46.3,
+   "hardware": {
+    "insert M3 인서트 분할면 이음": 3,
+    "screw M3×8 바닥 나사 (머리 Ø6×3.2 묻힘)": 2,
+    "screw M3 날개 볼트 통과 (머리는 날개 쪽 카운터보어)": 2,
+    "screw M3 기어 볼트 통과": 2,
+    "screw M3 방화벽 반경 볼트 통과 (버튼 머리, 외피 위)": 4
+   },
+   "hardware_detail": [
+    {
+     "kind": "insert",
+     "pos": [
+      578.0,
+      58.227,
+      14.919
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "label": "M3 인서트 분할면 이음",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      578.0,
+      -58.227,
+      14.919
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "label": "M3 인서트 분할면 이음",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      578.0,
+      0.0,
+      -54.795
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "label": "M3 인서트 분할면 이음",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      603.0,
+      20.0,
+      -57.559
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3×8 바닥 나사 (머리 Ø6×3.2 묻힘)",
+     "d": 3.5,
+     "length": 5.516696376811602,
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      603.0,
+      -20.0,
+      -57.559
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3×8 바닥 나사 (머리 Ø6×3.2 묻힘)",
+     "d": 3.5,
+     "length": 5.516696376811602,
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      645.0,
+      39.0,
+      63.844
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "label": "M3 날개 볼트 통과 (머리는 날개 쪽 카운터보어)",
+     "d": 3.5,
+     "length": 6,
+     "counterbore": null
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      645.0,
+      -39.0,
+      63.844
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "label": "M3 날개 볼트 통과 (머리는 날개 쪽 카운터보어)",
+     "d": 3.5,
+     "length": 6,
+     "counterbore": null
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      645.0,
+      -33.5,
+      -43.996
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3 기어 볼트 통과",
+     "d": 3.5,
+     "length": 6,
+     "counterbore": null
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      645.0,
+      33.5,
+      -43.996
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3 기어 볼트 통과",
+     "d": 3.5,
+     "length": 6,
+     "counterbore": null
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      763.0,
+      31.9,
+      39.6
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "M3 방화벽 반경 볼트 통과 (버튼 머리, 외피 위)",
+     "d": 3.5,
+     "length": 3.479999999999997,
+     "counterbore": null
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      763.0,
+      31.9,
+      18.4
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "M3 방화벽 반경 볼트 통과 (버튼 머리, 외피 위)",
+     "d": 3.5,
+     "length": 3.479999999999997,
+     "counterbore": null
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      763.0,
+      -31.9,
+      39.6
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "M3 방화벽 반경 볼트 통과 (버튼 머리, 외피 위)",
+     "d": 3.5,
+     "length": 3.479999999999997,
+     "counterbore": null
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      763.0,
+      -31.9,
+      18.4
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "M3 방화벽 반경 볼트 통과 (버튼 머리, 외피 위)",
+     "d": 3.5,
+     "length": 3.479999999999997,
+     "counterbore": null
+    }
+   ],
+   "stl": "stl/fus_shell_s3.stl",
+   "step": "step/fus_shell_s3.step",
+   "time": "2026-10-04T15:04:54",
+   "meta": {
+    "construction_choice": "shell — 실제 얇은 외피 tF 0.88 (LW-PLA 2줄 벽 0.44×2), 채움 없음. 내부 립·자석 패드·소켓·날개 뿌리 필렛 일체",
+    "print": "코가 위 (뒤 분할면을 베드에), 서포트 없음. 립/패드 아래 오버행 ≤ 4 mm",
+    "x_range": [
+     578.0,
+     770.0
+    ],
+    "notes": [
+     "Mugin 식 날개-동체 블렌드: 등 페어링이 코에서 날개 앞전 높이(z 71.6)까지 오르고, x 479.2–715.0 은 날개 아랫면 −0.5 로 잘린 새들 + 좌우 오목 필렛 R 9–26 (날개는 위로 들어 떼어냄)",
+     "x 578 이음 (뒤 조각 앞끝: 인서트 3 + 핀 2)",
+     "바닥 나사 패드 (603, 20) 두께 4.4",
+     "바닥 나사 패드 (603, -20) 두께 4.4",
+     "배선 슬롯 x 553–613 × 16",
+     "방화벽 소켓 x 759–770: 외피 안쪽을 방화벽 윤곽+0.1 로 채움 (꼬리콘 벽 ≥ 2.4 권장 대응), 앞 멈춤턱 1.5"
+    ],
+    "check": {
+     "solids": 1,
+     "valid": true,
+     "open_edges": 0,
+     "inserts_wall_ok": true,
+     "holes_ok": true,
+     "dims": [
+      124.3,
+      163.4,
+      196.0
+     ],
+     "slack": 44.0
+    }
+   }
+  },
+  "fus_hatch_a": {
+   "name": "fus_hatch_a",
+   "material": "LW",
+   "material_name": "LW-PLA (발포)",
+   "rho": 0.6,
+   "construction": "shell",
+   "construction_note": "실제 얇은 외피(0.8–1.2) + 리브 + 스파 튜브를 모델링 — 질량 = 부피 × ρ",
+   "fill": 1.0,
+   "wall": null,
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(0, 90, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     72.0,
+     -58.7,
+     18.85
+    ],
+    "max": [
+     275.85,
+     58.7,
+     70.56
+    ],
+    "size": [
+     203.85,
+     117.4,
+     51.71
+    ]
+   },
+   "bbox_print": [
+    51.71,
+    117.4,
+    203.85
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 24945.8,
+   "area_mm2": 54392.8,
+   "est_mass_g": 15.0,
+   "hardware": {
+    "magnet Ø6×3 N52 자석 포켓 Ø6.2×3.2 (해치)": 2
+   },
+   "hardware_detail": [
+    {
+     "kind": "magnet",
+     "pos": [
+      262.0,
+      53.996,
+      47.511
+     ],
+     "dir": [
+      0.0,
+      0.8403,
+      0.5421
+     ],
+     "label": "Ø6×3 N52 자석 포켓 Ø6.2×3.2 (해치)"
+    },
+    {
+     "kind": "magnet",
+     "pos": [
+      262.0,
+      -53.996,
+      47.511
+     ],
+     "dir": [
+      0.0,
+      -0.8403,
+      0.5421
+     ],
+     "label": "Ø6×3 N52 자석 포켓 Ø6.2×3.2 (해치)"
+    }
+   ],
+   "stl": "stl/fus_hatch_a.stl",
+   "step": "step/fus_hatch_a.step",
+   "time": "2026-10-04T15:04:57",
+   "meta": {
+    "construction_choice": "shell — 실제 얇은 외피 tF 0.88 (LW-PLA 2줄 벽 0.44×2), 채움 없음. 내부 립·자석 패드·소켓·날개 뿌리 필렛 일체",
+    "print": "뒤끝 면을 베드에 세워서 (외피가 수직 벽) — 서포트 없음",
+    "joint": "해치 2장 따로: b(x 276–470) 를 먼저 자석 4개로 닫고, a(x 82–276) 는 앞 혀 2개를 외피 아래로 넣고 뒤끝을 b 의 턱(7 mm) 위에 얹어 자석 2개로 닫음",
+    "notes": [
+     "해치 x 82–470, 동체 반폭 −6 윤곽, 칼선 0.6 (양쪽 0.3), 두 해치 사이 0.3",
+     "앞 걸쇠 혀 15×10 ×2 (y ±25.4) — 동체 외피 아래로 들어감",
+     "자석 Ø6×3 6쌍 (x 262, 295, 445), 립 위(해치 가장자리 −5)",
+     "손가락 홈 Ø18 (뒤), 가로 리브 4×4 (x 295)"
+    ],
+    "x_range": [
+     82.0,
+     276
+    ],
+    "check": {
+     "solids": 1,
+     "valid": true,
+     "open_edges": 0,
+     "inserts_wall_ok": null,
+     "holes_ok": true,
+     "dims": [
+      51.7,
+      117.4,
+      203.9
+     ],
+     "slack": 36.1
+    }
+   }
+  },
+  "fus_hatch_b": {
+   "name": "fus_hatch_b",
+   "material": "LW",
+   "material_name": "LW-PLA (발포)",
+   "rho": 0.6,
+   "construction": "shell",
+   "construction_note": "실제 얇은 외피(0.8–1.2) + 리브 + 스파 튜브를 모델링 — 질량 = 부피 × ρ",
+   "fill": 1.0,
+   "wall": null,
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(0, 90, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     269.0,
+     -58.7,
+     40.46
+    ],
+    "max": [
+     469.7,
+     58.7,
+     71.61
+    ],
+    "size": [
+     200.7,
+     117.4,
+     31.15
+    ]
+   },
+   "bbox_print": [
+    31.15,
+    117.4,
+    200.7
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 30254.6,
+   "area_mm2": 55622.4,
+   "est_mass_g": 18.2,
+   "hardware": {
+    "magnet Ø6×3 N52 자석 포켓 Ø6.2×3.2 (해치)": 4
+   },
+   "hardware_detail": [
+    {
+     "kind": "magnet",
+     "pos": [
+      295.0,
+      54.0,
+      50.122
+     ],
+     "dir": [
+      0.0,
+      0.8316,
+      0.5554
+     ],
+     "label": "Ø6×3 N52 자석 포켓 Ø6.2×3.2 (해치)"
+    },
+    {
+     "kind": "magnet",
+     "pos": [
+      295.0,
+      -54.0,
+      50.122
+     ],
+     "dir": [
+      0.0,
+      -0.8316,
+      0.5554
+     ],
+     "label": "Ø6×3 N52 자석 포켓 Ø6.2×3.2 (해치)"
+    },
+    {
+     "kind": "magnet",
+     "pos": [
+      445.0,
+      54.0,
+      52.769
+     ],
+     "dir": [
+      0.0,
+      0.8152,
+      0.5792
+     ],
+     "label": "Ø6×3 N52 자석 포켓 Ø6.2×3.2 (해치)"
+    },
+    {
+     "kind": "magnet",
+     "pos": [
+      445.0,
+      -54.0,
+      52.769
+     ],
+     "dir": [
+      0.0,
+      -0.8152,
+      0.5792
+     ],
+     "label": "Ø6×3 N52 자석 포켓 Ø6.2×3.2 (해치)"
+    }
+   ],
+   "stl": "stl/fus_hatch_b.stl",
+   "step": "step/fus_hatch_b.step",
+   "time": "2026-10-04T15:05:01",
+   "meta": {
+    "construction_choice": "shell — 실제 얇은 외피 tF 0.88 (LW-PLA 2줄 벽 0.44×2), 채움 없음. 내부 립·자석 패드·소켓·날개 뿌리 필렛 일체",
+    "print": "뒤끝 면을 베드에 세워서 (외피가 수직 벽) — 서포트 없음",
+    "joint": "해치 2장 따로: b(x 276–470) 를 먼저 자석 4개로 닫고, a(x 82–276) 는 앞 혀 2개를 외피 아래로 넣고 뒤끝을 b 의 턱(7 mm) 위에 얹어 자석 2개로 닫음",
+    "notes": [
+     "해치 x 82–470, 동체 반폭 −6 윤곽, 칼선 0.6 (양쪽 0.3), 두 해치 사이 0.3",
+     "앞 걸쇠 혀 15×10 ×2 (y ±25.4) — 동체 외피 아래로 들어감",
+     "자석 Ø6×3 6쌍 (x 262, 295, 445), 립 위(해치 가장자리 −5)",
+     "손가락 홈 Ø18 (뒤), 가로 리브 4×4 (x 295)"
+    ],
+    "x_range": [
+     276,
+     470.0
+    ],
+    "check": {
+     "solids": 1,
+     "valid": true,
+     "open_edges": 0,
+     "inserts_wall_ok": null,
+     "holes_ok": true,
+     "dims": [
+      31.2,
+      117.4,
+      200.7
+     ],
+     "slack": 39.3
+    }
+   }
+  },
+  "fus_gear_mount_455": {
+   "name": "fus_gear_mount_455",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "solid",
+   "construction_note": "솔리드 구조 출력 (PETG/PA-CF 등, 벽·채움으로 출력) — 질량 = 부피 × ρ × fill",
+   "fill": 1.0,
+   "wall": null,
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(0, -90, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     437.5,
+     -64.08,
+     -62.08
+    ],
+    "max": [
+     470.0,
+     64.08,
+     40.09
+    ],
+    "size": [
+     32.5,
+     128.16,
+     102.17
+    ]
+   },
+   "bbox_print": [
+    102.17,
+    128.16,
+    32.5
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 23836.6,
+   "area_mm2": 11482.9,
+   "est_mass_g": 29.6,
+   "hardware": {
+    "insert M3 인서트 기어 볼트": 2
+   },
+   "hardware_detail": [
+    {
+     "kind": "insert",
+     "pos": [
+      455.0,
+      -33.5,
+      -52.996
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "label": "M3 인서트 기어 볼트",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      455.0,
+      33.5,
+      -52.996
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "label": "M3 인서트 기어 볼트",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    }
+   ],
+   "stl": "stl/fus_gear_mount_455.stl",
+   "step": "step/fus_gear_mount_455.step",
+   "time": "2026-10-04T15:05:01",
+   "meta": {
+    "construction_choice": "solid PLA (하중 부품, 벽 5줄 · 채움 100 %)",
+    "what": "기어 마운트 x 455: 앞 링 프레임 x 438.75 (깊이 6 × 2.5) + 바닥 하드포인트 30×114×8 (바닥 곡면 따라), 인서트 보스 Ø9",
+    "bolts": "아치 볼트 M3 ×2 (y -33.5, 33.5), 아래에서 외피 Ø3.5 → 인서트 (나사 물림 길이 기준 10.9 mm)",
+    "fix": "기어 볼트가 외피를 사이에 두고 마운트를 조임 — 접착 없음",
+    "merge": "예전 fus_frame_* + fus_gear_hp_* 2개 → 1개",
+    "print": "프레임 앞면을 베드에 (x 위로)",
+    "trimmed_by": [
+     "fus_shell_s2 (818.6 mm³)"
+    ],
+    "check": {
+     "solids": 1,
+     "valid": true,
+     "open_edges": 0,
+     "inserts_wall_ok": true,
+     "holes_ok": true,
+     "dims": [
+      102.2,
+      128.2,
+      32.5
+     ],
+     "slack": 111.8
+    }
+   }
+  },
+  "fus_gear_mount_645": {
+   "name": "fus_gear_mount_645",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "solid",
+   "construction_note": "솔리드 구조 출력 (PETG/PA-CF 등, 벽·채움으로 출력) — 질량 = 부피 × ρ × fill",
+   "fill": 1.0,
+   "wall": null,
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(0, -90, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     627.5,
+     -68.65,
+     -50.41
+    ],
+    "max": [
+     660.0,
+     68.65,
+     58.82
+    ],
+    "size": [
+     32.5,
+     137.3,
+     109.23
+    ]
+   },
+   "bbox_print": [
+    109.23,
+    137.3,
+    32.5
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 28465.3,
+   "area_mm2": 16860.7,
+   "est_mass_g": 35.3,
+   "hardware": {
+    "insert M3 인서트 기어 볼트": 2,
+    "bore Ø4 롱저론 통과": 2
+   },
+   "hardware_detail": [
+    {
+     "kind": "insert",
+     "pos": [
+      645.0,
+      -33.5,
+      -31.056
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "label": "M3 인서트 기어 볼트",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      645.0,
+      33.5,
+      -31.056
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "label": "M3 인서트 기어 볼트",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      627.5,
+      22.92,
+      29.0
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "label": "Ø4 롱저론 통과",
+     "d": 4.2,
+     "length": 11.25,
+     "teardrop": false
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      627.5,
+      -22.92,
+      29.0
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "label": "Ø4 롱저론 통과",
+     "d": 4.2,
+     "length": 11.25,
+     "teardrop": false
+    }
+   ],
+   "stl": "stl/fus_gear_mount_645.stl",
+   "step": "step/fus_gear_mount_645.step",
+   "time": "2026-10-04T15:05:02",
+   "meta": {
+    "construction_choice": "solid PLA (하중 부품, 벽 5줄 · 채움 100 %)",
+    "what": "기어 마운트 x 645: 앞 링 프레임 x 628.75 (깊이 6 × 2.5) + 롱저론 가로대 z 22–36, Ø4 롱저론 구멍 Ø4.2 보스 Ø8.6×10 (y ±22.9) + 바닥 하드포인트 30×114×8 (바닥 곡면 따라), 인서트 보스 Ø9",
+    "bolts": "아치 볼트 M3 ×2 (y -33.5, 33.5), 아래에서 외피 Ø3.5 → 인서트 (나사 물림 길이 기준 22.4 mm)",
+    "fix": "기어 볼트가 외피를 사이에 두고 마운트를 조임 — 접착 없음",
+    "merge": "예전 fus_frame_* + fus_gear_hp_* 2개 → 1개",
+    "print": "프레임 앞면을 베드에 (x 위로)",
+    "trimmed_by": [
+     "fus_shell_s3 (36.7 mm³)"
+    ],
+    "check": {
+     "solids": 1,
+     "valid": true,
+     "open_edges": 0,
+     "inserts_wall_ok": true,
+     "holes_ok": true,
+     "dims": [
+      109.2,
+      137.3,
+      32.5
+     ],
+     "slack": 102.7
+    }
+   }
+  },
+  "fus_gear_wedge_645": {
+   "name": "fus_gear_wedge_645",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "solid",
+   "construction_note": "솔리드 구조 출력 (PETG/PA-CF 등, 벽·채움으로 출력) — 질량 = 부피 × ρ × fill",
+   "fill": 1.0,
+   "wall": null,
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(0, 0, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     630.0,
+     -41.5,
+     -52.0
+    ],
+    "max": [
+     660.0,
+     41.5,
+     -31.14
+    ],
+    "size": [
+     30.0,
+     83.0,
+     20.86
+    ]
+   },
+   "bbox_print": [
+    30.0,
+    83.0,
+    20.86
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 19252.4,
+   "area_mm2": 7498.6,
+   "est_mass_g": 23.9,
+   "hardware": {
+    "screw M3 기어 볼트 통과": 2
+   },
+   "hardware_detail": [
+    {
+     "kind": "screw",
+     "pos": [
+      645.0,
+      -33.5,
+      -51.997
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3 기어 볼트 통과",
+     "d": 3.5,
+     "length": 40,
+     "counterbore": null
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      645.0,
+      33.5,
+      -51.997
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3 기어 볼트 통과",
+     "d": 3.5,
+     "length": 40,
+     "counterbore": null
+    }
+   ],
+   "stl": "stl/fus_gear_wedge_645.stl",
+   "step": "step/fus_gear_wedge_645.step",
+   "time": "2026-10-04T15:05:02",
+   "meta": {
+    "construction_choice": "solid PLA",
+    "what": "뒤 아치 쐐기 x 645: 윗면 동체 바닥 곡면, 아랫면 z -52.0 수평 (바닥 기울기 19.7° 보정, 최대 12.0 mm)",
+    "fix": "기어 볼트로 기어 다리와 외피 사이에 끼워 조임",
+    "print": "수평 아랫면을 베드에",
+    "check": {
+     "solids": 1,
+     "valid": true,
+     "open_edges": 0,
+     "inserts_wall_ok": null,
+     "holes_ok": true,
+     "dims": [
+      30.0,
+      83.0,
+      20.9
+     ],
+     "slack": 157.0
+    }
+   }
+  },
+  "fus_bat_tray": {
+   "name": "fus_bat_tray",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "solid",
+   "construction_note": "솔리드 구조 출력 (PETG/PA-CF 등, 벽·채움으로 출력) — 질량 = 부피 × ρ × fill",
+   "fill": 1.0,
+   "wall": null,
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(180, 0, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     50.0,
+     -54.43,
+     -58.4
+    ],
+    "max": [
+     282.0,
+     54.43,
+     -47.4
+    ],
+    "size": [
+     232.0,
+     108.85,
+     11.0
+    ]
+   },
+   "bbox_print": [
+    232.0,
+    108.85,
+    11.0
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 46914.3,
+   "area_mm2": 62179.0,
+   "est_mass_g": 58.2,
+   "hardware": {
+    "insert M3 인서트 트레이 바닥 나사": 2
+   },
+   "hardware_detail": [
+    {
+     "kind": "insert",
+     "pos": [
+      115.0,
+      0.0,
+      -56.425
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3 인서트 트레이 바닥 나사",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      265.0,
+      0.0,
+      -58.396
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3 인서트 트레이 바닥 나사",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    }
+   ],
+   "stl": "stl/fus_bat_tray.stl",
+   "step": "step/fus_bat_tray.step",
+   "time": "2026-10-04T15:05:05",
+   "meta": {
+    "construction_choice": "solid PLA (벽 4줄, 채움 100 %)",
+    "print": "트레이 윗면을 베드에 (뒤집어서), 레일 플랜지·보스가 위로",
+    "what": "배터리 트레이 1.6 + 옆 레일 플랜지 8, 윗면 z -47.4 — 한 조각, 아래 인서트 보스 Ø9 ×2 (x [115.0, 265.0])",
+    "range": "x 50–282 (CG 맞춤 배터리 중심 x 134, 배터리 길이 159; 벨크로 위치로 CG 조정)",
+    "fix": "동체 바닥 아래에서 M3×8 2개 (머리는 바닥 패드 카운터보어에 묻힘) — 접착 없음, 해치로 넣고 뺌",
+    "slots": "벨크로 슬롯 22×3 at x [85.9, 181.5, 264.0], y ±27",
+    "trimmed_by": [
+     "fus_shell_s0 (99.3 mm³)"
+    ],
+    "check": {
+     "solids": 1,
+     "valid": true,
+     "open_edges": 0,
+     "inserts_wall_ok": true,
+     "holes_ok": true,
+     "dims": [
+      232.0,
+      108.9,
+      11.0
+     ],
+     "slack": 8.0
+    }
+   }
+  },
+  "fus_saddle_fc": {
+   "name": "fus_saddle_fc",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "solid",
+   "construction_note": "솔리드 구조 출력 (PETG/PA-CF 등, 벽·채움으로 출력) — 질량 = 부피 × ρ × fill",
+   "fill": 1.0,
+   "wall": null,
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(180, 0, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     494.0,
+     -77.97,
+     -52.34
+    ],
+    "max": [
+     659.0,
+     77.97,
+     63.84
+    ],
+    "size": [
+     165.0,
+     155.94,
+     116.18
+    ]
+   },
+   "bbox_print": [
+    165.0,
+    155.94,
+    116.18
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 106242.3,
+   "area_mm2": 82113.6,
+   "est_mass_g": 131.7,
+   "hardware": {
+    "insert M3 인서트 날개 볼트": 4,
+    "insert M3 인서트 FC 30.5": 4,
+    "hole M2 FC 20×20 Ø2.2 (자가 탭)": 4,
+    "insert M3 인서트 바닥 나사 (기둥)": 2
+   },
+   "hardware_detail": [
+    {
+     "kind": "insert",
+     "pos": [
+      508.0,
+      39.0,
+      62.027
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "label": "M3 인서트 날개 볼트",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      508.0,
+      -39.0,
+      62.027
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "label": "M3 인서트 날개 볼트",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      645.0,
+      39.0,
+      62.364
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "label": "M3 인서트 날개 볼트",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      645.0,
+      -39.0,
+      62.364
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "label": "M3 인서트 날개 볼트",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      535.75,
+      -15.25,
+      27.0
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "label": "M3 인서트 FC 30.5",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      535.75,
+      15.25,
+      27.0
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "label": "M3 인서트 FC 30.5",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      566.25,
+      -15.25,
+      27.0
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "label": "M3 인서트 FC 30.5",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      566.25,
+      15.25,
+      27.0
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "label": "M3 인서트 FC 30.5",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "hole",
+     "pos": [
+      541.0,
+      -10.0,
+      27.0
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "label": "M2 FC 20×20 Ø2.2 (자가 탭)",
+     "d": 2.2
+    },
+    {
+     "kind": "hole",
+     "pos": [
+      541.0,
+      10.0,
+      27.0
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "label": "M2 FC 20×20 Ø2.2 (자가 탭)",
+     "d": 2.2
+    },
+    {
+     "kind": "hole",
+     "pos": [
+      561.0,
+      -10.0,
+      27.0
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "label": "M2 FC 20×20 Ø2.2 (자가 탭)",
+     "d": 2.2
+    },
+    {
+     "kind": "hole",
+     "pos": [
+      561.0,
+      10.0,
+      27.0
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "label": "M2 FC 20×20 Ø2.2 (자가 탭)",
+     "d": 2.2
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      603.0,
+      20.0,
+      -52.342
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3 인서트 바닥 나사 (기둥)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      603.0,
+      -20.0,
+      -52.342
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3 인서트 바닥 나사 (기둥)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    }
+   ],
+   "stl": "stl/fus_saddle_fc.stl",
+   "step": "step/fus_saddle_fc.step",
+   "time": "2026-10-04T15:05:08",
+   "meta": {
+    "construction_choice": "solid PLA (하중 부품, 벽 5줄 · 채움 100 %)",
+    "what": "새들 보강판 x 494–659 (두께 2) + 너트블록 16×16×12 ×4 + FC 선반 x 507–609 반폭 47 (윗면 z 27) + 앞 걸이 벽 2 + 뒤 기둥 Ø10 ×2 (603, ±20)",
+    "bolts": "날개 볼트 4 (x 508, 645, y ±39) M3 인서트; FC 30.5 M3 인서트 4 + 20×20 M2 Ø2.2 4; 바닥 나사 M3×8 2 (기둥 아래 인서트)",
+    "fix": "바닥 아래에서 M3×8 2개 + 날개 볼트 4개 — 접착 없음",
+    "assembly": "외피 s2·s3 를 잇기 전에 s3 앞 열린 끝으로 넣고 s2 를 씌움 (x 578 링 위쪽은 너트블록 아래까지 비워 둠)",
+    "merge": "예전 fus_saddle_plate + fus_fc_shelf 2개 → 1개",
+    "deviation": "parts.js 는 M4 나일론 + M4 인서트 — 출력 규칙(M3 만)에 맞춰 M3 (극한 인장 49 N/개 ≪ M3 나일론 ~300 N)",
+    "print": "판 윗면을 베드에 (뒤집어서), 블록·선반·기둥이 위로 (선반 아래는 걸이 벽·기둥에서 다리 놓기 — 짧은 브리지)",
+    "trimmed_by": [
+     "fus_shell_s2 (803.4 mm³)",
+     "fus_shell_s3 (122.0 mm³)"
+    ],
+    "check": {
+     "solids": 1,
+     "valid": true,
+     "open_edges": 0,
+     "inserts_wall_ok": true,
+     "holes_ok": true,
+     "dims": [
+      165.0,
+      155.9,
+      116.2
+     ],
+     "slack": 75.0
+    }
+   }
+  },
+  "fus_firewall": {
+   "name": "fus_firewall",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "solid",
+   "construction_note": "솔리드 구조 출력 (PETG/PA-CF 등, 벽·채움으로 출력) — 질량 = 부피 × ρ × fill",
+   "fill": 1.0,
+   "wall": null,
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(0, 90, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     750.0,
+     -28.92,
+     -0.92
+    ],
+    "max": [
+     770.0,
+     28.92,
+     58.92
+    ],
+    "size": [
+     20.0,
+     57.84,
+     59.84
+    ]
+   },
+   "bbox_print": [
+    59.84,
+    57.84,
+    20.0
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 17302.9,
+   "area_mm2": 11086.1,
+   "est_mass_g": 21.5,
+   "hardware": {
+    "insert M3 인서트 방화벽 반경 볼트": 4,
+    "screw M3 푸셔 모터 볼트": 4,
+    "bore Ø4 롱저론 소켓 깊이 15": 2
+   },
+   "hardware_detail": [
+    {
+     "kind": "insert",
+     "pos": [
+      763.0,
+      28.92,
+      39.6
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "M3 인서트 방화벽 반경 볼트",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      763.0,
+      28.92,
+      18.4
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "M3 인서트 방화벽 반경 볼트",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      763.0,
+      -28.92,
+      39.6
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "M3 인서트 방화벽 반경 볼트",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      763.0,
+      -28.92,
+      18.4
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "M3 인서트 방화벽 반경 볼트",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      765.0,
+      12.5,
+      29.0
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "label": "M3 푸셔 모터 볼트",
+     "d": 3.5,
+     "length": 5.0,
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      765.0,
+      -12.5,
+      29.0
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "label": "M3 푸셔 모터 볼트",
+     "d": 3.5,
+     "length": 5.0,
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      765.0,
+      0.0,
+      41.5
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "label": "M3 푸셔 모터 볼트",
+     "d": 3.5,
+     "length": 5.0,
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      765.0,
+      0.0,
+      16.5
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "label": "M3 푸셔 모터 볼트",
+     "d": 3.5,
+     "length": 5.0,
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      750.0,
+      22.92,
+      29.0
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "label": "Ø4 롱저론 소켓 깊이 15",
+     "d": 4.2,
+     "length": 15.0,
+     "teardrop": false
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      750.0,
+      -22.92,
+      29.0
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "label": "Ø4 롱저론 소켓 깊이 15",
+     "d": 4.2,
+     "length": 15.0,
+     "teardrop": false
+    }
+   ],
+   "stl": "stl/fus_firewall.stl",
+   "step": "step/fus_firewall.step",
+   "time": "2026-10-04T15:05:09",
+   "meta": {
+    "construction_choice": "solid PLA 100 % 채움 (하중 부품, 예전 PA-CF)",
+    "heat": "PLA 는 약 55–60 °C 에서 물러짐 → 푸셔 모터를 방화벽에 바로 붙이지 말고 1 mm 알루미늄(또는 G10) 열차단판 + 나일론 스페이서 5 mm 로 띄우고, 모터 뒤 공기 흐름이 막히지 않게 할 것. 비행 직후 모터 온도 확인",
+    "what": "방화벽 판 5 (x 765–770), 턱 6×2, S11 단면 −1.08; 모터 패턴 Ø25 원 위 4개 십자 (M3) · 35xx급, 중앙 Ø13, 배선 장공 18×8 (z 8.5)",
+    "bolts": "반경 M3 인서트 4 (x 763, y ±28.92, z 39.6, 18.4 — parts.js z 를 모서리 R 에서 안쪽으로 옮김 (인서트 벽 1.6)), 보스 Ø8; 모터 M3 Ø3.5 + 앞면 카운터보어 Ø6×3.2",
+    "longerons": "Ø4 카본봉 소켓 Ø4.2 깊이 15 (y ±22.92, z 29) → 뒤 기어 프레임 x 628.75 까지",
+    "deviation": "parts.js 인서트 Ø4.0×5.7, 모터 구멍 Ø3.4 → 규칙 Ø4.2×6.7, Ø3.5. 반경 볼트 머리는 외피(0.88+소켓 1.5) 위 버튼 머리 — 카운터보어 깊이 3.2 불가",
+    "print": "뒷면(x 770)을 베드에, 턱이 위로",
+    "check": {
+     "solids": 1,
+     "valid": true,
+     "open_edges": 0,
+     "inserts_wall_ok": true,
+     "holes_ok": true,
+     "dims": [
+      59.8,
+      57.8,
+      20.0
+     ],
+     "slack": 180.2
+    }
+   }
+  }
+ },
+ "refs": {
+  "tail_ref_stab_spar": {
+   "name": "tail_ref_stab_spar",
+   "what": "카본 튜브 Ø10×8 × 580 (수평꼬리 스파)",
+   "ref": true,
+   "bbox_datum": {
+    "min": [
+     1270.5,
+     -290.0,
+     231.75
+    ],
+    "max": [
+     1280.5,
+     290.0,
+     241.75
+    ],
+    "size": [
+     10.0,
+     580.0,
+     10.0
+    ]
+   },
+   "step": "step/ref/tail_ref_stab_spar.step",
+   "meta": {
+    "module": "parts_tail.py"
+   }
+  },
+  "tail_ref_fin_spar_R": {
+   "name": "tail_ref_fin_spar_R",
+   "what": "카본 튜브 Ø8×6 × 178 (핀 스파)",
+   "ref": true,
+   "bbox_datum": {
+    "min": [
+     1271.5,
+     296.0,
+     62.0
+    ],
+    "max": [
+     1279.5,
+     304.0,
+     239.5
+    ],
+    "size": [
+     8.0,
+     8.0,
+     177.5
+    ]
+   },
+   "step": "step/ref/tail_ref_fin_spar_R.step",
+   "meta": {
+    "module": "parts_tail.py"
+   }
+  },
+  "tail_ref_boom_end_R": {
+   "name": "tail_ref_boom_end_R",
+   "what": "붐 끝 x 1200..1370 (조립 확인용 일부)",
+   "ref": true,
+   "bbox_datum": {
+    "min": [
+     1200.0,
+     290.0,
+     40.0
+    ],
+    "max": [
+     1370.0,
+     310.0,
+     60.0
+    ],
+    "size": [
+     170.0,
+     20.0,
+     20.0
+    ]
+   },
+   "step": "step/ref/tail_ref_boom_end_R.step",
+   "meta": {
+    "module": "parts_tail.py"
+   }
+  },
+  "tail_ref_fin_spar_L": {
+   "name": "tail_ref_fin_spar_L",
+   "what": "카본 튜브 Ø8×6 × 178 (핀 스파)",
+   "ref": true,
+   "bbox_datum": {
+    "min": [
+     1271.5,
+     -304.0,
+     62.0
+    ],
+    "max": [
+     1279.5,
+     -296.0,
+     239.5
+    ],
+    "size": [
+     8.0,
+     8.0,
+     177.5
+    ]
+   },
+   "step": "step/ref/tail_ref_fin_spar_L.step",
+   "meta": {
+    "module": "parts_tail.py"
+   }
+  },
+  "tail_ref_boom_end_L": {
+   "name": "tail_ref_boom_end_L",
+   "what": "붐 끝 x 1200..1370 (조립 확인용 일부)",
+   "ref": true,
+   "bbox_datum": {
+    "min": [
+     1200.0,
+     -310.0,
+     40.0
+    ],
+    "max": [
+     1370.0,
+     -290.0,
+     60.0
+    ],
+    "size": [
+     170.0,
+     20.0,
+     20.0
+    ]
+   },
+   "step": "step/ref/tail_ref_boom_end_L.step",
+   "meta": {
+    "module": "parts_tail.py"
+   }
+  },
+  "nodes_ref_boom_R": {
+   "name": "nodes_ref_boom_R",
+   "what": "Ø20×18 붐",
+   "ref": true,
+   "bbox_datum": {
+    "min": [
+     66.0,
+     290.0,
+     40.0
+    ],
+    "max": [
+     1370.0,
+     310.0,
+     60.0
+    ],
+    "size": [
+     1304.0,
+     20.0,
+     20.0
+    ]
+   },
+   "step": "step/ref/nodes_ref_boom_R.step",
+   "meta": {}
+  },
+  "nodes_ref_outer_spar_R": {
+   "name": "nodes_ref_outer_spar_R",
+   "what": "카본 스파",
+   "ref": true,
+   "bbox_datum": {
+    "min": [
+     533.75,
+     311.83,
+     73.93
+    ],
+    "max": [
+     543.75,
+     810.17,
+     101.31
+    ],
+    "size": [
+     10.0,
+     498.35,
+     27.38
+    ]
+   },
+   "step": "step/ref/nodes_ref_outer_spar_R.step",
+   "meta": {}
+  },
+  "nodes_ref_boom_L": {
+   "name": "nodes_ref_boom_L",
+   "what": "Ø20×18 붐",
+   "ref": true,
+   "bbox_datum": {
+    "min": [
+     66.0,
+     -310.0,
+     40.0
+    ],
+    "max": [
+     1370.0,
+     -290.0,
+     60.0
+    ],
+    "size": [
+     1304.0,
+     20.0,
+     20.0
+    ]
+   },
+   "step": "step/ref/nodes_ref_boom_L.step",
+   "meta": {}
+  },
+  "nodes_ref_outer_spar_L": {
+   "name": "nodes_ref_outer_spar_L",
+   "what": "카본 스파",
+   "ref": true,
+   "bbox_datum": {
+    "min": [
+     533.75,
+     -810.17,
+     73.93
+    ],
+    "max": [
+     543.75,
+     -311.83,
+     101.31
+    ],
+    "size": [
+     10.0,
+     498.35,
+     27.38
+    ]
+   },
+   "step": "step/ref/nodes_ref_outer_spar_L.step",
+   "meta": {}
+  },
+  "nodes_ref_centre_spar": {
+   "name": "nodes_ref_centre_spar",
+   "what": "카본 스파",
+   "ref": true,
+   "bbox_datum": {
+    "min": [
+     530.75,
+     -306.0,
+     70.51
+    ],
+    "max": [
+     546.75,
+     306.0,
+     86.51
+    ],
+    "size": [
+     16.0,
+     612.0,
+     16.0
+    ]
+   },
+   "step": "step/ref/nodes_ref_centre_spar.step",
+   "meta": {}
+  },
+  "ref_gear_arch_front": {
+   "name": "ref_gear_arch_front",
+   "what": "카본판 아치 20×2.5 (구입/가공품), 다리 끝에서 22 mm 에 Ø3.2 구멍",
+   "ref": true,
+   "bbox_datum": {
+    "min": [
+     445.0,
+     -163.08,
+     -129.11
+    ],
+    "max": [
+     465.0,
+     163.08,
+     -63.0
+    ],
+    "size": [
+     20.0,
+     326.17,
+     66.11
+    ]
+   },
+   "step": "step/ref/ref_gear_arch_front.step",
+   "meta": {
+    "module": "parts_small.py"
+   }
+  },
+  "ref_gear_arch_rear": {
+   "name": "ref_gear_arch_rear",
+   "what": "카본판 아치 20×2.5 (구입/가공품), 다리 끝에서 22 mm 에 Ø3.2 구멍",
+   "ref": true,
+   "bbox_datum": {
+    "min": [
+     635.0,
+     -163.15,
+     -129.07
+    ],
+    "max": [
+     655.0,
+     163.15,
+     -52.5
+    ],
+    "size": [
+     20.0,
+     326.31,
+     76.57
+    ]
+   },
+   "step": "step/ref/ref_gear_arch_rear.step",
+   "meta": {
+    "module": "parts_small.py"
+   }
+  },
+  "wing_ref_centre_spar": {
+   "name": "wing_ref_centre_spar",
+   "what": "중앙 주스파 Ø16×14 L612",
+   "ref": true,
+   "bbox_datum": {
+    "min": [
+     530.75,
+     -306.0,
+     70.51
+    ],
+    "max": [
+     546.75,
+     306.0,
+     86.51
+    ],
+    "size": [
+     16.0,
+     612.0,
+     16.0
+    ]
+   },
+   "step": "step/ref/wing_ref_centre_spar.step",
+   "meta": {}
+  },
+  "wing_ref_outer_spar_R": {
+   "name": "wing_ref_outer_spar_R",
+   "what": "외측 주스파 Ø10×8 L498",
+   "ref": true,
+   "bbox_datum": {
+    "min": [
+     533.75,
+     311.83,
+     73.93
+    ],
+    "max": [
+     543.75,
+     810.17,
+     101.31
+    ],
+    "size": [
+     10.0,
+     498.35,
+     27.38
+    ]
+   },
+   "step": "step/ref/wing_ref_outer_spar_R.step",
+   "meta": {}
+  },
+  "wing_ref_rear_rod_R": {
+   "name": "wing_ref_rear_rod_R",
+   "what": "외측 뒤봉 Ø4 L507",
+   "ref": true,
+   "bbox_datum": {
+    "min": [
+     619.0,
+     302.93,
+     74.98
+    ],
+    "max": [
+     623.0,
+     810.07,
+     96.68
+    ],
+    "size": [
+     4.0,
+     507.14,
+     21.7
+    ]
+   },
+   "step": "step/ref/wing_ref_rear_rod_R.step",
+   "meta": {}
+  },
+  "wing_ref_outer_spar_L": {
+   "name": "wing_ref_outer_spar_L",
+   "what": "외측 주스파 Ø10×8 L498",
+   "ref": true,
+   "bbox_datum": {
+    "min": [
+     533.75,
+     -810.17,
+     73.93
+    ],
+    "max": [
+     543.75,
+     -311.83,
+     101.31
+    ],
+    "size": [
+     10.0,
+     498.35,
+     27.38
+    ]
+   },
+   "step": "step/ref/wing_ref_outer_spar_L.step",
+   "meta": {}
+  },
+  "wing_ref_rear_rod_L": {
+   "name": "wing_ref_rear_rod_L",
+   "what": "외측 뒤봉 Ø4 L507",
+   "ref": true,
+   "bbox_datum": {
+    "min": [
+     619.0,
+     -810.07,
+     74.98
+    ],
+    "max": [
+     623.0,
+     -302.93,
+     96.68
+    ],
+    "size": [
+     4.0,
+     507.14,
+     21.7
+    ]
+   },
+   "step": "step/ref/wing_ref_rear_rod_L.step",
+   "meta": {}
+  },
+  "wing_ref_rear_rod_C": {
+   "name": "wing_ref_rear_rod_C",
+   "what": "중앙 뒤봉 Ø4 L594",
+   "ref": true,
+   "bbox_datum": {
+    "min": [
+     619.0,
+     -297.0,
+     72.27
+    ],
+    "max": [
+     623.0,
+     297.0,
+     76.27
+    ],
+    "size": [
+     4.0,
+     594.0,
+     4.0
+    ]
+   },
+   "step": "step/ref/wing_ref_rear_rod_C.step",
+   "meta": {}
+  },
+  "bought_lift_mount_M1": {
+   "name": "bought_lift_mount_M1",
+   "what": "구입품: Ø20 튜브 클램프 모터 마운트 (CNC 알루미늄, 모터판 42×42×3, 모터 구멍 M3 16×19 / 19×19 / Ø25 겸용, 클램프 M3×2, 약 18 g) — M1 (x 101, 3° 바깥 기울임)",
+   "ref": true,
+   "bbox_datum": {
+    "min": [
+     80.0,
+     278.87,
+     33.0
+    ],
+    "max": [
+     122.0,
+     320.97,
+     66.1
+    ],
+    "size": [
+     42.0,
+     42.1,
+     33.1
+    ]
+   },
+   "step": "step/ref/bought_lift_mount_M1.step",
+   "meta": {
+    "kind": "bought",
+    "mass_g": 18.0,
+    "module": "nodes"
+   }
+  },
+  "bought_lift_mount_M2": {
+   "name": "bought_lift_mount_M2",
+   "what": "구입품: Ø20 튜브 클램프 모터 마운트 (CNC 알루미늄, 모터판 42×42×3, 모터 구멍 M3 16×19 / 19×19 / Ø25 겸용, 클램프 M3×2, 약 18 g) — M2 (x 1001, 3° 바깥 기울임)",
+   "ref": true,
+   "bbox_datum": {
+    "min": [
+     980.0,
+     -320.97,
+     33.0
+    ],
+    "max": [
+     1022.0,
+     -278.87,
+     66.1
+    ],
+    "size": [
+     42.0,
+     42.1,
+     33.1
+    ]
+   },
+   "step": "step/ref/bought_lift_mount_M2.step",
+   "meta": {
+    "kind": "bought",
+    "mass_g": 18.0,
+    "module": "nodes"
+   }
+  },
+  "bought_lift_mount_M3": {
+   "name": "bought_lift_mount_M3",
+   "what": "구입품: Ø20 튜브 클램프 모터 마운트 (CNC 알루미늄, 모터판 42×42×3, 모터 구멍 M3 16×19 / 19×19 / Ø25 겸용, 클램프 M3×2, 약 18 g) — M3 (x 101, 3° 바깥 기울임)",
+   "ref": true,
+   "bbox_datum": {
+    "min": [
+     80.0,
+     -320.97,
+     33.0
+    ],
+    "max": [
+     122.0,
+     -278.87,
+     66.1
+    ],
+    "size": [
+     42.0,
+     42.1,
+     33.1
+    ]
+   },
+   "step": "step/ref/bought_lift_mount_M3.step",
+   "meta": {
+    "kind": "bought",
+    "mass_g": 18.0,
+    "module": "nodes"
+   }
+  },
+  "bought_lift_mount_M4": {
+   "name": "bought_lift_mount_M4",
+   "what": "구입품: Ø20 튜브 클램프 모터 마운트 (CNC 알루미늄, 모터판 42×42×3, 모터 구멍 M3 16×19 / 19×19 / Ø25 겸용, 클램프 M3×2, 약 18 g) — M4 (x 1001, 3° 바깥 기울임)",
+   "ref": true,
+   "bbox_datum": {
+    "min": [
+     980.0,
+     278.87,
+     33.0
+    ],
+    "max": [
+     1022.0,
+     320.97,
+     66.1
+    ],
+    "size": [
+     42.0,
+     42.1,
+     33.1
+    ]
+   },
+   "step": "step/ref/bought_lift_mount_M4.step",
+   "meta": {
+    "kind": "bought",
+    "mass_g": 18.0,
+    "module": "nodes"
+   }
+  },
+  "tail_ref_elev_hinge": {
+   "name": "tail_ref_elev_hinge",
+   "what": "카본봉 Ø3 × 578 (승강타 힌지봉)",
+   "ref": true,
+   "bbox_datum": {
+    "min": [
+     1321.25,
+     -289.0,
+     235.25
+    ],
+    "max": [
+     1324.25,
+     289.0,
+     238.25
+    ],
+    "size": [
+     3.0,
+     578.0,
+     3.0
+    ]
+   },
+   "step": "step/ref/tail_ref_elev_hinge.step",
+   "meta": {
+    "module": "parts_tail.py"
+   }
+  },
+  "tail_ref_elev_torque": {
+   "name": "tail_ref_elev_torque",
+   "what": "카본봉 Ø3 × 535 (승강타 토크봉, 한쪽 평면 2.5 로 갈아 D컷)",
+   "ref": true,
+   "bbox_datum": {
+    "min": [
+     1328.25,
+     -267.5,
+     235.25
+    ],
+    "max": [
+     1331.25,
+     267.5,
+     237.75
+    ],
+    "size": [
+     3.0,
+     535.0,
+     2.5
+    ]
+   },
+   "step": "step/ref/tail_ref_elev_torque.step",
+   "meta": {
+    "module": "parts_tail.py"
+   }
+  },
+  "tail_ref_rud_hinge_R": {
+   "name": "tail_ref_rud_hinge_R",
+   "what": "카본봉 Ø3 × 169 (방향타 힌지봉)",
+   "ref": true,
+   "bbox_datum": {
+    "min": [
+     1321.25,
+     298.5,
+     63.2
+    ],
+    "max": [
+     1324.25,
+     301.5,
+     231.93
+    ],
+    "size": [
+     3.0,
+     3.0,
+     168.73
+    ]
+   },
+   "step": "step/ref/tail_ref_rud_hinge_R.step",
+   "meta": {
+    "module": "parts_tail.py"
+   }
+  },
+  "tail_ref_rud_hinge_L": {
+   "name": "tail_ref_rud_hinge_L",
+   "what": "카본봉 Ø3 × 169 (방향타 힌지봉)",
+   "ref": true,
+   "bbox_datum": {
+    "min": [
+     1321.25,
+     -301.5,
+     63.2
+    ],
+    "max": [
+     1324.25,
+     -298.5,
+     231.93
+    ],
+    "size": [
+     3.0,
+     3.0,
+     168.73
+    ]
+   },
+   "step": "step/ref/tail_ref_rud_hinge_L.step",
+   "meta": {
+    "module": "parts_tail.py"
+   }
+  },
+  "wing_ref_hinge_rod_R": {
+   "name": "wing_ref_hinge_rod_R",
+   "what": "보조익 힌지봉 Ø3.0 카본 L508",
+   "ref": true,
+   "bbox_datum": {
+    "min": [
+     654.75,
+     342.93,
+     71.05
+    ],
+    "max": [
+     657.75,
+     851.57,
+     98.73
+    ],
+    "size": [
+     3.0,
+     508.65,
+     27.68
+    ]
+   },
+   "step": "step/ref/wing_ref_hinge_rod_R.step",
+   "meta": {}
+  },
+  "wing_ref_ail_pin_R": {
+   "name": "wing_ref_ail_pin_R",
+   "what": "보조익 연결 핀 Ø3.0×30.0 카본",
+   "ref": true,
+   "bbox_datum": {
+    "min": [
+     666.75,
+     582.0,
+     82.31
+    ],
+    "max": [
+     669.75,
+     612.0,
+     85.31
+    ],
+    "size": [
+     3.0,
+     30.0,
+     3.0
+    ]
+   },
+   "step": "step/ref/wing_ref_ail_pin_R.step",
+   "meta": {}
+  },
+  "wing_ref_hinge_rod_L": {
+   "name": "wing_ref_hinge_rod_L",
+   "what": "보조익 힌지봉 Ø3.0 카본 L508",
+   "ref": true,
+   "bbox_datum": {
+    "min": [
+     654.75,
+     -851.57,
+     71.05
+    ],
+    "max": [
+     657.75,
+     -342.93,
+     98.73
+    ],
+    "size": [
+     3.0,
+     508.65,
+     27.68
+    ]
+   },
+   "step": "step/ref/wing_ref_hinge_rod_L.step",
+   "meta": {}
+  },
+  "wing_ref_ail_pin_L": {
+   "name": "wing_ref_ail_pin_L",
+   "what": "보조익 연결 핀 Ø3.0×30.0 카본",
+   "ref": true,
+   "bbox_datum": {
+    "min": [
+     666.75,
+     -612.0,
+     82.31
+    ],
+    "max": [
+     669.75,
+     -582.0,
+     85.31
+    ],
+    "size": [
+     3.0,
+     30.0,
+     3.0
+    ]
+   },
+   "step": "step/ref/wing_ref_ail_pin_L.step",
+   "meta": {}
+  },
+  "fus_ref_longerons": {
+   "name": "fus_ref_longerons",
+   "what": "Ø4 카본봉 롱저론 ×2, 길이 138",
+   "ref": true,
+   "bbox_datum": {
+    "min": [
+     627.5,
+     -24.92,
+     27.0
+    ],
+    "max": [
+     765.0,
+     24.92,
+     31.0
+    ],
+    "size": [
+     137.5,
+     49.84,
+     4.0
+    ]
+   },
+   "step": "step/ref/fus_ref_longerons.step",
+   "meta": {}
+  }
+ }
+}
