@@ -6,7 +6,10 @@
 ---
 
 ## 0. 새 PC에서 처음 할 것
-1. `git pull`. 해치 수정 중간 작업은 `wip/hatch-brep` 브랜치에 있다(아래 3-1). main에는 들어가 있지 않다.
+1. `git clone https://github.com/gyumingim/twin-boom-quadplane.git` (또는 `git pull`). 해치 수정 중간 작업은 `wip/hatch-brep` 브랜치에 있다(아래 3-1). main에는 들어가 있지 않다.
+   - **GitHub 상태 (2026-10-13)**: 이전 PC의 로컬 커밋 159개(rev3.3~rev3.8)는 기록 안에 100 MB 넘는 STEP이 있어 그대로 올릴 수 없었다. 그래서 커밋 하나(`b829cb1`, "Snapshot of local main")로 묶어 올렸다. 커밋 하나하나의 기록은 이전 PC의 로컬 main에만 있다.
+   - **git에 없는 것**: 모든 `.step` 파일, 20 MB 넘는 파일(`fus_centre.stl`, `tail_fin_L/R.stl` 등). 필요하면 `cd design/cad && python build_all.py`로 다시 만든다. 그래서 새 PC에서 `verify.py`(CAD 포함)를 돌리면 STEP 관련 항목이 FAIL/STALE로 나올 수 있다. 빌드 전에는 `--no-cad`로 판단한다.
+   - 앞으로는 새 PC에서 받은 이 기록 위에 커밋한다. 이전 PC의 main은 GitHub main과 갈라져 있으니 그쪽에서 push하지 않는다.
 2. `python tools/verify.py --no-cad`로 기준 상태를 확인한다. CAD 결과까지 보려면 `out/`이 필요한데, 큰 STEP 파일은 git에 없다(.gitignore). 필요하면 `cd design/cad && python build_all.py`로 다시 만든다(약 20분 이상). 콘솔 인코딩 오류를 피하려면 `PYTHONIOENCODING=utf-8`을 설정한다.
 3. 폰 작업을 이어 하려면 4장 "폰 실험 환경 다시 만들기"를 따른다. 이전 PC의 adb·SDK·임시 폴더는 따라오지 않는다.
 4. Fusion MCP는 이전 PC에서도 끊긴 상태였다(ECONNREFUSED). Fusion은 사용자가 요청할 때 화면에 띄우는 용도로만 쓴다.
