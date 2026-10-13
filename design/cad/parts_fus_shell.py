@@ -692,6 +692,110 @@ def surface_solid(S, xa, xb):
     return s
 
 
+TRIM_MARGIN = 0.02      # 면 UV 범위 바깥 여유 (범위의 2 %)
+TRIM_KEEP_U = 0.95      # 주기 u (둘레) 범위가 이보다 넓으면 u 는 자르지 않음
+TRIM_VOL_REL = 1e-5     # 자르기 전·후 GK 부피 차 문턱 (상대) — 같은 곡면이므로 사실상 0
+
+
+def _trim_faces_inplace(sh, margin=TRIM_MARGIN):
+    """sh (TopoDS_Shape, 복사본) 의 B-스플라인 면마다 곡면 복사본을 그 면의 UV 범위 (+ margin) 로 CheckAndSegment
+    (매듭 삽입·추출 → 같은 곡면 · 같은 매개변수) 해 바꾸고, 면 모서리의 pcurve 를 새 곡면에 다시 붙임 → (바꾼 면, 극점 전, 극점 후)"""
+    from OCP.BRep import BRep_Builder, BRep_Tool
+    from OCP.BRepTools import BRepTools
+    from OCP.Geom import Geom_BSplineSurface
+    from OCP.TopAbs import TopAbs_EDGE, TopAbs_FACE
+    from OCP.TopExp import TopExp_Explorer
+    from OCP.TopLoc import TopLoc_Location
+    from OCP.TopoDS import TopoDS
+    bb = BRep_Builder()
+    n = p0 = p1 = 0
+    faces = []
+    ex = TopExp_Explorer(sh, TopAbs_FACE)
+    while ex.More():
+        faces.append(TopoDS.Face_s(ex.Current()))
+        ex.Next()
+    for f in faces:
+        loc = TopLoc_Location()
+        S = BRep_Tool.Surface_s(f, loc)
+        if not isinstance(S, Geom_BSplineSurface):
+            continue
+        U0, U1, V0, V1 = S.Bounds()
+        u0, u1, v0, v1 = BRepTools.UVBounds_s(f)
+        du, dv = max(u1 - u0, 1e-3), max(v1 - v0, 1e-3)
+        a0, a1 = u0 - margin * du - 1e-3, u1 + margin * du + 1e-3
+        b0, b1 = max(V0, v0 - margin * dv - 1e-3), min(V1, v1 + margin * dv + 1e-3)
+        if S.IsUPeriodic():
+            if a1 - a0 >= TRIM_KEEP_U * (U1 - U0):
+                a0, a1 = U0, U1
+        else:
+            a0, a1 = max(U0, a0), min(U1, a1)
+        if (a1 - a0) >= 0.9 * (U1 - U0) and (b1 - b0) >= 0.9 * (V1 - V0):
+            continue
+        N = S.Copy()
+        if not isinstance(N, Geom_BSplineSurface):
+            continue
+        try:
+            N.CheckAndSegment(a0, a1, b0, b1)
+        except Exception:  # noqa: BLE001
+            continue
+        p0 += S.NbUPoles() * S.NbVPoles()
+        p1 += N.NbUPoles() * N.NbVPoles()
+        pcs = []
+        ee = TopExp_Explorer(f, TopAbs_EDGE)
+        while ee.More():
+            e = TopoDS.Edge_s(ee.Current())
+            ee.Next()
+            if BRep_Tool.IsClosed_s(e, f):
+                c1 = BRep_Tool.CurveOnSurface_s(e, f, 0.0, 0.0)
+                c2 = BRep_Tool.CurveOnSurface_s(TopoDS.Edge_s(e.Reversed()), f, 0.0, 0.0)
+                pcs.append((e, c1, c2))
+            else:
+                pcs.append((e, BRep_Tool.CurveOnSurface_s(e, f, 0.0, 0.0), None))
+        if any(c is None for _, c, _ in pcs):
+            continue
+        bb.UpdateFace(f, N, loc, BRep_Tool.Tolerance_s(f))
+        for e, c1, c2 in pcs:
+            et = BRep_Tool.Tolerance_s(e)
+            if c2 is None:
+                bb.UpdateEdge(e, c1, N, loc, et)
+            else:
+                bb.UpdateEdge(e, c1, c2, N, loc, et)
+        n += 1
+    return n, p0, p1
+
+
+def trim_face_surfaces(shape, name="", log=None):
+    """rev3.8 해치 STEP 부풀음 수정 (2026-10-13 진단 hatch_diag F1): 불리언이 만든 작은 면도 inset 몸 곡면 전체 (둘레 320 × x 1–401 극점
+    약 5.6 만) 를 들고 있어 STEP 이 면마다 그 곡면을 씀 (해치 B 1.5 GB). 면마다 그 면이 쓰는 UV 구간만 남긴 곡면으로 바꿈 — 형상 그대로.
+    복사본에서 하고, BRepCheck 유효 · 솔리드 수 같음 · GK 부피 차 ≤ TRIM_VOL_REL 이 아니면 원래 형상을 돌려줌. → (형상, 정보 dict)"""
+    from OCP.BRepBuilderAPI import BRepBuilderAPI_Copy
+    from OCP.BRepCheck import BRepCheck_Analyzer
+    t0 = time.time()
+    cp = BRepBuilderAPI_Copy(shape.wrapped, True, False).Shape()
+    try:
+        n, p0, p1 = _trim_faces_inplace(cp)
+    except Exception as e:  # noqa: BLE001
+        return shape, {"ok": False, "why": f"예외 {e}"}
+    if n == 0:
+        return shape, {"ok": True, "faces": 0}
+    new = type(shape)(cp)
+    why = None
+    if not BRepCheck_Analyzer(cp).IsValid():
+        why = "무효"
+    elif _n_sol(new) != _n_sol(shape):
+        why = "솔리드 수"
+    else:
+        v0, v1 = _gk_vol(shape), _gk_vol(new)
+        if abs(v1 - v0) > TRIM_VOL_REL * max(v0, 1.0):
+            why = f"부피 {v0:.1f} → {v1:.1f}"
+    info = {"ok": why is None, "faces": n, "poles": [p0, p1], "t_s": round(time.time() - t0, 1)}
+    if why:
+        info["why"] = why
+    if log:
+        log(f"{name}: 면 곡면 자르기 {n} 면 · 극점 {p0} → {p1} " + ("OK" if why is None else f"안 씀 ({why})") + f" ({info['t_s']} s)")
+    return (shape if why else new), info
+
+
 def face_types(shape):
     """{'BSpline': n, 'Plane': n, ...} — 면 곡면 종류 (GeomAbs)"""
     from OCP.BRepAdaptor import BRepAdaptor_Surface

@@ -614,6 +614,8 @@ def build(g=None, verbose=True):
     for n, p in parts.items():
         if nurbs:
             p.shape = AccSolid(_one_solid(n, p.shape).wrapped)
+            # rev3.8 (2026-10-13): 면마다 쓰는 UV 구간만 남긴 곡면으로 (형상 그대로) — 해치 STEP 0.7·1.5 GB → 수십 MB, Fusion 삼각형 문제 원인
+            p.shape, p.meta["trim_faces"] = SH.trim_face_surfaces(p.shape, n, log)
             p.stl = stl_check(p.shape, full=STL_FULL_AT_BUILD)
             if p.stl["bad_edges"]:           # 불리언이 남긴 넓이 0 조각 면 → BRepMesh 실패 → 같은 곡면 면 합치기
                 u = _unify(p.shape)

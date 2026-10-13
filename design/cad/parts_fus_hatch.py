@@ -226,36 +226,43 @@ def build_hatch38(g, oml, shells, log=print):
     XA, XB = _safe_x(oml, 1.0, -1), _safe_x(oml, x2 + H38_REAR["roof_dx"][1] + 4.0, +1)
     cache = {}
 
-    def B_(inset):
-        k = round(inset, 3)
+    def B_(inset, xa=None, xb=None):
+        """inset 몸. xa·xb 를 주면 그 x 구간 (단면에서 1 mm 떨어지게 넓힘) 만 — 작은 특징이 x 1–401 전체 곡면을 들지 않게
+        (2026-10-13 hatch_diag F2: 리브 층·혀·덧판·턱이 전체 곡면을 참조해 해치 STEP 0.7·1.5 GB)"""
+        a = XA if xa is None else _safe_x(oml, max(XA, xa), -1)
+        b = XB if xb is None else _safe_x(oml, min(XB, xb), +1)
+        k = (round(inset, 3), round(a, 3), round(b, 3))
         if k not in cache:
-            cache[k] = SH.k_body(oml, inset, XA, XB)
+            cache[k] = SH.k_body(oml, inset, a, b)
         return cache[k]
-    O, I_T, I_half = B_(0.0), B_(T), B_(T / 2)
+
+    def W(a, b, m=3.0):
+        """국소 x 구간 (a − m, b + m)"""
+        return a - m, b + m
+    O, I_T = B_(0.0), B_(T)
     Hraw = inter(O, box(XA, x2 - K, -200, 200, hz0, 300))
     band_t, band_h = H38_BAND
     rib_t, rib_d, rstep = H38_RIB
     I_rib, I_band = B_(rib_d), B_(T + band_t)
     nst = int(round(rib_d / rstep))
-    lip_zone = inter(box(XA, x2, -200, 200, hz0, zs + LG["upright_wh"][1] + 0.3), I_band)   # 세움턱 자리 (띠 깊이 안쪽)
-
-    shells_j = {}
+    lip_zh = zs + LG["upright_wh"][1] + 0.3                                               # 세움턱 자리 (띠 깊이 안쪽) 윗끝
 
     def ribs(xs, up):
         """45° 기울인 가로 리브 (깊이 층 j 마다 출력 위쪽 (up = ±1 → 모델 ±x) 으로 j·0.5) — 세움턱 높이까지는 띠 깊이로 홈.
-        층 껍질 (inset j·0.5 … (j+1)·0.5) 을 한 번 만들고 리브 x 상자 묶음과 한 번에 교집합 (리브마다 따로 하면 불리언 7배)"""
+        리브마다 그 x 구간 (± 2) 의 층 껍질만 만들어 교집합 (2026-10-13: 해치 전체 길이 층 껍질을 쓰면 작은 계단 면마다 전체 곡면 → STEP 부풀음)"""
         # 층 경계 = [T/2, 2·step, 3·step, …, 깊이] — 첫 층을 외피 속 (T/2) 부터 2·step 까지로 (경계를 0.5 에 두면 외피 0.45 밖으로 0.05 조각 면이
         # 생겨 OCC 메시가 열림 — 2026-10-11 B 앞 리브 x 209.6 비다양체 27). 층 j 의 x 이동 = j·step (45°)
         edges = [T / 2] + [k * rstep for k in range(2, nst + 1)]
-        lay = []
-        for j in range(len(edges) - 1):
-            if j not in shells_j:
-                shells_j[j] = sub(B_(edges[j]), B_(edges[j + 1]))
-            lay.append(inter(shells_j[j], add(None, *[box(x - rib_t / 2 + up * j * rstep, x + rib_t / 2 + up * j * rstep, -200, 200, hz0, 300)
-                                                        for x in xs])))
-        r = add(None, *lay)
-        zone = add(None, *[box(x - rib_t / 2 + min(0.0, up * rib_d) - 1.0, x + rib_t / 2 + max(0.0, up * rib_d) + 1.0, -200, 200, -200, 300) for x in xs])
-        return [sub(r, inter(lip_zone, zone))]
+        out = []
+        for x in xs:
+            z0, z1 = x - rib_t / 2 + min(0.0, up * rib_d) - 1.0, x + rib_t / 2 + max(0.0, up * rib_d) + 1.0
+            lo, hi = W(z0, z1, 2.0)
+            lay = [inter(sub(B_(edges[j], lo, hi), B_(edges[j + 1], lo, hi)),
+                         box(x - rib_t / 2 + up * j * rstep, x + rib_t / 2 + up * j * rstep, -200, 200, hz0, 300))
+                   for j in range(len(edges) - 1)]
+            lz = inter(box(z0, z1, -200, 200, hz0, lip_zh), B_(T + band_t, lo, hi))
+            out.append(sub(add(None, *lay), lz))
+        return out
     t0 = time.time()
     # ---- 걸쇠 (구입품) 자리: 보스 · 덧벽 · 인서트 · 나사 기록
     LT = H38_LATCH
@@ -263,14 +270,15 @@ def build_hatch38(g, oml, shells, log=print):
     ins_B, R_B, holes_B, keep_out = [], [], [], []
     fus_add, fus_tools, fus_hw, fus_ins = [], [], [], []
     latch_info = []
-    I_dbl = B_(T + LT["dbl_t"])
     for site in fc.latch_sites(g):
         s = site["side"]
         xl = site["x"]
         bz0 = site["z_body_row"] + LT["body_z0_dz"]
         kz1 = site["z_keeper_row"] + LT["keeper_z1_dz"]
-        fus_add.append(inter(sub(I_half, I_dbl), box(xl - LT["dbl_dx"], xl + LT["dbl_dx"], s * 30.0, s * 200.0, bz0, zs - K)))
-        R_B.append(inter(sub(I_half, I_dbl), box(xl - LT["dbl_dx"], xl + LT["dbl_dx"], s * 30.0, s * 200.0, hz0, kz1)))
+        wl = W(xl - LT["dbl_dx"], xl + LT["dbl_dx"])
+        dbl = sub(B_(T / 2, *wl), B_(T + LT["dbl_t"], *wl))                               # 덧벽 껍질 (그 x 구간만)
+        fus_add.append(inter(dbl, box(xl - LT["dbl_dx"], xl + LT["dbl_dx"], s * 30.0, s * 200.0, bz0, zs - K)))
+        R_B.append(inter(dbl, box(xl - LT["dbl_dx"], xl + LT["dbl_dx"], s * 30.0, s * 200.0, hz0, kz1)))
         keep_out.append(box(xl - LT["dbl_dx"] - 1.5, xl + LT["dbl_dx"] + 1.5, s * 30.0, s * 200.0, -200, 300))
         rec = {"id": site["id"], "x": xl, "side": s, "screws": []}
         for sc in site["screws"]:
@@ -316,7 +324,8 @@ def build_hatch38(g, oml, shells, log=print):
     R.append(sub(box(XS + H38_OPEN["band_dx"], x2 - 5.5, -200, 200, hz0, zs + band_h), I_band))   # B 띠 (A 혀 끝 뒤 ~ 뒤 턱 앞)
     rw, rh = H38_RIDGE[2], H38_RIDGE[3]
     for dx in H38_RIDGE[:2]:                                                              # B 누름 띠 (A 혀 위)
-        R.append(inter(sub(I_half, B_(T + rh)), box(XJ + dx, XJ + dx + rw, -200, 200, hz0, 300)))
+        wr = W(XJ + dx, XJ + dx + rw)
+        R.append(inter(sub(B_(T / 2, *wr), B_(T + rh, *wr)), box(XJ + dx, XJ + dx + rw, -200, 200, hz0, 300)))
     H = sub(Hraw, sub(I_T, *R, *R_B))
     log(f"해치 rev3.8: 판 ({time.time() - t0:.0f} s)")
     # ---- A: 앞 혀 (기수 지붕 밑) + 뒤 혀 (B 밑)
@@ -324,12 +333,13 @@ def build_hatch38(g, oml, shells, log=print):
     ti0 = NT["inset"][0]
     ti1 = NT["inset"][1]
     ty = NT["y_half"]
-    tongue = inter(sub(B_(ti0), B_(ti1)), box(NT["x"][0], NT["x"][1], -ty, ty, H38_NOSE_ZLO, 300))
-    neck = inter(sub(I_half, B_(ti0)), box(NT["neck_x_min"], NT["x"][1], -ty, ty, H38_NOSE_ZLO, 300))
-    tongue = sub(add(tongue, neck), inter(sub(O, B_(T + 0.3)), box(XA, NT["x"][1] + 1.0, -200, 200, -200, zs + K)))
-    I_t0, I_t1 = B_(T + AB["clr"]), B_(T + AB["clr"] + AB["t"])
-    tab = inter(sub(I_t0, I_t1), box(XJ - 4.0, XS, -200, 200, hz0, 300))
-    con = inter(sub(I_half, I_t1), box(XJ - 4.0, XJ - K, -200, 200, hz0, 300))
+    wt = W(min(NT["x"][0], NT["neck_x_min"]), NT["x"][1] + 1.0)                        # 앞 혀·목 x 구간
+    tongue = inter(sub(B_(ti0, *wt), B_(ti1, *wt)), box(NT["x"][0], NT["x"][1], -ty, ty, H38_NOSE_ZLO, 300))
+    neck = inter(sub(B_(T / 2, *wt), B_(ti0, *wt)), box(NT["neck_x_min"], NT["x"][1], -ty, ty, H38_NOSE_ZLO, 300))
+    tongue = sub(add(tongue, neck), inter(sub(B_(0.0, XA, wt[1]), B_(T + 0.3, XA, wt[1])), box(XA, NT["x"][1] + 1.0, -200, 200, -200, zs + K)))
+    wj = W(XJ - 4.0, XS)                                                                  # A 뒤 혀 x 구간
+    tab = inter(sub(B_(T + AB["clr"], *wj), B_(T + AB["clr"] + AB["t"], *wj)), box(XJ - 4.0, XS, -200, 200, hz0, 300))
+    con = inter(sub(B_(T / 2, *wj), B_(T + AB["clr"] + AB["t"], *wj)), box(XJ - 4.0, XJ - K, -200, 200, hz0, 300))
     A = add(A, tongue, tab, con)
     # ---- B: 뒤 혀 (닫힌 지붕 밑)
     # B 구역 = 앞 옆 아래 모서리 (열기 궤적) 를 뺀 L 모양 상자 하나로 교집합 (B 를 만든 뒤 상자를 빼면 OCC 가 조용히 실패 — 2026-10-11)
@@ -338,8 +348,9 @@ def build_hatch38(g, oml, shells, log=print):
     RR = H38_REAR
     rz = zs + RR["z_min_above_seam"]
     ry = RR["y_half"]
-    rt = inter(sub(B_(ti0), B_(ti1)), box(x2 + RR["tongue_dx"][0], x2 + RR["tongue_dx"][1], -ry, ry, rz, 300))
-    rn = inter(sub(I_half, B_(ti0)), box(x2 + RR["tongue_dx"][0], x2 + RR["neck_dx1"], -ry, ry, rz, 300))
+    wq = W(x2 + RR["tongue_dx"][0], x2 + RR["tongue_dx"][1])                            # B 뒤 혀·목 x 구간
+    rt = inter(sub(B_(ti0, *wq), B_(ti1, *wq)), box(x2 + RR["tongue_dx"][0], x2 + RR["tongue_dx"][1], -ry, ry, rz, 300))
+    rn = inter(sub(B_(T / 2, *wq), B_(ti0, *wq)), box(x2 + RR["tongue_dx"][0], x2 + RR["neck_dx1"], -ry, ry, rz, 300))
     Bp = add(Bp, rt, rn)
     _DEBUG["B_pre"], _DEBUG["holes_B"], _DEBUG["hw_B"] = Bp, holes_B, hw_B
     # 걸이판 인서트 구멍 Ø4.2 (B 출력 = 앞끝 베드, 구멍 축 ±y 수평). 티어드롭은 넣지 않음: 겉면 근처 티어드롭 도구가 B-spline 겉면과 얇은 조각 면을
@@ -347,33 +358,57 @@ def build_hatch38(g, oml, shells, log=print):
     Bp = sub(Bp, *holes_B)
     log(f"해치 rev3.8: A·B ({time.time() - t0:.0f} s)")
     # ---- 동체 쪽 (코 1·코 2): 둘레 턱, 세움턱, 기수 지붕 덧판, 뒤 지붕 덧판, 뒤 턱, 걸쇠 덧벽·보스
-    shelf = inter(sub(I_half, B_(LG["w"])), box(XA, x2 + K, -200, 200, zs - K - LG["t"], zs - K))
-    shelf = sub(shelf, box(XA, LG["skip_x_lt"], -LG["skip_y_half"], LG["skip_y_half"], -200, 300))
-    for c in [q for q in SH.IF.fus_cuts(g) if XA < q < x2]:
-        if SH.joint_dir(SH.IF.fus_cuts(g), SH.IF.centre_x(g)[0], c) == 0 and SH.bond_on():
-            shelf = sub(shelf, SH.band_tab_notch(oml, g, c))                                 # 접착 띠 멈춤 혀 홈
+    # 조각 (코 1 · 코 2) 마다 그 x 구간의 inset 몸으로 따로 만듦 (2026-10-13 hatch_diag F2: 전체를 만든 뒤 조각 상자로 자르면
+    # 코 1 (x 0–207) 면이 해치 전체 길이 곡면을 참조 → STEP 부풀음). 형상은 같음 (같은 곡면을 매듭 추출로 자른 것)
     uw, uh = LG["upright_wh"]
     l0 = T + band_t + H38_LIP_CLR
-    lip = inter(sub(B_(l0), B_(l0 + uw)), add(None, *[box(a, b, -200, 200, zs - K - 0.5, zs + uh) for a, b in LG["uprights_x"]]))
-    lip = sub(lip, *keep_out)
-    roofN = inter(sub(I_half, B_(T + NT["roof_plate_t"])), box(NT["roof_plate_x"][0], NT["roof_plate_x"][1], -NT["roof_plate_y_half"],
-                                                                 NT["roof_plate_y_half"], H38_NOSE_ZLO, zs - K))
-    roofR = inter(sub(I_half, B_(T + NT["roof_plate_t"])), box(x2 + RR["roof_dx"][0], x2 + RR["roof_dx"][1], -RR["roof_y_half"],
-                                                               RR["roof_y_half"], rz, 300))
-    I_fl = B_(T + 0.3 + LG["t"])
     rd0, rd1 = LG["rear_ledge_dx"]
-    rfl = add(inter(sub(I_t0, I_fl), box(x2 + rd0, x2 + K, -200, 200, zs - K - 0.5, 300)),
-              inter(sub(I_half, I_fl), box(x2 + K, x2 + rd1, -200, 200, zs - K - 0.5, 300)))
-    rfl = sub(rfl, box(x2 + rd0 - 1, x2 + rd1 + 1, -RR["roof_y_half"] - 0.5, RR["roof_y_half"] + 0.5, rz - 1.0, 300))   # 뒤 혀·덧판 자리
-    rail = add(shelf, lip, roofN, roofR, rfl, *fus_add)
-    log(f"해치 rev3.8: 동체 쪽 턱·덧판 ({time.time() - t0:.0f} s)")
+    cuts_all = SH.IF.fus_cuts(g)
+
+    def rail_piece(pa, pb):
+        """조각 x 구간 [pa, pb] 에 붙는 동체 쪽 턱·덧판 (구간 밖은 만들지 않음)"""
+        def hit(a, b):
+            return a < pb + 0.01 and b > pa - 0.01
+        parts_ = []
+        sa, sb = max(XA, pa - 0.01), min(x2 + K, pb + 0.01)
+        if sa < sb:
+            ws = W(sa, sb, 2.0)
+            shelf = inter(sub(B_(T / 2, *ws), B_(LG["w"], *ws)), box(sa, sb, -200, 200, zs - K - LG["t"], zs - K))
+            if hit(XA, LG["skip_x_lt"]):
+                shelf = sub(shelf, box(XA, LG["skip_x_lt"], -LG["skip_y_half"], LG["skip_y_half"], -200, 300))
+            for c in [q for q in cuts_all if XA < q < x2 and sa - 15 < q < sb + 15]:
+                if SH.joint_dir(cuts_all, SH.IF.centre_x(g)[0], c) == 0 and SH.bond_on():
+                    shelf = sub(shelf, SH.band_tab_notch(oml, g, c))                         # 접착 띠 멈춤 혀 홈
+            parts_.append(shelf)
+        for a, b in LG["uprights_x"]:                                                     # 세움턱 토막
+            if hit(a, b):
+                wu = W(a, b)
+                lp = inter(sub(B_(l0, *wu), B_(l0 + uw, *wu)), box(a, b, -200, 200, zs - K - 0.5, zs + uh))
+                parts_.append(sub(lp, *keep_out))
+        if hit(*NT["roof_plate_x"]):                                                       # 기수 지붕 덧판
+            wn = W(*NT["roof_plate_x"])
+            parts_.append(inter(sub(B_(T / 2, *wn), B_(T + NT["roof_plate_t"], *wn)),
+                                box(NT["roof_plate_x"][0], NT["roof_plate_x"][1], -NT["roof_plate_y_half"], NT["roof_plate_y_half"], H38_NOSE_ZLO, zs - K)))
+        if hit(x2 + RR["roof_dx"][0], x2 + RR["roof_dx"][1]):                              # 뒤 지붕 덧판
+            wr_ = W(x2 + RR["roof_dx"][0], x2 + RR["roof_dx"][1])
+            parts_.append(inter(sub(B_(T / 2, *wr_), B_(T + NT["roof_plate_t"], *wr_)),
+                                box(x2 + RR["roof_dx"][0], x2 + RR["roof_dx"][1], -RR["roof_y_half"], RR["roof_y_half"], rz, 300)))
+        if hit(x2 + rd0, x2 + rd1):                                                        # 뒤 턱
+            wf = W(x2 + rd0, x2 + rd1)
+            I_fl = B_(T + 0.3 + LG["t"], *wf)
+            rfl = add(inter(sub(B_(T + AB["clr"], *wf), I_fl), box(x2 + rd0, x2 + K, -200, 200, zs - K - 0.5, 300)),
+                      inter(sub(B_(T / 2, *wf), I_fl), box(x2 + K, x2 + rd1, -200, 200, zs - K - 0.5, 300)))
+            parts_.append(sub(rfl, box(x2 + rd0 - 1, x2 + rd1 + 1, -RR["roof_y_half"] - 0.5, RR["roof_y_half"] + 0.5, rz - 1.0, 300)))   # 뒤 혀·덧판 자리
+        parts_ += fus_add                                                                  # 걸쇠 덧벽·보스 (이미 국소)
+        return inter(add(None, *parts_), box(pa - 0.01, pb + 0.01, -300, 300, -300, 400))
+    log(f"해치 rev3.8: 동체 쪽 턱·덧판 준비 ({time.time() - t0:.0f} s)")
     opening = box(-5.0, x2 + K, -300, 300, zs - K, 400)
     for name, d in shells.items():
         a, b = d["x"]
         if a > x2 + 10:
             continue
         d.setdefault("pre", []).append(M(opening))
-        d.setdefault("add", []).append(inter(rail, box(a - 0.01, b + 0.01, -300, 300, -300, 400)))
+        d.setdefault("add", []).append(rail_piece(a, b))
         for kind, pos, dr, spec in fus_hw:
             if a + 1 < pos.X < b - 1:
                 d["hw"].add(kind, pos, dr, **spec)

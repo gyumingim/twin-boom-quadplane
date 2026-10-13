@@ -76,6 +76,7 @@ def _limits() -> dict:
 
 
 LIM = _limits()
+STEP_WARN_MB = 60.0   # 파트 STEP 크기 경고 (2026-10-13, hatch_diag F4)
 results: list[dict] = []
 
 
@@ -665,6 +666,17 @@ def check_cad(cad_out: Path, ev_design: dict | None) -> None:
                "내부 구멍 천장 포함 근사 — 슬라이서 미리보기로 확인)")
     except Exception as e:  # noqa: BLE001
         report("cad", "오버행 45° 면적 (추정)", "SKIP", str(e)[:120])
+
+    # ---- 파트 STEP 크기 (2026-10-13 새 점검, WARN): 작은 면이 곡면 전체를 들고 다니면 STEP 이 수백 MB~GB
+    #      (rev3.8 해치 B 1.5 GB → Fusion 보기용 STEP 삼각형). 기준 60 MB
+    big = []
+    for n in parts:
+        sp = cad_out / "step" / f"{n}.step"
+        if sp.is_file() and sp.stat().st_size > STEP_WARN_MB * 1e6:
+            big.append((sp.stat().st_size / 1e6, n))
+    big.sort(reverse=True)
+    report("cad", f"파트 STEP 크기 ≤ {STEP_WARN_MB:g} MB", "WARN" if big else "PASS",
+           ", ".join(f"{n} {mb:.0f} MB" for mb, n in big) or f"{len(parts)} 파트 모두 이하")
 
     # ---- print_list.html 신선도 (감사 printing N8)
     pl = CAD / "print_list.html"

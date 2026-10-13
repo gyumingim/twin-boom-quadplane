@@ -7,6 +7,8 @@ out/step/*.step (기체 좌표) 을 다시 모아 **큰 파트만 단순화**한
   * 카본 참조는 out/step/ref/*.step 중 build_all.REF_DUPLICATES 에 없는 것만
 rev3.3 (2026-10-08): 먼저 B-스플라인 제어점 줄이기(restrict, 편차 0.3 mm, STEP 다시 읽어 유효 · 겉넓이 ±1 % 확인)를 해 BREP 그대로 남김
   (꼬리 핀 200 → 약 5 MB). 안 되면 삼각형 단순화, 삼각형 STEP 이 원본보다 크면 원본 BREP. 결과 92 MB, 101 솔리드.
+rev3.8 (2026-10-13): 편차 0.3 이 실패하면 0.1 → 0.05 로 다시 시도 (해치·코 1 은 0.3 에서 무효였음), 실패 이유 rows.tried.
+  fus_ 파트 (--no-tri) 는 삼각형 단순화 금지 — 줄이기가 모두 실패하면 원본 BREP (Fusion 거친 삼각형·찢어짐 원인이었음).
 치수 확인·가공에는 쓰지 않는다 (원본: out/step/<파트>.step, out/quadplane_assembly.step).
 
 사용: python tools/step_lite.py [--limit-mb 1.5] [--tol 1.0] [--prefix fus_] [--out out/quadplane_assembly_lite.step]
@@ -35,6 +37,7 @@ def ref_duplicates() -> set:
     return set()
 
 
+BSPLINE_LADDER = (0.1, 0.05)   # rev3.8: restrict 편차를 이 순서로 줄여 다시 시도
 MAX_SEW_TRI = 20000   # 이 수보다 많은 삼각형은 이음이 너무 느림 (rev3.3)
 TRI_BYTES = 2500      # 삼각형 면 1개의 STEP 크기 (이음 뒤, 실측 약 2.5 kB — rev3.3)
 
@@ -151,6 +154,7 @@ def main() -> int:
     ap.add_argument("--prefix", default="fus_,tail_fin", help="단순화할 파트 이름 앞부분 (쉼표). 꼬리 셸은 비다양체라 삼각형으로 바꾸면 오히려 커짐")
     ap.add_argument("--no-bspline", dest="bspline", action="store_false", help="B-스플라인 제어점 줄이기 끄기 (rev3.3 기본 켬)")
     ap.add_argument("--bspline-tol", type=float, default=0.3, help="B-스플라인 줄이기 편차 mm")
+    ap.add_argument("--no-tri", default="fus_", help="삼각형 단순화를 하지 않을 파트 이름 앞부분 (쉼표) — B-스플라인 줄이기 실패 시 원본 BREP")
     a = ap.parse_args()
     from build123d import Compound, import_step
     from OCP.BRep import BRep_Builder
@@ -179,14 +183,28 @@ def main() -> int:
     for n, p, kind in files:
         mb = p.stat().st_size / 1e6
         sh = import_step(str(p))
+        tried = []
         if kind == "part" and mb > a.limit_mb and a.bspline:
-            r, why = restrict(sh, a.bspline_tol)
+            # rev3.8 (2026-10-13): 편차 0.3 이 외피 0.45 · 층 0.5 · 틈 0.3 보다 커서 해치·코 1 이 무효 → 삼각형 (Fusion 거친 삼각형·찢어짐).
+            #   편차를 BSPLINE_LADDER 순서로 줄여 다시 시도하고, 실패 이유를 rows 에 남김
+            r = None
+            for tl in [a.bspline_tol] + [q for q in BSPLINE_LADDER if q < a.bspline_tol]:
+                r, why = restrict(sh, tl)
+                tried.append({"tol3d": tl, "check": why})
+                if r is not None:
+                    break
             if r is not None:
                 bb.Add(comp, r)
-                rows.append({"name": n, "src_mb": round(mb, 1), "mode": "bspline", "tol3d": a.bspline_tol, "check": why})
-                print(f"  {n}: {mb:.1f} MB → B-스플라인 줄임 ({why})", flush=True)
+                rows.append({"name": n, "src_mb": round(mb, 1), "mode": "bspline", "tol3d": tried[-1]["tol3d"], "check": why, "tried": tried})
+                print(f"  {n}: {mb:.1f} MB → B-스플라인 줄임 (편차 {tried[-1]['tol3d']}, {why})", flush=True)
                 continue
-            print(f"  {n}: B-스플라인 줄이기 안 씀 ({why})", flush=True)
+            print(f"  {n}: B-스플라인 줄이기 안 씀 ({tried})", flush=True)
+        if kind == "part" and mb > a.limit_mb and n.startswith(tuple(q for q in a.no_tri.split(",") if q)):
+            # rev3.8: 동체 파트는 삼각형 단순화 금지 (편차 1 mm 가 외피 0.45 mm 보다 커 보기용으로도 틀림) → 원본 BREP
+            rows.append({"name": n, "src_mb": round(mb, 1), "mode": "brep (삼각형 금지)", "tried": tried})
+            print(f"  {n}: {mb:.1f} MB BREP 그대로 (삼각형 금지)", flush=True)
+            bb.Add(comp, sh.wrapped)
+            continue
         if kind == "part" and mb > a.limit_mb and n.startswith(tuple(a.prefix.split(","))):
             try:
                 c, nt0, nt1 = simplify(sh, a.tol, mb)
@@ -216,7 +234,7 @@ def main() -> int:
     size = os.path.getsize(a.out) / 1e6 if ok else None
     rep = {"time": time.strftime("%Y-%m-%dT%H:%M:%S"), "out": a.out, "size_mb": round(size, 1) if size else None, "limit_mb": a.limit_mb,
            "simplify_tol_mm": a.tol, "n_items": len(rows), "t_s": round(time.time() - t0, 1), "rows": rows,
-           "note": "보기용. 큰 파트는 삼각형 면 껍질(단순화)이라 치수·가공에 쓰지 말 것"}
+           "note": "보기용. B-스플라인 줄인 파트 (편차 tol3d) · 삼각형 면 껍질 (mode simplified) 은 치수·가공에 쓰지 말 것"}
     (OUT / "assembly_lite_report.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{a.out}: {rep['size_mb']} MB, {len(rows)} 항목, 단순화 {sum(r['mode'] == 'simplified' for r in rows)}, {rep['t_s']} s")
     return 0 if ok else 1
