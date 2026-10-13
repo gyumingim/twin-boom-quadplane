@@ -1,0 +1,34 @@
+ ---------------------------------------------------------------
+ Vortex Lattice Output -- Total Forces
+
+ Configuration: Quadplane b=1800 (computeDesign snapshot)                   
+     # Surfaces =   6
+     # Strips   = 116
+     # Vortices =1088
+
+  Sref = 0.42300       Cref = 0.23500       Bref =  1.8000    
+  Xref = 0.52624       Yref =  0.0000       Zref = 0.46490E-01
+
+ Standard axis orientation,  X fwd, Z down         
+
+ Run case:  -unnamed-                              
+
+  Alpha =  -2.34750     pb/2V =  -0.00000     p'b/2V =  -0.00000
+  Beta  =   0.00000     qc/2V =   0.00000
+  Mach  =     0.000     rb/2V =  -0.00000     r'b/2V =  -0.00000
+
+  CXtot =  -0.02513     Cltot =  -0.00000     Cl'tot =  -0.00000
+  CYtot =   0.00000     Cmtot =   0.00000
+  CZtot =  -0.19914     Cntot =  -0.00000     Cn'tot =  -0.00000
+
+  CLtot =   0.20000
+  CDtot =   0.01696
+  CDvis =   0.01645     CDind = 0.0005026
+  CLff  =   0.19458     CDff  = 0.0020299    | Trefftz
+  CYff  =   0.00000         e =    0.7751    | Plane  
+
+   aileron         =   0.00000
+   elevator        =   1.59241
+   rudder          =   0.00000
+
+ ---------------------------------------------------------------

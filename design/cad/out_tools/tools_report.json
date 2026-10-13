@@ -1,0 +1,460 @@
+{
+ "about": "출력 도구 (기체 아님) — 붐 드릴 지그 · 떼는 멈춤판 · 붐 받침. parts_small.py --tools. 기체 manifest·무게 계산에 넣지 않음. 틈 시편은 노드 담당 out_tools/nodes_coupons.json.",
+ "time": "2026-10-11T23:27:01",
+ "inputs": {
+  "b": 2050.0,
+  "boom_OD": 25.0,
+  "boom_ID": 23.0,
+  "boom_groove_d": 25.2,
+  "boom_od_measured": null,
+  "holes": [
+   {
+    "id": "boom_R-nose",
+    "x": -58.0,
+    "y": 365.0,
+    "wall": "bottom",
+    "angle_deg": 0.0,
+    "d": 3.5,
+    "from_front": 6.0,
+    "from_rear": 1426.1,
+    "ref_end": "front",
+    "what": "앞끝 마개 M3×8 (node_boom_nose → 마개 인서트)",
+    "mate_part": "node_boom_nose_R",
+    "tol_x": 0.5
+   },
+   {
+    "id": "boom_R-node",
+    "x": 473.75,
+    "y": 365.0,
+    "wall": "bottom",
+    "angle_deg": 0.0,
+    "d": 3.5,
+    "from_front": 537.75,
+    "from_rear": 894.35,
+    "ref_end": "front",
+    "what": "노드 주 캡 회전 방지 핀 Ø3.2 (나사 없음)",
+    "mate_part": "node_cap_main_R",
+    "tol_x": 0.5
+   },
+   {
+    "id": "boom_R-tail1",
+    "x": 1233.23,
+    "y": 365.0,
+    "wall": "bottom",
+    "angle_deg": 0.0,
+    "d": 3.5,
+    "from_front": 1297.23,
+    "from_rear": 134.87,
+    "ref_end": "rear",
+    "what": "꼬리 포드 M3×12 앞 (tail_boom_plug 인서트)",
+    "mate_part": "tail_fin_R",
+    "tol_x": 0.5
+   },
+   {
+    "id": "boom_R-tail2",
+    "x": 1343.1,
+    "y": 365.0,
+    "wall": "bottom",
+    "angle_deg": 0.0,
+    "d": 3.5,
+    "from_front": 1407.1,
+    "from_rear": 25.0,
+    "ref_end": "rear",
+    "what": "꼬리 포드 M3×12 뒤 (tail_boom_plug 인서트)",
+    "mate_part": "tail_fin_R",
+    "tol_x": 0.5
+   },
+   {
+    "id": "boom_R-legF_o",
+    "x": 13.0,
+    "y": 365.0,
+    "wall": "bottom +45° (y +)",
+    "angle_deg": 45.0,
+    "d": 3.5,
+    "from_front": 77.0,
+    "from_rear": 1355.1,
+    "ref_end": "front",
+    "what": "앞 다리 엘보 강철 M3×12 나사 핀 (+y 45°, 인서트는 홈 쪽)",
+    "mate_part": "gear_elbow_front_low_R",
+    "tol_x": 0.5
+   },
+   {
+    "id": "boom_R-legF_i",
+    "x": 13.0,
+    "y": 365.0,
+    "wall": "bottom -45° (y −)",
+    "angle_deg": -45.0,
+    "d": 3.5,
+    "from_front": 77.0,
+    "from_rear": 1355.1,
+    "ref_end": "front",
+    "what": "앞 다리 엘보 강철 M3×12 나사 핀 (−y 45°, 인서트는 홈 쪽)",
+    "mate_part": "gear_elbow_front_low_R",
+    "tol_x": 0.5
+   },
+   {
+    "id": "boom_R-legR_o",
+    "x": 931.0,
+    "y": 365.0,
+    "wall": "bottom +45° (y +)",
+    "angle_deg": 45.0,
+    "d": 3.5,
+    "from_front": 995.0,
+    "from_rear": 437.1,
+    "ref_end": "rear",
+    "what": "뒤 다리 엘보 강철 M3×12 나사 핀 (+y 45°, 인서트는 홈 쪽)",
+    "mate_part": "gear_elbow_rear_low_R",
+    "tol_x": 0.5
+   },
+   {
+    "id": "boom_R-legR_i",
+    "x": 931.0,
+    "y": 365.0,
+    "wall": "bottom -45° (y −)",
+    "angle_deg": -45.0,
+    "d": 3.5,
+    "from_front": 995.0,
+    "from_rear": 437.1,
+    "ref_end": "rear",
+    "what": "뒤 다리 엘보 강철 M3×12 나사 핀 (−y 45°, 인서트는 홈 쪽)",
+    "mate_part": "gear_elbow_rear_low_R",
+    "tol_x": 0.5
+   }
+  ],
+  "boom_ends": {
+   "x_front": -64.0,
+   "x_rear": 1368.1,
+   "cut_length": 1432.1,
+   "geom_boom_x1": 1410.3
+  }
+ },
+ "jig": {
+  "length_total": 183.87,
+  "length_no_stop": 177.87,
+  "half_w": 25.0,
+  "height": 44.0,
+  "axis_height": 18.75,
+  "bore_d": 25.5,
+  "split_gap": 1.0,
+  "foot_top": 17.75,
+  "shoulder_top": 35.45,
+  "roof_flat": 32.0,
+  "guide_len": 12.0,
+  "bush_print_d": 3.7,
+  "bushings": [
+   {
+    "id": "J-nose",
+    "x_local": 6.0,
+    "hole": "nose",
+    "from_end": 6.0,
+    "ref_end": "front",
+    "sight_windows_x": [
+     [
+      10.5,
+      15.0
+     ]
+    ]
+   },
+   {
+    "id": "J-tail2",
+    "x_local": 25.0,
+    "hole": "tail2",
+    "from_end": 25.0,
+    "ref_end": "rear",
+    "sight_windows_x": [
+     [
+      16.0,
+      20.5
+     ],
+     [
+      29.5,
+      34.0
+     ]
+    ]
+   },
+   {
+    "id": "J-node",
+    "x_local": 79.94,
+    "hole": "node",
+    "from_end": 537.75,
+    "ref_end": "front",
+    "sight_windows_x": [
+     [
+      70.94,
+      75.44
+     ],
+     [
+      84.44,
+      88.94
+     ]
+    ]
+   },
+   {
+    "id": "J-tail1",
+    "x_local": 134.87,
+    "hole": "tail1",
+    "from_end": 134.87,
+    "ref_end": "rear",
+    "sight_windows_x": [
+     [
+      125.87,
+      130.37
+     ],
+     [
+      139.37,
+      143.87
+     ]
+    ]
+   },
+   {
+    "id": "J-leg45",
+    "x_local": 160.87,
+    "hole": "legF_o/_i · legR_o/_i",
+    "from_end": {
+     "legF_front": 77.0,
+     "legR_rear": 437.1
+    },
+    "ref_end": "표시선",
+    "guides_45": [
+     {
+      "angle_deg": 45.0,
+      "face_r": 26.0,
+      "guide_len": 13.25
+     },
+     {
+      "angle_deg": -45.0,
+      "face_r": 26.0,
+      "guide_len": 13.25
+     }
+    ],
+    "tick_window_y_abs": [
+     1.5,
+     6.0
+    ]
+   }
+  ],
+  "pen": {
+   "x": 170.87,
+   "slot_w": 1.2,
+   "floor_to_boom_top": 2.25
+  },
+  "node_tick_windows": {
+   "x": 79.94,
+   "y_abs": [
+    5.0,
+    12.0
+   ],
+   "w": 1.5
+  },
+  "screws_half": {
+   "n": 4,
+   "len": 20,
+   "x": [
+    15.0,
+    170.87
+   ],
+   "y": [
+    -17.25,
+    17.25
+   ],
+   "head": "어깨 윗면 카운터보어 (위에서 조임 — 탁자 위에서 지그를 들지 않음)",
+   "engage_in_foot_insert": 5.5
+  },
+  "stop": {
+   "t": 6.0,
+   "screws": "M3×8 ×2 (발 끝면 인서트, y ±17.25)",
+   "top_z": 33.25,
+   "why_removable": "붐 가운데(노드 구멍)와 기준선 긋기에서는 지그가 붐을 따라 지나가야 함 — 고정 멈춤판이면 붐 끝에서만 쓸 수 있음"
+  },
+  "stand": {
+   "n": 2,
+   "L": 20.0,
+   "groove_r": 12.75,
+   "groove_centre_z": 18.75,
+   "top_z": 16.75,
+   "boom_axis_on_stand": 18.5,
+   "boom_axis_on_foot": 18.5
+  },
+  "interference": {
+   "foot^block_mm3": 0.0,
+   "foot^stop_mm3": 0.0,
+   "block^stop_mm3": 0.0,
+   "foot^boom_mm3": 0.0,
+   "block^boom_mm3": 0.0,
+   "stand^boom_mm3": 0.0
+  },
+  "drill_axes_x_local": [
+   6.0,
+   25.0,
+   79.94,
+   134.87,
+   160.87
+  ],
+  "deviations_from_iface": [
+   "멈춤판을 발과 한 몸 → 떼는 판 (tool_drill_jig_stop, 두께 6.0, M3×8 ×2): 한 몸이면 J-node 와 기준선 긋기에서 지그가 붐 위를 지나갈 수 없음",
+   "반쪽 고정 나사 방향: iface '발 아랫면 → 위 인서트' → '위 어깨 윗면 → 발 인서트' (탁자 위에서 지그를 뒤집지 않고 조이고 풂)",
+   "지그 길이 174.87 → 183.87 (펜 주머니를 마지막 부싱 + 10.0 에 둠), 높이 43.5 → 44.0 (위 반쪽 구멍 티어드롭 평평 지붕 +0.5 위로 안내 12.0)"
+  ],
+  "iface_spec": {
+   "length": 174.87,
+   "height": 43.5,
+   "axis_height": 18.75,
+   "bore_d": 25.5,
+   "split_gap": 1.0,
+   "bush_print_d": 3.7,
+   "guide_len": 12.0
+  }
+ },
+ "procedure_iface": [
+  "붐 2개를 같은 길이 1432.1 mm 로 자르고 끝면을 직각으로 다듬는다 (두 붐을 나란히 놓고 함께 잰다).",
+  "탁자 위에 붐 받침 2개와 지그 발을 놓고 붐을 올린다. 지그 위 반쪽을 M3×20 4개로 가볍게 조인다 (붐이 지그 안에서 돌지 않을 만큼).",
+  "지그를 붐 끝에서 끝까지 밀며 펜 홈으로 기준선(맨 위 모선)을 긋는다 — 이 선이 설치 상태의 맨 아래가 된다. 붐은 이후 돌리지 않는다.",
+  "앞끝을 멈춤판에 대고 J-nose 로 구멍 nose (앞끝에서 6.0).",
+  "붐 2개를 나란히 맞대고 앞끝에서 537.75 에 직각 표시선을 함께 긋는다. 지그 J-node 눈금 홈을 표시선에, 보기 홈을 기준선에 맞추고 구멍 node.",
+  "지그를 뒤집어 뒤끝을 멈춤판에 대고 J-tail2 (뒤끝에서 25.0), J-tail1 (뒤끝에서 134.87).",
+  "다리 핀 구멍 (rev3.5, 엘보마다 ±45° 2개): 붐 2개를 나란히 맞대고 앞끝에서 77.0 (legF), 뒤끝에서 437.1 (legR) 에 직각 표시선을 함께 긋는다. 멈춤판을 떼고 J-leg45 쌍의 가로 눈금 창을 표시선에, 보기 홈을 기준선에 맞춘 뒤 45° 안내 두 곳으로 각각 뚫는다 (붐을 돌리지 않음).",
+  "드릴: 날카로운 Ø3.5 HSS(또는 초경), 저속, 구멍 자리에 마스킹 테이프, 부싱에 끝까지 대고 곧게. 뒷벽(위 벽 반대편)을 뚫지 않게 드릴에 깊이 표시 (붐 지름 25 이하에서 멈춤).",
+  "카본 가루: 마스크, 젖은 걸레·청소기 (불지 않음). 구멍 가장자리는 #400 사포로 매끈하게 (Skywalker 경고: 균열 시작점).",
+  "확인: 구멍 8개 x 가 표 ±0.5, 아래 벽 4개는 기준선 위 · 다리 4개는 기준선 ±45°. 노드 캡 핀 (Ø3.2) · 다리 엘보 강철 M3×12 나사 핀 · 마개 · 포드 나사를 시험 조립해 붐이 돌지 않는지."
+ ],
+ "parts": {
+  "tool_drill_jig_foot": {
+   "valid": true,
+   "n_solids": 1,
+   "closed": true,
+   "dims": [
+    177.87,
+    50.0,
+    17.75
+   ],
+   "vol": 116314.3,
+   "fits": true,
+   "qty": 1,
+   "bbox_print": [
+    177.87,
+    50.0,
+    17.75
+   ],
+   "mass_g": 44.5,
+   "modifier_mm3": 3016.0,
+   "hw": {
+    "insert M3 insert (jig half screw 1)": 1,
+    "insert M3 insert (jig half screw 2)": 1,
+    "insert M3 insert (jig half screw 3)": 1,
+    "insert M3 insert (jig half screw 4)": 1,
+    "insert M3 insert (stop plate)": 2
+   },
+   "screws": [],
+   "print": "발 아랫면을 베드에, 서포트 없음"
+  },
+  "tool_drill_jig_block": {
+   "valid": true,
+   "n_solids": 1,
+   "closed": true,
+   "dims": [
+    177.87,
+    50.0,
+    25.25
+   ],
+   "vol": 122371.1,
+   "fits": true,
+   "qty": 1,
+   "bbox_print": [
+    177.87,
+    50.0,
+    25.25
+   ],
+   "mass_g": 58.2,
+   "modifier_mm3": 7270.1,
+   "hw": {
+    "screw M3x20 SHCS jig half -> foot insert (from top, vertical)": 4
+   },
+   "screws": [
+    {
+     "id": "tool_drill_jig_block-1",
+     "len": 20,
+     "engage": 5.5
+    },
+    {
+     "id": "tool_drill_jig_block-2",
+     "len": 20,
+     "engage": 5.5
+    },
+    {
+     "id": "tool_drill_jig_block-3",
+     "len": 20,
+     "engage": 5.5
+    },
+    {
+     "id": "tool_drill_jig_block-4",
+     "len": 20,
+     "engage": 5.5
+    }
+   ],
+   "print": "분할면(아랫면, 그린 그대로 orientation Z)을 베드에, 서포트 없음 — 부싱 축이 Z (구멍이 둥글게), 붐 구멍은 위로 향한 평평한 티어드롭 지붕 (다리 약 9.6), 홈 가장자리 0.5 모따기, 글자는 어깨 윗면"
+  },
+  "tool_drill_jig_stop": {
+   "valid": true,
+   "n_solids": 1,
+   "closed": true,
+   "dims": [
+    6.0,
+    50.0,
+    33.25
+   ],
+   "vol": 9731.9,
+   "fits": true,
+   "qty": 1,
+   "bbox_print": [
+    33.25,
+    50.0,
+    6.0
+   ],
+   "mass_g": 12.1,
+   "modifier_mm3": 9731.8,
+   "hw": {
+    "screw M3x8 SHCS stop plate -> foot end-face insert (horizontal)": 2
+   },
+   "screws": [
+    {
+     "id": "tool_drill_jig_stop-1",
+     "len": 8,
+     "engage": 5.2
+    },
+    {
+     "id": "tool_drill_jig_stop-2",
+     "len": 8,
+     "engage": 5.2
+    }
+   ],
+   "print": "넓은 면(바깥 면)을 베드에, 100 %"
+  },
+  "tool_boom_stand": {
+   "valid": true,
+   "n_solids": 1,
+   "closed": true,
+   "dims": [
+    20.0,
+    50.0,
+    16.75
+   ],
+   "vol": 12658.7,
+   "fits": true,
+   "qty": 2,
+   "bbox_print": [
+    20.0,
+    50.0,
+    16.75
+   ],
+   "mass_g": 5.7,
+   "modifier_mm3": 0.0,
+   "hw": {},
+   "screws": [],
+   "print": "바닥을 베드에, 홈 위"
+  }
+ },
+ "mass_total_g": 126.2,
+ "warn": [],
+ "bad": [],
+ "build_s": 1.7
+}

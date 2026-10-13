@@ -18,7 +18,7 @@ const badge = s => `<span class="st ${s}">${stc(s)}</span>`;
 /* 단계 정의 (내비게이션·제목) */
 const STAGES = [
   { id: 'stage0', n: '0', t: '요약 · 검증 · 일정', short: '요약' },
-  { id: 'stage1', n: '1', t: '형상 — Fusion 360 모델링', short: '형상' },
+  { id: 'stage1', n: '1', t: '형상 — CAD(build123d) 결과 검토', short: '형상' },
   { id: 'stage2', n: '2', t: '부품 상세 도면', short: '부품 도면' },
   { id: 'stage3', n: '3', t: '출력 · 조립', short: '출력·조립' },
   { id: 'stage4', n: '4', t: '전장 · 배선', short: '전장·배선' },
@@ -48,6 +48,17 @@ function sec6Parts(h) {
   idx.forEach((q, i) => { out[q[1]] = h.slice(q[0], i + 1 < idx.length ? idx[i + 1][0] : h.length); });
   return out;
 }
+/* 본문(airframe_design.html) 렌더 함수에 남은 옛 접착·Fusion 문구를 요구사항(접착 없이 M3 나사)에 맞게 바꿈.
+   본문 파일은 계산 담당 소유라 여기서 출력 문자열만 고친다. 본문이 고쳐지면 이 치환은 아무 일도 하지 않는다. */
+function legacy(h) {
+  const cut = h.indexOf('<h3>Fusion에서 출력용으로 준비하기</h3>');
+  if (cut >= 0) h = h.slice(0, cut) + '<p class="note">옛 Fusion 출력 준비·접착 조립 순서는 삭제했습니다. 출력·조립은 아래 3-1~8(시험편 · 슬라이서 · 인서트 · 나사)과 CAD 출력물을 따릅니다.</p>';
+  return h
+    .replace(/조각마다 10 mm 겹침 칼라\(턱\) 두고 CA\/에폭시 접착\./g, '조각마다 겹침 칼라(턱) + M3 나사·열압입 인서트로 체결 (접착 없음, 형상은 CAD 기준).')
+    .replace(/외측 패널에 접착, 붐 리브 소켓에/g, '외측 패널에 끼움(접착 없음, 덮는 부품 나사로 빠짐 방지), 붐 리브 소켓에')
+    .replace(/접착면\(끝면\) 상하 3층/g, '맞댐면(끝면) 상하 3층')
+    .replace(/0 \/ 0 \(접착면만 높이 범위 수정자로 3층\)/g, '0 / 0 (맞댐면만 높이 범위 수정자로 3층)');
+}
 function safe(name, fn) {
   try { return fn(); }
   catch (e) { if (typeof console !== 'undefined') console.error(name, e); return `<div class="gerr">${ex(name)} 렌더 오류: ${ex(e && e.message || e)}</div>`; }
@@ -65,7 +76,7 @@ function guideTime(D, Q, X) {
   T.nPartDw = 11;
   T.s2 = [T.nPartDw * 1, Math.round(T.nPartDw * 2.2)];
   T.s3 = SH.length ? SH.reduce((s, q) => [s[0] + q[0], s[1] + q[1]], [0, 0]) : [30, 48];
-  T.nCure = SH.length ? SH.filter(q => q[2]).length : 6;
+  T.nCure = SH.length ? SH.reduce((s, q) => s + (q[2] || 0), 0) : 6;   // rev3.8: q[2] = 24 h 경화 횟수 (동체 접착 3곳)
   T.printH = Q && isFinite(Q.printH) ? Q.printH : 0;
   const multi = X && X.nPack > 1;
   T.s4 = [8 + (multi ? 2 : 0), 14 + (multi ? 3 : 0)];
@@ -102,7 +113,7 @@ function ganttSvg(T) {
     ['1 형상 모델링', 0, lo.d1, hi.d1, 'var(--gs1)', rng(T.s1) + ' h'],
     ['2 부품 상세 도면', lo.d1, lo.s2end, hi.s2end, 'var(--gs2)', rng(T.s2) + ' h · 출력과 병행'],
     ['프린터 가동', lo.d1, lo.printEnd, hi.printEnd, 'var(--gs3)', nf(T.printH) + ' h (16 h/일)'],
-    ['3 조립 (손 작업+경화)', lo.s2end, lo.asmEnd, hi.asmEnd, 'var(--gs5)', rng(T.s3) + ' h + 경화 ' + T.nCure + '회'],
+    ['3 조립 (손 작업)', lo.s2end, lo.asmEnd, hi.asmEnd, 'var(--gs5)', rng(T.s3) + ' h + 경화 ' + T.nCure + '회'],
     ['4 전장·배선', lo.s4start, lo.s4end, hi.s4end, 'var(--gs6)', rng(T.s4) + ' h']
   ];
   const H = top + rows.length * rowH + 50;
@@ -191,7 +202,7 @@ function buildGuide(D) {
         `주의(노랑) ${cv(nA)}개는 내용을 읽고 받아들일지 결정`,
         `무게 예산 추정 VTOL ${cv(p.mVest, 2)} kg vs 입력 ${cv(I.mVtol, 2)} kg (차이 ${cv(nf(massDiff * 100, 0) + ' %')}) ${badge(mSt)} — 10 % 넘게 다르면 고급 입력의 “b에 맞춰 무게 채우기”`,
         `프린터 검사 불량 ${cv(prBad)}개 (3단계 3-0 표) ${badge(prBad ? 'r' : 'g')}`,
-        `전장 부품 주문: ${p.cells}S ${p.mAh} mAh 배터리, 리프트 모터 ${L.inch}" 프롭용 ×4, 푸셔 ${P.inch}×${p.pitchIn} 프롭용 ×1, ESC ×5, 비행 제어기·GPS·대기속도 센서 (4단계 섹션 4-A 목록)`,
+        `전장 부품 주문: ${p.cells}S ${p.mAh} mAh 배터리, 리프트 프롭 ${L.inch}" ×4 + 예비 (모터는 보유 T-MOTOR MN501-S ×4, 알루미늄 마운트 구매), 푸셔 ${P.isPM ? P.motor.name + ' (구매) + ' + P.propName : P.inch + '×' + p.pitchIn + ' 프롭'} ×1, ESC ×5 (리프트 ${p.escLift} A ×4, 푸셔 ${p.escPush} A 6S ×1 — 배터리 하나), STM32 보드 Matek H743-WING V3 (폰 Samsung Galaxy S24 는 보유, CR-E1 — 4단계 4-6)·GPS (4단계 섹션 4-A 목록), 해치 토글 걸쇠 Savigny 40018 IB ×2 (RS 687-231) · 2액 에폭시 30분형 (동체 접착, rev3.8), 대기속도계 2개 = 양쪽 날개 피토 (Matek ASPD-DLVR ×2, DeviceMart · 피토 머리 ×2 · 카본관 10×8 · JST-GH 4P CAN 선 ×2 — 4단계 4-12 구입 목록, CR-P1 사용자 확인 뒤)`,
         `카본 튜브·봉 주문: 주스파 ${tubeTxt(S.centre)} / ${tubeTxt(S.outer)}, 붐 ${tubeTxt(B.tube)} ×2 (길이 ${B.L}), 꼬리 ${tubeTxt(T.stabSp)} · ${tubeTxt(T.finSp)}`
       ]
     };
@@ -202,27 +213,27 @@ function buildGuide(D) {
       `<div class="card"><div class="k">4단계까지 손 작업 합계</div><div class="v">${rng(TM.hands4)} h</div><div class="s">+ 프린터 ${nf(TM.printH)} h 무인 가동</div></div>` +
       `<div class="card a"><div class="k">첫 비행(5단계 T2 호버)까지 더</div><div class="v">+${nf(TM.s5set[0] + 2)}~${nf(TM.s5set[1] + 4)} h</div><div class="s">비행 제어기 설정 + 묶음 호버. 전체 T0~T8 은 비행장 ${rng(TM.s5field)}회</div></div></div>`;
     t += ganttSvg(TM);
-    t += `<p class="cap">진한 막대 = 빠른 경우, 연한 점선 막대 = 늦어지는 경우(출력 실패 15 % 재출력, 에폭시 24 h 경화 대기 ${TM.nCure}회, 배송 ${TM.ship[1]}일)까지. 막대에 마우스를 올리면 시작·끝 일자가 나옵니다. 출력은 1단계에서 큰 조각(날개·동체) 모델이 끝나면 바로 시작해 2단계 작업과 겹칩니다.</p>`;
+    t += `<p class="cap">진한 막대 = 빠른 경우, 연한 점선 막대 = 늦어지는 경우(출력 실패 15 % 재출력, 배송 ${TM.ship[1]}일)까지. 막대에 마우스를 올리면 시작·끝 일자가 나옵니다. 출력은 1단계에서 큰 조각(날개·동체) 모델이 끝나면 바로 시작해 2단계 작업과 겹칩니다.</p>`;
     const rows = [
       ['0', '요약·검증·부품 주문', rng(TM.s0, 1), '–', '즉시'],
-      ['1', '형상 모델링 (Fusion)', rng(TM.s1), '–', '처음 Fusion 을 쓰면 ×1.5~2'],
+      ['1', '형상 — CAD 결과 검토', rng(TM.s1), '–', 'build123d 코드 CAD 산출물(design/cad/out) 기준'],
       ['2', '부품 상세 도면 ' + TM.nPartDw + '종 + 시험편', rng(TM.s2), '시험편 P0 포함', '실물 모터·서보 구멍 실측 필요'],
-      ['3', '출력 · 조립', rng(TM.s3), nf(TM.printH) + ' h 출력 + 경화 ' + TM.nCure + '×24 h', '프린터 1대 기준 · 하루 16 h 가동 ≈ ' + nf(Math.ceil(TM.printH / 16)) + '일'],
+      ['3', '출력 · 조립', rng(TM.s3), nf(TM.printH) + ' h 출력' + (TM.nCure ? ' + 동체 접착 경화 24 h × ' + TM.nCure : ' (접착 없음 → 경화 대기 0)'), '프린터 1대 기준 · 하루 16 h 가동 ≈ ' + nf(Math.ceil(TM.printH / 16)) + '일'],
       ['4', '전장 · 배선', rng(TM.s4), '배송 ' + rng(TM.ship) + '일', '배송은 0단계부터 병행'],
-      ['5', 'FC 설정 · 시험 비행 T0~T8', rng(TM.s5), '비행장 ' + rng(TM.s5field) + '회', '날씨에 따라 2~6주'],
+      ['5', 'STM32 펌웨어 (ArduPilot 참고) 설정 · 시험 비행 T0~T8', rng(TM.s5), '비행장 ' + rng(TM.s5field) + '회', '날씨에 따라 2~6주'],
       ['6', '실측 보정', rng(TM.s6), '–', '6-1·6-2 는 5단계 T1 전에 실시']
     ];
     t += `<div class="tw"><table><tr><th>단계</th><th class="l">내용</th><th>손 작업 h</th><th>기계·대기</th><th class="l">메모</th></tr>${rows.map(r => `<tr><td><b>${r[0]}</b></td><td class="l">${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td class="l">${r[4]}</td></tr>`).join('')}
 <tr><th></th><th class="l">0~4단계 합계</th><th>${rng(TM.hands4)}</th><th>${nf(TM.printH)} h 출력</th><th class="l">달력: 집중 ${dd(to4[0].lo.s4end, to4[0].hi.s4end)} · 퇴근·주말 ${dd(to4[1].lo.s4end, to4[1].hi.s4end)}</th></tr></table></div>`;
-    t += `<p class="note">손 작업 시간은 Fusion 기본 기능(스케치·로프트·분할 바디)과 납땜을 해 본 취미 제작자 기준 추정입니다. 3단계 손 작업·경화 횟수와 출력 시간은 3단계 모듈의 조립 순서표·출력 계획에서, 1단계 시간은 출력 조각 수(${R.nParts}개)에서 계산하므로 날개폭·프린터를 바꾸면 같이 바뀝니다.</p>`;
+    t += `<p class="note">손 작업 시간은 CAD 검토·납땜을 해 본 취미 제작자 기준 추정입니다. 3단계 손 작업·경화 횟수와 출력 시간은 3단계 모듈의 조립 순서표·출력 계획에서, 1단계 시간은 출력 조각 수(${R.nParts}개)에서 계산하므로 날개폭·프린터를 바꾸면 같이 바뀝니다.</p>`;
     h += sub('g-time', '0-2', '전체 일정 — 4단계까지 얼마나 걸리나', t);
     /* 단계 지도 */
     const map = [
-      ['stage1', '1', 'Fusion에 외형 전체 모델링 + 출력 분할', `조각 ${R.nParts}개`],
+      ['stage1', '1', 'CAD 외형·분할·나사 점검 결과 검토', `조각 ${R.nParts}개`],
       ['stage2', '2', '기능 부품 11종 정밀 도면', '노드블록·모터마운트·서보 베이…'],
-      ['stage3', '3', '출력 → 카본 재단 → 지그 조립', `출력 ${nf(TM.printH)} h`],
-      ['stage4', '4', '배터리·ESC·FC·서보 배선, 전원 시험', okX ? `${X.cells}S · 피크 ${nf(X.Ipeak)} A` : ''],
-      ['stage5', '5', 'ArduPilot 파라미터 → T0~T8 시험 비행', okN ? `실속 ${nf(N.Vs, 1)} m/s · 비행장 ${nf(N.fieldLen)} m` : ''],
+      ['stage3', '3', '시험편 → 출력 → 카본 재단 → 나사 조립', `출력 ${nf(TM.printH)} h`],
+      ['stage4', '4', '배터리·ESC·STM32 보드·폰·서보 배선, 전원 시험', okX ? `${X.cells}S · 피크 ${nf(X.Ipeak)} A` : ''],
+      ['stage5', '5', 'STM32 펌웨어 (ArduPilot 은 참고) → T0~T8 시험 비행', okN ? `실속 ${nf(N.Vs, 1)} m/s · 비행장 ${nf(N.fieldLen)} m` : ''],
       ['stage6', '6', '무게·CG·추력 실측 → 설계 갱신', okN ? `CG 허용 x ${nf(N.cgLo)}~${nf(N.cgHi)}` : '']
     ];
     h += sub('g-map', '0-3', '단계 지도', `<div class="gmap">${map.map(m => `<a class="gmap-c" href="#${m[0]}"><span class="gmap-n">${m[1]}</span><b>${m[2]}</b><span>${m[3]}</span></a>`).join('<span class="gmap-ar">→</span>')}</div>`);
@@ -235,13 +246,13 @@ function buildGuide(D) {
     const clrRows = C.filter(c => c.grp === '간섭·VTOL');
     const clrBad = clrRows.filter(c => c.st === 'r').length;
     const o = {
-      goal: `동체·주익·꼬리·붐·랜딩기어의 <b>외형 전체</b>를 Fusion 360 한 파일에 조립된 상태로 모델링하고, 프롭 원판으로 간섭을 검사한 뒤 출력용 분할 바디까지 만듭니다. 이 단계의 바디가 2단계 부품의 기준면이 됩니다.`,
+      goal: `동체·주익·꼬리·붐·랜딩기어의 <b>외형 전체</b>는 build123d 코드 CAD(design/cad, 치수 원천 = computeDesign → geom.py)가 만듭니다. 이 단계에서는 CAD 산출물(STEP·STL·점검 JSON)을 아래 그림·표와 대조해 치수·간섭·분할·나사 점검을 확인합니다. 아래 “Fusion 작업 순서”는 CAD 를 직접 다시 그릴 때만 쓰는 참고입니다.`,
       inp: [`0단계에서 확정한 입력값 (불량 0개)`, `1-2 사용자 매개변수 표 + 익형 CSV 7개 (버튼으로 받기)`, `동체 단면표 (1-3), 날개·꼬리 치수표 (1-4·1-6)`],
-      out: [`Fusion 파일: 컴포넌트 Fuselage / Wing_C / Wing_OR·OL / Boom_R·L / Tail / Gear`, `프롭 원판 바디 5개, 간섭 0`, `출력용 분할 조각 ${cv(R.nParts)}개 (3단계에서 3MF 로 내보냄)`],
+      out: [`CAD 산출물 검토 기록: design/cad/out (조립 STEP, 조각 STL, screw_audit · driver_path_check · mass_cg 결과)`, `프롭 원판 바디 5개, 간섭 0`, `출력용 분할 조각 ${cv(R.nParts)}개 (3단계에서 3MF 로 내보냄)`],
       timeShort: rng(TM.s1) + ' h', time: `<p>${cv(rng(TM.s1))} h (손 작업). 순서대로 하면 ${cv(nf(TM.to4[0].lo.d1, 1))}~${cv(nf(TM.to4[0].hi.d1, 1))}일 (하루 6 h). 날개·동체 조각이 끝나면 바로 3단계 출력을 걸어 두세요.</p>`,
       toc: [['g1-plan', '1-0 순서'], ['s1', '1-1 3면도'], ['s6', '1-2 매개변수·CSV'], ['s2', '1-3 동체'], ['s3', '1-4 주익'], ['s5', '1-5 붐·모터'], ['sS', '1-5b 구조'], ['s4', '1-6 꼬리'], ['g1-gear', '1-7 기어'], ['g1-clr', '1-8 간섭']],
       chk: [
-        `Fusion 검사 → 측정: 날개 끝~끝 ${cv(W.b)} ±1 mm, 동체 길이 ${cv(F.L)} ±1, 붐 중심 간격 ${cv(W.bc)} ±0.5`,
+        `CAD 조립 모델 측정: 날개 끝~끝 ${cv(W.b)} ±1 mm, 동체 길이 ${cv(F.L)} ±1, 붐 중심 간격 ${cv(W.bc)} ±0.5`,
         `주스파 구멍 중심 x ${cv(W.xTube)} · z ${cv(W.zTube0)}, 뒤스파 x ${cv(W.xRear)} 가 중앙날개·외측패널·붐 리브에서 한 축으로 이어짐`,
         `설치각 뿌리 ${cv(W.inc0)}° / 끝 ${cv(W.incTip)}°, 상반각 ${cv(W.dih)}° (외측 패널만), 수평꼬리 0°`,
         `CG 표시점 x ${cv(A.xCG)} (30 % MAC) 를 동체 옆면에 스케치로 남김`,
@@ -253,12 +264,12 @@ function buildGuide(D) {
     let h = head(st, o, 'stage1');
     h += sub('g1-plan', '1-0', '모델링 순서 (전체 흐름)', stripH2(asm1).replace('위쪽 문서의 그림을 열어 놓고', '아래 1-1~1-8 의 그림을 보면서').replace('</p>', ' 표의 “볼 절” 링크를 누르면 이 안내서의 해당 그림으로 이동합니다 (10·11번은 3단계 3-0, 4단계 4-A 에 있습니다).</p>') + '</div>');
     h += sub('s1', '1-1', '전체 3면도로 형상 익히기', safe('sec1', () => sec1(D)));
-    h += sub('s6', '1-2', 'Fusion 준비 — 사용자 매개변수 + 익형 CSV', S1.intro + (S1.A || '') + (S1.B || ''));
-    h += sub('s2', '1-3', '동체 (포드)', safe('sec2', () => sec2(D)) + `<h3>Fusion 작업 순서</h3>` + (S1.C || ''));
-    h += sub('s3', '1-4', '주익 (중앙날개 + 외측 패널)', safe('sec3', () => sec3(D)) + `<h3>Fusion 작업 순서</h3>` + (S1.D || ''));
-    h += sub('s5', '1-5', '붐 · 리프트 모터 · 푸셔 · 붐 리브', safe('sec5', () => sec5(D)) + `<h3>Fusion 작업 순서</h3>` + (S1.F || ''));
-    h += sub('sS', '1-5b', '구조 · 스파 · 붐 규격 (모델에 넣을 튜브 지름)', safe('secStruct', () => secStruct(D)));
-    h += sub('s4', '1-6', '꼬리 (' + (I.tail === 'pi' ? '∩' : 'U') + ')', safe('sec4', () => sec4(D)) + `<h3>Fusion 작업 순서</h3>` + (S1.E || ''));
+    h += sub('s6', '1-2', '매개변수 + 익형 CSV (CAD 입력 대조용)', S1.intro + (S1.A || '') + (S1.B || ''));
+    h += sub('s2', '1-3', '동체 (포드)', legacy(safe('sec2', () => sec2(D))) + `<h3>참고: 수작업 모델링 순서 (Fusion, CAD 대체 시)</h3>` + (S1.C || ''));
+    h += sub('s3', '1-4', '주익 (중앙날개 + 외측 패널)', legacy(safe('sec3', () => sec3(D))) + `<h3>참고: 수작업 모델링 순서 (Fusion, CAD 대체 시)</h3>` + (S1.D || ''));
+    h += sub('s5', '1-5', '붐 · 리프트 모터 · 푸셔 · 붐 리브', safe('sec5', () => sec5(D)) + `<h3>참고: 수작업 모델링 순서 (Fusion, CAD 대체 시)</h3>` + (S1.F || ''));
+    h += sub('sS', '1-5b', '구조 · 스파 · 붐 규격 (모델에 넣을 튜브 지름)', legacy(safe('secStruct', () => secStruct(D))));
+    h += sub('s4', '1-6', '꼬리 (' + (I.tail === 'pi' ? '∩' : 'U') + ')', safe('sec4', () => sec4(D)) + `<h3>참고: 수작업 모델링 순서 (Fusion, CAD 대체 시)</h3>` + (S1.E || ''));
     h += sub('g1-gear', '1-7', '랜딩기어', S1.G || `<p class="note">붐 다리 방식은 1-5 의 Fusion 작업 F 마지막 항목(착륙 다리)에 들어 있습니다: ${tubeTxt(F.gear.legs ? F.gear.legs.tube : B.tube)} 다리 4개${F.gear.legs ? ', 길이 ' + cv(F.gear.legs.h) : ''}. 상세 형상은 2단계 9번.</p>`);
     h += sub('g1-clr', '1-8', '간섭 검사 (프롭 원판 바디)', `<p class="note">각 프롭 회전면을 두께 1 mm 원판 바디로 만들어 두고 <b>검사 → 간섭</b>을 실행합니다. 아래 값은 설계상 최소 여유(mm)입니다. 모델에서 측정한 값이 이보다 작으면 모델링 오류입니다. 판정 기준은 0단계 검증표와 같습니다.</p>
 <div class="tw"><table><tr><th class="l">위치</th><th>설계 값</th><th class="l">기준</th><th>판정</th></tr>${clrRows.map(c => `<tr><td class="l">${ex(c.name)}</td><td>${ex(c.val)}</td><td class="l">${ex(c.rule)}</td><td>${badge(c.st)}</td></tr>`).join('')}</table></div>
@@ -271,8 +282,8 @@ ${okK && K.fw && K.fw.spacer != null ? `<p class="note">2단계 6번(푸셔 방�
     const st = STAGES[2];
     const n = okK ? K.node : null;
     const o = {
-      goal: `1단계 외형 안에 들어가는 <b>기능 부품 11종</b>(붐 리브, 날개 접합, 새들·볼트, 해치, 모터 마운트, 방화벽, 서보 베이, 핀 조인트, 랜딩기어, 배터리 트레이, FC 선반)을 정확한 치수로 그리고, 시험편으로 끼움새를 확인합니다.`,
-      inp: [`1단계 Fusion 조립 모델 (기준 위치)`, `실물 모터·서보·FC 의 구멍 패턴 (캘리퍼 실측)`, `볼트·인서트·자석 (아래 구매 목록)`],
+      goal: `1단계 외형 안에 들어가는 <b>기능 부품 11종</b>(붐 리브, 날개 접합, 새들(→ 일체형 중앙 몸체로 대체), 넓은 해치 A·B + 걸쇠, 모터 마운트(구매품), 방화벽, 서보 베이, 핀 조인트, 랜딩기어, 배터리 트레이, GPS (옛 FC 선반은 rev3.8 비움))을 정확한 치수로 그리고, 시험편으로 끼움새를 확인합니다.`,
+      inp: [`1단계 CAD 조립 모델 (기준 위치)`, `실물 모터·서보·STM32 보드·걸쇠의 구멍 패턴 (캘리퍼 실측)`, `볼트·인서트·토글 걸쇠 (아래 구매 목록)`],
       out: [`부품 11종 바디 (전역 좌표 그대로)`, `시험편 출력: 스파 소켓·붐 클램프·인서트 구멍 끼움 확인`, `하드웨어 구매 목록 (부품 도면 끝)`],
       timeShort: rng(TM.s2) + ' h', time: `<p>${cv(rng(TM.s2))} h (부품당 1~2.2 h). 3단계 출력과 병행합니다. 시험편 출력 ${cv('2~4')} h 별도.</p>`,
       toc: [['pd-p1', '1 붐 리브'], ['pd-p2', '2 날개 접합'], ['pd-p3', '3 새들·볼트'], ['pd-p4', '4 해치'], ['pd-p5', '5 모터 마운트'], ['pd-p6', '6 방화벽'], ['pd-p7', '7 서보 베이'], ['pd-p8', '8 핀 조인트'], ['pd-p9', '9 랜딩기어'], ['pd-p10', '10 배터리 트레이'], ['pd-p11', '11 FC·GPS'], ['pd-bom', '구매 목록']],
@@ -280,10 +291,10 @@ ${okK && K.fw && K.fw.spacer != null ? `<p class="note">2단계 6번(푸셔 방�
         `시험편: 주스파 Ø${cv(S.centre.D)} 소켓(Ø${nf(S.centre.D + 0.2, 1)}), 외측 Ø${cv(S.outer.D)} 소켓, 붐 Ø${cv(B.OD)} 클램프가 손으로 밀어 들어가고 흔들림 없음`,
         `M3 인서트 시험: 구멍 Ø4.0 × 깊이 6 에 인두로 수직 압입, 볼트 조여도 돌지 않음`,
         n ? `붐 리브(노드블록) 예상 무게 ${cv(nf(n.g))} g/개 (${ex(n.mat || '')}) — 출력 후 저울로 재서 6-1 표에 기록` : `붐 리브 도면 확인`,
-        `리프트 모터 마운트 3° 바깥 기울임, 회전 방향 표와 모터 번호 일치 (4단계 4-5 와 같음)`,
+        `구매 알루미늄 마운트를 붐에서 돌려 리프트 모터 3° 바깥 기울임, 회전 방향 표와 모터 번호 일치 (4단계 4-5 와 같음)`,
         `실물 서보를 포켓에 넣어 보고 혼 높이·푸시로드 길이 확인 (도면 7번)`,
         `푸셔 모터 실물 길이로 방화벽 스페이서 다시 계산 → 프롭 원판 간섭 재확인 (1-8)`,
-        `볼트·인서트·자석 주문 (수량 + 20 %)`
+        `M3×8/12/20 나사·인서트·토글 걸쇠 2 · 2액 에폭시 (동체 이음, CR-B1) 주문 (수량 + 20 %)`
       ]
     };
     let h = head(st, o, 'stage2');
@@ -297,26 +308,26 @@ ${okK && K.fw && K.fw.spacer != null ? `<p class="note">2단계 6번(푸셔 방�
     const byM = R.byMat || {};
     const matTxt = Object.keys(byM).map(k => `${(typeof MAT !== 'undefined' && MAT[k] ? MAT[k].n : k)} ${nf(byM[k].buy || byM[k].g)} g`).join(', ');
     const o = {
-      goal: `1·2단계 바디를 모두 출력하고, 카본 튜브를 재단해 정렬 지그 위에서 기체를 조립합니다. 끝나면 전장품을 뺀 기체가 완성되고 조종면이 움직입니다. 배선용 당김 실과 붐 구멍도 이 단계에서 준비합니다(4단계 1~2번).`,
-      inp: [`분할 바디 → 3MF (조각 ${cv(R.nParts)}개)`, `필라멘트: ${matTxt}`, okQ ? `카본 재단표 ${Q.cut.length}종, 열압입 인서트 ${cv(Q.insTotal)}개, 30분 에폭시·CA` : `카본 재단표, 인서트, 에폭시`],
-      out: [`조립된 기체 (전장 제외), 출력물 합계 약 ${cv(nf(R.mPrinted))} g`, `정렬 지그 (재사용)`, `조종면 타각 조정 완료`],
+      goal: `시험편으로 출력 설정을 확정한 뒤 1·2단계 조각을 모두 출력하고, 카본 튜브를 재단해 끼움 + M3 나사(열압입 인서트)로 기체를 조립합니다. ${TM.nCure ? '<b>rev3.8: 동체 조각 이음 3곳만 2액 에폭시로 접착</b>합니다 — 해치 밖을 지나는 배선을 먼저 넣고 벤치 시험한 뒤에 붙입니다 (3-9, 3-11). 접착 틈 시편 T9 는 사용자가 나중에 하는 일이고, 지금은 임시값으로 진행합니다.' : '접착제는 쓰지 않습니다.'} 끝나면 전장품을 뺀 기체가 완성되고 조종면이 움직입니다. 배선용 당김 실과 붐 구멍도 이 단계에서 준비합니다(4단계 1~2번).`,
+      inp: [`분할 바디 → 3MF (조각 ${cv(R.nParts)}개)`, `필라멘트: ${matTxt}`, okQ ? `카본 재단표 ${Q.cut.length}종, 열압입 인서트 ${cv(Q.insTotal)}개, M3×8/12/20 나사` : `카본 재단표, 인서트, M3 나사`],
+      out: [`조립된 기체 (전장 제외), 출력물 합계 약 ${cv(nf(R.mPrinted))} g`, `시험편 6종 측정 기록`, `조종면 타각 조정 완료`],
       timeShort: rng(TM.s3) + ' h + 출력 ' + nf(TM.printH) + ' h',
-      time: `<p>손 작업 ${cv(rng(TM.s3))} h, 프린터 ${cv(nf(TM.printH))} h (하루 16 h → 약 ${cv(nf(Math.ceil(TM.printH / 16)))}일), 에폭시 24 h 경화 ${cv(TM.nCure)}회.</p>`,
+      time: `<p>손 작업 ${cv(rng(TM.s3))} h, 프린터 ${cv(nf(TM.printH))} h (하루 16 h → 약 ${cv(nf(Math.ceil(TM.printH / 16)))}일). ${TM.nCure ? '동체 접착 경화 대기 24 h × ' + TM.nCure + '회 (한 번에 이음 하나).' : '접착이 없어 경화 대기는 없습니다.'}</p>`,
       toc: [['sP', '3-0 분할·재료']].concat(asm3t.toc),
       chk: [
         `출력물 무게를 재서 합계가 추정 ${cv(nf(R.mPrinted))} g 의 ±15 % 안 (넘으면 6단계 6-1 표에 기록)`,
         `붐 중심 간격 ${cv(W.bc)} ±0.5 mm${okQ ? `, 붐 리브 대각선 ${cv(nf(Q.diagNode))} 두 값 차이 ≤ 1 mm` : ''}`,
         okQ ? `설치각: 뿌리 ${cv(nf(Q.incRoot, 1))}° / 끝 ${cv(nf(Q.incTip, 1))}° (±0.2°, 디지털 각도계)` : `설치각 확인`,
-        okQ ? `상반각: 날개 끝 스파 높이가 뿌리보다 ${cv(nf(Q.dzTip, 1))} mm 높음` : `상반각 확인`,
+        W.dih ? (okQ ? `상반각: 날개 끝 스파 높이가 뿌리보다 ${cv(nf(Q.dzTip, 1))} mm 높음` : `상반각 확인`) : `상반각 0°: 좌우 날개 끝 스파 높이가 뿌리와 같음 (±1 mm)`,
         `수평꼬리 0° · 핀 수직 (직각자), 리프트 모터면 바깥 3°`,
         `조종면 타각이 3-6 표와 같음, 걸림·유격 없음`,
         `배선 당김 실·붐 구멍 준비 완료 (4단계 4-11 의 1~2번)`,
-        `모든 에폭시 접합 24 h 이상 경화`
+        `모든 나사 머리가 겉면과 같은 높이, 조임 후 인서트가 돌지 않음`
       ]
     };
     let h = head(st, o, 'stage3');
-    h += sub('sP', '3-0', '3D 프린트 분할 · 재료 · 무게', safe('secP', () => secP(D)));
-    h += sub('g3-asm', '3-1~8', '출력 순서 · 접착 · 지그 · 조립', asm3t.html);
+    h += sub('sP', '3-0', '3D 프린트 분할 · 재료 · 무게', legacy(safe('secP', () => secP(D))));
+    h += sub('g3-asm', '3-1~8', '시험편 · 출력 · 인서트 · 나사 조립', asm3t.html);
     out.stage3 = `<section class="stage" id="stage3">${h}${nextLink('stage3')}</section>`;
   }
 
@@ -326,15 +337,15 @@ ${okK && K.fw && K.fw.spacer != null ? `<p class="note">2단계 6번(푸셔 방�
     const gR = okX ? X.gpsRec : null;
     const mw = okX ? X.mWire : null;
     const o = {
-      goal: `부품 추천표대로 전장품을 고르고, 배터리 → PDB → ESC → 모터, 비행 제어기 → 서보·GPS·수신기를 배선한 뒤, 프롭 없이 전원·모터 번호·회전 방향을 확인합니다.`,
-      inp: [`조립된 기체 (3단계), 당김 실이 들어간 날개·붐`, okX ? `배터리 ${X.cells}S ${p.mAh} mAh${X.nPack > 1 ? ' ×' + X.nPack + ' 병렬' : ''}, 메인 커넥터 ${ex(X.cMain.n)}` : `배터리·커넥터`, `ESC ×5, 비행 제어기, GPS, 수신기, 서보, 실리콘 전선`],
+      goal: `부품 추천표대로 전장품을 고르고, 배터리 → PDB → ESC → 모터, <b>STM32 보드</b> → 서보·GPS·수신기, 보드 ↔ <b>폰 S24</b>(USB-C)를 배선한 뒤, 프롭 없이 전원·모터 번호·회전 방향을 확인합니다. rev3.8 (CR-E1): ArduPilot FC 대신 폰 + STM32, 장비는 모두 넓은 해치 밑. 해치 밖을 지나는 선은 3단계 동체 접착 <b>전에</b> 넣습니다.`,
+      inp: [`조립된 기체 (3단계), 당김 실이 들어간 날개·붐`, okX ? `배터리 ${X.cells}S ${X.packAh} mAh${X.nPack > 1 ? ' (' + X.packS + 'S 팩 ' + X.nPack + '개 직렬)' : ''}, 메인 커넥터 ${ex(X.cMain.n)}` : `배터리·커넥터`, `ESC ×5, STM32 보드 (Matek H743-WING V3 권장), 폰 S24 + USB-C 직각 케이블, GPS, 수신기, 서보 ×6, 실리콘 전선`],
       out: [`배선 완료 기체, 스모크 스토퍼 첫 전원 통과`, `모터 테스트 A~D 회전 방향 확인`, okX ? `전선 무게 약 ${cv(nf(mw.total))} g (예산 ${cv(nf(mw.budget))} g)` : `전선 무게 기록`],
       timeShort: rng(TM.s4) + ' h',
       time: `<p>${cv(rng(TM.s4))} h. 부품 배송(${cv(rng(TM.ship))}일)이 0단계부터 병행되므로 보통 대기 없음.</p><p><b>4단계 완료까지 달력:</b> 집중 ${cv(dd(to4[0].lo.s4end, to4[0].hi.s4end))}, 퇴근·주말 ${cv(dd(to4[1].lo.s4end, to4[1].hi.s4end))}</p>`,
       toc: [['s8', '4-A 부품 추천·무게']].concat(wrt.toc),
       chk: [
         `멀티미터: 메인 +/− 단락 없음 → 스모크 스토퍼로 첫 전원`,
-        okX ? `서보 BEC 출력 ${cv(nf(X.Vs, 1))} V, FC 5 V 확인` : `BEC 전압 확인`,
+        okX ? `서보 BEC 출력 ${cv(nf(X.Vs, 1))} V, STM32 보드 5 V 확인, 폰 USB 연결 확인` : `BEC 전압 확인`,
         `모터 테스트 A~D 순서·회전 방향이 4-5 그림과 같음 (프롭 없이)`,
         gR ? `GPS 마스트 x ${cv(gR.x)} 높이 ${cv(gR.h)} (전원선에서 ≥100 mm) ${badge(gR.ok ? 'g' : 'a')}` : `GPS 위치 확인`,
         okX ? `리프트 ESC 정격 ${badge(X.escOkL ? 'g' : 'r')} · 푸셔 ESC 정격 ${badge(X.escOkP ? 'g' : 'r')}` : `ESC 정격 확인`,
@@ -352,15 +363,15 @@ ${okK && K.fw && K.fw.spacer != null ? `<p class="note">2단계 6번(푸셔 방�
   {
     const st = STAGES[5];
     const o = {
-      goal: `ArduPilot QuadPlane 파라미터를 넣고 보정한 뒤, T0(벤치) → T8(장거리)까지 GO/NO-GO 기준을 지키며 한 단계씩 시험 비행합니다.`,
-      inp: [`배선 완료 기체 (4단계), 조종기·텔레메트리`, `파라미터 파일 quadplane_b${W.b}.param (아래 다운로드)`, okN ? `탁 트인 비행장 길이 ≥ ${cv(nf(N.fieldLen))} m, 바람 약한 날` : `비행장`],
+      goal: `비행 제어는 폰 + STM32 (CR-E1) 입니다. STM32 펌웨어(자체, [확인 필요: 펌웨어 단계])를 보정한 뒤, T0(벤치) → T8(장거리)까지 GO/NO-GO 기준을 지키며 한 단계씩 시험 비행합니다. 아래 ArduPilot QuadPlane 파라미터는 <b>ArduPilot 을 쓸 때만 참고</b>입니다 (자체 펌웨어 전 같은 보드에 ArduPilot 을 올려 시험할 때).`,
+      inp: [`배선 완료 기체 (4단계), 조종기·텔레메트리`, `(ArduPilot 을 쓸 때만) 파라미터 파일 quadplane_b${W.b}.param (아래 다운로드)`, okN ? `탁 트인 비행장 길이 ≥ ${cv(nf(N.fieldLen))} m, 바람 약한 날` : `비행장`],
       out: [`보정·튜닝된 파라미터 (QAutotune, 비행기 튜닝)`, `T0~T8 비행 로그`, `실제 호버 스로틀·실속속도 (6단계 6-5 에 입력)`],
       timeShort: rng(TM.s5) + ' h',
       time: `<p>설정·보정 ${cv(rng(TM.s5set))} h + 비행장 ${cv(rng(TM.s5field))}회 (회당 2~3 h). 날씨에 따라 달력으로 2~6주.</p>`,
       toc: fl5.toc,
       chk: [
-        `파라미터 파일 적용 후 가속도·나침반·조종기·ESC 보정 완료`,
-        `조종면 방향 확인 표 전부 맞음 (FBWA 모드)`,
+        `펌웨어 설정(ArduPilot 이면 파라미터 파일) 적용 후 가속도·나침반·조종기·ESC 보정 완료`,
+        `조종면 방향 확인 표 전부 맞음 (안정화 모드, 승강타 두 쪽 같은 방향)`,
         okN ? `CG 가 x ${cv(nf(N.cgLo))}~${cv(nf(N.cgHi))} 안 (6단계 6-2 로 측정한 뒤 T2 진행)` : `CG 확인`,
         okN ? `T2 묶음 호버: 호버 스로틀 ≤ ${cv(nf(N.hovThrMax, 2))}, 진동 Z < 30 m/s²` : `T2 묶음 호버`,
         `T3 QAutotune 완료, 자유 호버 안정`,

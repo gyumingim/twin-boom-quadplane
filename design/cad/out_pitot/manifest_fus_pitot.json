@@ -1,0 +1,3198 @@
+{
+ "_about": "출력 파트 목록 (cadlib.export_part). STL = 출력 방향, 베드 원점; STEP = 기체 좌표(조립 확인용).",
+ "parts": {
+  "fus_nose_1": {
+   "name": "fus_nose_1",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "shell",
+   "construction_note": "실제 얇은 외피(단일벽 0.42~0.62) + 리브 + 스파 튜브를 모델링 — 질량 = 부피 × ρ",
+   "fill": 1.0,
+   "wall": null,
+   "module": "fuselage",
+   "slicer_profile": {
+    "walls": 2,
+    "infill": 0.0,
+    "pattern": "-",
+    "note": "모델이 실제 셸 — 채움 0 %, 얇은 벽 감지"
+   },
+   "mass_breakdown": null,
+   "modifier_mm3": 0.0,
+   "modifier_stl": null,
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(0, 90, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     0.05,
+     -75.0,
+     -71.0
+    ],
+    "max": [
+     207.1,
+     75.0,
+     68.15
+    ],
+    "size": [
+     207.05,
+     150.0,
+     139.15
+    ]
+   },
+   "bbox_print": [
+    139.15,
+    150.0,
+    207.05
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 60389.0,
+   "area_mm2": 179310.5,
+   "est_mass_g": 74.9,
+   "hardware": {
+    "screw M3×8 동체 분할면 겹침 이음 x 207.1 (옆면 바깥에서 곧게, 머리 Ø6×3.2 묻힘)": 4,
+    "screw M3×8 동체 분할면 겹침 이음 x 207.1 (아랫면 바깥에서 위로 곧게, 머리 Ø6×3.2 묻힘)": 2,
+    "insert M3 인서트 해치 나사 (동체 패드, 막힌 구멍)": 2
+   },
+   "hardware_detail": [
+    {
+     "kind": "screw",
+     "pos": [
+      199.6,
+      75.0,
+      7.141
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "M3×8 동체 분할면 겹침 이음 x 207.1 (옆면 바깥에서 곧게, 머리 Ø6×3.2 묻힘)",
+     "d": 3.5,
+     "length": 5.2,
+     "counterbore": [
+      6.0,
+      3.2
+     ],
+     "id": "fus-lap-x207-FR1",
+     "screw_len": 8,
+     "head_surface": "side"
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      199.6,
+      75.0,
+      -9.859
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "M3×8 동체 분할면 겹침 이음 x 207.1 (옆면 바깥에서 곧게, 머리 Ø6×3.2 묻힘)",
+     "d": 3.5,
+     "length": 5.2,
+     "counterbore": [
+      6.0,
+      3.2
+     ],
+     "id": "fus-lap-x207-FR2",
+     "screw_len": 8,
+     "head_surface": "side"
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      199.6,
+      -75.0,
+      7.141
+     ],
+     "dir": [
+      -0.0,
+      1.0,
+      -0.0
+     ],
+     "label": "M3×8 동체 분할면 겹침 이음 x 207.1 (옆면 바깥에서 곧게, 머리 Ø6×3.2 묻힘)",
+     "d": 3.5,
+     "length": 5.2,
+     "counterbore": [
+      6.0,
+      3.2
+     ],
+     "id": "fus-lap-x207-FL1",
+     "screw_len": 8,
+     "head_surface": "side"
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      199.6,
+      -75.0,
+      -9.859
+     ],
+     "dir": [
+      -0.0,
+      1.0,
+      -0.0
+     ],
+     "label": "M3×8 동체 분할면 겹침 이음 x 207.1 (옆면 바깥에서 곧게, 머리 Ø6×3.2 묻힘)",
+     "d": 3.5,
+     "length": 5.2,
+     "counterbore": [
+      6.0,
+      3.2
+     ],
+     "id": "fus-lap-x207-FL2",
+     "screw_len": 8,
+     "head_surface": "side"
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      199.6,
+      12.0,
+      -71.0
+     ],
+     "dir": [
+      -0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3×8 동체 분할면 겹침 이음 x 207.1 (아랫면 바깥에서 위로 곧게, 머리 Ø6×3.2 묻힘)",
+     "d": 3.5,
+     "length": 5.2,
+     "counterbore": [
+      6.0,
+      3.2
+     ],
+     "id": "fus-lap-x207-FBR",
+     "screw_len": 8,
+     "head_surface": "lower"
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      199.6,
+      -12.0,
+      -71.0
+     ],
+     "dir": [
+      -0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3×8 동체 분할면 겹침 이음 x 207.1 (아랫면 바깥에서 위로 곧게, 머리 Ø6×3.2 묻힘)",
+     "d": 3.5,
+     "length": 5.2,
+     "counterbore": [
+      6.0,
+      3.2
+     ],
+     "id": "fus-lap-x207-FBL",
+     "screw_len": 8,
+     "head_surface": "lower"
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      160.634,
+      58.891,
+      47.158
+     ],
+     "dir": [
+      0.0789,
+      -0.7471,
+      -0.6601
+     ],
+     "label": "M3 인서트 해치 나사 (동체 패드, 막힌 구멍)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0,
+     "id": "hatch-1R-ins"
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      160.634,
+      -58.891,
+      47.158
+     ],
+     "dir": [
+      0.0789,
+      0.7471,
+      -0.6601
+     ],
+     "label": "M3 인서트 해치 나사 (동체 패드, 막힌 구멍)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0,
+     "id": "hatch-1L-ins"
+    }
+   ],
+   "stl": "stl/fus_nose_1.stl",
+   "step": "step/fus_nose_1.step",
+   "time": "2026-10-07T18:55:26",
+   "meta": {
+    "rev": "3.2",
+    "geom": "geom_2050.json",
+    "T": 0.45,
+    "fillet": {
+     "r_mid_c": 0.13,
+     "r_end_c": 0.05,
+     "le_ext_c": 0.22,
+     "te_ext_c": 0.12,
+     "src": "iface_fillet.py"
+    },
+    "mesh": {
+     "kernel": "nurbs (OCC B-spline 곡면 + OCC 불리언)",
+     "sections": 184,
+     "points": 640,
+     "poles_u": 320,
+     "v": "PCHIP C1 (겹 매듭 2)",
+     "fuzzy": 0.0001
+    },
+    "x_range": [
+     0.0,
+     207.1
+    ],
+    "notes": [
+     "코: 달걀형 (폭·아랫면 타원 130, 윗면 타원 200), 끝 flat cap x 0.05, 구멍·창 없음",
+     "x 207.1 이음 B (이음판 를 덮음): 옆면·바닥 패드 5.2, M3×8 옆면 2+2 + 바닥 2 (겉면 바깥에서 곧게)",
+     "외피 0.45 (NURBS: 단면 184 개, 주기 3차 B-spline 극점 320 × x 방향 PCHIP C1 — 겉면 = B-spline 곡면 하나, 분할면 = 평면)",
+     "해치 개구부 x 148.2–378.2 (윤곽 반폭 −6, 칼선 0.3) + 둘레 턱 1.6 (윤곽 −4..+5), 해치 나사 동체 패드 (인서트 막힌 구멍, 옆벽에 붙음)",
+     "배터리 받침 x 111–205: 리브 y ±26 (윗면 z -57.0), 옆 가이드 y ±46.5 (높이 +8), 끈 창 x -"
+    ],
+    "print": "뒤 분할면을 베드에 (코가 위) — 서포트 없음 (달걀 코 끝 Ø≈0 꼭지는 위)",
+    "t_finish_s": 14.8,
+    "mass_basis": {
+     "vol_mm3": 60389.0,
+     "mesh_vol_mm3": 60406.0,
+     "area_mm2": 179304.2,
+     "cg_mm": [
+      135.84,
+      -0.01,
+      -9.17
+     ],
+     "note": "부피 · 부피 중심 = 절대 처짐 메시 (0.01 · 0.02 mm, Richardson 외삽) 부호 부피 · 1차 모멘트 (OCC 적분은 NURBS 얇은 외피에서 틀림, 리뷰 rev3_2 D2). light 는 modifier 100 % 부피 포함"
+    },
+    "oml_check": {
+     "n_out": 0,
+     "max_mm": 0.0,
+     "at": null
+    },
+    "t_build_s": 251.9,
+    "check": {
+     "solids": 1,
+     "valid": true,
+     "open_edges": 0,
+     "stl_bad_edges": 0,
+     "stl": {
+      "n_tri": 311154,
+      "bad_edges": 0,
+      "limits": {
+       "dev_mm": 0.05,
+       "dvol": 0.005,
+       "mesh": [
+        0.01,
+        0.2,
+        "abs",
+        "ForceFaceDeflection"
+       ]
+      }
+     },
+     "face_types": {
+      "BSplineSurface": 4,
+      "Plane": 107,
+      "SurfaceOfExtrusion": 18,
+      "Cylinder": 16,
+      "Cone": 8
+     },
+     "inserts_wall_ok": true,
+     "holes_ok": true,
+     "dims": [
+      139.2,
+      150.0,
+      207.1
+     ],
+     "slack": 32.9
+    }
+   }
+  },
+  "fus_nose_2": {
+   "name": "fus_nose_2",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "shell",
+   "construction_note": "실제 얇은 외피(단일벽 0.42~0.62) + 리브 + 스파 튜브를 모델링 — 질량 = 부피 × ρ",
+   "fill": 1.0,
+   "wall": null,
+   "module": "fuselage",
+   "slicer_profile": {
+    "walls": 2,
+    "infill": 0.0,
+    "pattern": "-",
+    "note": "모델이 실제 셸 — 채움 0 %, 얇은 벽 감지"
+   },
+   "mass_breakdown": null,
+   "modifier_mm3": 0.0,
+   "modifier_stl": null,
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(0, -90, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     207.1,
+     -77.87,
+     -71.0
+    ],
+    "max": [
+     427.71,
+     77.87,
+     100.82
+    ],
+    "size": [
+     220.61,
+     155.73,
+     171.82
+    ]
+   },
+   "bbox_print": [
+    171.82,
+    155.73,
+    220.61
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 102769.4,
+   "area_mm2": 209234.3,
+   "est_mass_g": 127.4,
+   "hardware": {
+    "screw M3×8 동체 분할면 겹침 이음 x 207.1 (옆면 바깥에서 곧게, 머리 Ø6×3.2 묻힘)": 4,
+    "screw M3×8 동체 분할면 겹침 이음 x 207.1 (아랫면 바깥에서 위로 곧게, 머리 Ø6×3.2 묻힘)": 2,
+    "insert M3 인서트 동체 겹침 이음 혀 x 414.2": 6,
+    "insert M3 인서트 해치 나사 (동체 패드, 막힌 구멍)": 2,
+    "insert M3 인서트 착륙장치 아치 (아래에서 M3×12, 소품 담당)": 2
+   },
+   "hardware_detail": [
+    {
+     "kind": "screw",
+     "pos": [
+      214.6,
+      75.0,
+      7.141
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "M3×8 동체 분할면 겹침 이음 x 207.1 (옆면 바깥에서 곧게, 머리 Ø6×3.2 묻힘)",
+     "d": 3.5,
+     "length": 5.2,
+     "counterbore": [
+      6.0,
+      3.2
+     ],
+     "id": "fus-lap-x207-BR1",
+     "screw_len": 8,
+     "head_surface": "side"
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      214.6,
+      75.0,
+      -9.859
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "M3×8 동체 분할면 겹침 이음 x 207.1 (옆면 바깥에서 곧게, 머리 Ø6×3.2 묻힘)",
+     "d": 3.5,
+     "length": 5.2,
+     "counterbore": [
+      6.0,
+      3.2
+     ],
+     "id": "fus-lap-x207-BR2",
+     "screw_len": 8,
+     "head_surface": "side"
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      214.6,
+      -75.0,
+      7.141
+     ],
+     "dir": [
+      -0.0,
+      1.0,
+      -0.0
+     ],
+     "label": "M3×8 동체 분할면 겹침 이음 x 207.1 (옆면 바깥에서 곧게, 머리 Ø6×3.2 묻힘)",
+     "d": 3.5,
+     "length": 5.2,
+     "counterbore": [
+      6.0,
+      3.2
+     ],
+     "id": "fus-lap-x207-BL1",
+     "screw_len": 8,
+     "head_surface": "side"
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      214.6,
+      -75.0,
+      -9.859
+     ],
+     "dir": [
+      -0.0,
+      1.0,
+      -0.0
+     ],
+     "label": "M3×8 동체 분할면 겹침 이음 x 207.1 (옆면 바깥에서 곧게, 머리 Ø6×3.2 묻힘)",
+     "d": 3.5,
+     "length": 5.2,
+     "counterbore": [
+      6.0,
+      3.2
+     ],
+     "id": "fus-lap-x207-BL2",
+     "screw_len": 8,
+     "head_surface": "side"
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      214.6,
+      12.0,
+      -71.0
+     ],
+     "dir": [
+      -0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3×8 동체 분할면 겹침 이음 x 207.1 (아랫면 바깥에서 위로 곧게, 머리 Ø6×3.2 묻힘)",
+     "d": 3.5,
+     "length": 5.2,
+     "counterbore": [
+      6.0,
+      3.2
+     ],
+     "id": "fus-lap-x207-BBR",
+     "screw_len": 8,
+     "head_surface": "lower"
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      214.6,
+      -12.0,
+      -71.0
+     ],
+     "dir": [
+      -0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3×8 동체 분할면 겹침 이음 x 207.1 (아랫면 바깥에서 위로 곧게, 머리 Ø6×3.2 묻힘)",
+     "d": 3.5,
+     "length": 5.2,
+     "counterbore": [
+      6.0,
+      3.2
+     ],
+     "id": "fus-lap-x207-BBL",
+     "screw_len": 8,
+     "head_surface": "lower"
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      421.705,
+      69.8,
+      7.5
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "M3 인서트 동체 겹침 이음 혀 x 414.2",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0,
+     "id": "fus-lap-x414-R1-ins"
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      421.705,
+      69.8,
+      -9.5
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "M3 인서트 동체 겹침 이음 혀 x 414.2",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0,
+     "id": "fus-lap-x414-R2-ins"
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      421.705,
+      -69.8,
+      7.5
+     ],
+     "dir": [
+      -0.0,
+      1.0,
+      -0.0
+     ],
+     "label": "M3 인서트 동체 겹침 이음 혀 x 414.2",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0,
+     "id": "fus-lap-x414-L1-ins"
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      421.705,
+      -69.8,
+      -9.5
+     ],
+     "dir": [
+      -0.0,
+      1.0,
+      -0.0
+     ],
+     "label": "M3 인서트 동체 겹침 이음 혀 x 414.2",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0,
+     "id": "fus-lap-x414-L2-ins"
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      421.705,
+      12.0,
+      -65.8
+     ],
+     "dir": [
+      -0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3 인서트 동체 겹침 이음 혀 x 414.2",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0,
+     "id": "fus-lap-x414-BR-ins"
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      421.705,
+      -12.0,
+      -65.8
+     ],
+     "dir": [
+      -0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3 인서트 동체 겹침 이음 혀 x 414.2",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0,
+     "id": "fus-lap-x414-BL-ins"
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      366.2,
+      59.069,
+      52.542
+     ],
+     "dir": [
+      -0.0,
+      -0.7147,
+      -0.6995
+     ],
+     "label": "M3 인서트 해치 나사 (동체 패드, 막힌 구멍)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0,
+     "id": "hatch-2R-ins"
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      366.2,
+      -59.069,
+      52.542
+     ],
+     "dir": [
+      -0.0,
+      0.7147,
+      -0.6995
+     ],
+     "label": "M3 인서트 해치 나사 (동체 패드, 막힌 구멍)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0,
+     "id": "hatch-2L-ins"
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      370.0,
+      -40.0,
+      -69.19
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3 인서트 착륙장치 아치 (아래에서 M3×12, 소품 담당)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0,
+     "id": "fus-gear-370L-ins"
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      370.0,
+      40.0,
+      -69.19
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3 인서트 착륙장치 아치 (아래에서 M3×12, 소품 담당)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0,
+     "id": "fus-gear-370R-ins"
+    }
+   ],
+   "stl": "stl/fus_nose_2.stl",
+   "step": "step/fus_nose_2.step",
+   "time": "2026-10-07T18:55:55",
+   "meta": {
+    "rev": "3.2",
+    "geom": "geom_2050.json",
+    "T": 0.45,
+    "fillet": {
+     "r_mid_c": 0.13,
+     "r_end_c": 0.05,
+     "le_ext_c": 0.22,
+     "te_ext_c": 0.12,
+     "src": "iface_fillet.py"
+    },
+    "mesh": {
+     "kernel": "nurbs (OCC B-spline 곡면 + OCC 불리언)",
+     "sections": 184,
+     "points": 640,
+     "poles_u": 320,
+     "v": "PCHIP C1 (겹 매듭 2)",
+     "fuzzy": 0.0001
+    },
+    "x_range": [
+     207.1,
+     414.21
+    ],
+    "notes": [
+     "x 207.1 이음 B (이음판 를 덮음): 옆면·바닥 패드 5.2, M3×8 옆면 2+2 + 바닥 2 (겉면 바깥에서 곧게)",
+     "x 414.2 이음 A (혀): 좌우 옆면 혀 30 + 바닥 혀 37 (길이 13.5, 두께 8, 겉면 안쪽 5.2), 인서트 2+2+2",
+     "LE 뿌리 페어링 (x 363–414) 포함 — 같은 로프트를 x 로만 잘라 합친 조각과 면이 이어짐",
+     "외피 0.45 (NURBS: 단면 184 개, 주기 3차 B-spline 극점 320 × x 방향 PCHIP C1 — 겉면 = B-spline 곡면 하나, 분할면 = 평면)",
+     "해치 개구부 x 148.2–378.2 (윤곽 반폭 −6, 칼선 0.3) + 둘레 턱 1.6 (윤곽 −4..+5), 해치 나사 동체 패드 (인서트 막힌 구멍, 옆벽에 붙음)",
+     "배터리 받침 x 209–412: 리브 y ±26 (윗면 z -57.0), 옆 가이드 y ±46.5 (높이 +8), 끈 창 x 244, 317",
+     "착륙장치 반 격벽 x 370: 두께 1.6, 바닥 판 높이 9, 둘레 띠 깊이 8 (z ≤ 20) — 보스가 판 속",
+     "착륙장치 인서트 (370, -40) 입구 z -69.19 (보스 Ø10.4, 자리면 Ø6.4, 겉면 z -70.41) — gear_inserts()",
+     "착륙장치 인서트 (370, +40) 입구 z -69.19 (보스 Ø10.4, 자리면 Ø6.4, 겉면 z -70.41) — gear_inserts()"
+    ],
+    "print": "앞 분할면을 베드에 (뒤끝 혀가 위)",
+    "t_finish_s": 42.7,
+    "mass_basis": {
+     "vol_mm3": 102769.4,
+     "mesh_vol_mm3": 102781.6,
+     "area_mm2": 212708.6,
+     "cg_mm": [
+      332.78,
+      0.0,
+      -16.08
+     ],
+     "note": "부피 · 부피 중심 = 절대 처짐 메시 (0.01 · 0.02 mm, Richardson 외삽) 부호 부피 · 1차 모멘트 (OCC 적분은 NURBS 얇은 외피에서 틀림, 리뷰 rev3_2 D2). light 는 modifier 100 % 부피 포함"
+    },
+    "oml_check": {
+     "n_out": 0,
+     "max_mm": 0.0,
+     "at": null
+    },
+    "t_build_s": 251.9,
+    "check": {
+     "solids": 1,
+     "valid": true,
+     "open_edges": 0,
+     "stl_bad_edges": 0,
+     "stl": {
+      "n_tri": 279066,
+      "bad_edges": 0,
+      "limits": {
+       "dev_mm": 0.05,
+       "dvol": 0.005,
+       "mesh": [
+        0.01,
+        0.2,
+        "abs",
+        "ForceFaceDeflection"
+       ]
+      }
+     },
+     "face_types": {
+      "BSplineSurface": 4,
+      "Cylinder": 28,
+      "Plane": 234,
+      "Cone": 16,
+      "SurfaceOfExtrusion": 8
+     },
+     "inserts_wall_ok": true,
+     "holes_ok": true,
+     "dims": [
+      171.8,
+      155.7,
+      220.6
+     ],
+     "slack": 19.4
+    }
+   }
+  },
+  "fus_centre": {
+   "name": "fus_centre",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "shell",
+   "construction_note": "실제 얇은 외피(단일벽 0.42~0.62) + 리브 + 스파 튜브를 모델링 — 질량 = 부피 × ρ",
+   "fill": 1.0,
+   "wall": null,
+   "module": "fuselage",
+   "slicer_profile": {
+    "walls": 2,
+    "infill": 0.0,
+    "pattern": "-",
+    "note": "모델이 실제 셸 — 채움 0 %, 얇은 벽 감지"
+   },
+   "mass_breakdown": null,
+   "modifier_mm3": 0.0,
+   "modifier_stl": null,
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(0, 90, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     414.21,
+     -117.7,
+     -71.0
+    ],
+    "max": [
+     650.65,
+     117.7,
+     103.37
+    ],
+    "size": [
+     236.45,
+     235.4,
+     174.38
+    ]
+   },
+   "bbox_print": [
+    174.38,
+    235.4,
+    236.45
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 130284.2,
+   "area_mm2": 350937.6,
+   "est_mass_g": 161.6,
+   "hardware": {
+    "bore 메인 스파 Ø25 (Ø25.2, 관통)": 1,
+    "bore 뒤봉 Ø10 (Ø10.2, 관통)": 1,
+    "hole 배선 Ø13 (끝 리브)": 1,
+    "insert M3 insert (lap-joint tongue)": 4,
+    "bore 피토 배선 Ø10 (끝 리브 + 나팔 R2, CR-P1 iface_pitot)": 2,
+    "screw M3×8 동체 분할면 겹침 이음 x 414.2 (옆면 바깥에서 곧게, 머리 Ø6×3.2 묻힘)": 4,
+    "screw M3×8 동체 분할면 겹침 이음 x 414.2 (아랫면 바깥에서 위로 곧게, 머리 Ø6×3.2 묻힘)": 2,
+    "screw M3×8 동체 분할면 겹침 이음 x 650.7 (옆면 바깥에서 곧게, 머리 Ø6×3.2 묻힘)": 4,
+    "screw M3×8 동체 분할면 겹침 이음 x 650.7 (아랫면 바깥에서 위로 곧게, 머리 Ø6×3.2 묻힘)": 2,
+    "insert M3 인서트 착륙장치 아치 (아래에서 M3×12, 소품 담당)": 2,
+    "screw M3×8 FC 판 기둥 (아래 겉면에서 곧게, 머리 Ø6×3.2 묻힘)": 4
+   },
+   "hardware_detail": [
+    {
+     "kind": "bore",
+     "pos": [
+      473.75,
+      -104.2,
+      85.507
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "메인 스파 Ø25 (Ø25.2, 관통)",
+     "d": 25.2,
+     "length": 208.4
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      556.0,
+      -104.2,
+      81.266
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "뒤봉 Ø10 (Ø10.2, 관통)",
+     "d": 10.2,
+     "length": 208.4
+    },
+    {
+     "kind": "hole",
+     "pos": [
+      514.875,
+      -104.2,
+      84.296
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "배선 Ø13 (끝 리브)",
+     "d": 13.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      500.683,
+      111.7,
+      74.283
+     ],
+     "dir": [
+      -0.0109,
+      0.0,
+      0.9999
+     ],
+     "id": "stub-C3@R-1-ins",
+     "label": "M3 insert (lap-joint tongue)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      536.374,
+      111.7,
+      75.037
+     ],
+     "dir": [
+      -0.0261,
+      0.0,
+      0.9997
+     ],
+     "id": "stub-C3@R-2-ins",
+     "label": "M3 insert (lap-joint tongue)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      500.683,
+      -111.7,
+      74.283
+     ],
+     "dir": [
+      -0.0109,
+      0.0,
+      0.9999
+     ],
+     "id": "stub-C1@L-1-ins",
+     "label": "M3 insert (lap-joint tongue)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      536.374,
+      -111.7,
+      75.037
+     ],
+     "dir": [
+      -0.0261,
+      0.0,
+      0.9997
+     ],
+     "id": "stub-C1@L-2-ins",
+     "label": "M3 insert (lap-joint tongue)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      440.0,
+      104.2,
+      84.0
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "피토 배선 Ø10 (끝 리브 + 나팔 R2, CR-P1 iface_pitot)",
+     "d": 10.0,
+     "length": 3.6
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      440.0,
+      -104.2,
+      84.0
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "피토 배선 Ø10 (끝 리브 + 나팔 R2, CR-P1 iface_pitot)",
+     "d": 10.0,
+     "length": 3.6
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      421.705,
+      75.0,
+      7.5
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "M3×8 동체 분할면 겹침 이음 x 414.2 (옆면 바깥에서 곧게, 머리 Ø6×3.2 묻힘)",
+     "d": 3.5,
+     "length": 5.2,
+     "counterbore": [
+      6.0,
+      3.2
+     ],
+     "id": "fus-lap-x414-BR1",
+     "screw_len": 8,
+     "head_surface": "side"
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      421.705,
+      75.0,
+      -9.5
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "M3×8 동체 분할면 겹침 이음 x 414.2 (옆면 바깥에서 곧게, 머리 Ø6×3.2 묻힘)",
+     "d": 3.5,
+     "length": 5.2,
+     "counterbore": [
+      6.0,
+      3.2
+     ],
+     "id": "fus-lap-x414-BR2",
+     "screw_len": 8,
+     "head_surface": "side"
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      421.705,
+      -75.0,
+      7.5
+     ],
+     "dir": [
+      -0.0,
+      1.0,
+      -0.0
+     ],
+     "label": "M3×8 동체 분할면 겹침 이음 x 414.2 (옆면 바깥에서 곧게, 머리 Ø6×3.2 묻힘)",
+     "d": 3.5,
+     "length": 5.2,
+     "counterbore": [
+      6.0,
+      3.2
+     ],
+     "id": "fus-lap-x414-BL1",
+     "screw_len": 8,
+     "head_surface": "side"
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      421.705,
+      -75.0,
+      -9.5
+     ],
+     "dir": [
+      -0.0,
+      1.0,
+      -0.0
+     ],
+     "label": "M3×8 동체 분할면 겹침 이음 x 414.2 (옆면 바깥에서 곧게, 머리 Ø6×3.2 묻힘)",
+     "d": 3.5,
+     "length": 5.2,
+     "counterbore": [
+      6.0,
+      3.2
+     ],
+     "id": "fus-lap-x414-BL2",
+     "screw_len": 8,
+     "head_surface": "side"
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      421.705,
+      12.0,
+      -71.0
+     ],
+     "dir": [
+      -0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3×8 동체 분할면 겹침 이음 x 414.2 (아랫면 바깥에서 위로 곧게, 머리 Ø6×3.2 묻힘)",
+     "d": 3.5,
+     "length": 5.2,
+     "counterbore": [
+      6.0,
+      3.2
+     ],
+     "id": "fus-lap-x414-BBR",
+     "screw_len": 8,
+     "head_surface": "lower"
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      421.705,
+      -12.0,
+      -71.0
+     ],
+     "dir": [
+      -0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3×8 동체 분할면 겹침 이음 x 414.2 (아랫면 바깥에서 위로 곧게, 머리 Ø6×3.2 묻힘)",
+     "d": 3.5,
+     "length": 5.2,
+     "counterbore": [
+      6.0,
+      3.2
+     ],
+     "id": "fus-lap-x414-BBL",
+     "screw_len": 8,
+     "head_surface": "lower"
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      643.154,
+      57.708,
+      26.179
+     ],
+     "dir": [
+      -0.1875,
+      -0.9823,
+      0.0
+     ],
+     "label": "M3×8 동체 분할면 겹침 이음 x 650.7 (옆면 바깥에서 곧게, 머리 Ø6×3.2 묻힘)",
+     "d": 3.5,
+     "length": 5.2,
+     "counterbore": [
+      6.0,
+      3.2
+     ],
+     "id": "fus-lap-x651-FR1",
+     "screw_len": 8,
+     "head_surface": "side"
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      643.154,
+      57.708,
+      9.179
+     ],
+     "dir": [
+      -0.1875,
+      -0.9823,
+      0.0
+     ],
+     "label": "M3×8 동체 분할면 겹침 이음 x 650.7 (옆면 바깥에서 곧게, 머리 Ø6×3.2 묻힘)",
+     "d": 3.5,
+     "length": 5.2,
+     "counterbore": [
+      6.0,
+      3.2
+     ],
+     "id": "fus-lap-x651-FR2",
+     "screw_len": 8,
+     "head_surface": "side"
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      643.154,
+      -57.708,
+      26.179
+     ],
+     "dir": [
+      -0.1875,
+      0.9823,
+      0.0
+     ],
+     "label": "M3×8 동체 분할면 겹침 이음 x 650.7 (옆면 바깥에서 곧게, 머리 Ø6×3.2 묻힘)",
+     "d": 3.5,
+     "length": 5.2,
+     "counterbore": [
+      6.0,
+      3.2
+     ],
+     "id": "fus-lap-x651-FL1",
+     "screw_len": 8,
+     "head_surface": "side"
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      643.154,
+      -57.708,
+      9.179
+     ],
+     "dir": [
+      -0.1875,
+      0.9823,
+      0.0
+     ],
+     "label": "M3×8 동체 분할면 겹침 이음 x 650.7 (옆면 바깥에서 곧게, 머리 Ø6×3.2 묻힘)",
+     "d": 3.5,
+     "length": 5.2,
+     "counterbore": [
+      6.0,
+      3.2
+     ],
+     "id": "fus-lap-x651-FL2",
+     "screw_len": 8,
+     "head_surface": "side"
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      643.154,
+      12.0,
+      -41.095
+     ],
+     "dir": [
+      -0.3166,
+      0.0,
+      0.9486
+     ],
+     "label": "M3×8 동체 분할면 겹침 이음 x 650.7 (아랫면 바깥에서 위로 곧게, 머리 Ø6×3.2 묻힘)",
+     "d": 3.5,
+     "length": 5.2,
+     "counterbore": [
+      6.0,
+      3.2
+     ],
+     "id": "fus-lap-x651-FBR",
+     "screw_len": 8,
+     "head_surface": "lower"
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      643.154,
+      -12.0,
+      -41.095
+     ],
+     "dir": [
+      -0.3166,
+      0.0,
+      0.9486
+     ],
+     "label": "M3×8 동체 분할면 겹침 이음 x 650.7 (아랫면 바깥에서 위로 곧게, 머리 Ø6×3.2 묻힘)",
+     "d": 3.5,
+     "length": 5.2,
+     "counterbore": [
+      6.0,
+      3.2
+     ],
+     "id": "fus-lap-x651-FBL",
+     "screw_len": 8,
+     "head_surface": "lower"
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      600.0,
+      -40.0,
+      -50.41
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3 인서트 착륙장치 아치 (아래에서 M3×12, 소품 담당)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0,
+     "id": "fus-gear-600L-ins"
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      600.0,
+      40.0,
+      -50.41
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3 인서트 착륙장치 아치 (아래에서 M3×12, 소품 담당)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0,
+     "id": "fus-gear-600R-ins"
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      447.0,
+      20.0,
+      -71.0
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3×8 FC 판 기둥 (아래 겉면에서 곧게, 머리 Ø6×3.2 묻힘)",
+     "d": 3.5,
+     "length": 5.2,
+     "counterbore": [
+      6.0,
+      3.2
+     ],
+     "id": "fus-fc-447R",
+     "screw_len": 8,
+     "head_surface": "lower"
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      447.0,
+      -20.0,
+      -71.0
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3×8 FC 판 기둥 (아래 겉면에서 곧게, 머리 Ø6×3.2 묻힘)",
+     "d": 3.5,
+     "length": 5.2,
+     "counterbore": [
+      6.0,
+      3.2
+     ],
+     "id": "fus-fc-447L",
+     "screw_len": 8,
+     "head_surface": "lower"
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      525.0,
+      20.0,
+      -68.924
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3×8 FC 판 기둥 (아래 겉면에서 곧게, 머리 Ø6×3.2 묻힘)",
+     "d": 3.5,
+     "length": 5.2,
+     "counterbore": [
+      6.0,
+      3.2
+     ],
+     "id": "fus-fc-525R",
+     "screw_len": 8,
+     "head_surface": "lower"
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      525.0,
+      -20.0,
+      -68.924
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3×8 FC 판 기둥 (아래 겉면에서 곧게, 머리 Ø6×3.2 묻힘)",
+     "d": 3.5,
+     "length": 5.2,
+     "counterbore": [
+      6.0,
+      3.2
+     ],
+     "id": "fus-fc-525L",
+     "screw_len": 8,
+     "head_surface": "lower"
+    }
+   ],
+   "stl": "stl/fus_centre.stl",
+   "step": "step/fus_centre.step",
+   "time": "2026-10-07T18:56:57",
+   "meta": {
+    "rev": "3.2",
+    "geom": "geom_2050.json",
+    "T": 0.45,
+    "fillet": {
+     "r_mid_c": 0.13,
+     "r_end_c": 0.05,
+     "le_ext_c": 0.22,
+     "te_ext_c": 0.12,
+     "src": "iface_fillet.py"
+    },
+    "mesh": {
+     "kernel": "nurbs (OCC B-spline 곡면 + OCC 불리언)",
+     "sections": 184,
+     "points": 640,
+     "poles_u": 320,
+     "v": "PCHIP C1 (겹 매듭 2)",
+     "fuzzy": 0.0001
+    },
+    "x_range": [
+     414.21,
+     650.65
+    ],
+    "notes": [
+     "합친 중앙 조각: 동체 중앙 구간 + 날개 뿌리 (y ±104.2, SD7062 c 235, 붙임각 2.5°, 상반각 0) 한 출력물. 뿌리 필렛 = 단면 닫기 반경 0.05c–0.13c (iface_fillet), 렌즈 끝 |y| 103 < 끝면 104.2",
+     "외피 = (동체 OML ∪ 날개 뿌리 겉형) − 한 공간 속 (동체 속 + 날개 뿌리 속, x 단면 메시 하나, 외피 0.45, 끝 리브 1.6) — 날개 뿌리 속이 꽉 찬 덩어리·짝 없는 날개 아랫면 없음 (리뷰 D1)",
+     "스파 Ø25 슬리브 (x 473.75, z 85.5) · 뒤봉 Ø10 슬리브 (x 556, z 81.3) + 웨브 1.2 — 끝면 쪽 30 만",
+     "혀 2 × 2 (x 500.74, 536.51): 중앙날개 C 가 덮고 아랫면 M3×8 (나사 기록 = 날개 파트)",
+     "날개 뿌리 속 = 동체 속 (한 공간, 배선·손 접근)",
+     "피토 배선 입구 (CR-P1, iface_pitot): 끝 리브 Ø10 @ (x 440, y ±104.2, z 84) — 날개 C 통로와 같은 자리 · 지름, 이음 면 챔퍼 0.8 × 45°, 동체 쪽 PLA 나팔 R2 (입 Ø14.4, 45° 원뿔대 보스). 티어드롭: 나팔 구간 꼭짓점 r√2, 리브 속 지붕 55° (원과 45° 지점에서 만남, 꼭짓점 8.58). 리브 안쪽 받침 (윗면 z 76.8 = 나팔 입 바닥, 90° V 홈 2, 위가 열림), 옆벽 눌러 끼우는 U 클립 2 (x 449, z 15, -10, 자리 3.3 · 목 2.6, 목 = 동체 안쪽) → FC 판 아래 클립 (x 450, y ±30). 타이 0 · 나사 없음 — 바깥 날개를 뗄 때 날개 쪽에서 당기면 빠짐",
+     "x 414.2 이음 B (혀 를 덮음): 옆면·바닥 패드 5.2, M3×8 옆면 2+2 + 바닥 2 (겉면 바깥에서 곧게)",
+     "x 650.7 이음 B (혀 를 덮음): 옆면·바닥 패드 5.2, M3×8 옆면 2+2 + 바닥 2 (겉면 바깥에서 곧게)",
+     "외피 0.45 (NURBS: 단면 184 개, 주기 3차 B-spline 극점 320 × x 방향 PCHIP C1 — 겉면 = B-spline 곡면 하나, 분할면 = 평면)",
+     "착륙장치 반 격벽 x 600: 두께 1.6, 바닥 판 높이 15, 둘레 띠 깊이 8 (z ≤ 60) — 보스가 판 속",
+     "착륙장치 인서트 (600, -40) 입구 z -50.41 (보스 Ø10.4, 자리면 Ø6.4, 겉면 z -53.24) — gear_inserts()",
+     "착륙장치 인서트 (600, +40) 입구 z -50.41 (보스 Ø10.4, 자리면 Ø6.4, 겉면 z -53.24) — gear_inserts()"
+    ],
+    "print": "시위 방향 = 출력 Z (앞 분할면 위, 뒤 분할면을 베드에) — 날개 뿌리가 옆으로 수평, 서포트 없음",
+    "t_finish_s": 48.0,
+    "joint": {
+     "stub_face_y": 104.2,
+     "wing_root_y": 104.5,
+     "gap": 0.3,
+     "tongue_x": [
+      500.74,
+      536.51
+     ],
+     "centre_x": [
+      414.2053976555878,
+      650.6542071992067
+     ],
+     "fus_cuts": [
+      207.1,
+      414.2053976555878,
+      650.6542071992067
+     ],
+     "tongue": {
+      "P": 5.2,
+      "TT": 8.0,
+      "TW": 13.0,
+      "LT": 13.5,
+      "VI": 7.5
+     },
+     "spar": {
+      "spar": [
+       473.75,
+       85.50742422716982,
+       25.0
+      ],
+      "rod": [
+       556.0,
+       81.26636235924494,
+       10.0
+      ]
+     },
+     "sites": [
+      {
+       "id": "stub-C3@R-1",
+       "screw_pos": [
+        500.74,
+        111.7,
+        69.083
+       ],
+       "axis": [
+        -0.0109,
+        0.0,
+        0.9999
+       ],
+       "insert_pos": [
+        500.683,
+        111.7,
+        74.283
+       ],
+       "screw": "M3x8",
+       "head_surface": "lower"
+      },
+      {
+       "id": "stub-C3@R-2",
+       "screw_pos": [
+        536.51,
+        111.7,
+        69.839
+       ],
+       "axis": [
+        -0.0261,
+        0.0,
+        0.9997
+       ],
+       "insert_pos": [
+        536.374,
+        111.7,
+        75.037
+       ],
+       "screw": "M3x8",
+       "head_surface": "lower"
+      },
+      {
+       "id": "stub-C1@L-1",
+       "screw_pos": [
+        500.74,
+        -111.7,
+        69.083
+       ],
+       "axis": [
+        -0.0109,
+        0.0,
+        0.9999
+       ],
+       "insert_pos": [
+        500.683,
+        -111.7,
+        74.283
+       ],
+       "screw": "M3x8",
+       "head_surface": "lower"
+      },
+      {
+       "id": "stub-C1@L-2",
+       "screw_pos": [
+        536.51,
+        -111.7,
+        69.839
+       ],
+       "axis": [
+        -0.0261,
+        0.0,
+        0.9997
+       ],
+       "insert_pos": [
+        536.374,
+        -111.7,
+        75.037
+       ],
+       "screw": "M3x8",
+       "head_surface": "lower"
+      }
+     ]
+    },
+    "mass_basis": {
+     "vol_mm3": 130284.2,
+     "mesh_vol_mm3": 130226.2,
+     "area_mm2": 349111.1,
+     "cg_mm": [
+      525.88,
+      0.0,
+      33.53
+     ],
+     "note": "부피 · 부피 중심 = 절대 처짐 메시 (0.01 · 0.02 mm, Richardson 외삽) 부호 부피 · 1차 모멘트 (OCC 적분은 NURBS 얇은 외피에서 틀림, 리뷰 rev3_2 D2). light 는 modifier 100 % 부피 포함"
+    },
+    "oml_check": {
+     "n_out": 0,
+     "max_mm": 0.0,
+     "at": null
+    },
+    "t_build_s": 251.9,
+    "check": {
+     "solids": 1,
+     "valid": true,
+     "open_edges": 0,
+     "stl_bad_edges": 0,
+     "stl": {
+      "n_tri": 1177116,
+      "bad_edges": 0,
+      "limits": {
+       "dev_mm": 0.05,
+       "dvol": 0.005,
+       "mesh": [
+        0.01,
+        0.2,
+        "abs",
+        "ForceFaceDeflection"
+       ]
+      }
+     },
+     "face_types": {
+      "BSplineSurface": 14,
+      "Plane": 335,
+      "Cylinder": 68,
+      "SurfaceOfExtrusion": 10,
+      "Cone": 29,
+      "Torus": 2
+     },
+     "inserts_wall_ok": true,
+     "holes_ok": true,
+     "dims": [
+      174.4,
+      235.4,
+      236.4
+     ],
+     "slack": 3.6
+    }
+   }
+  },
+  "fus_tail": {
+   "name": "fus_tail",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "shell",
+   "construction_note": "실제 얇은 외피(단일벽 0.42~0.62) + 리브 + 스파 튜브를 모델링 — 질량 = 부피 × ρ",
+   "fill": 1.0,
+   "wall": null,
+   "module": "fuselage",
+   "slicer_profile": {
+    "walls": 2,
+    "infill": 0.0,
+    "pattern": "-",
+    "note": "모델이 실제 셸 — 채움 0 %, 얇은 벽 감지"
+   },
+   "mass_breakdown": null,
+   "modifier_mm3": 0.0,
+   "modifier_stl": null,
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(0, 90, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     635.15,
+     -57.51,
+     -38.54
+    ],
+    "max": [
+     765.0,
+     57.51,
+     79.3
+    ],
+    "size": [
+     129.85,
+     115.02,
+     117.85
+    ]
+   },
+   "bbox_print": [
+    117.85,
+    115.02,
+    129.85
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 38799.7,
+   "area_mm2": 82787.4,
+   "est_mass_g": 48.1,
+   "hardware": {
+    "insert M3 인서트 동체 겹침 이음 혀 x 650.7": 6,
+    "screw M3×8 방화벽 반경 나사 (꼬리 옆면 바깥에서 곧게, 머리 묻힘)": 4
+   },
+   "hardware_detail": [
+    {
+     "kind": "insert",
+     "pos": [
+      642.179,
+      52.6,
+      26.179
+     ],
+     "dir": [
+      -0.1875,
+      -0.9823,
+      0.0
+     ],
+     "label": "M3 인서트 동체 겹침 이음 혀 x 650.7",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0,
+     "id": "fus-lap-x651-R1-ins"
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      642.179,
+      52.6,
+      9.179
+     ],
+     "dir": [
+      -0.1875,
+      -0.9823,
+      0.0
+     ],
+     "label": "M3 인서트 동체 겹침 이음 혀 x 650.7",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0,
+     "id": "fus-lap-x651-R2-ins"
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      642.179,
+      -52.6,
+      26.179
+     ],
+     "dir": [
+      -0.1875,
+      0.9823,
+      0.0
+     ],
+     "label": "M3 인서트 동체 겹침 이음 혀 x 650.7",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0,
+     "id": "fus-lap-x651-L1-ins"
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      642.179,
+      -52.6,
+      9.179
+     ],
+     "dir": [
+      -0.1875,
+      0.9823,
+      0.0
+     ],
+     "label": "M3 인서트 동체 겹침 이음 혀 x 650.7",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0,
+     "id": "fus-lap-x651-L2-ins"
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      641.508,
+      12.0,
+      -36.162
+     ],
+     "dir": [
+      -0.3166,
+      0.0,
+      0.9486
+     ],
+     "label": "M3 인서트 동체 겹침 이음 혀 x 650.7",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0,
+     "id": "fus-lap-x651-BR-ins"
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      641.508,
+      -12.0,
+      -36.162
+     ],
+     "dir": [
+      -0.3166,
+      0.0,
+      0.9486
+     ],
+     "label": "M3 인서트 동체 겹침 이음 혀 x 650.7",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0,
+     "id": "fus-lap-x651-BL-ins"
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      758.0,
+      35.276,
+      45.968
+     ],
+     "dir": [
+      -0.1568,
+      -0.9535,
+      -0.2574
+     ],
+     "label": "M3×8 방화벽 반경 나사 (꼬리 옆면 바깥에서 곧게, 머리 묻힘)",
+     "d": 3.5,
+     "length": 5.2,
+     "counterbore": [
+      6.0,
+      3.2
+     ],
+     "id": "fus-firewall-R1",
+     "screw_len": 8,
+     "head_surface": "side"
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      758.0,
+      35.723,
+      19.032
+     ],
+     "dir": [
+      -0.2129,
+      -0.9588,
+      0.1881
+     ],
+     "label": "M3×8 방화벽 반경 나사 (꼬리 옆면 바깥에서 곧게, 머리 묻힘)",
+     "d": 3.5,
+     "length": 5.2,
+     "counterbore": [
+      6.0,
+      3.2
+     ],
+     "id": "fus-firewall-R2",
+     "screw_len": 8,
+     "head_surface": "side"
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      758.0,
+      -35.276,
+      45.968
+     ],
+     "dir": [
+      -0.1568,
+      0.9535,
+      -0.2574
+     ],
+     "label": "M3×8 방화벽 반경 나사 (꼬리 옆면 바깥에서 곧게, 머리 묻힘)",
+     "d": 3.5,
+     "length": 5.2,
+     "counterbore": [
+      6.0,
+      3.2
+     ],
+     "id": "fus-firewall-L1",
+     "screw_len": 8,
+     "head_surface": "side"
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      758.0,
+      -35.723,
+      19.032
+     ],
+     "dir": [
+      -0.2129,
+      0.9588,
+      0.1881
+     ],
+     "label": "M3×8 방화벽 반경 나사 (꼬리 옆면 바깥에서 곧게, 머리 묻힘)",
+     "d": 3.5,
+     "length": 5.2,
+     "counterbore": [
+      6.0,
+      3.2
+     ],
+     "id": "fus-firewall-L2",
+     "screw_len": 8,
+     "head_surface": "side"
+    }
+   ],
+   "stl": "stl/fus_tail.stl",
+   "step": "step/fus_tail.step",
+   "time": "2026-10-07T18:57:06",
+   "meta": {
+    "rev": "3.2",
+    "geom": "geom_2050.json",
+    "T": 0.45,
+    "fillet": {
+     "r_mid_c": 0.13,
+     "r_end_c": 0.05,
+     "le_ext_c": 0.22,
+     "te_ext_c": 0.12,
+     "src": "iface_fillet.py"
+    },
+    "mesh": {
+     "kernel": "nurbs (OCC B-spline 곡면 + OCC 불리언)",
+     "sections": 184,
+     "points": 640,
+     "poles_u": 320,
+     "v": "PCHIP C1 (겹 매듭 2)",
+     "fuzzy": 0.0001
+    },
+    "x_range": [
+     650.65,
+     765.0
+    ],
+    "notes": [
+     "x 650.7 이음 A (혀): 좌우 옆면 혀 30 + 바닥 혀 37 (길이 13.5, 두께 8, 겉면 안쪽 5.2), 인서트 2+2+2",
+     "TE 뿌리 페어링 (x 651–678) 포함, 새들 윗선이 꼬리콘으로 내려감",
+     "외피 0.45 (NURBS: 단면 184 개, 주기 3차 B-spline 극점 320 × x 방향 PCHIP C1 — 겉면 = B-spline 곡면 하나, 분할면 = 평면)",
+     "방화벽 소켓: 멈춤턱 x 757.9–759.9 (폭 1.6), 반경 나사 패드 4 (두께 5.2, 카운터보어 — 돌출 없음), 방화벽은 뒤에서 밀어 넣음 (패드 자리 홈)"
+    ],
+    "print": "뒤 끝(방화벽 쪽)을 베드에, 앞끝 혀가 위",
+    "t_finish_s": 9.7,
+    "mass_basis": {
+     "vol_mm3": 38799.7,
+     "mesh_vol_mm3": 38795.2,
+     "area_mm2": 82689.7,
+     "cg_mm": [
+      679.19,
+      0.0,
+      12.15
+     ],
+     "note": "부피 · 부피 중심 = 절대 처짐 메시 (0.01 · 0.02 mm, Richardson 외삽) 부호 부피 · 1차 모멘트 (OCC 적분은 NURBS 얇은 외피에서 틀림, 리뷰 rev3_2 D2). light 는 modifier 100 % 부피 포함"
+    },
+    "oml_check": {
+     "n_out": 0,
+     "max_mm": 0.0,
+     "at": null
+    },
+    "t_build_s": 251.9,
+    "check": {
+     "solids": 1,
+     "valid": true,
+     "open_edges": 0,
+     "stl_bad_edges": 0,
+     "stl": {
+      "n_tri": 195944,
+      "bad_edges": 0,
+      "limits": {
+       "dev_mm": 0.05,
+       "dvol": 0.005,
+       "mesh": [
+        0.01,
+        0.2,
+        "abs",
+        "ForceFaceDeflection"
+       ]
+      }
+     },
+     "face_types": {
+      "BSplineSurface": 12,
+      "Plane": 120,
+      "Cylinder": 14,
+      "Cone": 6
+     },
+     "inserts_wall_ok": true,
+     "holes_ok": true,
+     "dims": [
+      117.8,
+      115.0,
+      129.8
+     ],
+     "slack": 110.2
+    }
+   }
+  },
+  "fus_joiner_x207_R": {
+   "name": "fus_joiner_x207_R",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "shell",
+   "construction_note": "실제 얇은 외피(단일벽 0.42~0.62) + 리브 + 스파 튜브를 모델링 — 질량 = 부피 × ρ",
+   "fill": 1.0,
+   "wall": null,
+   "module": "fuselage",
+   "slicer_profile": {
+    "walls": 2,
+    "infill": 0.0,
+    "pattern": "-",
+    "note": "모델이 실제 셸 — 채움 0 %, 얇은 벽 감지"
+   },
+   "mass_breakdown": null,
+   "modifier_mm3": 0.0,
+   "modifier_stl": null,
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(-90, 0, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     193.6,
+     61.8,
+     -16.36
+    ],
+    "max": [
+     220.6,
+     69.8,
+     13.64
+    ],
+    "size": [
+     27.0,
+     8.0,
+     30.0
+    ]
+   },
+   "bbox_print": [
+    27.0,
+    30.0,
+    8.0
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 6078.0,
+   "area_mm2": 2859.9,
+   "est_mass_g": 7.5,
+   "hardware": {
+    "insert M3 인서트 이음판 x 207.1": 4
+   },
+   "hardware_detail": [
+    {
+     "kind": "insert",
+     "pos": [
+      199.6,
+      69.8,
+      7.141
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "M3 인서트 이음판 x 207.1",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0,
+     "id": "fus-lap-x207-FR1-ins"
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      199.6,
+      69.8,
+      -9.859
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "M3 인서트 이음판 x 207.1",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0,
+     "id": "fus-lap-x207-FR2-ins"
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      214.6,
+      69.8,
+      7.141
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "M3 인서트 이음판 x 207.1",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0,
+     "id": "fus-lap-x207-BR1-ins"
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      214.6,
+      69.8,
+      -9.859
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "M3 인서트 이음판 x 207.1",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0,
+     "id": "fus-lap-x207-BR2-ins"
+    }
+   ],
+   "stl": "stl/fus_joiner_x207_R.stl",
+   "step": "step/fus_joiner_x207_R.step",
+   "time": "2026-10-07T18:57:06",
+   "meta": {
+    "x_range": [
+     193.6,
+     220.6
+    ],
+    "print": "바깥면을 베드에 — 인서트 축 = 출력 Z, 서포트 없음",
+    "notes": [
+     "동체 분할면 x 207.1 이음판 (오른쪽 옆면): 27×30×8, 인서트 4. 두 코 조각 패드 안쪽에 얹혀 M3×8 4개로 조임 (채움 100 %)"
+    ],
+    "mass_basis": {
+     "vol_mm3": 6078.0,
+     "mesh_vol_mm3": 6078.9,
+     "area_mm2": 2859.8,
+     "cg_mm": [
+      207.1,
+      65.74,
+      -1.36
+     ],
+     "note": "부피 · 부피 중심 = 절대 처짐 메시 (0.01 · 0.02 mm, Richardson 외삽) 부호 부피 · 1차 모멘트 (OCC 적분은 NURBS 얇은 외피에서 틀림, 리뷰 rev3_2 D2). light 는 modifier 100 % 부피 포함"
+    },
+    "oml_check": {
+     "n_out": 0,
+     "max_mm": 0.0,
+     "at": null
+    },
+    "t_build_s": 251.9,
+    "check": {
+     "solids": 1,
+     "valid": true,
+     "open_edges": 0,
+     "stl_bad_edges": 0,
+     "stl": {
+      "n_tri": 2164,
+      "bad_edges": 0,
+      "limits": {
+       "dev_mm": 0.05,
+       "dvol": 0.005,
+       "mesh": [
+        0.01,
+        0.2,
+        "abs",
+        "ForceFaceDeflection"
+       ]
+      }
+     },
+     "face_types": {
+      "Plane": 10,
+      "Cone": 4,
+      "Cylinder": 4
+     },
+     "inserts_wall_ok": true,
+     "holes_ok": true,
+     "dims": [
+      27.0,
+      30.0,
+      8.0
+     ],
+     "slack": 210.0
+    }
+   }
+  },
+  "fus_joiner_x207_L": {
+   "name": "fus_joiner_x207_L",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "shell",
+   "construction_note": "실제 얇은 외피(단일벽 0.42~0.62) + 리브 + 스파 튜브를 모델링 — 질량 = 부피 × ρ",
+   "fill": 1.0,
+   "wall": null,
+   "module": "fuselage",
+   "slicer_profile": {
+    "walls": 2,
+    "infill": 0.0,
+    "pattern": "-",
+    "note": "모델이 실제 셸 — 채움 0 %, 얇은 벽 감지"
+   },
+   "mass_breakdown": null,
+   "modifier_mm3": 0.0,
+   "modifier_stl": null,
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(90, 0, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     193.6,
+     -69.8,
+     -16.36
+    ],
+    "max": [
+     220.6,
+     -61.8,
+     13.64
+    ],
+    "size": [
+     27.0,
+     8.0,
+     30.0
+    ]
+   },
+   "bbox_print": [
+    27.0,
+    30.0,
+    8.0
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 6078.0,
+   "area_mm2": 2859.9,
+   "est_mass_g": 7.5,
+   "hardware": {
+    "insert M3 인서트 이음판 x 207.1": 4
+   },
+   "hardware_detail": [
+    {
+     "kind": "insert",
+     "pos": [
+      199.6,
+      -69.8,
+      7.141
+     ],
+     "dir": [
+      -0.0,
+      1.0,
+      -0.0
+     ],
+     "label": "M3 인서트 이음판 x 207.1",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0,
+     "id": "fus-lap-x207-FL1-ins"
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      199.6,
+      -69.8,
+      -9.859
+     ],
+     "dir": [
+      -0.0,
+      1.0,
+      -0.0
+     ],
+     "label": "M3 인서트 이음판 x 207.1",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0,
+     "id": "fus-lap-x207-FL2-ins"
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      214.6,
+      -69.8,
+      7.141
+     ],
+     "dir": [
+      -0.0,
+      1.0,
+      -0.0
+     ],
+     "label": "M3 인서트 이음판 x 207.1",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0,
+     "id": "fus-lap-x207-BL1-ins"
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      214.6,
+      -69.8,
+      -9.859
+     ],
+     "dir": [
+      -0.0,
+      1.0,
+      -0.0
+     ],
+     "label": "M3 인서트 이음판 x 207.1",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0,
+     "id": "fus-lap-x207-BL2-ins"
+    }
+   ],
+   "stl": "stl/fus_joiner_x207_L.stl",
+   "step": "step/fus_joiner_x207_L.step",
+   "time": "2026-10-07T18:57:06",
+   "meta": {
+    "x_range": [
+     193.6,
+     220.6
+    ],
+    "print": "바깥면을 베드에 — 인서트 축 = 출력 Z, 서포트 없음",
+    "notes": [
+     "동체 분할면 x 207.1 이음판 (왼쪽 옆면): 27×30×8, 인서트 4. 두 코 조각 패드 안쪽에 얹혀 M3×8 4개로 조임 (채움 100 %)"
+    ],
+    "mass_basis": {
+     "vol_mm3": 6078.0,
+     "mesh_vol_mm3": 6078.9,
+     "area_mm2": 2859.8,
+     "cg_mm": [
+      207.1,
+      -65.74,
+      -1.36
+     ],
+     "note": "부피 · 부피 중심 = 절대 처짐 메시 (0.01 · 0.02 mm, Richardson 외삽) 부호 부피 · 1차 모멘트 (OCC 적분은 NURBS 얇은 외피에서 틀림, 리뷰 rev3_2 D2). light 는 modifier 100 % 부피 포함"
+    },
+    "oml_check": {
+     "n_out": 0,
+     "max_mm": 0.0,
+     "at": null
+    },
+    "t_build_s": 251.9,
+    "check": {
+     "solids": 1,
+     "valid": true,
+     "open_edges": 0,
+     "stl_bad_edges": 0,
+     "stl": {
+      "n_tri": 2164,
+      "bad_edges": 0,
+      "limits": {
+       "dev_mm": 0.05,
+       "dvol": 0.005,
+       "mesh": [
+        0.01,
+        0.2,
+        "abs",
+        "ForceFaceDeflection"
+       ]
+      }
+     },
+     "face_types": {
+      "Plane": 10,
+      "Cone": 4,
+      "Cylinder": 4
+     },
+     "inserts_wall_ok": true,
+     "holes_ok": true,
+     "dims": [
+      27.0,
+      30.0,
+      8.0
+     ],
+     "slack": 210.0
+    }
+   }
+  },
+  "fus_joiner_x207_B": {
+   "name": "fus_joiner_x207_B",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "shell",
+   "construction_note": "실제 얇은 외피(단일벽 0.42~0.62) + 리브 + 스파 튜브를 모델링 — 질량 = 부피 × ρ",
+   "fill": 1.0,
+   "wall": null,
+   "module": "fuselage",
+   "slicer_profile": {
+    "walls": 2,
+    "infill": 0.0,
+    "pattern": "-",
+    "note": "모델이 실제 셸 — 채움 0 %, 얇은 벽 감지"
+   },
+   "mass_breakdown": null,
+   "modifier_mm3": 0.0,
+   "modifier_stl": null,
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(0, 0, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     193.6,
+     -18.5,
+     -65.8
+    ],
+    "max": [
+     220.6,
+     18.5,
+     -57.8
+    ],
+    "size": [
+     27.0,
+     37.0,
+     8.0
+    ]
+   },
+   "bbox_print": [
+    27.0,
+    37.0,
+    8.0
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 7590.0,
+   "area_mm2": 3349.9,
+   "est_mass_g": 9.4,
+   "hardware": {
+    "insert M3 인서트 이음판 x 207.1": 4
+   },
+   "hardware_detail": [
+    {
+     "kind": "insert",
+     "pos": [
+      199.6,
+      12.0,
+      -65.8
+     ],
+     "dir": [
+      -0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3 인서트 이음판 x 207.1",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0,
+     "id": "fus-lap-x207-FBR-ins"
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      199.6,
+      -12.0,
+      -65.8
+     ],
+     "dir": [
+      -0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3 인서트 이음판 x 207.1",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0,
+     "id": "fus-lap-x207-FBL-ins"
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      214.6,
+      12.0,
+      -65.8
+     ],
+     "dir": [
+      -0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3 인서트 이음판 x 207.1",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0,
+     "id": "fus-lap-x207-BBR-ins"
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      214.6,
+      -12.0,
+      -65.8
+     ],
+     "dir": [
+      -0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3 인서트 이음판 x 207.1",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0,
+     "id": "fus-lap-x207-BBL-ins"
+    }
+   ],
+   "stl": "stl/fus_joiner_x207_B.stl",
+   "step": "step/fus_joiner_x207_B.step",
+   "time": "2026-10-07T18:57:06",
+   "meta": {
+    "x_range": [
+     193.6,
+     220.6
+    ],
+    "print": "바깥면을 베드에 — 인서트 축 = 출력 Z, 서포트 없음",
+    "notes": [
+     "동체 분할면 x 207.1 이음판 (바닥): 27×37×8, 인서트 4. 두 코 조각 패드 안쪽에 얹혀 M3×8 4개로 조임 (채움 100 %)"
+    ],
+    "mass_basis": {
+     "vol_mm3": 7590.0,
+     "mesh_vol_mm3": 7590.9,
+     "area_mm2": 3349.8,
+     "cg_mm": [
+      207.1,
+      0.0,
+      -61.75
+     ],
+     "note": "부피 · 부피 중심 = 절대 처짐 메시 (0.01 · 0.02 mm, Richardson 외삽) 부호 부피 · 1차 모멘트 (OCC 적분은 NURBS 얇은 외피에서 틀림, 리뷰 rev3_2 D2). light 는 modifier 100 % 부피 포함"
+    },
+    "oml_check": {
+     "n_out": 0,
+     "max_mm": 0.0,
+     "at": null
+    },
+    "t_build_s": 251.9,
+    "check": {
+     "solids": 1,
+     "valid": true,
+     "open_edges": 0,
+     "stl_bad_edges": 0,
+     "stl": {
+      "n_tri": 2164,
+      "bad_edges": 0,
+      "limits": {
+       "dev_mm": 0.05,
+       "dvol": 0.005,
+       "mesh": [
+        0.01,
+        0.2,
+        "abs",
+        "ForceFaceDeflection"
+       ]
+      }
+     },
+     "face_types": {
+      "Plane": 10,
+      "Cone": 4,
+      "Cylinder": 4
+     },
+     "inserts_wall_ok": true,
+     "holes_ok": true,
+     "dims": [
+      27.0,
+      37.0,
+      8.0
+     ],
+     "slack": 203.0
+    }
+   }
+  },
+  "fus_hatch": {
+   "name": "fus_hatch",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "shell",
+   "construction_note": "실제 얇은 외피(단일벽 0.42~0.62) + 리브 + 스파 튜브를 모델링 — 질량 = 부피 × ρ",
+   "fill": 1.0,
+   "wall": null,
+   "module": "fuselage",
+   "slicer_profile": {
+    "walls": 2,
+    "infill": 0.0,
+    "pattern": "-",
+    "note": "모델이 실제 셸 — 채움 0 %, 얇은 벽 감지"
+   },
+   "mass_breakdown": null,
+   "modifier_mm3": 0.0,
+   "modifier_stl": null,
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(0, 90, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     148.35,
+     -68.85,
+     39.89
+    ],
+    "max": [
+     378.05,
+     68.85,
+     90.69
+    ],
+    "size": [
+     229.7,
+     137.7,
+     50.8
+    ]
+   },
+   "bbox_print": [
+    50.8,
+    137.7,
+    229.7
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 21324.3,
+   "area_mm2": 77853.2,
+   "est_mass_g": 26.4,
+   "hardware": {
+    "screw M3×8 해치 (겉면 법선으로 곧게, 머리 Ø6×3.2 플러시) → 동체 패드 인서트": 4
+   },
+   "hardware_detail": [
+    {
+     "kind": "screw",
+     "pos": [
+      160.2,
+      63.0,
+      50.788
+     ],
+     "dir": [
+      0.0789,
+      -0.7471,
+      -0.6601
+     ],
+     "label": "M3×8 해치 (겉면 법선으로 곧게, 머리 Ø6×3.2 플러시) → 동체 패드 인서트",
+     "d": 3.5,
+     "length": 5.2,
+     "counterbore": [
+      6.0,
+      3.2
+     ],
+     "id": "hatch-1R",
+     "screw_len": 8,
+     "head_surface": "hatch_outer"
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      160.2,
+      -63.0,
+      50.788
+     ],
+     "dir": [
+      0.0789,
+      0.7471,
+      -0.6601
+     ],
+     "label": "M3×8 해치 (겉면 법선으로 곧게, 머리 Ø6×3.2 플러시) → 동체 패드 인서트",
+     "d": 3.5,
+     "length": 5.2,
+     "counterbore": [
+      6.0,
+      3.2
+     ],
+     "id": "hatch-1L",
+     "screw_len": 8,
+     "head_surface": "hatch_outer"
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      366.2,
+      63.0,
+      56.389
+     ],
+     "dir": [
+      -0.0,
+      -0.7147,
+      -0.6995
+     ],
+     "label": "M3×8 해치 (겉면 법선으로 곧게, 머리 Ø6×3.2 플러시) → 동체 패드 인서트",
+     "d": 3.5,
+     "length": 5.2,
+     "counterbore": [
+      6.0,
+      3.2
+     ],
+     "id": "hatch-2R",
+     "screw_len": 8,
+     "head_surface": "hatch_outer"
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      366.2,
+      -63.0,
+      56.389
+     ],
+     "dir": [
+      -0.0,
+      0.7147,
+      -0.6995
+     ],
+     "label": "M3×8 해치 (겉면 법선으로 곧게, 머리 Ø6×3.2 플러시) → 동체 패드 인서트",
+     "d": 3.5,
+     "length": 5.2,
+     "counterbore": [
+      6.0,
+      3.2
+     ],
+     "id": "hatch-2L",
+     "screw_len": 8,
+     "head_surface": "hatch_outer"
+    }
+   ],
+   "stl": "stl/fus_hatch.stl",
+   "step": "step/fus_hatch.step",
+   "time": "2026-10-07T18:57:20",
+   "meta": {
+    "x_range": [
+     148.2,
+     378.2
+    ],
+    "print": "동체 조각과 같이 세워서 (x = 출력 Z, 뒤끝을 베드에) — 외피는 세로 벽, 가로 리브 깊이 4 = 오버행 ≤ 4",
+    "notes": [
+     "해치 한 장 x 148.2–378.2 (230 mm), 동체와 같은 OML (칼선 0.3)",
+     "나사 M3×8 4개 (해치 패드 Ø11×5.2 카운터보어 플러시), 자석 없음",
+     "가로 리브 4 + 세로 1 (깊이 3.5, 두께 1.2), 가로 리브 출력 아래쪽 계단 +1.5 (깊이 2) — 수평 선반 ≤ 2",
+     "카운터보어 위쪽 티어드롭 (출력 시 수평)"
+    ],
+    "mass_basis": {
+     "vol_mm3": 21324.3,
+     "mesh_vol_mm3": 21332.7,
+     "area_mm2": 77873.1,
+     "cg_mm": [
+      263.47,
+      -0.01,
+      64.13
+     ],
+     "note": "부피 · 부피 중심 = 절대 처짐 메시 (0.01 · 0.02 mm, Richardson 외삽) 부호 부피 · 1차 모멘트 (OCC 적분은 NURBS 얇은 외피에서 틀림, 리뷰 rev3_2 D2). light 는 modifier 100 % 부피 포함"
+    },
+    "oml_check": {
+     "n_out": 0,
+     "max_mm": 0.0,
+     "at": null
+    },
+    "t_build_s": 251.9,
+    "check": {
+     "solids": 1,
+     "valid": true,
+     "open_edges": 0,
+     "stl_bad_edges": 0,
+     "stl": {
+      "n_tri": 94572,
+      "bad_edges": 0,
+      "limits": {
+       "dev_mm": 0.05,
+       "dvol": 0.005,
+       "mesh": [
+        0.01,
+        0.2,
+        "abs",
+        "ForceFaceDeflection"
+       ]
+      }
+     },
+     "face_types": {
+      "BSplineSurface": 11,
+      "Plane": 58,
+      "SurfaceOfExtrusion": 26,
+      "Cylinder": 12
+     },
+     "inserts_wall_ok": null,
+     "holes_ok": true,
+     "dims": [
+      50.8,
+      137.7,
+      229.7
+     ],
+     "slack": 10.3
+    }
+   }
+  },
+  "fus_firewall": {
+   "name": "fus_firewall",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "light",
+   "construction_note": "솔리드 외형을 벽(wall) + 채움(fill, 기본 0.15) 으로 출력 (rev3 블록·포드·착륙장치) — 질량 = light_mass(), 보스 100 % 는 modifier",
+   "fill": 0.0681,
+   "wall": 1.05,
+   "module": "fuselage",
+   "slicer_profile": {
+    "walls": 3,
+    "infill": 0.0681,
+    "pattern": "gyroid",
+    "note": "rev3 light"
+   },
+   "mass_breakdown": null,
+   "modifier_mm3": 0.0,
+   "modifier_stl": null,
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(0, 90, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     749.16,
+     -34.4,
+     -1.4
+    ],
+    "max": [
+     765.0,
+     34.4,
+     66.4
+    ],
+    "size": [
+     15.84,
+     68.81,
+     67.8
+    ]
+   },
+   "bbox_print": [
+    67.8,
+    68.81,
+    15.84
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 21874.2,
+   "area_mm2": 10771.4,
+   "est_mass_g": 14.9,
+   "hardware": {
+    "insert M3 인서트 방화벽 러그 (막힌 구멍)": 4
+   },
+   "hardware_detail": [
+    {
+     "kind": "insert",
+     "pos": [
+      757.138,
+      30.032,
+      44.553
+     ],
+     "dir": [
+      -0.1568,
+      -0.9535,
+      -0.2574
+     ],
+     "label": "M3 인서트 방화벽 러그 (막힌 구멍)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0,
+     "id": "fus-firewall-R1-ins"
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      756.829,
+      30.45,
+      20.067
+     ],
+     "dir": [
+      -0.2129,
+      -0.9588,
+      0.1881
+     ],
+     "label": "M3 인서트 방화벽 러그 (막힌 구멍)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0,
+     "id": "fus-firewall-R2-ins"
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      757.138,
+      -30.032,
+      44.553
+     ],
+     "dir": [
+      -0.1568,
+      0.9535,
+      -0.2574
+     ],
+     "label": "M3 인서트 방화벽 러그 (막힌 구멍)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0,
+     "id": "fus-firewall-L1-ins"
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      756.829,
+      -30.45,
+      20.067
+     ],
+     "dir": [
+      -0.2129,
+      0.9588,
+      0.1881
+     ],
+     "label": "M3 인서트 방화벽 러그 (막힌 구멍)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0,
+     "id": "fus-firewall-L2-ins"
+    }
+   ],
+   "stl": "stl/fus_firewall.stl",
+   "step": "step/fus_firewall.step",
+   "time": "2026-10-07T18:57:23",
+   "meta": {
+    "x_range": [
+     752.0,
+     765.0
+    ],
+    "print": "뒷면(x 765)을 베드에, 러그가 위로 — 서포트 없음",
+    "light": {
+     "wall": 1.05,
+     "infill": 0.0681,
+     "rule": "LIGHT_RULES block"
+    },
+    "modifier_100": {
+     "pad_mm3": 11545.3,
+     "lugs_mm3": 5304.0,
+     "note": "Ø56 패드·러그(인서트 둘레) 채움 100 % — export 의 light 무게에 안 들어감, 보고서 무게에 더함"
+    },
+    "air_gap": "마운트 ↔ 방화벽 공기 틈 ≥ 5 mm (REV3 4-2 6번, fus_common.FW_AIR_GAP) — 스페이서 구입품, 판 뒷면 x 765.0 기준",
+    "motor": "T-MOTOR AT3520 KV550 Ø43 (프롭면 x 838)",
+    "motor_pattern": "[확인 필요 B9] — 구멍 없음, 가운데 Ø56 꽉 찬 패드",
+    "pad_D": 56.0,
+    "air_gap_min": 5.0,
+    "notes": [
+     "방화벽 판 x 760.0–765.0 (두께 5) + 반경 나사 러그 4 (x 752–765.0), 인서트 4 막힌 구멍",
+     "가운데 Ø56 패드·러그 채움 100 % (슬라이서 modifier), 나머지 light: 벽 1.05 + 채움 6.81 % (LIGHT_RULES block)",
+     "AT3520 (Ø43×65) 시판 마운트 볼트 패턴 [확인 필요 B9] → 구멍 없음. 가운데 배선 Ø14",
+     "마운트 ↔ 방화벽 공기 틈 ≥ 5 (나일론 스페이서 + 알루미늄 열차단판, 구입품)"
+    ],
+    "mass_with_modifier_g": 34.9,
+    "mass_basis": {
+     "vol_mm3": 21874.2,
+     "mesh_vol_mm3": 21871.9,
+     "area_mm2": 10770.7,
+     "cg_mm": [
+      761.27,
+      -0.0,
+      32.37
+     ],
+     "note": "부피 · 부피 중심 = 절대 처짐 메시 (0.01 · 0.02 mm, Richardson 외삽) 부호 부피 · 1차 모멘트 (OCC 적분은 NURBS 얇은 외피에서 틀림, 리뷰 rev3_2 D2). light 는 modifier 100 % 부피 포함"
+    },
+    "oml_check": {
+     "n_out": 0,
+     "max_mm": 0.0,
+     "at": null
+    },
+    "t_build_s": 251.9,
+    "check": {
+     "solids": 1,
+     "valid": true,
+     "open_edges": 0,
+     "stl_bad_edges": 0,
+     "stl": {
+      "n_tri": 19862,
+      "bad_edges": 0,
+      "limits": {
+       "dev_mm": 0.05,
+       "dvol": 0.005,
+       "mesh": [
+        0.01,
+        0.2,
+        "abs",
+        "ForceFaceDeflection"
+       ]
+      }
+     },
+     "face_types": {
+      "SurfaceOfExtrusion": 5,
+      "Plane": 50,
+      "Cylinder": 5,
+      "Cone": 4
+     },
+     "inserts_wall_ok": true,
+     "holes_ok": true,
+     "dims": [
+      67.8,
+      68.8,
+      15.8
+     ],
+     "slack": 171.2
+    }
+   }
+  },
+  "fus_fc_plate": {
+   "name": "fus_fc_plate",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "light",
+   "construction_note": "솔리드 외형을 벽(wall) + 채움(fill, 기본 0.15) 으로 출력 (rev3 블록·포드·착륙장치) — 질량 = light_mass(), 보스 100 % 는 modifier",
+   "fill": 0.0681,
+   "wall": 1.05,
+   "module": "fuselage",
+   "slicer_profile": {
+    "walls": 3,
+    "infill": 0.0681,
+    "pattern": "gyroid",
+    "note": "rev3 light"
+   },
+   "mass_breakdown": null,
+   "modifier_mm3": 0.0,
+   "modifier_stl": null,
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(180, 0, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     441.0,
+     -34.0,
+     -65.8
+    ],
+    "max": [
+     531.0,
+     34.0,
+     -16.72
+    ],
+    "size": [
+     90.0,
+     68.0,
+     49.08
+    ]
+   },
+   "bbox_print": [
+    90.0,
+    68.0,
+    49.08
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 18251.9,
+   "area_mm2": 14900.6,
+   "est_mass_g": 19.6,
+   "hardware": {
+    "insert M3 인서트 FC 판 기둥 아래 끝 (막힌 구멍)": 4
+   },
+   "hardware_detail": [
+    {
+     "kind": "insert",
+     "pos": [
+      447.0,
+      20.0,
+      -65.8
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3 인서트 FC 판 기둥 아래 끝 (막힌 구멍)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0,
+     "id": "fus-fc-447R-ins"
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      447.0,
+      -20.0,
+      -65.8
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3 인서트 FC 판 기둥 아래 끝 (막힌 구멍)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0,
+     "id": "fus-fc-447L-ins"
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      525.0,
+      20.0,
+      -63.724
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3 인서트 FC 판 기둥 아래 끝 (막힌 구멍)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0,
+     "id": "fus-fc-525R-ins"
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      525.0,
+      -20.0,
+      -63.724
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "M3 인서트 FC 판 기둥 아래 끝 (막힌 구멍)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0,
+     "id": "fus-fc-525L-ins"
+    }
+   ],
+   "stl": "stl/fus_fc_plate.stl",
+   "step": "step/fus_fc_plate.step",
+   "time": "2026-10-07T18:57:23",
+   "meta": {
+    "x_range": [
+     441.0,
+     531.0
+    ],
+    "print": "판을 베드에 (뒤집어), 기둥이 위로 — 서포트 없음",
+    "notes": [
+     "전자장비 판 90 × 52 × 2, 윗면 z -16.7, 기둥 Ø8.4 4 (fc_columns x 447/525, y ±20), 기둥 아래 인서트 4 ← 바닥 M3×8",
+     "FC 30.5 패턴 Ø3.2 (나일론 스탠드오프 구입품), 가운데 배선 창 24 × 16",
+     "합친 조각 앞 열린 끝(코 2 를 잇기 전)으로 넣음",
+     "피토 CAN 선 탭 L/R 18 × 8 (판 앞 옆) + 탭 아래 눌러 끼우는 U 클립 (케이블 x 450, 자리 3.3 · 목 2.6, 목 = 아래) — 옆벽 클립에서 내려온 선을 끼우고 판 앞끝을 돌아 FC CAN1 (L) / CAN2 (R) 로 (CR-P1, 타이 없음)",
+     "출력: light (벽 1.05 + 채움 6.81 %), 기둥 아래 끝 8 mm 채움 100 % (modifier)"
+    ],
+    "light": {
+     "wall": 1.05,
+     "infill": 0.0681,
+     "rule": "LIGHT_RULES block"
+    },
+    "modifier_100": {
+     "legs_mm3": 1330.0,
+     "note": "기둥 아래 끝 8 mm 채움 100 % — export 의 light 무게에 안 들어감, 보고서 무게에 더함"
+    },
+    "mass_with_modifier_g": 21.2,
+    "mass_basis": {
+     "vol_mm3": 18251.9,
+     "mesh_vol_mm3": 18237.1,
+     "area_mm2": 14898.6,
+     "cg_mm": [
+      483.77,
+      0.0,
+      -30.25
+     ],
+     "note": "부피 · 부피 중심 = 절대 처짐 메시 (0.01 · 0.02 mm, Richardson 외삽) 부호 부피 · 1차 모멘트 (OCC 적분은 NURBS 얇은 외피에서 틀림, 리뷰 rev3_2 D2). light 는 modifier 100 % 부피 포함"
+    },
+    "oml_check": {
+     "n_out": 0,
+     "max_mm": 0.0,
+     "at": null
+    },
+    "t_build_s": 251.9,
+    "check": {
+     "solids": 1,
+     "valid": true,
+     "open_edges": 0,
+     "stl_bad_edges": 0,
+     "stl": {
+      "n_tri": 4448,
+      "bad_edges": 0,
+      "limits": {
+       "dev_mm": 0.05,
+       "dvol": 0.005,
+       "mesh": [
+        0.01,
+        0.2,
+        "abs",
+        "ForceFaceDeflection"
+       ]
+      }
+     },
+     "face_types": {
+      "Plane": 66,
+      "Cylinder": 12,
+      "Cone": 4
+     },
+     "inserts_wall_ok": true,
+     "holes_ok": true,
+     "dims": [
+      90.0,
+      68.0,
+      49.1
+     ],
+     "slack": 150.0
+    }
+   }
+  }
+ }
+}

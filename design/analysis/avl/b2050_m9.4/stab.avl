@@ -1,0 +1,32 @@
+Quadplane b=2050 (computeDesign snapshot)
+0.0                      ! Mach
+0  0  0.0                ! iYsym iZsym Zsym
+0.481750 0.23500 2.0500   ! Sref Cref Bref
+0.48600 0.0 0.03105            ! Xref Yref Zref
+0.0                      ! CDp (profile drag via CDCL)
+#==============================================================
+SURFACE
+Stab
+8 1.0 0 0
+YDUPLICATE
+0.0
+ANGLE
+0.0
+CDCL
+-0.6926 0.01632 -0.0000 0.01230 0.6926 0.01632
+SECTION
+1.31420 0.00000 0.26428 0.13800 0.0 10 1.0
+NACA
+0012
+CLAF
+1.0
+CONTROL
+elevator 1.0 0.7000 0 0 0 1
+SECTION
+1.31420 0.30880 0.26428 0.13800 0.0 0 1.0
+NACA
+0012
+CLAF
+1.0
+CONTROL
+elevator 1.0 0.7000 0 0 0 1

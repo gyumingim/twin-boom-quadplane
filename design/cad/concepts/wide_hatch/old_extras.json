@@ -1,0 +1,79 @@
+{
+ "method": "accvol.both (GK 1e-5 IsUseSpan = 주 값, + OCC 메시 교차 확인) + net_inside_skin (외피 안쪽면 안 몫, GK)",
+ "old_hatch": {
+  "gk5": 21375.3,
+  "mesh": 21381.0,
+  "use": 21375.3,
+  "diff_pct": -0.03
+ },
+ "v1_gk1e3": {
+  "old_hatch": 21242.67333078434,
+  "fus_nose_1": [
+   5193,
+   4877,
+   4877
+  ],
+  "fus_nose_2": [
+   14321,
+   4931,
+   4931
+  ]
+ },
+ "old_hatch_mm3": 21375.3,
+ "fus_nose_1_detail": [
+  {
+   "gk5": 5082.2,
+   "mesh": 5079.6,
+   "use": 5082.2,
+   "diff_pct": 0.05,
+   "net_inside_skin": 4690.5
+  },
+  {
+   "gk5": 4877.1,
+   "mesh": 4877.1,
+   "use": 4877.1,
+   "diff_pct": 0.0,
+   "net_inside_skin": 3328.0
+  },
+  {
+   "gk5": 4877.1,
+   "mesh": 4877.1,
+   "use": 4877.1,
+   "diff_pct": 0.0,
+   "net_inside_skin": 3328.0
+  }
+ ],
+ "fus_nose_1": [
+  5082,
+  4877,
+  4877
+ ],
+ "fus_nose_2_detail": [
+  {
+   "gk5": 14358.7,
+   "mesh": 14355.2,
+   "use": 14358.7,
+   "diff_pct": 0.02,
+   "net_inside_skin": 13100.0
+  },
+  {
+   "gk5": 4930.9,
+   "mesh": 4930.9,
+   "use": 4930.9,
+   "diff_pct": -0.0,
+   "net_inside_skin": 3180.0
+  },
+  {
+   "gk5": 4930.9,
+   "mesh": 4930.9,
+   "use": 4930.9,
+   "diff_pct": -0.0,
+   "net_inside_skin": 3180.0
+  }
+ ],
+ "fus_nose_2": [
+  14359,
+  4931,
+  4931
+ ]
+}

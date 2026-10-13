@@ -25,6 +25,17 @@ const u0 = script.indexOf('/* ===================== 화면 갱신');
 const u1 = script.indexOf("if(typeof module!=='undefined') module.exports");
 need(u0 > 0 && u1 > u0, '화면 갱신 블록을 찾지 못함');
 script = script.slice(0, u0) + '/* (화면 갱신 블록은 build_guide 의 안내서 컨트롤러로 대체) */\n' + script.slice(u1);
+/* ---- 1b. 대기속도계 2개 (CR-P1) — design/cad/iface_pitot.py 사본 (out_pitot/pitot_iface.json) + 피토판 빌드 요약 (pitot_variant.json).
+   없으면 PITOT_IFACE = null 이고 wiring 4-12 절을 건너뜀. 다시 만들기: cd design/cad && python out_pitot/make_variant_summary.py <manifest 2개> */
+const PITOT_DIR = path.join(DIR, 'cad', 'out_pitot');
+let pitot = null;
+try {
+  pitot = JSON.parse(fs.readFileSync(path.join(PITOT_DIR, 'pitot_iface.json'), 'utf8'));
+  const vf = path.join(PITOT_DIR, 'pitot_variant.json');
+  if (fs.existsSync(vf)) pitot.variant = JSON.parse(fs.readFileSync(vf, 'utf8'));
+  delete pitot.handoff;
+} catch (e) { console.warn('build_guide: pitot_iface.json 없음 → 4-12 절 생략'); }
+const pitotJs = 'var PITOT_IFACE = ' + JSON.stringify(pitot).replace(/</g, String.fromCharCode(92) + 'u003c') + ';';   // </script> 방지
 const mod = n => { const s = fs.readFileSync(path.join(__dirname, n), 'utf8'); need(!/<\/script/i.test(s), n + ' 안에 </script 가 있음'); return s; };
 
 /* ---- 2. 단계 내비게이션 ---- */
@@ -94,9 +105,9 @@ const ctrl = `
 (function(){
   if(typeof document==='undefined') return;
   const $=id=>document.getElementById(id);
-  const ids=['in_b','in_mp','in_mv','in_tail','in_printer','in_vs','in_cl','in_taper','in_boom','in_bedx','in_bedy','in_bedz','in_nose','in_gear'];
-  const readInputs=()=>({b:+$('in_b').value,mPlane:+$('in_mp').value,mVtol:+$('in_mv').value,tail:$('in_tail').value,printer:$('in_printer').value,Vs:+$('in_vs').value,CLmax:+$('in_cl').value,taper:+$('in_taper').value,boomRatio:+$('in_boom').value,bedX:+$('in_bedx').value,bedY:+$('in_bedy').value,bedZ:+$('in_bedz').value,noseExt:($('in_nose').value.trim()===''?'auto':+$('in_nose').value),gear:$('in_gear').value});
-  const hint=()=>{ const b=+$('in_b').value; $('mhint').textContent=b>0?'데이터셋 비율 참고: VTOL ≈ '+(3.3*Math.pow(b/1800,2.5)).toFixed(2)+' kg':''; };
+  const ids=['in_b','in_mp','in_mv','in_tail','in_printer','in_vs','in_cl','in_chord','in_motor','in_lprop','in_cells','in_taper','in_boom','in_bedx','in_bedy','in_bedz','in_nose','in_gear'];
+  const readInputs=()=>({b:+$('in_b').value,mPlane:+$('in_mp').value,mVtol:+$('in_mv').value,tail:$('in_tail').value,printer:$('in_printer').value,Vs:+$('in_vs').value,CLmax:+$('in_cl').value,taper:+$('in_taper').value,boomRatio:+$('in_boom').value,bedX:+$('in_bedx').value,bedY:+$('in_bedy').value,bedZ:+$('in_bedz').value,noseExt:($('in_nose').value.trim()===''?'auto':+$('in_nose').value),gear:$('in_gear').value,chord:($('in_chord').value.trim()===''?0:+$('in_chord').value),liftMotor:$('in_motor').value,liftProp:($('in_lprop')?+$('in_lprop').value:0),cells:+$('in_cells').value});
+  const hint=()=>{ const b=+$('in_b').value; $('mhint').textContent=b>0?'설계 기준 4.4 kg(여유 10 % 포함, b 1800) · 1.5~2.5 m 데이터 1기뿐이라 축척은 참고만':''; };
   const KEY='qpGuide.chk.v1'; let store={};
   try{ store=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ store={}; }
   const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(store)); }catch(e){} };
@@ -131,7 +142,7 @@ const ctrl = `
   document.addEventListener('click',e=>{ const b=e.target.closest('[data-csv]'); if(!b||!D) return; const k=b.dataset.csv;
     if(k==='mm'){ const all=['root','join','end','tip','stab','finR','finT'].map(n=>'# '+n+' (x,y,z mm)\\n'+sectionCSV(D,n,'mm')).join('\\n\\n'); download('sections_b'+D.I.b+'_mm.txt',all); }
     else download(k+'_b'+D.I.b+'_cm.csv',sectionCSV(D,k,'cm')); });
-  try{ const q=new URLSearchParams(location.search); const map={b:'in_b',mp:'in_mp',mv:'in_mv',tail:'in_tail',vs:'in_vs',taper:'in_taper',boom:'in_boom',printer:'in_printer',nose:'in_nose',gear:'in_gear'}; for(const k in map) if(q.has(k)) $(map[k]).value=q.get(k);
+  try{ const q=new URLSearchParams(location.search); const map={b:'in_b',mp:'in_mp',mv:'in_mv',tail:'in_tail',vs:'in_vs',taper:'in_taper',boom:'in_boom',printer:'in_printer',nose:'in_nose',gear:'in_gear',chord:'in_chord',motor:'in_motor',lprop:'in_lprop',cells:'in_cells'}; for(const k in map) if(q.has(k)) $(map[k]).value=q.get(k);
     const P=PRINTERS[$('in_printer').value]; if(P){ $('in_bedx').value=P.X; $('in_bedy').value=P.Y; $('in_bedz').value=P.Z; } }catch(e){}
   /* 현재 단계 표시 */
   let tick=false;
@@ -176,6 +187,9 @@ ${mod('parts.js')}
 </script>
 <script>
 ${mod('assembly.js')}
+</script>
+<script>
+${pitotJs}
 </script>
 <script>
 ${mod('wiring.js')}

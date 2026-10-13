@@ -1,0 +1,56 @@
+Quadplane b=2050 (computeDesign snapshot)
+0.0                      ! Mach
+0  0  0.0                ! iYsym iZsym Zsym
+0.481750 0.23500 2.0500   ! Sref Cref Bref
+0.48600 0.0 0.03101            ! Xref Yref Zref
+0.0                      ! CDp (profile drag via CDCL)
+#==============================================================
+SURFACE
+Wing
+10 1.0 0 0
+YDUPLICATE
+0.0
+ANGLE
+0.0
+CDCL
+0.0264 0.01605 0.5609 0.01127 1.5159 0.02845
+SECTION
+0.41500 0.00000 0.07859 0.23500 2.5000  14 1.0
+AFILE
+../../xfoil/sd7062.dat
+CLAF
+1.0
+SECTION
+0.41500 0.36500 0.07859 0.23500 2.5000  3 1.0
+AFILE
+../../xfoil/sd7062.dat
+CLAF
+1.0
+SECTION
+0.41500 0.44600 0.07808 0.23500 2.0091  20 1.0
+AFILE
+../../xfoil/sd7062.dat
+CLAF
+1.0
+CONTROL
+aileron 1.0 0.750 0 0 0 -1
+SECTION
+0.41500 0.95300 0.07493 0.23500 -1.0636  3 1.0
+AFILE
+../../xfoil/sd7062.dat
+CLAF
+1.0
+CONTROL
+aileron 1.0 0.750 0 0 0 -1
+SECTION
+0.41500 1.02500 0.07449 0.23500 -1.5000  0 1.0
+AFILE
+../../xfoil/sd7062.dat
+CLAF
+1.0
+#==============================================================
+BODY
+Fuselage
+24 1.0
+BFIL
+fus_body.dat

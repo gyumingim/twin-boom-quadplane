@@ -6,7 +6,7 @@ MASS vtol.mass
 MSET 0
 OPER
 M
-X 0.57176
+X 0.44352
 
 A C 0.1
 D2 PM 0

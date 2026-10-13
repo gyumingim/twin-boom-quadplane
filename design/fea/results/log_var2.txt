@@ -1,0 +1,8 @@
+  [legs_ends] level: 붐 166, 다리 138, ΣN 5897
+  [legs_ends] nose_up5_rear2: 붐 201, 다리 186, ΣN 5049
+  [legs_ends] roll5_side2: 붐 206, 다리 144, ΣN 2948
+  [legs_ends] side/fwd: 붐 176/166, 다리 145/213
+  [brace_150] level: 붐 144, 다리 126, ΣN 7151
+  [brace_150] nose_up5_rear2: 붐 151, 다리 140, ΣN 4277
+  [brace_150] roll5_side2: 붐 172, 다리 147, ΣN 3575
+  [brace_150] side/fwd: 붐 148/135, 다리 127/198

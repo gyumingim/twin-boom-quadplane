@@ -1,6 +1,6 @@
 """build_all.py — 모든 파트 모듈 실행 + 조립 STEP + 간섭·베드·구멍 검사 + 그림 + 출력 목록
 
-    python build_all.py                              # 기본 설계 (b 1800, mPlane 2.3, mVtol 3.3) → out/
+    python build_all.py                              # 기본 설계 (geom.DEFAULT_INPUTS: rev3.1 b 2050, mPlane 6.95, mVtol 8.55) → out/
     python build_all.py --b 1500 --mv 2.4 --mp 1.7   # 다른 날개폭 → out_b1500_mp1.7_mv2.4/
     python build_all.py --skip-build                 # 파트는 다시 만들지 않고 조립·검사·그림·목록만
     python build_all.py --only wing,tail             # 일부 모듈만 다시 만들고 조립·검사
@@ -38,19 +38,31 @@ MODULES = [  # (이름, 스크립트, 추가 인자)
     ("fuselage", "parts_fuselage.py"),
     ("small", "parts_small.py"),
 ]
-DEFAULT = {"b": 1800.0, "mPlane": 2.3, "mVtol": 3.3}
+sys.path.insert(0, str(CAD_DIR))
+import geom as _geom  # noqa: E402
+# rev3.1 통합: geom.DEFAULT_INPUTS 에서 읽음 (rev3.1 = 8.55 / 6.95 — 예전 상수 8.1 / 6.5 가 무게 보고에 남아 있었음)
+DEFAULT = {k: _geom.DEFAULT_INPUTS[k] for k in ("b", "mPlane", "mVtol")}
 
 # 같은 구입품을 여러 모듈이 참조로 내보낸 것 — 조립·절단 목록에서는 하나만 씀
 REF_DUPLICATES = {
     "nodes_ref_centre_spar": "wing_ref_centre_spar",
     "nodes_ref_outer_spar_R": "wing_ref_outer_spar_R",
     "nodes_ref_outer_spar_L": "wing_ref_outer_spar_L",
+    # rev3.1 통합: 뒤 튜브 참조는 날개 쪽이 기준 (노드 참조의 바깥 뒤 튜브 z 는 중앙 zR 81.27 로 잡혀 날개 실제 84.0 과 2.7 다름 → 겹침 8 건)
+    "nodes_ref_rear_in": "wing_ref_rear_rod_C",
+    "nodes_ref_rear_out_R": "wing_ref_rear_rod_R",
+    "nodes_ref_rear_out_L": "wing_ref_rear_rod_L",
     "tail_ref_boom_end_R": "nodes_ref_boom_R",
     "tail_ref_boom_end_L": "nodes_ref_boom_L",
 }
 INTERFERENCE_TOL = 1.0      # mm³
 TIME_LIMIT_S = 150.0       # 간섭 검사: 이 시간을 넘으면 OCC 정확 계산 대신 메시 값 사용
 REF_TOL = 1.0               # mm³ (출력 파트와 카본 참조가 겹치면 구멍이 빠진 것)
+
+
+def _pm(e) -> float:
+    """파트 출력 무게 g = est_mass_g + meta.modifier_extra_g — cadlib.entry_mass_g 와 같은 장부 (rev3.3 꼬리 리뷰 D4)"""
+    return float(e.get("est_mass_g") or 0) + float((e.get("meta") or {}).get("modifier_extra_g") or 0)
 
 
 def module_of(name: str, e: dict) -> str:
@@ -122,17 +134,9 @@ def _bb_overlap(a, b, pad=0.01):
 
 
 def common_volume(a, b) -> float:
-    from OCP.BRepAlgoAPI import BRepAlgoAPI_Common
-    from OCP.GProp import GProp_GProps
-    from OCP.BRepGProp import BRepGProp
-    op = BRepAlgoAPI_Common(a.wrapped, b.wrapped)
-    op.SetFuzzyValue(1e-4)
-    op.Build()
-    if not op.IsDone():
-        return float("nan")
-    pr = GProp_GProps()
-    BRepGProp.VolumeProperties_s(op.Shape(), pr)
-    return abs(pr.Mass())
+    """겹친 부피 — cadlib.common_volume (OCC Common + 절대 처짐 메시 부피, 리뷰 rev3_2 D2)"""
+    import cadlib as cl
+    return cl.common_volume(a, b)
 
 
 def interferences(shapes: dict, tol: float, against: dict | None = None, log=None):
@@ -429,8 +433,17 @@ def render(parts, refs, man, img_dir: Path, tag=""):
         mat = man["parts"][n]["material"] if n in parts else ("BOUGHT" if is_bought(n, man.get("refs", {}).get(n, {})) else "REF")
         tris = []
         for sol in s.solids():
-            vs, fs = sol.tessellate(0.8, 0.5)
-            tris += [[(vs[i].X, vs[i].Y, vs[i].Z) for i in f] for f in fs]
+            try:
+                pieces = [sol.tessellate(0.8, 0.5)]
+            except AttributeError:      # 메시 커널 BRep(평면 삼각형 면)에서 삼각분할이 빠진 면이 있으면 면마다 따로, 실패한 면은 그림에서만 뺌
+                pieces = []
+                for fc in sol.faces():
+                    try:
+                        pieces.append(fc.tessellate(0.8, 0.5))
+                    except AttributeError:
+                        pass
+            for vs, fs in pieces:
+                tris += [[(vs[i].X, vs[i].Y, vs[i].Z) for i in f] for f in fs]
         mesh.append((n, mat, tris))
     allp = [p for _, _, t in mesh for tri in t for p in tri]
     lo = [min(p[i] for p in allp) for i in range(3)]
@@ -441,7 +454,7 @@ def render(parts, refs, man, img_dir: Path, tag=""):
     used = {m for _, m, _ in mesh}
     legend = [Patch(color=hexc[k], label=names.get(k, k)) for k in ("LW", "PLA", "REF", "BOUGHT", "PETG", "PACF", "ASA", "TPU") if k in used]
     out = []
-    for nm, elev, azim, title in [("iso", 24, -52, "등각"), ("top", 90, -90, "위에서 (x 오른쪽 = 뒤)"), ("side", 0, -90, "옆에서 (오른쪽 날개 쪽)")]:
+    for nm, elev, azim, title in [("iso", 24, -52, "등각"), ("top", 90, -90, "위에서 (x 오른쪽 = 뒤)"), ("side", 0, -90, "옆에서 (오른쪽 날개 쪽)"), ("front", 0, 180, "앞에서 (코 쪽)")]:
         fig = plt.figure(figsize=(16, 11), dpi=110)
         ax = fig.add_subplot(1, 1, 1, projection="3d")
         for n, mat, tris in mesh:
@@ -525,7 +538,7 @@ def fastener_bom(man):
                 L = int(m2.group(1))
             bolts.append({"len": L, "qty": q, "joint": f"{scr[j][0]} → {n}", "label": lab})
         else:
-            L = int(m.group(1)) if m else 6 if "radial" in lab or "반경" in lab else 8
+            L = int(m.group(1)) if m else 8          # rev3: 나사는 M3×8/12/20 만 — 길이가 안 적힌 바깥 나사는 8 (붐 벽 관통 마개 등)
             bolts.append({"len": L, "qty": q, "joint": f"(밖에서) → {n}", "label": lab})
     for j, (sn, q, s) in enumerate(scr):
         if j in used:
@@ -578,28 +591,52 @@ def est_time_h(e):
     return vext / q / 3600 * 1.3 + 0.1
 
 
-ASSEMBLY_ORDER = [
-    ("인서트 넣기", "모든 인서트 자리(Ø4.2, 입구 1×45° 챔퍼)에 M3 열압입 인서트를 인두로 넣어요. PLA 는 약 190–200 °C, LW-PLA 는 180 °C 정도로 천천히. 접착제는 어디에도 안 써요."),
-    ("동체 외피", "fus_shell_s0–s3 를 이음 플랜지끼리 맞대요. 출력 핀 Ø4 가 소켓에 들어가 정렬되고, 이음면마다 M3×8 3개(좌우 + 바닥)로 조여요. 단, fus_saddle_fc 는 s2·s3 를 잇기 전에 s3 앞쪽 열린 끝으로 먼저 넣어요. x 578 이음은 해치 쪽에서 긴 볼 드라이버(약 150 mm)로 조여요."),
-    ("기어 · 트레이 · FC", "fus_gear_mount_455 / 645 와 뒤 쐐기를 바닥 안쪽에 넣어요(기어 볼트가 외피째 조임). 배터리 트레이(fus_bat_tray)와 새들·FC 유닛(fus_saddle_fc)은 아래에서 M3×8 로 고정해요. 머리는 바닥 카운터보어 Ø6×3.2 안에 묻혀요. FC 는 M2 로 30.5 패턴 인서트에 달아요."),
-    ("롱저론 · 방화벽", "Ø4 카본봉 롱저론 2개(약 137 mm)를 뒤 기어 프레임에서 방화벽까지 꽂아요. 방화벽(fus_firewall, PLA)을 옆 M3×8 4개로 꼬리 끝 외피에 조여요. 푸셔 모터와 방화벽 사이에 1 mm 알루미늄(또는 G10) 열차단판 + 나일론 스페이서 5 mm 를 꼭 넣어요. PLA 는 약 55 °C 에서 물러져요."),
-    ("해치", "fus_hatch_a 뒤끝을 fus_hatch_b 앞 턱에 얹어요. 자석 Ø6×3 6쌍으로 붙어요."),
-    ("중앙 날개", "중앙 스파 Ø16 (612)과 뒤봉 Ø4 를 wing_C1–C3 에 꿰고, 이음면마다 아랫면 포켓에서 M3×10 2개로 조여요. 노드블록 R/L 을 스파 끝에 끼우고 아랫면에서 M3×25 1개씩(스파 Ø3.2 드릴) 관통해 잠가요. C1·C3 의 홈이 노드블록을 감싸요."),
-    ("붐 · 리프트 모터", "Ø20 붐을 노드블록 클램프 2곳에 끼우고 캡(node_cap_*)을 M3×8 로 조여요. 리프트 모터는 구입한 Ø20 튜브 클램프 모터 마운트 4개에 달고, 붐 앞·뒤 끝(x 101 / 1001)에 끼워 모터판이 바깥쪽으로 3° 기울도록 맞춘 뒤 클램프를 조여요."),
-    ("꼬리", "붐 끝에 tail_joint_R/L 을 끼우고 아래 용골에서 M3×35 2개씩 붐(Ø3.2 관통)을 지나 핀 뿌리 인서트에 조여요. 핀 스파 Ø8 을 꽂고 tail_fin 을 얹어요. 수평 스파 Ø10 (580)을 tail_stab_L/C/R 에 꿰고 분할부를 아랫면 접근창에서 M3×10 4개로, 핀 꼭대기에는 윗면에서 M3×16 4개로 조여요. 승강타 · 방향타는 Ø3 카본 힌지봉에 꿰어요(막힌 구멍이라 빠지지 않음)."),
-    ("외측 날개", "외측 스파 Ø10 (498)과 뒤봉 Ø4 를 wing_OR/OL 1–3 에 꿰고 이음부를 M3×10 으로 조여요. 패널을 노드블록에 밀어 끼우고 뿌리 리브 포켓에서 M3×10 2개로 노드블록 바깥면 인서트에 조여요."),
-    ("보조익 · 서보", "보조익 2조각을 Ø3 힌지봉에 꿰고 Ø3×30 핀으로 서로 고정해요(혼 일체). 힌지봉은 외측 패널 뿌리에서 넣고 C3 뒤 혼이 막아요. 서보를 OR2 베이에 넣고 덮개(servo_cover)를 M3×10 4개로 조여요."),
-    ("날개 장착", "중앙 날개를 동체 새들 위에 올리고 M3×20 날개 볼트 4개로 fus_saddle_fc 인서트에 조여요. 블렌드 필렛이 날개 뿌리를 감싸요."),
-    ("랜딩기어", "카본 아치판(20×2.5)을 기어 마운트에 아래에서 조여요(앞 M3×12, 뒤 쐐기 포함 M3×25). 끝에 gear_foot 를 M3×16 으로 달아요."),
-    ("마무리", "GPS 는 중앙날개 윗면 x 609 근처에 Dual Lock. 배선 정리, 무게중심 확인, 조종면 방향 · 각도 확인."),
+ASSEMBLY_ORDER = [   # rev3.8 (b 2050). 나사는 M3×8 / ×12 / ×20 만, 모두 겉면에서 일직선. 접착은 동체 외피 조각 사이 3곳만 (CR-B1, REQUIREMENTS 32행 예외)
+    ("인서트 넣기", "모든 인서트 자리(Ø4.2 × 6.7 막힌 구멍, 입구 1×45° 챔퍼)에 M3 열압입 인서트를 인두로 넣어요. PLA 는 약 190–200 °C 로 천천히, 수직으로. 동체 외피 이음 3곳에만 접착제를 써요(아래)."),
+    ("동체 외피 (접착, CR-B1)", "먼저 폰·STM32 보드·수신기·푸셔 ESC·배선을 넣고 벤치 시험해요(접착 뒤에는 동체를 못 뗌, 장비는 해치 밑이라 해치로 정비). 마른 끼움을 확인한 뒤 2액 에폭시 30분형으로 3곳을 붙여요: x 207 = 따로 출력한 U 띠(fus_bond_band_x207)를 코 1·코 2 속에 반씩, x 414 = 코 2 슬리브 → 합친 중앙 조각(fus_centre), x 651 = 꼬리(fus_tail) 슬리브 → 중앙 조각. 겹침 12, 틈 0.15 [확인 필요 Q5·Q6 — 사용자 시편 design/cad/coupons]. 슬리브 바깥 P120~P180·외피 안쪽 P220~P320 사포 → IPA. 이음마다 24 h 경화."),
+    ("배터리 받침 · 전자장비 칸", "배터리 받침은 코 조각 외피와 한 몸이에요(따로 트레이 없음). FC 판은 없어요(CR-E1 폰 + STM32). 폰 홀스터(오른쪽 벽)·STM32 보드(Matek H743-WING V3 권장, 폼 패드)·수신기 레일·ESC 선반은 코 2 일체 받침이고 벨크로 + 끈으로 묶어요(나사 없음). ESC 는 수신기를 먼저 빼야 꺼낼 수 있어요."),
+    ("방화벽 · 푸셔", "방화벽(fus_firewall, PLA)을 꼬리 조각 뒤에서 멈춤턱까지 밀어 넣고 옆면 바깥에서 반경 M3×8 4개로 조여요. AT3520 은 시판 마운트로 달고(구멍 패턴 [확인 필요 B9] — 지금 방화벽은 가운데 Ø56 패드만 있고 구멍 없음), 마운트와 방화벽 사이에 공기 틈 ≥ 5 mm 스페이서와 1 mm 알루미늄(또는 G10) 열차단판을 넣어요. PLA 는 약 55 °C 에서 물러져요."),
+    ("해치 A·B · 걸쇠", "넓은 해치 두 장(fus_hatch_A x 7~207, fus_hatch_B x 195~390)을 둘레 턱에 얹어요. 닫기: A 앞 혀를 기수 지붕 덧판 밑에 넣고 A 를 내림 → B 뒤 혀를 지붕 덧판 밑에 넣고 B 앞을 내려 A 뒤 혀를 덮음 → 토글 걸쇠 2개(Savigny 40018 IB 류, 구입품)를 걸어요. 걸쇠는 M3×8 4개씩 인서트에 고정(머리는 걸쇠 판 위, REQUIREMENTS 13행 돌출 예외). 열기는 거꾸로."),
+    ("중앙 날개 · 노드 구간", "중앙 스파와 중앙 뒤 튜브(클램프 관통, 끝 y ±400)를 wing_CR/CL · wing_NR/NL 에 꿰어요. wing_C* 안쪽 끝은 합친 중앙 조각의 혀 2개를 덮고, wing_N 안쪽 혀 2개는 wing_C 패드에, 바깥 혀 2개는 wing_O1 패드에 들어가 아랫면에서 M3×8 로 조여요(머리 플러시). 바깥 스파는 스파 고리(node_spar_ring_in/out_R/L) 2개를 끼워 중앙 스파 속으로 75 mm 겹쳐 넣어요 [확인 필요 R2]. 스파·붐 회전 고정은 [확인 필요 B1]."),
+    ("노드 클램프 · 붐 · 리프트 모터", "붐을 주 클램프(node_clamp_main_R/L, 스파 소켓)와 뒤 클램프(node_clamp_rear_R/L, 뒤 튜브 관통) 안장에 얹고, 캡(node_cap_main/rear_R/L)을 아래에서 M3×20 (주 4개 · 뒤 2개) 수직으로 조여요. 클램프 윗면은 wing_N 창 안에서 날개 겉면이 돼요. 붐 앞끝 마개(node_boom_nose_R/L)는 아래에서 M3×8. MN501-S 는 구입한 붐 클램프 모터 마운트 4개에 달아요(바닥 PCD [확인 필요 B5]). 캡 나사는 정기적으로 다시 조여요(붐 회전 고정 B1 전까지)."),
+    ("꼬리 (GV293식, 21조각)", "붐 끝에 붐 플러그(tail_boom_plug_R/L)를 넣고 기운 핀 + 굽힘 + 포드 조각(tail_fin_R/L)을 끼운 뒤 포드 아랫면에서 M3×12 로 붐 벽을 지나 플러그 인서트에 조여요. 수평판 봉(Ø10)을 tail_stab_L/C/R 에 꿰고 이음 혀 4곳을 아랫면에서 M3×8 2개씩 조여요. 핀 스파·방향타 봉 위끝은 마개 2종(tail_rod_cap_R/L · tail_rod_cap2_R/L)을 M3×8 로 덮어요. 승강타는 가운데에서 둘로 나뉘어요: 반쪽마다 서보 1(y ±154, 덮개 tail_servo_cover_ER/EL) · D컷 힌지봉 1(가운데 끝 막힘). 바깥 조각(tail_elev_out_*)을 먼저 너클에 끼우고 안쪽 조각(tail_elev_in_*)을 토크 키에 물려요. 서보선은 Ø6 통로로 핀 → 포드 → 붐. 두 승강타 서보의 중립·방향을 지상에서 맞춰요."),
+    ("바깥 날개 · 보조익", "바깥 스파·뒤봉을 wing_OR/OL 1–3 에 꿰고, 안쪽 조각 혀 위에 바깥 조각 패드를 덮어 아랫면에서 M3×8 2개로 조여요. OR1/OL1 뿌리는 노드블록 바깥 혀를 덮어요. 보조익 조각(ail_*1–3)은 Ø3 카본 힌지봉에 꿰고 조각끼리 Ø3×30 카본 핀으로 같이 돌게 해요. 서보 덮개(servo_cover_R/L)는 M3×8 2개."),
+    ("조종 혼 · 푸시로드", "혼(horn_ail_R/L · horn_ele_R/L · horn_rud_R/L)은 겉으로 나와요(돌출 ≤ 5, 승강타 약 5.1 [확인 필요 R3]). 혼 바닥을 조종면 주머니에 끼우고 반대쪽 겉면 카운터보어에서 M3×8 1개로 혼 속 인서트에 조여요. 보조익은 Ø3 카본 힌지봉 [확인 필요 R1] 을 O1 뿌리면에서 너클·보조익 앞전에 꿰어요(wing_N 붙이기 전). 푸시로드 Ø2, 링크 부품 [확인 필요 R4]."),
+    ("착륙장치", "붐 다리 4개 (rev3.5): 양쪽 카본 붐의 리프트 모터 마운트 바로 안쪽 (앞 x 27 · 뒤 x 945) 에 두 반쪽 안장 엘보 (gear_elbow_*_low/cap) 를 위 반쪽 날개판에서 M3×12 4개로 조이고, 아래 반쪽 패드 면에서 강철 M3×12 나사 핀 2개 (±45°) 를 붐 벽 Ø3.5 구멍 (legF/legR _o·_i, 드릴 지그 J-leg45) 까지 넣어 돌림을 막아요. 아래 반쪽은 눕혀서 출력 (소켓 축이 층 평면 안, FEA 74b6cb5). 카본 다리 Ø18/16 을 엘보 소켓과 발 (gear_foot_*) 에 넣고 홈 조임 M3×12 로 조여요 (iface_legs)."),
+    ("마무리", "배터리(Tattu G-Tech 6S 22000)를 받침에 넣고 벨크로 끈 2개를 받침 창으로 둘러 묶어요. 앞뒤로 밀어 무게중심을 맞춰요(설계 30 % MAC). 배선 정리, 조종면 방향·각도 확인."),
 ]
 
-SIMPLIFY = [  # (묶음, 전 파트, 후 파트, 메모)
-    ("동체", 22, 12, "칼라 3개 → 외피 일체 플랜지, 해치 2장, 기어 링+하드포인트 합침, 새들+FC 선반 합침"),
-    ("주익", 23, 15, "C1 = C3 거울, 왼쪽 = 오른쪽 거울, 보조익 3 → 2 조각, 서보 프레임을 OR2 에 합침, 볼트 부싱 없앰"),
-    ("노드 · 모터 마운트", 15, 6, "출력 리프트 마운트·캡 8개 → 구입품, 방화벽은 동체 모듈로, 캡 4개는 같은 모양"),
-    ("꼬리", 14, 12, "코너블록을 수평꼬리 바깥 조각에 합침, 혼 일체"),
-    ("작은 파트", 11, 6, "GPS 마스트·판, 혼 3종, TPU 발 없앰 → gear_foot ×4 + horn_ail ×2"),
+SIMPLIFY = [  # (묶음, rev2 파트 수, 매니페스트 모듈 이름, rev3 에서 바뀐 것) — rev3 수는 매니페스트에서 셈
+    ("동체", 12, "fuselage", "동체 + 날개 뿌리를 합친 중앙 조각, 외피 조각 사이 접착 이음 3곳(rev3.8 CR-B1), 넓은 해치 A·B + 토글 걸쇠 2(CR-H1·H2), 배터리 받침·전자장비 받침 외피 일체"),
+    ("주익", 15, "wing", "중앙날개 C 한 조각(좌우), 바깥 3조각, 보조익 3조각, 서보 덮개"),
+    ("노드 · 모터 마운트", 6, "nodes", "노드블록 = 날개 전체 시위 한 조각, 붐 앞끝 마개 추가, 리프트 마운트는 구입품"),
+    ("꼬리", 12, "tail", "GV293식 기운 핀 ∩(rev3.8 CR-T1): 핀 + 굽힘 + 포드 한 조각, 수평판 3조각, 승강타 2분할 4조각 · 서보 2, 붐 플러그 · 봉 마개 2종 · 서보 덮개 4"),
+    ("작은 파트", 6, "small", "카본 아치판 → PLA 아치 3조각 ×2 → (rev3.4) 붐 다리 엘보 · 발, 숨은 혼"),
+]
+
+# 슬라이서 설정 (방식별). PLA, 노즐 0.4, 층 0.2. 값은 cadlib.LIGHT_RULES / SLICER_PROFILES 와 같은 뜻 — 파트별 값은 manifest 'slicer_profile',
+# 예외는 표의 '출력 메모'(manifest meta.print). rev3.1: 날개·블록류 = gyroid (사용자 결정 2026-10-05), modifier STL = out/stl/<파트>__mod100.stl
+SLICER = [  # (방식, 쓰는 파트, 벽, 윗/아랫면, 채움, modifier · 서포트)
+    ("gyroid (wing)", "날개 조각 C · N · O · 보조익 (rev3.1)", "1줄 (기본, 0.42/0.45) — 2줄은 +38 % 무게", "5 / 3",
+     "자이로이드 3 % (rev3.3b, DECISIONS 2026-10-08)", "<파트>__mod100.stl 을 modifier 로 겹치고 채움 100 % (혀·패드·인서트 보스·너클·혼 자리). 세워 출력, 서포트 없음"),
+    ("gyroid (block)", "노드 클램프·캡·부싱 · 붐 마개 · 방화벽 · FC 판 · 붐 플러그 · 혼 · 착륙장치 (rev3.1)", "3~5줄 (착륙장치 4줄)", "5 / 3",
+     "자이로이드 5 %", "인서트 보스 · 소켓 · 클램프 · 볼트 자리 = __mod100.stl 채움 100 %"),
+    ("shell", "수평판 · 핀 · 동체 외피 (rev3 유지)", "외피가 모델에 0.45 (1줄) 로 들어 있음 → 벽 2 이상이면 그대로 1줄",
+     "3 / 3", "100 % (속은 이미 비어 있고, 혀·패드·보스만 꽉 참)", "서포트 없음이 기본. 굽힘·포드 아랫면만 tree 서포트 + 브림 8 (manifest meta.print.supports)"),
+    ("vase", "승강타 · 방향타 (rev3 유지)", "1줄 0.45 (단일 벽)", "0 / 0 (끝 리브는 모델에 있음)", "0 %",
+     "힌지 띠 · 혼 보스 · 토크 키 둘레 modifier 100 %"),
+    ("light", "방화벽 · FC 판 (rev3 그대로 남은 2개 — 동체 담당이 gyroid 로 옮길 것)", "3줄 1.2 (착륙장치 4줄 1.6)", "4 / 4",
+     "15 % 자이로이드 (착륙장치 25 %)", "인서트 보스 · 소켓 · 볼트 자리 둘레 modifier 100 %"),
+]
+SLICER_COMMON = ("공통: 재료는 일반 PLA 하나, 노즐 0.4, 층 0.2, 노즐 205–215 °C, 베드 60 °C, 냉각 100 %, 이음면은 솔기(seam) 뒤쪽. "
+                 "STL 은 이미 출력 방향으로 놓여 있으니 돌리지 마세요(대각 배치 파트는 rz 각도대로). "
+                 "gyroid 무게는 Bambu Studio 슬라이스로 보정(날개 ±3 %, 블록 ±5 %, tools/slice_calibrate.py), 그 밖은 추정 ±15 %.")
+
+POWER = [  # (품목, 사양, 기체 쪽 자리, 상태)
+    ("리프트 모터 ×4", "T-MOTOR MN501-S 360KV, 6S, 18″ 프롭 (사용자 보유)", "구입 붐 클램프 모터 마운트 (bought_lift_mount_M1–M4 참조)", "바닥 PCD [확인 필요 B5]"),
+    ("푸셔 모터", "T-MOTOR AT3520 KV550, 6S, APC 12×10E", "시판 마운트 + PLA 방화벽 (fus_firewall)", "마운트 구멍 패턴 [확인 필요 B9]"),
+    ("배터리", "Tattu G-Tech 6S 22000 mAh 30C LiPo 1개, 약 2460 g, 제조사 206 × 91 × 61 mm, XT90-S", "코 조각 외피 일체 받침 (길이 215 · 폭 91 로 잡음) + 벨크로 끈 2", "치수 [확인 필요 B10] (computeDesign 프리셋 215 × 95 × 65)"),
+    ("서보", "보조익 25 g급 ≥ 5 kg·cm, 승강타·방향타 9–13 g 슬림 ≥ 1.5 kg·cm (iface_ctrl.SERVO_CLASS)", "조종면 앞 고정면 속 자리 + 나사 덮개", "모델 [확인 필요 B11]"),
 ]
 
 
@@ -616,13 +653,13 @@ def mass_budget(man: dict, inputs: dict) -> dict:
             continue
         q = int(e.get("meta", {}).get("qty", 1) or 1)
         k = "LW-PLA" if e["material"] == "LW" else "PLA"
-        printed[k] = printed.get(k, 0.0) + e["est_mass_g"] * q
+        printed[k] = printed.get(k, 0.0) + _pm(e) * q
     bought = sum(float((e.get("meta") or {}).get("mass_g", 0)) for n, e in man.get("refs", {}).items() if is_bought(n, e))
     n_bought = sum(1 for n, e in man.get("refs", {}).items() if is_bought(n, e))
     _, bsum, n_ins = fastener_bom(man)
     n_scr = sum(bsum.values())
     hw = n_ins * 0.45 + sum(q * (0.35 + 0.045 * L) for L, q in bsum.items())   # 인서트 0.45 g, M3 강 볼트 ≈ 0.35 + 0.045·L g
-    rows = [("출력물 LW-PLA (외피)", printed.get("LW-PLA", 0.0)), ("출력물 일반 PLA", printed.get("PLA", 0.0)),
+    rows = [("출력물 일반 PLA", printed.get("PLA", 0.0) + printed.get("LW-PLA", 0.0)),
             (f"구입 리프트 모터 마운트 ×{n_bought}", bought), (f"M3 볼트 {n_scr} + 인서트 {n_ins}", hw)]
     rows += [(it["n"], it["g"]) for it in items if it["n"].startswith("카본")]
     skip = ("출력물", "동체 내부", "붐 리브", "조인트블록", "방화벽", "리프트 모터 마운트", "접착제", "카본", "배터리")
@@ -645,6 +682,88 @@ def mass_budget(man: dict, inputs: dict) -> dict:
             "note": "출력물 무게는 슬라이서 설정(벽·채움)에 따라 ±15 %. 전력은 computeDesign 값(설계 무게 기준)을 무게 비로 환산 — 제자리 ∝ m^1.5, 순항 ∝ m"}
 
 
+
+def _slice_lookup(out_dir: Path) -> dict:
+    """out/slice_rev3_1.json (tools/slice_mod.py) → {파트: (modifier 포함 슬라이스 g, 슬라이스 시각 epoch)}. 없으면 {}.
+    rev3.3b: out/slice_wing3.json (날개 3 % 다시 슬라이스) 이 있으면 그 값을 덮어씀. 시각은 STALE 표시용 (STL 이 더 새로우면)."""
+    res = {}
+    for fn in ("slice_rev3_1.json", "slice_wing3.json"):
+        try:
+            d = json.loads((out_dir / fn).read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            continue
+        try:
+            ts = time.mktime(time.strptime(d.get("time", ""), "%Y-%m-%dT%H:%M:%S"))
+        except Exception:  # noqa: BLE001
+            ts = 0.0
+        for r in d.get("parts", d.get("rows", [])) if isinstance(d.get("parts", d.get("rows")), list) else []:
+            g = r.get("mod_g") if r.get("mod_g") is not None else r.get("plain_g")
+            if g is not None:
+                res[r["name"]] = (g, ts)
+    return res
+
+
+def _mirror_name(n: str) -> str:
+    """왼쪽 파트 이름 → 오른쪽 짝 (ail_L1 → ail_R1, wing_OL2 → wing_OR2, tail_fin_L → tail_fin_R)"""
+    m = re.sub(r"_L(\d*)$", lambda g: "_R" + g.group(1), n)
+    return m if m != n else re.sub(r"_([A-Z])L(\d*)$", lambda g: "_" + g.group(1) + "R" + g.group(2), n)
+
+
+def _part_slicer_rows(items, modname, out_dir: Path, E) -> str:
+    """파트별 슬라이서 설정 표 행: 벽 · 윗/아랫면 · 채움 · modifier · 모델 g · 슬라이스 g"""
+    sl = _slice_lookup(out_dir)
+    rows = []
+    for mod, n, e in items:
+        sp = e.get("slicer_profile") or {}
+        con = e.get("construction", "")
+        if con == "solid" or not sp:
+            walls, tb, fill = "4", "5 / 5", "100 %"
+        else:
+            walls = str(sp.get("walls", "-"))
+            tb = f"{sp['top']} / {sp['bottom']}" if "top" in sp else ("3 / 3" if con == "shell" else "4 / 4")
+            f = float(sp.get("infill", 0) or 0)
+            pat = sp.get("pattern", "-")
+            fill = (f"{pat} {f * 100:.0f} %" if pat not in ("-", "", None) else f"{f * 100:.0f} %")
+            if con == "shell":
+                fill += " (모델이 실제 외피 · 리브)"
+            elif con == "vase":
+                fill += " (단일 벽)"
+        mstl = e.get("modifier_stl")
+        mtxt = (f"{mstl.split('/')[-1]} ({float(e.get('modifier_mm3') or 0) / 1000:.1f} cm³)" if mstl else "—")
+        sg = sl.get(n) or sl.get(_mirror_name(n))
+        sgt = "—"
+        if sg is not None and isinstance(sg[0], (int, float)):
+            sgt = f"{sg[0]:.1f}"
+            stl = out_dir / "stl" / f"{n}.stl"
+            if stl.exists() and sg[1] and stl.stat().st_mtime > sg[1] + 60:
+                sgt += " (STALE)"   # rev3.3b: 슬라이스가 STL 보다 오래됨 (날개 출력 리뷰 D2)
+        rows.append(f"<tr data-mod='{mod}'><td>{E(modname.get(mod, mod))}</td><td class='mono'>{E(n)}</td><td>{E(con)}</td>"
+                    f"<td class='num'>{E(walls)}</td><td class='num'>{E(tb)}</td><td>{E(fill)}</td><td class='mono'>{E(mtxt)}</td>"
+                    f"<td class='num'>{_pm(e):.1f}</td><td class='num'>{sgt}</td></tr>")
+    return "".join(rows)
+
+def pitot_print_html(E) -> str:
+    """피토 구입품 (rev3.3b: 파트는 기본 out/ 표에 있음, out_pitot 표는 뺌) — out_pitot/pitot_variant.json · pitot_iface.json 이 있을 때만 (통합 담당)"""
+    d = CAD_DIR / "out_pitot"
+    try:
+        v = json.loads((d / "pitot_variant.json").read_text(encoding="utf-8"))
+        pi = json.loads((d / "pitot_iface.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return ""
+    s, p, c = pi["sensor"], pi["pitot"], pi["R"]["cable"]
+    buy = [(s["model"], "2", s["shop"]), ("피토 머리", "2", p["head"]),
+           (f"카본관 {p['ext_od']:g}×{p['ext_id']:g} (연장관)", f"2 × {pi['R']['station']['ext_tube_len']} mm", p["protrusion_rule"]),
+           (f"실리콘 튜브 ID {pi['tube']['id']:g} / OD {pi['tube']['od']:g}", "4가닥", "센서 동봉 40 cm 로 모자라면"),
+           ("JST-GH 4P CAN 선", "2", c["buy"]), ("M3×8 + 인서트 (덮개)", "4 + 4", "덮개 2개 × 2 — 위 볼트 표에는 없음 (기본판 기준)")]
+    brow = "".join(f"<tr><td>{E(a)}</td><td>{E(b)}</td><td>{E(cc)}</td></tr>" for a, b, cc in buy)
+    return f"""
+<h2>대기속도계 2개 — 양쪽 날개 피토 (기본 빌드에 포함, rev3.3)</h2>
+<p class="mut">피토 파트(OR2/OL2 소켓 · 통로, <span class="mono">pitot_cover_R/L</span>, 동체 통로)는 <b>위 표(out/)에 이미 들어 있어요</b> — 날개 3 % 무게 · 슬라이스도 위 표 값.
+끄려면 <span class="mono">WING_PITOT=0 FUS_PITOT=0</span>. 옛 스위치판 결과 <span class="mono">out_pitot/</span>(5 % 시절)은 쓰지 마세요. 구입품 +{pi['mass_total_g']} g (추정). 설치·배선: build_guide.html 4-12.</p>
+<div class="wrap"><table><thead><tr><th>구입품 (대기속도계 2개)</th><th>수량</th><th>메모 · 출처</th></tr></thead><tbody>{brow}</tbody></table></div>
+"""
+
+
 def write_print_list(man, rep, path: Path, inputs, out_dir: Path):
     E = lambda s: html.escape(str(s))
     rows = []
@@ -658,7 +777,7 @@ def write_print_list(man, rep, path: Path, inputs, out_dir: Path):
         th = est_time_h(e)
         tot_time += th * q
         tot_n += q
-        tot_mass[e["material"]] = tot_mass.get(e["material"], 0) + e["est_mass_g"] * q
+        tot_mass[e["material"]] = tot_mass.get(e["material"], 0) + _pm(e) * q
         o = e["orientation"]
         meta = e.get("meta", {})
         note = meta.get("print_note") or meta.get("print") or ""
@@ -669,7 +788,7 @@ def write_print_list(man, rep, path: Path, inputs, out_dir: Path):
         rows.append(f"<tr data-mod='{mod}'><td>{E(modname.get(mod, mod))}</td><td class='mono'>{E(e['stl'].split('/')[-1])}</td><td>{E(e['material_name'])}</td>"
                     f"<td>{E(e['construction'])}</td><td class='num'>{q}</td><td class='mono'>{E(o if len(str(o)) < 12 else '회전')}"
                     f"{rzs}</td>"
-                    f"<td class='num'>{'×'.join(f'{v:.0f}' for v in e['bbox_print'])}</td><td class='num'>{e['est_mass_g']:.1f}</td>"
+                    f"<td class='num'>{'×'.join(f'{v:.0f}' for v in e['bbox_print'])}</td><td class='num'>{_pm(e):.1f}</td>"
                     f"<td class='num'>{th:.1f}</td><td class='{'ok' if ok else 'bad'}'>{'통과' if ok else '초과'}</td><td class='note'>{E(note)}</td></tr>")
     bolts, bsum, n_ins = fastener_bom(man)
     carb = carbon_list(man)
@@ -696,7 +815,14 @@ def write_print_list(man, rep, path: Path, inputs, out_dir: Path):
     bolt_detail = "".join(f"<tr><td>M3×{b['len']}</td><td class='num'>{b['qty']}</td><td class='mono'>{E(b['joint'])}</td><td>{E(b['label'])}</td></tr>" for b in bolts)
     carb_rows = "".join(f"<tr><td>{E(c['what'])}</td><td class='num'>{c['len']}</td><td class='num'>{c['qty']}</td><td class='mono'>{E(c['name'])}</td></tr>" for c in carb)
     oth_rows = "".join(f"<tr><td>{E(k)}</td><td class='num'>{v}</td></tr>" for k, v in other.items() if v)
-    simp_rows = "".join(f"<tr><td>{E(a)}</td><td class='num'>{b}</td><td class='num'>{c}</td><td>{E(d)}</td></tr>" for a, b, c, d in SIMPLIFY) + f"<tr><td><b>합계</b></td><td class='num'><b>{sum(r[1] for r in SIMPLIFY)}</b></td><td class='num'><b>{sum(r[2] for r in SIMPLIFY)}</b></td><td></td></tr>"
+    n_mod = {}
+    for mod, n, e in items:
+        n_mod[mod] = n_mod.get(mod, 0) + int(e.get("meta", {}).get("qty", 1) or 1)
+    simp_rows = "".join(f"<tr><td>{E(a)}</td><td class='num'>{b}</td><td class='num'>{n_mod.get(c, 0)}</td><td>{E(d)}</td></tr>" for a, b, c, d in SIMPLIFY) + f"<tr><td><b>합계</b></td><td class='num'><b>{sum(r[1] for r in SIMPLIFY)}</b></td><td class='num'><b>{sum(n_mod.get(r[2], 0) for r in SIMPLIFY)}</b></td><td></td></tr>"
+    part_slicer_rows = _part_slicer_rows(items, modname, out_dir, E)
+    slicer_rows = "".join(f"<tr><td class='mono'>{E(a)}</td><td>{E(b)}</td><td>{E(c)}</td><td>{E(d)}</td><td>{E(e_)}</td><td>{E(f_)}</td></tr>" for a, b, c, d, e_, f_ in SLICER)
+    pitot_html = pitot_print_html(E)
+    power_rows = "".join(f"<tr><td>{E(a)}</td><td>{E(b)}</td><td>{E(c)}</td><td>{E(d)}</td></tr>" for a, b, c, d in POWER)
     steps = "".join(f"<li><b>{E(a)}</b> — {E(b)}</li>" for a, b in ASSEMBLY_ORDER)
     mb = rep.get("mass_budget")
     if mb:
@@ -709,7 +835,7 @@ def write_print_list(man, rep, path: Path, inputs, out_dir: Path):
         budget_html = ""
     inp = ", ".join(f"{k} {v}" for k, v in inputs.items())
     imgs = "".join(f"<figure><img src='{E(os.path.relpath(out_dir / 'img' / f'assembly_{v}.png', path.parent).replace(os.sep, '/'))}' alt='{v}'><figcaption>{c}</figcaption></figure>"
-                   for v, c in (("iso", "등각"), ("top", "위"), ("side", "옆")))
+                   for v, c in (("iso", "등각"), ("top", "위"), ("side", "옆"), ("front", "앞")))
     doc = f"""<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>쿼드플레인 출력 목록</title>
@@ -730,7 +856,7 @@ figure{{margin:0}} img{{max-width:100%;border:1px solid var(--line);border-radiu
 ol li{{margin:4px 0}} select{{font:inherit;padding:3px 6px}}
 </style></head><body><main>
 <h1>쌍붐 쿼드플레인 — 출력 목록</h1>
-<p class="mut">설계 입력: {E(inp)} · 만든 때 {E(datetime.datetime.now().strftime('%Y-%m-%d %H:%M'))} · build123d 코드 CAD (Fusion · MCP 안 씀) · 프린터 250×250×250, 여유 5 mm</p>
+<p class="mut">설계 입력: {E(inp)} · 만든 때 {E(datetime.datetime.now().strftime('%Y-%m-%d %H:%M'))} · build123d 코드 CAD (Fusion · MCP 안 씀) · 출력 한계 240×240×240 (대각 배치 허용)</p>
 <div class="kpi">
 <div>출력 파트<b>{tot_n} 개</b><span class="mut">STL {len(items)} 종</span></div>
 <div>추정 무게<b>{total_mass:.0f} g</b><span class="mut">{E(tot_mass_s)}</span></div>
@@ -742,10 +868,22 @@ ol li{{margin:4px 0}} select{{font:inherit;padding:3px 6px}}
 <div class="figs">{imgs}</div>
 
 <h2>출력 파트 (STL)</h2>
-<p class="mut">무게 = 부피 × 밀도 × 채움 (vase 는 겉넓이 × 벽 두께). 시간은 압출 부피 ÷ 실효 압출량(LW-PLA 3.5 · PLA 8 mm³/s) × 1.3 + 6 분 — 슬라이서 값과 다를 수 있어요. 방향: Z = 모델 그대로, X / Y = 그 축을 위로, 회전 = 모듈이 정한 방향 (STL 은 이미 출력 방향으로 놓여 있어요).
+<p class="mut">무게 = 부피 × 밀도 × 채움 (vase 는 겉넓이 × 벽 두께). 시간은 압출 부피 ÷ 실효 압출량(PLA 8 mm³/s) × 1.3 + 6 분 — 슬라이서 값과 다를 수 있어요. 방향: Z = 모델 그대로, X / Y = 그 축을 위로, 회전 = 모듈이 정한 방향 (STL 은 이미 출력 방향으로 놓여 있어요).
 <label>묶음 <select id="f"><option value="">전체</option>{''.join(f'<option value="{m}">{modname[m]}</option>' for m in mods)}</select></label></p>
 <div class="wrap"><table id="t"><thead><tr><th>묶음</th><th>STL</th><th>재료</th><th>방식</th><th>수량</th><th>방향</th><th>출력 크기 mm</th><th>g/개</th><th>시간 h/개</th><th>베드</th><th>출력 메모</th></tr></thead>
 <tbody>{''.join(rows)}</tbody></table></div>
+
+<h2>슬라이서 설정 (방식별)</h2>
+<div class="wrap"><table><thead><tr><th>방식</th><th>파트</th><th>벽</th><th>윗/아랫면 층</th><th>채움</th><th>modifier · 서포트</th></tr></thead><tbody>{slicer_rows}</tbody></table></div>
+<p class="mut">{E(SLICER_COMMON)}</p>
+<h3>파트별 슬라이서 설정</h3>
+<p class="mut">manifest 의 <span class="mono">slicer_profile</span> 그대로예요. modifier 칸에 STL 이 있으면 같은 원점으로 불러와 그 부피만 채움 100 % 로 바꾸세요(Bambu/Orca: 파트 오른쪽 클릭 → 수정자 추가 → STL 불러오기 → 채움 100 %).
+슬라이스 g = Bambu Studio 2.5 CLI 계산값(modifier 포함, <span class="mono">out/slice_rev3_1.json</span>, 날개는 3 % 로 다시 슬라이스한 <span class="mono">out/slice_wing3.json</span>, 왼쪽은 오른쪽 값) — 실제 출력해서 잰 값이 아니에요. (STALE) = 슬라이스가 지금 STL 보다 오래된 값.</p>
+<div class="wrap"><table><thead><tr><th>묶음</th><th>파트</th><th>방식</th><th>벽 (줄)</th><th>윗/아랫면 층</th><th>채움</th><th>modifier 100 %</th><th>모델 g</th><th>슬라이스 g</th></tr></thead><tbody>{part_slicer_rows}</tbody></table></div>
+
+<h2>모터 · 배터리 · 서보 (구입품)</h2>
+<div class="wrap"><table><thead><tr><th>품목</th><th>사양</th><th>기체 쪽 자리</th><th>상태</th></tr></thead><tbody>{power_rows}</tbody></table></div>
+{pitot_html}
 
 <h2>볼트 · 인서트 · 기타 하드웨어</h2>
 <div class="grid2">
@@ -762,9 +900,9 @@ ol li{{margin:4px 0}} select{{font:inherit;padding:3px 6px}}
 <div class="wrap"><table><thead><tr><th>품목</th><th>길이 mm</th><th>수량</th><th>참조 STEP</th></tr></thead><tbody>{carb_rows}</tbody></table></div>
 <p class="mut">길이는 참조 솔리드 기준이에요. 자르기 전에 실물 맞춤으로 1–2 mm 여유를 두세요. 정렬봉 Ø3×20 은 위 하드웨어 표에 있어요.</p>
 
-<h2>단순화 전 → 후</h2>
-<div class="wrap"><table><thead><tr><th>묶음</th><th>전 (개)</th><th>후 (개)</th><th>바꾼 것</th></tr></thead><tbody>{simp_rows}</tbody></table></div>
-<p class="mut">접착 이음 → 0 (모두 M3 나사 + 인서트, 핀·스파로 정렬). 구입품으로 바꾼 리프트 모터 마운트 4개는 출력 파트 수에서 뺐어요. 지금 볼트 길이 {len(bsum)}종 · {sum(bsum.values())}개.</p>
+<h2>rev2 → rev3 파트 수</h2>
+<div class="wrap"><table><thead><tr><th>묶음</th><th>rev2 (개)</th><th>rev3 (개)</th><th>바꾼 것</th></tr></thead><tbody>{simp_rows}</tbody></table></div>
+<p class="mut">접착 이음: rev3.8 부터 동체 외피 조각 사이 3곳만 (CR-B1, 2액 에폭시). 나머지는 모두 M3 나사 + 인서트(핀·스파로 정렬). 구입품으로 바꾼 리프트 모터 마운트 4개는 출력 파트 수에서 뺐어요. 지금 볼트 길이 {len(bsum)}종 · {sum(bsum.values())}개.</p>
 
 <h2>조립 순서</h2>
 <ol>{steps}</ol>
@@ -773,7 +911,7 @@ ol li{{margin:4px 0}} select{{font:inherit;padding:3px 6px}}
 <ul>
 <li>출력 파트끼리 겹침 (교차 부피 &gt; {INTERFERENCE_TOL} mm³): <b class="{'ok' if not rep['interf'] else 'bad'}">{len(rep['interf'])} 쌍</b> (bbox 가 겹치는 {rep['n_pairs']} 쌍을 계산)</li>
 <li>출력 파트와 카본 참조 겹침: <b class="{'ok' if not rep['interf_ref'] else 'bad'}">{len(rep['interf_ref'])} 쌍</b></li>
-<li>베드 250 (여유 5 → 240) 초과: <b class="{'ok' if not chk['n_bed_bad'] else 'bad'}">{chk['n_bed_bad']}</b> · 가장 빠듯한 파트 {E(chk['tightest'])}</li>
+<li>베드 240 초과 (대각 배치 허용): <b class="{'ok' if not chk['n_bed_bad'] else 'bad'}">{chk['n_bed_bad']}</b> · 가장 빠듯한 파트 {E(chk['tightest'])}</li>
 <li>구멍 실측 (인서트 · 볼트 · 봉 구멍 {chk['n_holes']}개를 단면에서 재봄): 규칙과 다름 <b class="{'ok' if not chk['n_hole_bad'] else 'bad'}">{chk['n_hole_bad']}</b></li>
 </ul>
 {('<div class="wrap"><table><thead><tr><th>A</th><th>B</th><th>mm³</th></tr></thead><tbody>' + ''.join(f"<tr><td class='mono'>{E(h['a'])}</td><td class='mono'>{E(h['b'])}</td><td class='num'>{h['volume_mm3']}</td></tr>" for h in rep['interf'] + rep['interf_ref']) + '</tbody></table></div>') if rep['interf'] or rep['interf_ref'] else ''}
@@ -792,9 +930,9 @@ f.addEventListener('change',ap);ap();
 # ====================================================================== main
 def main(argv=None):
     ap = argparse.ArgumentParser(description="전체 빌드 + 조립 + 검사")
-    ap.add_argument("--b", type=float, default=None, help="날개폭 mm (기본 1800)")
-    ap.add_argument("--mp", default=None, help="고정익 무게 kg (기본 2.3)")
-    ap.add_argument("--mv", default=None, help="VTOL 무게 kg (기본 3.3, 'auto' 가능)")
+    ap.add_argument("--b", type=float, default=None, help="날개폭 mm (기본 2050)")
+    ap.add_argument("--mp", default=None, help="고정익 무게 kg (기본 geom.DEFAULT_INPUTS)")
+    ap.add_argument("--mv", default=None, help="VTOL 무게 kg (기본 geom.DEFAULT_INPUTS, 'auto' 가능)")
     ap.add_argument("--only", default="", help="다시 만들 모듈: wing,nodes,tail,fuselage,small")
     ap.add_argument("--skip-build", action="store_true", help="모듈 실행 없이 조립 · 검사만")
     ap.add_argument("--reuse-fus", action="store_true", help="동체 BREP 캐시 사용")
@@ -875,6 +1013,15 @@ def main(argv=None):
         print(f"[무게] 합계 {mb['total_g']} g (설계 {mb['design_mVtol_g']}), 제자리만 {mb['t_hover_only_min']} 분, 순항 {mb['t_cruise_min_after_hover']} 분", flush=True)
     except Exception as ex:  # noqa: BLE001
         print("[무게] 계산 실패:", ex, flush=True)
+    try:   # 모듈별 출력물 무게 예산 (cadlib.MASS_BUDGET_G) + 전체 관문 (rev3.3: 목표 2300 · 관문 2500 @ b 2050, cadlib.printed_gate)
+        import cadlib as _cl
+        rep["module_budget"] = _cl.budget_report(man, float(inputs["b"]))
+        mbr = rep["module_budget"]
+        print(f"[예산] 출력물 {mbr['total_g']} g (목표 {mbr['target_g']} · 관문 {mbr['gate_g']}): "
+              + ", ".join(f"{k} {v['g']:.0f}/{v['target']} {v['status']}" for k, v in mbr["modules"].items()), flush=True)
+        rep["summary"]["printed_over_gate"] = mbr["total_g"] > mbr["gate_g"]
+    except Exception as ex:  # noqa: BLE001
+        print("[예산] 계산 실패:", ex, flush=True)
     (out_dir / "assembly_report.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
     if not a.no_img:
         tag = f"(b {inputs['b']:g})"

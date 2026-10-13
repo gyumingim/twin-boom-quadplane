@@ -1,0 +1,580 @@
+{
+ "status": "인터페이스 제안 2026-10-07 — CHANGE_REQUESTS rev3.3 대기, parts_* 반영 전 사용자 확인",
+ "sensor": {
+  "model": "Matek ASPD-DLVR (DroneCAN + I2C 0x28, DLVR-L10D ±2500 Pa)",
+  "shop": "DeviceMart 193,600원/개 https://www.devicemart.co.kr/goods/view?no=16082095",
+  "maker": "http://www.mateksys.com/?portfolio=aspd-dlvr",
+  "board_LWH": [
+   23.0,
+   23.0,
+   12.5
+  ],
+  "mass_g": 4.0,
+  "ports": "바브 2개 (전압 / 정압). DLVR-L10D 는 판과 나란한 radial 바브 패키지(E1BS/E1BD)로 팔림 — Matek 판의 바브 방향·높이·커넥터 위치 [확인 필요: 구매 후 실측]. 칸 지붕은 위로 선 바브도 x ≥ 441 이면 받음 (https://se.farnell.com/en-SE/amphenol-all-sensors/dlvr-l10d-e1bs-c-ni3f/pressure-sensor-diff-10inch-h2o/dp/3776079). 실리콘 튜브 동봉 40 cm",
+  "connector": "JST-GH 4P (CAN) + JST-GH 4P (I2C) — CAN 쪽 사용",
+  "mount": "덮개 안쪽 면에 양면 폼 테이프 (덮개와 함께 빠짐) — 칸 안에 나사 없음",
+  "count": 2,
+  "confirmed": false
+ },
+ "pitot": {
+  "head": "Matek 동봉 피토 (치수 비공개) 또는 Holybro PT60 단품 (노출 60, 전체 92, 15.8 g) https://www.devicemart.co.kr/goods/view?no=16114525",
+  "head_exposed": 60.0,
+  "head_mass_g": 16.0,
+  "ext_od": 10.0,
+  "ext_id": 8.0,
+  "ext_mass_g_per_m": 32.0,
+  "protrusion_rule": "REQUIREMENTS 형상 '피토관 돌출 허용' — 연장 카본관 포함 여부 [확인 필요: 사용자]"
+ },
+ "tube": {
+  "od": 3.5,
+  "id": 2.0,
+  "len_max": 200.0,
+  "bend_r_min": 10.0,
+  "rule": "피토(z 80) → 연장관 속 → 관 뒤끝(x 446) → 멈춤 턱 → 수평면 R 10 90° (2가닥 위아래 겹침 z 78.25/81.75) → radial 바브 (z ≈ 80): 수평 또는 오르막만, U자 처짐·꺾임 없음. 전압 ↔ 전압 포트 라벨 (TUBE_ORDR=2 자동 판별이어도)",
+  "material": "투명 실리콘 (물 고임 육안 점검, DeltaQuad 정비 문서 https://docs.deltaquad.com/tac/maintenance/pitot-tube)"
+ },
+ "R": {
+  "station": {
+   "side": "R",
+   "y": 745.0,
+   "z_axis": 80.0,
+   "axis_deg": 0.0,
+   "axis_dir": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "tip_x": 265.0,
+   "tip_ahead_c": 0.638,
+   "static_x_max": 297.5,
+   "le_x": 415.0,
+   "chord": 235.0,
+   "ext_tube_len": 121.0
+  },
+  "socket": {
+   "axis": "x",
+   "y": 745.0,
+   "z": 80.0,
+   "d": 10.2,
+   "x": [
+    412.0,
+    446.0
+   ],
+   "ring_mod100": 3.0,
+   "full_bore_x": [
+    412.0,
+    434.0
+   ],
+   "cradle": {
+    "x": [
+     434.0,
+     446.0
+    ],
+    "y": [
+     739.0,
+     752.0
+    ],
+    "note": "칸 안 x 434–446 에서 소켓 윗반원은 칸 지붕에서 내려온 받침(cradle, 날개 일체, modifier 100 %), 아랫반원은 덮개 안장(saddle, 덮개 일체) — 덮개 나사 2개가 연장관을 물어 고정 (지름 −0.2 → 0.2 조임). 접착 없음"
+   },
+   "note": "앞전 코를 지나 칸까지 꽉 찬 원통 구멍 (x LE−3 시작 → 코 겉면에서 열림), 둘레 3 mm modifier 100 %. 칸 안 구간은 받침 + 덮개 안장"
+  },
+  "bay": {
+   "x": [
+    434.0,
+    461.0
+   ],
+   "y": [
+    698.0,
+    752.0
+   ],
+   "z": [
+    "lower OML + COVER_T",
+    92.0
+   ],
+   "sensor_zone_y": [
+    712.0,
+    736.0
+   ],
+   "piece": "wing_OR2",
+   "opening": "아랫면 (덮개 = 아랫면과 같은 높이, REQUIREMENTS 해치 규칙)",
+   "wall_mod100": 0.9,
+   "note": "꽉 찬 날개(gyroid 5 %)에서 파낸 칸 — 둘레 0.9 modifier 100 % (parts_wing T_BAY 와 같음)"
+  },
+  "cover": {
+   "x": [
+    431.0,
+    464.0
+   ],
+   "y": [
+    687.0,
+    763.0
+   ],
+   "t": 1.2,
+   "lip": 3.0,
+   "screws": [
+    {
+     "id": "pitot_R-cov-1",
+     "pos": [
+      455.0,
+      693.0,
+      69.08
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "screw_len": 8,
+     "head_surface": "lower",
+     "hw": "HwLog.add('screw', pos, dir, screw_len=8, head_surface='lower', counterbore=[6.0, 3.2]) + 날개 쪽 인서트 보스 Ø≥8.2 (100 %)"
+    },
+    {
+     "id": "pitot_R-cov-2",
+     "pos": [
+      455.0,
+      757.0,
+      68.95
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "screw_len": 8,
+     "head_surface": "lower",
+     "hw": "HwLog.add('screw', pos, dir, screw_len=8, head_surface='lower', counterbore=[6.0, 3.2]) + 날개 쪽 인서트 보스 Ø≥8.2 (100 %)"
+    }
+   ],
+   "saddle": "덮개 위 안장: x 436–446 (+ 멈춤 턱 446–448), 소켓 아랫반원 (지름 ext_od + 0.2 − 0.2 → 0.2 조임)",
+   "drain": {
+    "d": 1.5,
+    "pos": [
+     456.0,
+     745.0
+    ]
+   },
+   "sensor": "센서 판을 덮개 안쪽 센서 구역에 폼 테이프로 (바브 위쪽)",
+   "part": "pitot_cover_R",
+   "rule": "block"
+  },
+  "conduit": {
+   "d": 10.0,
+   "x": 440.0,
+   "z": 84.0,
+   "axis": "y",
+   "y": [
+    104.2,
+    698.0
+   ],
+   "len": 593.8,
+   "joint_faces": [
+    {
+     "y": 637.3,
+     "between": "wing_OR1 / wing_OR2",
+     "gap": 0.0
+    },
+    {
+     "y": 443.0,
+     "y_b": 443.5,
+     "between": "wing_NR / wing_OR1",
+     "gap": 0.5
+    },
+    {
+     "y": 287.0,
+     "y_b": 286.5,
+     "between": "wing_CR / wing_NR",
+     "gap": 0.5
+    },
+    {
+     "y": 104.2,
+     "y_b": 104.5,
+     "between": "fus_centre (end rib) / wing_CR",
+     "gap": 0.3
+    }
+   ],
+   "pieces": [
+    {
+     "piece": "wing_OR2",
+     "y": [
+      637.3,
+      698.0
+     ],
+     "len": 60.7
+    },
+    {
+     "piece": "wing_OR1",
+     "y": [
+      443.5,
+      637.3
+     ],
+     "len": 193.8
+    },
+    {
+     "piece": "wing_NR",
+     "y": [
+      287.0,
+      443.0
+     ],
+     "len": 156.0
+    },
+    {
+     "piece": "wing_CR",
+     "y": [
+      104.5,
+      286.5
+     ],
+     "len": 182.0
+    }
+   ],
+   "chamfer": 0.8,
+   "joint_rule": "모든 조각 이음 면에서 같은 (x, z) · 같은 Ø, 양쪽 면 입구 0.8 × 45° 챔퍼 (당김줄로 끌어 넣을 때 걸림 방지)",
+   "entry": {
+    "pos": [
+     440.0,
+     104.2,
+     84.0
+    ],
+    "grommet": {
+     "type": "PLA 나팔 입구 (bell-mouth) R 2.0, 끝 리브 동체 쪽 — 고무 그로밋 없음 (전부 PLA)",
+     "rib_hole_d": 10.0,
+     "flare_r": 2.0,
+     "cable_sleeve": "케이블 끝리브 통과 구간 수축튜브 1겹 (구입품)"
+    },
+    "inside": "끝 리브 → 날개 뿌리 속 = 동체 속 (한 공간) → 옆벽 따라 아래로 → FC"
+   },
+   "cables": "CAN JST-GH 4P 1가닥/쪽 (서보선은 기존 Ø13 x 514.9 그대로, 섞지 않음)"
+  },
+  "cable": {
+   "in_bay": 26,
+   "wing": 594,
+   "fuselage": 231,
+   "slack": 100.0,
+   "total_est": 951,
+   "buy": "JST-GH 4P CAN 선 1.2 m × 1/쪽 (동봉 20 cm 는 짧음) [확인 필요: 판매처]",
+   "fc_x": 486.0
+  },
+  "fc_port": "CAN2",
+  "mass": [
+   {
+    "what": "airspeed sensor ASPD-DLVR",
+    "g": 4.0,
+    "pos": [
+     447.5,
+     724.0,
+     78.0
+    ]
+   },
+   {
+    "what": "pitot head",
+    "g": 16.0,
+    "pos": [
+     295.0,
+     745.0,
+     80.0
+    ]
+   },
+   {
+    "what": "carbon extension tube 10x8",
+    "g": 3.9,
+    "pos": [
+     385.5,
+     745.0,
+     80.0
+    ]
+   },
+   {
+    "what": "silicone tubes",
+    "g": 2.0,
+    "pos": [
+     355.5,
+     745.0,
+     80.0
+    ]
+   },
+   {
+    "what": "CAN cable JST-GH 4P",
+    "g": 9.5,
+    "pos": [
+     440.0,
+     401.1,
+     84.0
+    ]
+   }
+  ]
+ },
+ "L": {
+  "station": {
+   "side": "L",
+   "y": -745.0,
+   "z_axis": 80.0,
+   "axis_deg": 0.0,
+   "axis_dir": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "tip_x": 265.0,
+   "tip_ahead_c": 0.638,
+   "static_x_max": 297.5,
+   "le_x": 415.0,
+   "chord": 235.0,
+   "ext_tube_len": 121.0
+  },
+  "bay": {
+   "x": [
+    434.0,
+    461.0
+   ],
+   "y": [
+    -752.0,
+    -698.0
+   ],
+   "z": [
+    "lower OML + COVER_T",
+    92.0
+   ],
+   "sensor_zone_y": [
+    -736.0,
+    -712.0
+   ],
+   "piece": "wing_OL2",
+   "opening": "아랫면 (덮개 = 아랫면과 같은 높이, REQUIREMENTS 해치 규칙)",
+   "wall_mod100": 0.9,
+   "note": "꽉 찬 날개(gyroid 5 %)에서 파낸 칸 — 둘레 0.9 modifier 100 % (parts_wing T_BAY 와 같음)"
+  },
+  "cover": {
+   "x": [
+    431.0,
+    464.0
+   ],
+   "y": [
+    -763.0,
+    -687.0
+   ],
+   "t": 1.2,
+   "lip": 3.0,
+   "screws": [
+    {
+     "id": "pitot_L-cov-1",
+     "pos": [
+      455.0,
+      -693.0,
+      69.08
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "screw_len": 8,
+     "head_surface": "lower",
+     "hw": "HwLog.add('screw', pos, dir, screw_len=8, head_surface='lower', counterbore=[6.0, 3.2]) + 날개 쪽 인서트 보스 Ø≥8.2 (100 %)"
+    },
+    {
+     "id": "pitot_L-cov-2",
+     "pos": [
+      455.0,
+      -757.0,
+      68.95
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "screw_len": 8,
+     "head_surface": "lower",
+     "hw": "HwLog.add('screw', pos, dir, screw_len=8, head_surface='lower', counterbore=[6.0, 3.2]) + 날개 쪽 인서트 보스 Ø≥8.2 (100 %)"
+    }
+   ],
+   "saddle": "덮개 위 안장: x 436–446 (+ 멈춤 턱 446–448), 소켓 아랫반원 (지름 ext_od + 0.2 − 0.2 → 0.2 조임)",
+   "drain": {
+    "d": 1.5,
+    "pos": [
+     456.0,
+     -745.0
+    ]
+   },
+   "sensor": "센서 판을 덮개 안쪽 센서 구역에 폼 테이프로 (바브 위쪽)",
+   "part": "pitot_cover_L",
+   "rule": "block"
+  },
+  "conduit": {
+   "y": [
+    -698.0,
+    -104.2
+   ],
+   "x": 440.0,
+   "z": 84.0
+  },
+  "fc_port": "CAN1"
+ },
+ "fc": {
+  "board": "Pixhawk 6X (Holybro baseboard v2)",
+  "ports": {
+   "R": "CAN2",
+   "L": "CAN1"
+  },
+  "connector": "JST-GH 4P 직접 연결 (FC 포트) — 중간 연결 없음. 바깥 날개를 떼려면 FC 쪽 플러그를 뽑고 날개 쪽으로 빼냄 (서보선과 같은 방식)",
+  "params": {
+   "CAN_P1_DRIVER": 1,
+   "CAN_P2_DRIVER": 1,
+   "CAN_D1_PROTOCOL": 1,
+   "ARSPD_TYPE": 8,
+   "ARSPD2_TYPE": 8,
+   "ARSPD_USE": 1,
+   "ARSPD2_USE": 1,
+   "ARSPD_PRIMARY": 0,
+   "ARSPD_OPTIONS": 11,
+   "ARSPD_WIND_GATE": 5,
+   "ARSPD_TUBE_ORDR": 2,
+   "ARSPD2_TUBE_ORDR": 2,
+   "ARSPD_SKIP_CAL": 0,
+   "ARSPD_AUTOCAL": 0,
+   "ARSPD_RATIO": 2.0,
+   "AHRS_EKF_TYPE": 3
+  },
+  "i2c_fallback": {
+   "note": "같은 주소 0x28 두 개는 한 버스에 못 단다 → 버스를 나눔. ARSPD_TYPE=9 (I2C-DLVR-10in)",
+   "L": {
+    "port": "I2C 포트 (I2C3)",
+    "ARSPD_BUS": 3
+   },
+   "R": {
+    "port": "GPS2 포트 (I2C2)",
+    "ARSPD2_BUS": 2
+   },
+   "warn": "날개 배선 약 1 m — I2C 100 kHz 한계 근처라 예비안만",
+   "src": "https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/Pixhawk6X/hwdef.dat"
+  },
+  "instance_order": "DroneCAN 대기속도계는 발견 순서대로 1·2번 — 설치 후 한쪽 피토만 불어 ARSP/ASP2 가 어느 쪽인지 확인해 빌드 노트에 적음 (https://discuss.ardupilot.org/t/two-can-airspeed-sensors-ordering/145062)",
+  "src": "https://github.com/ArduPilot/ardupilot/blob/ArduPlane-stable/libraries/AP_Airspeed/AP_Airspeed_Params.cpp"
+ },
+ "mass_total_g": 70.8,
+ "checks": {
+  "ok": true,
+  "fails": [],
+  "items": {
+   "bay_roof_wall>=2": {
+    "ok": true,
+    "val": 2.29
+   },
+   "bay_to_spar_bore>=2": {
+    "ok": true,
+    "val": 3.65
+   },
+   "sensor_fits_x": {
+    "ok": true,
+    "val": 27.0
+   },
+   "sensor_fits_y": {
+    "ok": true,
+    "val": 24.0
+   },
+   "plug_zone>=need": {
+    "ok": true,
+    "val": 14.0
+   },
+   "bay_inner_wall_is_plug_zone": {
+    "ok": true,
+    "val": 698.0
+   },
+   "tube_bend_inside_bay(x)": {
+    "ok": true,
+    "val": 459.75
+   },
+   "bay_height_above_sensor>=5": {
+    "ok": true,
+    "val": 8.37
+   },
+   "socket_wall>=2_from_x425": {
+    "ok": true,
+    "val": 3.73
+   },
+   "socket_inside_cradle_y": {
+    "ok": true,
+    "val": 0.9
+   },
+   "socket_to_sensor_zone>=2": {
+    "ok": true,
+    "val": 3.9
+   },
+   "cover_boss_to_conduit>=2": {
+    "ok": true,
+    "val": 5.9
+   },
+   "cover_boss_to_socket>=2": {
+    "ok": true,
+    "val": 5.8
+   },
+   "cover_boss_to_spar_bore>=2": {
+    "ok": true,
+    "val": 5.55
+   },
+   "cover_inside_one_piece(>=10)": {
+    "ok": true,
+    "val": [
+     49.7,
+     68.2
+    ]
+   },
+   "cover_to_servo_cover_x>=5": {
+    "ok": true,
+    "val": 33.35
+   },
+   "conduit_skin>=3": {
+    "ok": true,
+    "val": 7.59
+   },
+   "conduit_to_centre_spar_sleeve>=3": {
+    "ok": true,
+    "val": 13.15
+   },
+   "conduit_to_outer_spar_bore>=3": {
+    "ok": true,
+    "val": 19.65
+   },
+   "conduit_to_clamp_window>=3": {
+    "ok": true,
+    "val": 6.45
+   },
+   "conduit_to_lap_pads>=3": {
+    "ok": true,
+    "val": 47.24
+   },
+   "prop_disc_span_gap>=0.3D": {
+    "ok": true,
+    "val": 151.4
+   },
+   "tip_dist>=1c": {
+    "ok": true,
+    "val": 280.0
+   },
+   "static_ahead>=0.5c": {
+    "ok": true,
+    "val": [
+     265.0,
+     297.5
+    ]
+   },
+   "silicone_tube_len<=max": {
+    "ok": true,
+    "val": 161.0
+   }
+  }
+ },
+ "handoff": {
+  "wing (parts_wing.py)": "OR2 L/R: 소켓 · 받침 · 칸 · 덮개 파트 pitot_cover_R/L (block) · 나사 2 + 인서트 2 HwLog · 배수 Ø1.5 · 통로 Ø10 (OR2·OR1·N·C) 이음 챔퍼; export_part modifiers = 소켓 링 3 mm, 칸 벽 0.9, 받침, 인서트 보스",
+  "fuselage (parts_fus_shell.py)": "합친 중앙 조각 끝 리브 L/R 구멍 Ø10 @ (440, ±104.2, 84) + 동체 쪽 나팔 R2",
+  "small / iface_split": "part_list 에 pitot_cover_R/L 추가 (통합 담당, 반영 시)",
+  "tools (mass_cg.py)": "mass_items(g, side) 구입품 질량 추가",
+  "guide (modules/flight.js, wiring.js)": "코 피토 1개 → 날개 피토 2개, ARSPD2_* · CAN_* 줄, CAN1=L / CAN2=R, 한쪽 불어 순서 확인"
+ },
+ "changes_vs_research": [
+  "배선: 스파 아래 장공(B안) 폐기 — 벽 1.75 mm. 스파 앞 전용 Ø10 직선 통로 (x 440, z 84)",
+  "분할선 637.3 / 831.2 (옛 585/805 아님), y 745 는 OR2 안",
+  "피토 축 z 80 (76 → 80, 소켓 아랫면 벽 ≥ 2)",
+  "칸 x 434–461 · y 711–752 (센서 구역 + 소켓 받침 구역), 덮개 나사 x 455",
+  "실리콘 튜브 ≤ 200 (연장관 속 통과 포함)"
+ ]
+}

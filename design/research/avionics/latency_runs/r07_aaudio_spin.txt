@@ -1,0 +1,47 @@
+# r07_aaudio_spin 2026-10-13 16:16:19 args: --ez native true --el dur 60000 --ei nice -10 --ei affinity 512 --ez aaudio true --ei aaspin 1500 --ez canary true --ei canaryaff 256 --ez dual true --ei dualaff 128
+Unknown command: get-fixed-performance-mode-enabled
+Thermal Status: 0
+	Temperature{mValue=58.4, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=35.9, mType=3, mName=SKIN, mStatus=0}
+	Temperature{mValue=35.3, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=32.9, mType=3, mName=SKIN, mStatus=0}
+	TemperatureThreshold{mType=3, mName=SKIN, mHotThrottlingThresholds=[36.0, 38.0, 40.0, 42.0, 45.0, 60.0, 90.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+RESULT NAME r07_aaudio_spin SUSTAINED requested=false supported=false
+RESULT CONFIG dur_ms=60000 nice=-10(applied) aff=0x200 busy=0 adpf=0 aaudio=1 aaSpinUs=1500 aaFrames=0 aaExcl=1 canary=1(aff 0x100) dual=1(aff 0x80)
+RESULT ADPF off
+RESULT AAUDIO opened sharing=EXCLUSIVE(MMAP) perf=LOW_LATENCY rate=48000 burst=96 framesPerCb=0 bufCap=3072 xruns=0 callbacks=29941 cbPolicy=1073741825(1=FIFO,2=RR,0=OTHER) cbFirstCpu=9
+RESULT R1 Accel rate=500.1Hz n=29507 lat_ms[p50=0.739 p90=1.162 p99=1.613 p99.9=3.521 max=8.36] >5ms=9 >10ms=0
+RESULT R1 Gyro  rate=500.1Hz n=29507 lat_ms[p50=0.740 p90=1.167 p99=1.626 p99.9=3.521 max=8.36] >5ms=9 >10ms=0
+RESULT R1 ALL   n=59014 lat_ms[p50=0.740 p99=1.620 p99.9=3.535 max=8.36]
+RESULT R1 rxInterval_ms hist: <0.5=3393 0.5-1.5=4463 1.5-2.5=20306 2.5-3.5=4637 3.5-5=26 5-10=23 10-20=0 >20=0 max=8.98
+RESULT R1 batch(events/read) mean=1.80 max=6 reads=32849
+RESULT R1 loopGap_us(sampled) p50=0.8 p99=503.5 max=2829 >1ms=2 >3ms=0
+RESULT R1 SPIKE t=19.638s lat=5.07ms batch=2 spikesInRead=2 loopGap=0.50ms other=4.93ms canary=0.00ms cpu=9 -> UP
+RESULT R1 SPIKE t=20.896s lat=5.09ms batch=4 spikesInRead=2 loopGap=0.50ms other=4.99ms canary=0.00ms cpu=9 -> UP
+RESULT R1 SPIKE t=20.902s lat=8.19ms batch=2 spikesInRead=2 loopGap=0.50ms other=8.45ms canary=0.00ms cpu=9 -> UP
+RESULT R1 SPIKE t=20.904s lat=6.23ms batch=6 spikesInRead=2 loopGap=0.00ms other=6.45ms canary=0.00ms cpu=9 -> UP
+RESULT R1 SPIKE t=20.940s lat=5.84ms batch=2 spikesInRead=2 loopGap=0.50ms other=5.91ms canary=0.00ms cpu=9 -> UP
+RESULT R1 SPIKE t=29.121s lat=5.22ms batch=6 spikesInRead=2 loopGap=0.50ms other=5.46ms canary=0.00ms cpu=9 -> UP
+RESULT R1 SPIKE t=32.218s lat=8.36ms batch=2 spikesInRead=2 loopGap=0.50ms other=8.60ms canary=0.00ms cpu=9 -> UP
+RESULT R1 SPIKE t=32.220s lat=6.38ms batch=2 spikesInRead=2 loopGap=0.00ms other=6.61ms canary=0.00ms cpu=9 -> UP
+RESULT R1 SPIKE t=45.933s lat=5.32ms batch=6 spikesInRead=2 loopGap=0.50ms other=5.33ms canary=0.00ms cpu=9 -> UP
+RESULT R1 SPIKES events=18 episodes=9 verdict APP=0 UP=9 unknown=0 withSYS=0
+RESULT R2 Accel rate=500.1Hz n=29508 lat_ms[p50=0.735 p90=1.068 p99=1.505 p99.9=3.969 max=8.60] >5ms=11 >10ms=0
+RESULT R2 Gyro  rate=500.1Hz n=29508 lat_ms[p50=0.737 p90=1.069 p99=1.513 p99.9=3.969 max=8.60] >5ms=11 >10ms=0
+RESULT R2 ALL   n=59016 lat_ms[p50=0.736 p99=1.509 p99.9=4.017 max=8.60]
+RESULT R2 rxInterval_ms hist: <0.5=3418 0.5-1.5=3419 1.5-2.5=22023 2.5-3.5=3941 3.5-5=20 5-10=28 10-20=0 >20=0 max=9.21
+RESULT R2 batch(events/read) mean=1.80 max=6 reads=32850
+RESULT R2 SPIKE t=20.902s lat=8.45ms batch=2 spikesInRead=2 loopGap=-1.00ms other=8.19ms canary=0.00ms cpu=7 -> UP
+RESULT R2 SPIKE t=20.904s lat=6.45ms batch=6 spikesInRead=2 loopGap=-1.00ms other=6.23ms canary=0.00ms cpu=7 -> UP
+RESULT R2 SPIKE t=20.940s lat=5.91ms batch=2 spikesInRead=2 loopGap=-1.00ms other=5.84ms canary=0.00ms cpu=7 -> UP
+RESULT R2 SPIKE t=22.080s lat=8.04ms batch=2 spikesInRead=2 loopGap=-1.00ms other=0.24ms canary=0.00ms cpu=7 -> APP
+RESULT R2 SPIKE t=22.082s lat=6.04ms batch=2 spikesInRead=2 loopGap=-1.00ms other=0.40ms canary=0.00ms cpu=7 -> APP
+RESULT R2 SPIKE t=22.104s lat=5.61ms batch=2 spikesInRead=2 loopGap=-1.00ms other=1.13ms canary=0.00ms cpu=7 -> APP
+RESULT R2 SPIKE t=29.121s lat=5.46ms batch=6 spikesInRead=2 loopGap=-1.00ms other=5.22ms canary=0.00ms cpu=7 -> UP
+RESULT R2 SPIKE t=30.615s lat=5.04ms batch=6 spikesInRead=2 loopGap=-1.00ms other=4.74ms canary=0.00ms cpu=7 -> UP
+RESULT R2 SPIKE t=32.218s lat=8.60ms batch=2 spikesInRead=2 loopGap=-1.00ms other=8.36ms canary=0.00ms cpu=7 -> UP
+RESULT R2 SPIKE t=32.220s lat=6.61ms batch=2 spikesInRead=2 loopGap=-1.00ms other=6.38ms canary=0.00ms cpu=7 -> UP
+RESULT R2 SPIKE t=45.933s lat=5.33ms batch=6 spikesInRead=2 loopGap=-1.00ms other=5.32ms canary=0.00ms cpu=7 -> UP
+RESULT R2 SPIKES events=22 episodes=11 verdict APP=3 UP=8 unknown=0 withSYS=0
+RESULT CANARY n=59977 overshoot_ms p50=0.082 p99=0.111 p99.9=0.198 max=3.79 >2ms=4
+RESULT RAW /storage/emulated/0/Android/data/com.quadplane.imurate/files/r07_aaudio_spin.csv

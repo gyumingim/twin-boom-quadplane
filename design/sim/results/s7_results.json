@@ -1,0 +1,2272 @@
+{
+ "s7_bare_21": {
+  "variant": "bare",
+  "volt_case": "21",
+  "tag": "",
+  "overrides": [],
+  "hover": {
+   "ThO": 0.5226822422421996,
+   "ThH": 0.5211734175682068,
+   "lift_pwm_mean": 1764.7782407407408,
+   "lift_pwm_max": 1772,
+   "curr_A": 66.83391788027703,
+   "volt_V": 21.0,
+   "THST_HOVER_learned_param": 0.5211855173110962
+  },
+  "transition": {
+   "start_t": 125.468959,
+   "airspeed_reached_t": null,
+   "done_t": null,
+   "failed_t": 160.46912
+  },
+  "cruise22": null,
+  "cruise23": null,
+  "final_descent_CRt_mean": -0.4931858407079647,
+  "assist_after_transition_s": null,
+  "retransitions": 0,
+  "hit_ground": [
+   "SIM Hit ground at 0.494979 m/s"
+  ],
+  "curr_peak_flight_A": 99.5168685913086,
+  "dist_home_end_m": 0.07159417712989559,
+  "mAh_used": 5037.6171875,
+  "model_offline": {
+   "volt_used_V": 21.0,
+   "at_airspeed_min": {
+    "T_N": 17.389997586347697,
+    "D_N": 14.336879035836503,
+    "mass_kg": 9.049949999999999,
+    "accel": 0.3373630296864838,
+    "climb_equiv_ms": 0.7224305571643893
+   },
+   "level_pusher_only_0_to_min": {
+    "t_s": 17.91,
+    "dist_m": 254.02725652772372
+   }
+  },
+  "messages": [
+   [
+    125.5,
+    "Transition started airspeed 0.2"
+   ],
+   [
+    160.5,
+    "Transition failed, exceeded time limit"
+   ],
+   [
+    160.5,
+    "VTOL approach d=569.7"
+   ],
+   [
+    160.5,
+    "VTOL Overshoot d=569.7 cs=-20.6 yerr=179.4"
+   ],
+   [
+    299.7,
+    "VTOL position2 started v=3.4 d=9.8 h=25.0"
+   ],
+   [
+    303.1,
+    "Land descend started"
+   ],
+   [
+    318.5,
+    "Land final started"
+   ],
+   [
+    330.0,
+    "SIM Hit ground at 0.494979 m/s"
+   ]
+  ]
+ },
+ "s7_bare_21_cr23": {
+  "variant": "bare",
+  "volt_case": "21",
+  "tag": "cr23",
+  "overrides": [
+   "AIRSPEED_CRUISE=23"
+  ],
+  "hover": {
+   "ThO": 0.5239319790577152,
+   "ThH": 0.5223404169082642,
+   "lift_pwm_mean": 1764.753048780488,
+   "lift_pwm_max": 1772,
+   "curr_A": 66.82145132109473,
+   "volt_V": 21.0,
+   "THST_HOVER_learned_param": 0.5223484635353088
+  },
+  "transition": {
+   "start_t": 125.655551,
+   "airspeed_reached_t": null,
+   "done_t": null,
+   "failed_t": 160.659044
+  },
+  "cruise22": null,
+  "cruise23": null,
+  "final_descent_CRt_mean": -0.49781818181818205,
+  "assist_after_transition_s": null,
+  "retransitions": 0,
+  "hit_ground": [
+   "SIM Hit ground at 0.499761 m/s"
+  ],
+  "curr_peak_flight_A": 101.13839721679688,
+  "dist_home_end_m": 0.07757519031428078,
+  "mAh_used": 5081.8857421875,
+  "model_offline": {
+   "volt_used_V": 21.0,
+   "at_airspeed_min": {
+    "T_N": 17.389997586347697,
+    "D_N": 14.336879035836503,
+    "mass_kg": 9.049949999999999,
+    "accel": 0.3373630296864838,
+    "climb_equiv_ms": 0.7224305571643893
+   },
+   "level_pusher_only_0_to_min": {
+    "t_s": 17.91,
+    "dist_m": 254.02725652772372
+   }
+  },
+  "messages": [
+   [
+    125.7,
+    "Transition started airspeed 0.8"
+   ],
+   [
+    160.7,
+    "Transition failed, exceeded time limit"
+   ],
+   [
+    160.7,
+    "VTOL approach d=580.2"
+   ],
+   [
+    160.7,
+    "VTOL Overshoot d=580.2 cs=-20.9 yerr=179.4"
+   ],
+   [
+    302.6,
+    "VTOL position2 started v=3.3 d=9.7 h=25.0"
+   ],
+   [
+    305.9,
+    "Land descend started"
+   ],
+   [
+    321.4,
+    "Land final started"
+   ],
+   [
+    332.8,
+    "SIM Hit ground at 0.499761 m/s"
+   ]
+  ]
+ },
+ "s7_bare_21_trim85": {
+  "variant": "bare",
+  "volt_case": "21",
+  "tag": "trim85",
+  "overrides": [
+   "TRIM_THROTTLE=85"
+  ],
+  "hover": {
+   "ThO": 0.5251459227001094,
+   "ThH": 0.5235902070999146,
+   "lift_pwm_mean": 1764.7752862595419,
+   "lift_pwm_max": 1772,
+   "curr_A": 66.82424378626555,
+   "volt_V": 21.0,
+   "THST_HOVER_learned_param": 0.5236010551452637
+  },
+  "transition": {
+   "start_t": 125.462295,
+   "airspeed_reached_t": 149.14032,
+   "done_t": 154.142485,
+   "failed_t": null,
+   "t_to_airspeed_min_s": 23.678025000000005,
+   "t_total_s": 28.680189999999996,
+   "ground_dist_to_min_m": 343.3485398943163,
+   "alt_start": 30.138532638549805,
+   "alt_min": 29.604381561279297,
+   "alt_max": 30.138532638549805,
+   "alt_loss_max_m": 0.5341510772705078,
+   "alt_gain_max_m": 0.0,
+   "pusher_ThO_mean": 94.29287056439483,
+   "lift_pwm_mean": 1535.3492990654206,
+   "pitch_mean_deg": 2.073125505153044,
+   "accel_at_min_ms2": 0.15318015201855084,
+   "volt_mean_V": 21.0,
+   "curr_peak_A": 99.04393005371094
+  },
+  "cruise22": {
+   "window": [
+    221.3,
+    249.1
+   ],
+   "airspeed": 22.006872751827323,
+   "ThO": 95.50976052428737,
+   "ThO_max": 96.22834014892578,
+   "curr_A": 33.35073509043698,
+   "volt_V": 21.0,
+   "pitch_deg": 2.627528836824236
+  },
+  "cruise23": {
+   "window": [
+    297.9,
+    328.2
+   ],
+   "airspeed": 20.738574915057185,
+   "ThO": 92.77098908744577,
+   "ThO_max": 100.0,
+   "curr_A": 31.30254099661844,
+   "volt_V": 21.0,
+   "pitch_deg": 2.9906799759842793
+  },
+  "climb": {
+   "window": [
+    391.3,
+    479.6
+   ],
+   "climb_ms": 0.5512484231444237,
+   "vtol_assist_samples": 0,
+   "energy_climb_ms": 0.5775174731158215,
+   "airspeed": 21.56431233524497,
+   "ThO": 99.92069987490437,
+   "curr_A": 38.2228637898763,
+   "volt_V": 21.0
+  },
+  "back_transition": {
+   "t_s": 7.316238999999996,
+   "alt_change_m": -0.4963569641113281,
+   "alt_max_gain_m": 1.1772232055664062,
+   "ground_dist_m": 126.39956252640711
+  },
+  "final_descent_CRt_mean": -0.5022448979591837,
+  "assist_after_transition_s": 40.8,
+  "retransitions": 5,
+  "hit_ground": [
+   "SIM Hit ground at 0.495341 m/s"
+  ],
+  "curr_peak_flight_A": 99.04393005371094,
+  "dist_home_end_m": 0.1531016119529134,
+  "mAh_used": 7631.529296875,
+  "model_offline": {
+   "volt_used_V": 21.0,
+   "at_airspeed_min": {
+    "T_N": 17.389997586347697,
+    "D_N": 14.336879035836503,
+    "mass_kg": 9.049949999999999,
+    "accel": 0.3373630296864838,
+    "climb_equiv_ms": 0.7224305571643893
+   },
+   "level_pusher_only_0_to_min": {
+    "t_s": 17.91,
+    "dist_m": 254.02725652772372
+   }
+  },
+  "messages": [
+   [
+    125.5,
+    "Transition started airspeed 1.0"
+   ],
+   [
+    149.1,
+    "Transition airspeed reached 21.0"
+   ],
+   [
+    154.1,
+    "Transition done"
+   ],
+   [
+    277.9,
+    "Set airspeed 23 m/s"
+   ],
+   [
+    284.4,
+    "Transition started airspeed 22.1"
+   ],
+   [
+    286.1,
+    "Transition airspeed reached 21.6"
+   ],
+   [
+    291.1,
+    "Transition done"
+   ],
+   [
+    294.8,
+    "Transition started airspeed 21.7"
+   ],
+   [
+    296.6,
+    "Transition airspeed reached 21.6"
+   ],
+   [
+    301.6,
+    "Transition done"
+   ],
+   [
+    307.8,
+    "Transition started airspeed 22.0"
+   ],
+   [
+    309.7,
+    "Transition airspeed reached 21.4"
+   ],
+   [
+    314.7,
+    "Transition done"
+   ],
+   [
+    318.3,
+    "Transition started airspeed 21.6"
+   ],
+   [
+    320.2,
+    "Transition airspeed reached 21.5"
+   ],
+   [
+    325.2,
+    "Transition done"
+   ],
+   [
+    331.5,
+    "Transition started airspeed 22.2"
+   ],
+   [
+    358.9,
+    "Transition airspeed reached 21.0"
+   ],
+   [
+    359.6,
+    "Set airspeed 22 m/s"
+   ],
+   [
+    363.9,
+    "Transition done"
+   ],
+   [
+    556.4,
+    "VTOL airbrake v=22.3 d=130 sd=124 h=63.4"
+   ],
+   [
+    559.1,
+    "VTOL position1 v=20.4 d=72.3 h=63.0 dc=17.0"
+   ],
+   [
+    563.4,
+    "VTOL Overshoot d=0.1 cs=-3.1 yerr=107.1"
+   ],
+   [
+    563.7,
+    "VTOL position2 started v=9.0 d=3.5 h=61.9"
+   ],
+   [
+    575.3,
+    "Potential VTOL Thrust Loss (1)"
+   ],
+   [
+    593.5,
+    "Potential VTOL Thrust Loss (4)"
+   ],
+   [
+    617.3,
+    "Potential VTOL Thrust Loss (2)"
+   ],
+   [
+    637.3,
+    "Land descend started"
+   ],
+   [
+    652.7,
+    "Land final started"
+   ],
+   [
+    664.4,
+    "SIM Hit ground at 0.495341 m/s"
+   ]
+  ]
+ },
+ "s7_bare_21_trim85cr23": {
+  "variant": "bare",
+  "volt_case": "21",
+  "tag": "trim85cr23",
+  "overrides": [
+   "TRIM_THROTTLE=85",
+   "AIRSPEED_CRUISE=23"
+  ],
+  "hover": {
+   "ThO": 0.523216407096714,
+   "ThH": 0.5216700434684753,
+   "lift_pwm_mean": 1764.7736559139785,
+   "lift_pwm_max": 1772,
+   "curr_A": 66.81942525041212,
+   "volt_V": 21.0,
+   "THST_HOVER_learned_param": 0.5216792821884155
+  },
+  "transition": {
+   "start_t": 125.655551,
+   "airspeed_reached_t": 147.216923,
+   "done_t": 152.219921,
+   "failed_t": null,
+   "t_to_airspeed_min_s": 21.561372000000006,
+   "t_total_s": 26.564369999999997,
+   "ground_dist_to_min_m": 300.9477709288024,
+   "alt_start": 30.121118545532227,
+   "alt_min": 29.61006736755371,
+   "alt_max": 30.12493324279785,
+   "alt_loss_max_m": 0.5110511779785156,
+   "alt_gain_max_m": 0.003814697265625,
+   "pusher_ThO_mean": 94.72266288401362,
+   "lift_pwm_mean": 1544.66,
+   "pitch_mean_deg": 2.1106345662048884,
+   "accel_at_min_ms2": 0.1509443575516302,
+   "volt_mean_V": 21.0,
+   "curr_peak_A": 100.32749938964844
+  },
+  "cruise22": {
+   "window": [
+    219.2,
+    244.7
+   ],
+   "airspeed": 22.99787996496473,
+   "ThO": 98.67054585694325,
+   "ThO_max": 99.22124481201172,
+   "curr_A": 36.759733346792366,
+   "volt_V": 21.0,
+   "pitch_deg": 2.1661141571933276
+  },
+  "cruise23": {
+   "window": [
+    292.4,
+    317.9
+   ],
+   "airspeed": 22.9958480601748,
+   "ThO": 98.64656483459473,
+   "ThO_max": 99.16520690917969,
+   "curr_A": 36.72380694733363,
+   "volt_V": 21.0,
+   "pitch_deg": 2.1479582824663486
+  },
+  "climb": {
+   "window": [
+    374.6,
+    465.4
+   ],
+   "climb_ms": 0.535037735716055,
+   "vtol_assist_samples": 0,
+   "energy_climb_ms": 0.590226023879866,
+   "airspeed": 21.490486010284087,
+   "ThO": 99.90307532749819,
+   "curr_A": 38.20655415571856,
+   "volt_V": 21.0
+  },
+  "back_transition": {
+   "t_s": 7.392875000000004,
+   "alt_change_m": -1.1524429321289062,
+   "alt_max_gain_m": 1.2979469299316406,
+   "ground_dist_m": 134.45112790185215
+  },
+  "final_descent_CRt_mean": -0.5011111111111114,
+  "assist_after_transition_s": 0.0,
+  "retransitions": 0,
+  "hit_ground": [
+   "SIM Hit ground at 0.506902 m/s"
+  ],
+  "curr_peak_flight_A": 100.32749938964844,
+  "dist_home_end_m": 0.0,
+  "mAh_used": 8626.705078125,
+  "model_offline": {
+   "volt_used_V": 21.0,
+   "at_airspeed_min": {
+    "T_N": 17.389997586347697,
+    "D_N": 14.336879035836503,
+    "mass_kg": 9.049949999999999,
+    "accel": 0.3373630296864838,
+    "climb_equiv_ms": 0.7224305571643893
+   },
+   "level_pusher_only_0_to_min": {
+    "t_s": 17.91,
+    "dist_m": 254.02725652772372
+   }
+  },
+  "messages": [
+   [
+    125.7,
+    "Transition started airspeed 0.4"
+   ],
+   [
+    147.2,
+    "Transition airspeed reached 21.0"
+   ],
+   [
+    152.2,
+    "Transition done"
+   ],
+   [
+    272.3,
+    "Set airspeed 23 m/s"
+   ],
+   [
+    345.5,
+    "Set airspeed 22 m/s"
+   ],
+   [
+    539.1,
+    "VTOL airbrake v=23.2 d=135 sd=135 h=63.5"
+   ],
+   [
+    541.9,
+    "VTOL position1 v=20.6 d=75.1 h=63.2 dc=17.1"
+   ],
+   [
+    546.2,
+    "VTOL Overshoot d=0.1 cs=-10.1 yerr=165.9"
+   ],
+   [
+    546.5,
+    "VTOL position2 started v=9.0 d=1.5 h=62.1"
+   ],
+   [
+    559.6,
+    "Potential VTOL Thrust Loss (1)"
+   ],
+   [
+    581.3,
+    "Potential VTOL Thrust Loss (3)"
+   ],
+   [
+    611.2,
+    "Potential VTOL Thrust Loss (1)"
+   ],
+   [
+    641.4,
+    "Potential VTOL Thrust Loss (3)"
+   ],
+   [
+    664.7,
+    "Land descend started"
+   ],
+   [
+    680.1,
+    "Land final started"
+   ],
+   [
+    691.7,
+    "SIM Hit ground at 0.506902 m/s"
+   ]
+  ]
+ },
+ "s7_bare_25": {
+  "variant": "bare",
+  "volt_case": "25",
+  "tag": "",
+  "overrides": [],
+  "hover": {
+   "ThO": 0.4575673703636442,
+   "ThH": 0.45666834712028503,
+   "lift_pwm_mean": 1661.7325581395348,
+   "lift_pwm_max": 1669,
+   "curr_A": 57.42005146251005,
+   "volt_V": 24.440696304919673,
+   "THST_HOVER_learned_param": 0.4566808342933655
+  },
+  "transition": {
+   "start_t": 125.655551,
+   "airspeed_reached_t": 138.34464,
+   "done_t": 143.346805,
+   "failed_t": null,
+   "t_to_airspeed_min_s": 12.689088999999996,
+   "t_total_s": 17.691253999999986,
+   "ground_dist_to_min_m": 151.6755457396851,
+   "alt_start": 30.143434524536133,
+   "alt_min": 30.02880859375,
+   "alt_max": 30.147783279418945,
+   "alt_loss_max_m": 0.11462593078613281,
+   "alt_gain_max_m": 0.0043487548828125,
+   "pusher_ThO_mean": 91.00062022006259,
+   "lift_pwm_mean": 1523.8092672413793,
+   "pitch_mean_deg": 2.012840598187548,
+   "accel_at_min_ms2": 0.6429604206530295,
+   "volt_mean_V": 24.245657517359806,
+   "curr_peak_A": 97.42640686035156
+  },
+  "cruise22": {
+   "window": [
+    218.8,
+    246.4
+   ],
+   "airspeed": 21.998215621079854,
+   "ThO": 82.107048139901,
+   "ThO_max": 82.58382415771484,
+   "curr_A": 28.65801904607116,
+   "volt_V": 24.432082259308746,
+   "pitch_deg": 2.649178564797884
+  },
+  "cruise23": {
+   "window": [
+    295.2,
+    320.8
+   ],
+   "airspeed": 23.000353242669785,
+   "ThO": 85.38073847726909,
+   "ThO_max": 85.9684829711914,
+   "curr_A": 31.865663286787353,
+   "volt_V": 24.293993117043335,
+   "pitch_deg": 2.1737592727350434
+  },
+  "climb": {
+   "window": [
+    375.4,
+    408.1
+   ],
+   "climb_ms": 1.8176190738444646,
+   "vtol_assist_samples": 0,
+   "energy_climb_ms": 1.9076436288441312,
+   "airspeed": 21.528219301676014,
+   "ThO": 98.05250456907196,
+   "curr_A": 47.20728582455306,
+   "volt_V": 23.95547917329476
+  },
+  "back_transition": {
+   "t_s": 8.452450999999996,
+   "alt_change_m": 2.2264556884765625,
+   "alt_max_gain_m": 2.7331314086914062,
+   "ground_dist_m": 159.64531167093375
+  },
+  "final_descent_CRt_mean": -0.4968,
+  "assist_after_transition_s": 0.0,
+  "retransitions": 0,
+  "hit_ground": [
+   "SIM Hit ground at 0.504493 m/s"
+  ],
+  "curr_peak_flight_A": 97.42640686035156,
+  "dist_home_end_m": 0.0907451590174268,
+  "mAh_used": 5789.56689453125,
+  "model_offline": {
+   "volt_used_V": 24.245657517359806,
+   "at_airspeed_min": {
+    "T_N": 24.538929318564193,
+    "D_N": 14.336879035836503,
+    "mass_kg": 9.049949999999999,
+    "accel": 1.1273046019842863,
+    "climb_equiv_ms": 2.4140146371768147
+   },
+   "level_pusher_only_0_to_min": {
+    "t_s": 9.519999999999841,
+    "dist_m": 121.06397468288513
+   }
+  },
+  "messages": [
+   [
+    125.7,
+    "Transition started airspeed 0.8"
+   ],
+   [
+    138.3,
+    "Transition airspeed reached 21.0"
+   ],
+   [
+    143.3,
+    "Transition done"
+   ],
+   [
+    275.2,
+    "Set airspeed 23 m/s"
+   ],
+   [
+    348.3,
+    "Set airspeed 22 m/s"
+   ],
+   [
+    410.5,
+    "Mission: 12 VTOLLand"
+   ],
+   [
+    410.5,
+    "VTOL approach d=676.2"
+   ],
+   [
+    440.2,
+    "VTOL airbrake v=21.9 d=162 sd=163 h=110.2"
+   ],
+   [
+    444.0,
+    "VTOL position1 v=21.5 d=80.5 h=110.1 dc=17.9"
+   ],
+   [
+    448.7,
+    "VTOL position2 started v=9.0 d=1.2 h=111.6"
+   ],
+   [
+    453.4,
+    "Land descend started"
+   ],
+   [
+    526.2,
+    "Land final started"
+   ],
+   [
+    537.7,
+    "SIM Hit ground at 0.504493 m/s"
+   ]
+  ]
+ },
+ "s7_fair_21": {
+  "variant": "fair",
+  "volt_case": "21",
+  "tag": "",
+  "overrides": [],
+  "hover": {
+   "ThO": 0.5288370487080317,
+   "ThH": 0.5272641181945801,
+   "lift_pwm_mean": 1768.2405660377358,
+   "lift_pwm_max": 1775,
+   "curr_A": 67.79247774396624,
+   "volt_V": 21.0,
+   "THST_HOVER_learned_param": 0.5272777080535889
+  },
+  "transition": {
+   "start_t": 125.655551,
+   "airspeed_reached_t": 142.707061,
+   "done_t": 147.710059,
+   "failed_t": null,
+   "t_to_airspeed_min_s": 17.051510000000007,
+   "t_total_s": 22.054508,
+   "ground_dist_to_min_m": 210.78285588581375,
+   "alt_start": 30.172962188720703,
+   "alt_min": 29.922496795654297,
+   "alt_max": 30.172962188720703,
+   "alt_loss_max_m": 0.25046539306640625,
+   "alt_gain_max_m": 0.0,
+   "pusher_ThO_mean": 91.95353759262296,
+   "lift_pwm_mean": 1590.6059479553903,
+   "pitch_mean_deg": 1.9807840336924014,
+   "accel_at_min_ms2": 0.44132809754633134,
+   "volt_mean_V": 21.0,
+   "curr_peak_A": 100.65469360351562
+  },
+  "cruise22": {
+   "window": [
+    220.7,
+    248.3
+   ],
+   "airspeed": 21.99987336467294,
+   "ThO": 82.43462465982039,
+   "ThO_max": 83.06246948242188,
+   "curr_A": 21.426852279663088,
+   "volt_V": 21.0,
+   "pitch_deg": 2.7459668881782497
+  },
+  "cruise23": {
+   "window": [
+    297.1,
+    322.6
+   ],
+   "airspeed": 22.998299108767043,
+   "ThO": 84.79694195716611,
+   "ThO_max": 85.38023376464844,
+   "curr_A": 23.325406160541608,
+   "volt_V": 21.0,
+   "pitch_deg": 2.195506223042806
+  },
+  "climb": {
+   "window": [
+    377.6,
+    417.1
+   ],
+   "climb_ms": 1.5150220289575154,
+   "vtol_assist_samples": 0,
+   "energy_climb_ms": 1.5805584859268653,
+   "airspeed": 21.189084345177758,
+   "ThO": 98.46715203110053,
+   "curr_A": 36.64691731416726,
+   "volt_V": 21.0
+  },
+  "back_transition": {
+   "t_s": 8.739003000000025,
+   "alt_change_m": 2.2930526733398438,
+   "alt_max_gain_m": 4.1120758056640625,
+   "ground_dist_m": 164.48466225836424
+  },
+  "final_descent_CRt_mean": -0.4972222222222227,
+  "assist_after_transition_s": 0.0,
+  "retransitions": 0,
+  "hit_ground": [
+   "SIM Hit ground at 0.492864 m/s"
+  ],
+  "curr_peak_flight_A": 100.65469360351562,
+  "dist_home_end_m": 0.08105379493972661,
+  "mAh_used": 5839.89794921875,
+  "model_offline": {
+   "volt_used_V": 21.0,
+   "at_airspeed_min": {
+    "T_N": 17.389997586347697,
+    "D_N": 9.99718946824268,
+    "mass_kg": 9.138,
+    "accel": 0.8090181788252371,
+    "climb_equiv_ms": 1.7324348024381395
+   },
+   "level_pusher_only_0_to_min": {
+    "t_s": 13.599999999999755,
+    "dist_m": 175.04120560251485
+   }
+  },
+  "messages": [
+   [
+    125.7,
+    "Transition started airspeed 0.7"
+   ],
+   [
+    142.7,
+    "Transition airspeed reached 21.0"
+   ],
+   [
+    147.7,
+    "Transition done"
+   ],
+   [
+    277.1,
+    "Set airspeed 23 m/s"
+   ],
+   [
+    350.2,
+    "Set airspeed 22 m/s"
+   ],
+   [
+    420.1,
+    "Mission: 12 VTOLLand"
+   ],
+   [
+    420.1,
+    "VTOL approach d=758.3"
+   ],
+   [
+    453.3,
+    "VTOL airbrake v=22.1 d=164 sd=166 h=110.1"
+   ],
+   [
+    457.2,
+    "VTOL position1 v=21.6 d=82.1 h=110.0 dc=17.9"
+   ],
+   [
+    461.6,
+    "VTOL Overshoot d=0.1 cs=-0.7 yerr=-93.0"
+   ],
+   [
+    462.0,
+    "VTOL position2 started v=9.0 d=4.1 h=112.1"
+   ],
+   [
+    475.0,
+    "Land descend started"
+   ],
+   [
+    548.3,
+    "Land final started"
+   ],
+   [
+    559.7,
+    "SIM Hit ground at 0.492864 m/s"
+   ]
+  ]
+ },
+ "s7_fair_21_cr23": {
+  "variant": "fair",
+  "volt_case": "21",
+  "tag": "cr23",
+  "overrides": [
+   "AIRSPEED_CRUISE=23"
+  ],
+  "hover": {
+   "ThO": 0.5304519288596653,
+   "ThH": 0.5288955569267273,
+   "lift_pwm_mean": 1768.2441860465117,
+   "lift_pwm_max": 1776,
+   "curr_A": 67.79428058781036,
+   "volt_V": 21.0,
+   "THST_HOVER_learned_param": 0.528908371925354
+  },
+  "transition": {
+   "start_t": 125.655551,
+   "airspeed_reached_t": 141.890721,
+   "done_t": 146.893719,
+   "failed_t": null,
+   "t_to_airspeed_min_s": 16.23517000000001,
+   "t_total_s": 21.238168,
+   "ground_dist_to_min_m": 197.87045190528153,
+   "alt_start": 30.122262954711914,
+   "alt_min": 29.981718063354492,
+   "alt_max": 30.1472225189209,
+   "alt_loss_max_m": 0.14054489135742188,
+   "alt_gain_max_m": 0.024959564208984375,
+   "pusher_ThO_mean": 93.38285432323333,
+   "lift_pwm_mean": 1597.0878099173553,
+   "pitch_mean_deg": 2.033904405216039,
+   "accel_at_min_ms2": 0.4981525355911208,
+   "volt_mean_V": 21.0,
+   "curr_peak_A": 102.3207778930664
+  },
+  "cruise22": {
+   "window": [
+    218.1,
+    243.4
+   ],
+   "airspeed": 23.00005162708343,
+   "ThO": 84.8074737071991,
+   "ThO_max": 85.25049591064453,
+   "curr_A": 23.329739850664897,
+   "volt_V": 21.0,
+   "pitch_deg": 2.180302719748209
+  },
+  "cruise23": {
+   "window": [
+    291.1,
+    316.6
+   ],
+   "airspeed": 22.995247724027973,
+   "ThO": 84.74518322897801,
+   "ThO_max": 85.17073822021484,
+   "curr_A": 23.279100802576117,
+   "volt_V": 21.0,
+   "pitch_deg": 2.15066142562821
+  },
+  "climb": {
+   "window": [
+    371.5,
+    411.5
+   ],
+   "climb_ms": 1.4957256231564784,
+   "vtol_assist_samples": 0,
+   "energy_climb_ms": 1.5630964358364836,
+   "airspeed": 21.296773619651795,
+   "ThO": 98.37021003485961,
+   "curr_A": 36.57927978992462,
+   "volt_V": 21.0
+  },
+  "final_descent_CRt_mean": -0.4953913043478262,
+  "assist_after_transition_s": 0.0,
+  "retransitions": 0,
+  "hit_ground": [
+   "SIM Hit ground at 0.498175 m/s"
+  ],
+  "curr_peak_flight_A": 102.3207778930664,
+  "dist_home_end_m": 0.08405595387428849,
+  "mAh_used": 6449.0947265625,
+  "model_offline": {
+   "volt_used_V": 21.0,
+   "at_airspeed_min": {
+    "T_N": 17.389997586347697,
+    "D_N": 9.99718946824268,
+    "mass_kg": 9.138,
+    "accel": 0.8090181788252371,
+    "climb_equiv_ms": 1.7324348024381395
+   },
+   "level_pusher_only_0_to_min": {
+    "t_s": 13.599999999999755,
+    "dist_m": 175.04120560251485
+   }
+  },
+  "messages": [
+   [
+    125.7,
+    "Transition started airspeed 0.9"
+   ],
+   [
+    141.9,
+    "Transition airspeed reached 21.0"
+   ],
+   [
+    146.9,
+    "Transition done"
+   ],
+   [
+    271.1,
+    "Set airspeed 23 m/s"
+   ],
+   [
+    344.1,
+    "Set airspeed 22 m/s"
+   ],
+   [
+    414.4,
+    "Mission: 12 VTOLLand"
+   ],
+   [
+    414.4,
+    "VTOL approach d=766.4"
+   ],
+   [
+    420.3,
+    "VTOL pos1 low speed as=19.0 at=19.0"
+   ],
+   [
+    487.1,
+    "VTOL position2 started v=4.5 d=10.0 h=106.5"
+   ],
+   [
+    491.0,
+    "Land descend started"
+   ],
+   [
+    560.8,
+    "Land final started"
+   ],
+   [
+    572.3,
+    "SIM Hit ground at 0.498175 m/s"
+   ]
+  ]
+ },
+ "s7_fair_21_trim85": {
+  "variant": "fair",
+  "volt_case": "21",
+  "tag": "trim85",
+  "overrides": [
+   "TRIM_THROTTLE=85"
+  ],
+  "hover": {
+   "ThO": 0.5195211387522842,
+   "ThH": 0.5179257988929749,
+   "lift_pwm_mean": 1768.2415254237287,
+   "lift_pwm_max": 1776,
+   "curr_A": 67.78868616739909,
+   "volt_V": 21.0,
+   "THST_HOVER_learned_param": 0.5179384350776672
+  },
+  "transition": {
+   "start_t": 125.655551,
+   "airspeed_reached_t": 141.254309,
+   "done_t": 146.257307,
+   "failed_t": null,
+   "t_to_airspeed_min_s": 15.598758000000004,
+   "t_total_s": 20.601755999999995,
+   "ground_dist_to_min_m": 182.16339940903475,
+   "alt_start": 30.133153915405273,
+   "alt_min": 30.028514862060547,
+   "alt_max": 30.180959701538086,
+   "alt_loss_max_m": 0.10463905334472656,
+   "alt_gain_max_m": 0.0478057861328125,
+   "pusher_ThO_mean": 94.36702007247555,
+   "lift_pwm_mean": 1604.2984581497797,
+   "pitch_mean_deg": 2.0216920694997236,
+   "accel_at_min_ms2": 0.6330299863052475,
+   "volt_mean_V": 21.0,
+   "curr_peak_A": 99.73694610595703
+  },
+  "cruise22": {
+   "window": [
+    220.2,
+    247.8
+   ],
+   "airspeed": 21.99712342307681,
+   "ThO": 82.40807784005497,
+   "ThO_max": 82.81867980957031,
+   "curr_A": 21.403957064011518,
+   "volt_V": 21.0,
+   "pitch_deg": 2.763910136766882
+  },
+  "cruise23": {
+   "window": [
+    296.6,
+    322.1
+   ],
+   "airspeed": 23.001978763694925,
+   "ThO": 84.79592190148695,
+   "ThO_max": 85.50244140625,
+   "curr_A": 23.333885134821355,
+   "volt_V": 21.0,
+   "pitch_deg": 2.1780762428822724
+  },
+  "climb": {
+   "window": [
+    377.2,
+    416.5
+   ],
+   "climb_ms": 1.5005699212847465,
+   "vtol_assist_samples": 0,
+   "energy_climb_ms": 1.57268076210112,
+   "airspeed": 21.257375658228156,
+   "ThO": 98.3750681810657,
+   "curr_A": 36.56678518193777,
+   "volt_V": 21.0
+  },
+  "final_descent_CRt_mean": -0.4965765765765773,
+  "assist_after_transition_s": 0.0,
+  "retransitions": 0,
+  "hit_ground": [
+   "SIM Hit ground at 0.506617 m/s"
+  ],
+  "curr_peak_flight_A": 99.73694610595703,
+  "dist_home_end_m": 0.08405595387428849,
+  "mAh_used": 6365.08251953125,
+  "model_offline": {
+   "volt_used_V": 21.0,
+   "at_airspeed_min": {
+    "T_N": 17.389997586347697,
+    "D_N": 9.99718946824268,
+    "mass_kg": 9.138,
+    "accel": 0.8090181788252371,
+    "climb_equiv_ms": 1.7324348024381395
+   },
+   "level_pusher_only_0_to_min": {
+    "t_s": 13.599999999999755,
+    "dist_m": 175.04120560251485
+   }
+  },
+  "messages": [
+   [
+    125.7,
+    "Transition started airspeed 0.6"
+   ],
+   [
+    141.3,
+    "Transition airspeed reached 21.0"
+   ],
+   [
+    146.3,
+    "Transition done"
+   ],
+   [
+    276.6,
+    "Set airspeed 23 m/s"
+   ],
+   [
+    349.8,
+    "Set airspeed 22 m/s"
+   ],
+   [
+    419.9,
+    "Mission: 12 VTOLLand"
+   ],
+   [
+    419.9,
+    "VTOL approach d=763.1"
+   ],
+   [
+    427.3,
+    "VTOL pos1 low speed as=19.0 at=19.0"
+   ],
+   [
+    489.3,
+    "VTOL position2 started v=4.4 d=9.8 h=107.7"
+   ],
+   [
+    493.2,
+    "Land descend started"
+   ],
+   [
+    563.9,
+    "Land final started"
+   ],
+   [
+    575.4,
+    "SIM Hit ground at 0.506617 m/s"
+   ]
+  ]
+ },
+ "s7_fair_21_trim85cr23": {
+  "variant": "fair",
+  "volt_case": "21",
+  "tag": "trim85cr23",
+  "overrides": [
+   "TRIM_THROTTLE=85",
+   "AIRSPEED_CRUISE=23"
+  ],
+  "hover": {
+   "ThO": 0.5288647422542819,
+   "ThH": 0.5273237824440002,
+   "lift_pwm_mean": 1768.2560975609756,
+   "lift_pwm_max": 1776,
+   "curr_A": 67.79184697469076,
+   "volt_V": 21.0,
+   "THST_HOVER_learned_param": 0.5273576974868774
+  },
+  "transition": {
+   "start_t": 125.655551,
+   "airspeed_reached_t": 140.874461,
+   "done_t": 145.876626,
+   "failed_t": null,
+   "t_to_airspeed_min_s": 15.218909999999994,
+   "t_total_s": 20.221074999999985,
+   "ground_dist_to_min_m": 181.4736467985874,
+   "alt_start": 30.139095306396484,
+   "alt_min": 30.006711959838867,
+   "alt_max": 30.24034881591797,
+   "alt_loss_max_m": 0.1323833465576172,
+   "alt_gain_max_m": 0.10125350952148438,
+   "pusher_ThO_mean": 94.19560132160723,
+   "lift_pwm_mean": 1608.6574468085107,
+   "pitch_mean_deg": 2.006845093087146,
+   "accel_at_min_ms2": 0.6698537734139068,
+   "volt_mean_V": 21.0,
+   "curr_peak_A": 101.905517578125
+  },
+  "cruise22": {
+   "window": [
+    217.7,
+    243.1
+   ],
+   "airspeed": 22.99709837777274,
+   "ThO": 84.77627673624934,
+   "ThO_max": 85.36002349853516,
+   "curr_A": 23.305917845831978,
+   "volt_V": 21.0,
+   "pitch_deg": 2.2105957865715027
+  },
+  "cruise23": {
+   "window": [
+    290.8,
+    316.1
+   ],
+   "airspeed": 22.995262941976232,
+   "ThO": 84.78794328730795,
+   "ThO_max": 85.24006652832031,
+   "curr_A": 23.315810196043,
+   "volt_V": 21.0,
+   "pitch_deg": 2.183081428835711
+  },
+  "climb": {
+   "window": [
+    371.1,
+    411.0
+   ],
+   "climb_ms": 1.4824463564427794,
+   "vtol_assist_samples": 0,
+   "energy_climb_ms": 1.5636267262241084,
+   "airspeed": 21.376940471104213,
+   "ThO": 98.35048417600325,
+   "curr_A": 36.60192558377288,
+   "volt_V": 21.0
+  },
+  "final_descent_CRt_mean": -0.4950000000000002,
+  "assist_after_transition_s": 0.0,
+  "retransitions": 0,
+  "hit_ground": [
+   "SIM Hit ground at 0.501567 m/s"
+  ],
+  "curr_peak_flight_A": 101.905517578125,
+  "dist_home_end_m": 0.09277094462053852,
+  "mAh_used": 6440.2744140625,
+  "model_offline": {
+   "volt_used_V": 21.0,
+   "at_airspeed_min": {
+    "T_N": 17.389997586347697,
+    "D_N": 9.99718946824268,
+    "mass_kg": 9.138,
+    "accel": 0.8090181788252371,
+    "climb_equiv_ms": 1.7324348024381395
+   },
+   "level_pusher_only_0_to_min": {
+    "t_s": 13.599999999999755,
+    "dist_m": 175.04120560251485
+   }
+  },
+  "messages": [
+   [
+    125.7,
+    "Transition started airspeed 0.9"
+   ],
+   [
+    140.9,
+    "Transition airspeed reached 21.0"
+   ],
+   [
+    145.9,
+    "Transition done"
+   ],
+   [
+    270.7,
+    "Set airspeed 23 m/s"
+   ],
+   [
+    343.8,
+    "Set airspeed 22 m/s"
+   ],
+   [
+    414.2,
+    "Mission: 12 VTOLLand"
+   ],
+   [
+    414.2,
+    "VTOL approach d=770.4"
+   ],
+   [
+    420.5,
+    "VTOL pos1 low speed as=19.0 at=19.0"
+   ],
+   [
+    486.7,
+    "VTOL position2 started v=4.4 d=9.7 h=106.4"
+   ],
+   [
+    490.5,
+    "Land descend started"
+   ],
+   [
+    560.4,
+    "Land final started"
+   ],
+   [
+    571.9,
+    "SIM Hit ground at 0.501567 m/s"
+   ]
+  ]
+ },
+ "s7_fair_25": {
+  "variant": "fair",
+  "volt_case": "25",
+  "tag": "",
+  "overrides": [],
+  "hover": {
+   "ThO": 0.46194675254606016,
+   "ThH": 0.46092042326927185,
+   "lift_pwm_mean": 1664.7769886363637,
+   "lift_pwm_max": 1672,
+   "curr_A": 58.264168093902896,
+   "volt_V": 24.438302030467025,
+   "THST_HOVER_learned_param": 0.460928738117218
+  },
+  "transition": {
+   "start_t": 125.485619,
+   "airspeed_reached_t": 136.464559,
+   "done_t": 141.467557,
+   "failed_t": null,
+   "t_to_airspeed_min_s": 10.978940000000009,
+   "t_total_s": 15.981938,
+   "ground_dist_to_min_m": 121.14177606197478,
+   "alt_start": 30.123109817504883,
+   "alt_min": 30.0834903717041,
+   "alt_max": 30.702600479125977,
+   "alt_loss_max_m": 0.03961944580078125,
+   "alt_gain_max_m": 0.5794906616210938,
+   "pusher_ThO_mean": 91.0816775690211,
+   "lift_pwm_mean": 1546.6691542288556,
+   "pitch_mean_deg": 1.9449117343943074,
+   "accel_at_min_ms2": 1.1999161314006546,
+   "volt_mean_V": 24.26662540435791,
+   "curr_peak_A": 98.39257049560547
+  },
+  "cruise22": {
+   "window": [
+    218.1,
+    245.7
+   ],
+   "airspeed": 21.998871756659614,
+   "ThO": 70.60801645246724,
+   "ThO_max": 71.14476013183594,
+   "curr_A": 18.357544648912217,
+   "volt_V": 24.522663752237957,
+   "pitch_deg": 2.7252361605652666
+  },
+  "cruise23": {
+   "window": [
+    294.5,
+    319.9
+   ],
+   "airspeed": 22.998283021187667,
+   "ThO": 72.73210939958194,
+   "ThO_max": 73.2100601196289,
+   "curr_A": 19.984474633127597,
+   "volt_V": 24.47488529224114,
+   "pitch_deg": 2.198192416452894
+  },
+  "climb": {
+   "window": [
+    374.7,
+    396.5
+   ],
+   "climb_ms": 2.736169081478406,
+   "vtol_assist_samples": 0,
+   "energy_climb_ms": 2.8013849303815612,
+   "airspeed": 21.521012268814385,
+   "ThO": 95.4218943359655,
+   "curr_A": 45.037477803347734,
+   "volt_V": 24.227990775272765
+  },
+  "back_transition": {
+   "t_s": 8.502431000000001,
+   "alt_change_m": 2.77532958984375,
+   "alt_max_gain_m": 4.2868804931640625,
+   "ground_dist_m": 130.05011335135885
+  },
+  "final_descent_CRt_mean": -0.49475728155339804,
+  "assist_after_transition_s": 0.0,
+  "retransitions": 0,
+  "hit_ground": [
+   "SIM Hit ground at 0.499439 m/s"
+  ],
+  "curr_peak_flight_A": 98.39257049560547,
+  "dist_home_end_m": 0.08181466311748505,
+  "mAh_used": 4957.71875,
+  "model_offline": {
+   "volt_used_V": 24.26662540435791,
+   "at_airspeed_min": {
+    "T_N": 24.58899651767103,
+    "D_N": 9.99718946824268,
+    "mass_kg": 9.138,
+    "accel": 1.5968272104867969,
+    "climb_equiv_ms": 3.4194522513011822
+   },
+   "level_pusher_only_0_to_min": {
+    "t_s": 8.519999999999863,
+    "dist_m": 103.40456417061792
+   }
+  },
+  "messages": [
+   [
+    125.5,
+    "Transition started airspeed 0.7"
+   ],
+   [
+    136.5,
+    "Transition airspeed reached 21.0"
+   ],
+   [
+    141.5,
+    "Transition done"
+   ],
+   [
+    274.4,
+    "Set airspeed 23 m/s"
+   ],
+   [
+    347.5,
+    "Set airspeed 22 m/s"
+   ],
+   [
+    399.2,
+    "Mission: 12 VTOLLand"
+   ],
+   [
+    399.2,
+    "VTOL approach d=605.7"
+   ],
+   [
+    424.3,
+    "VTOL airbrake v=21.7 d=159 sd=161 h=110.2"
+   ],
+   [
+    428.0,
+    "VTOL position1 v=21.5 d=81.9 h=110.2 dc=17.9"
+   ],
+   [
+    432.5,
+    "VTOL Overshoot d=0.1 cs=-7.2 yerr=-127.6"
+   ],
+   [
+    432.8,
+    "VTOL position2 started v=9.0 d=3.7 h=112.5"
+   ],
+   [
+    445.4,
+    "Land descend started"
+   ],
+   [
+    519.0,
+    "Land final started"
+   ],
+   [
+    530.5,
+    "SIM Hit ground at 0.499439 m/s"
+   ]
+  ]
+ },
+ "s7_fair_25_trim85cr23": {
+  "variant": "fair",
+  "volt_case": "25",
+  "tag": "trim85cr23",
+  "overrides": [
+   "TRIM_THROTTLE=85",
+   "AIRSPEED_CRUISE=23"
+  ],
+  "hover": {
+   "ThO": 0.46181896937136746,
+   "ThH": 0.4608205556869507,
+   "lift_pwm_mean": 1664.840850515464,
+   "lift_pwm_max": 1672,
+   "curr_A": 58.253415850891315,
+   "volt_V": 24.43757549017967,
+   "THST_HOVER_learned_param": 0.46083852648735046
+  },
+  "transition": {
+   "start_t": 125.655551,
+   "airspeed_reached_t": 135.768171,
+   "done_t": 140.771169,
+   "failed_t": null,
+   "t_to_airspeed_min_s": 10.112619999999993,
+   "t_total_s": 15.115617999999984,
+   "ground_dist_to_min_m": 108.36521760936718,
+   "alt_start": 30.160856246948242,
+   "alt_min": 30.119298934936523,
+   "alt_max": 31.19829750061035,
+   "alt_loss_max_m": 0.04155731201171875,
+   "alt_gain_max_m": 1.0374412536621094,
+   "pusher_ThO_mean": 92.41497618342058,
+   "lift_pwm_mean": 1546.2820512820513,
+   "pitch_mean_deg": 1.9036510382943295,
+   "accel_at_min_ms2": 1.472071566182345,
+   "volt_mean_V": 24.215383230471144,
+   "curr_peak_A": 102.5035400390625
+  },
+  "cruise22": {
+   "window": [
+    215.1,
+    240.4
+   ],
+   "airspeed": 22.99750321305643,
+   "ThO": 72.63369118911713,
+   "ThO_max": 73.13485717773438,
+   "curr_A": 19.97080102304774,
+   "volt_V": 24.513200677285983,
+   "pitch_deg": 2.179072309666731
+  },
+  "cruise23": {
+   "window": [
+    288.1,
+    313.4
+   ],
+   "airspeed": 22.99971713256836,
+   "ThO": 72.71557227065883,
+   "ThO_max": 73.18424987792969,
+   "curr_A": 19.98987668059593,
+   "volt_V": 24.476367314656574,
+   "pitch_deg": 2.1526421113092393
+  },
+  "climb": {
+   "window": [
+    368.3,
+    389.9
+   ],
+   "climb_ms": 2.7515157263346106,
+   "vtol_assist_samples": 0,
+   "energy_climb_ms": 2.821962539806365,
+   "airspeed": 21.56184340559918,
+   "ThO": 95.70159839532768,
+   "curr_A": 45.42264295028428,
+   "volt_V": 24.23140217086016
+  },
+  "back_transition": {
+   "t_s": 8.699018999999964,
+   "alt_change_m": 2.7415695190429688,
+   "alt_max_gain_m": 4.5627899169921875,
+   "ground_dist_m": 164.88566823043715
+  },
+  "final_descent_CRt_mean": -0.4931404958677692,
+  "assist_after_transition_s": 0.0,
+  "retransitions": 0,
+  "hit_ground": [
+   "SIM Hit ground at 0.498484 m/s"
+  ],
+  "curr_peak_flight_A": 102.5035400390625,
+  "dist_home_end_m": 0.08105379493972661,
+  "mAh_used": 4978.9990234375,
+  "model_offline": {
+   "volt_used_V": 24.215383230471144,
+   "at_airspeed_min": {
+    "T_N": 24.466728209392347,
+    "D_N": 9.99718946824268,
+    "mass_kg": 9.138,
+    "accel": 1.583447006035201,
+    "climb_equiv_ms": 3.3907998273354534
+   },
+   "level_pusher_only_0_to_min": {
+    "t_s": 8.569999999999862,
+    "dist_m": 104.05642083015321
+   }
+  },
+  "messages": [
+   [
+    125.7,
+    "Transition started airspeed 1.0"
+   ],
+   [
+    135.8,
+    "Transition airspeed reached 21.1"
+   ],
+   [
+    140.8,
+    "Transition done"
+   ],
+   [
+    268.1,
+    "Set airspeed 23 m/s"
+   ],
+   [
+    341.0,
+    "Set airspeed 22 m/s"
+   ],
+   [
+    392.5,
+    "Mission: 12 VTOLLand"
+   ],
+   [
+    392.5,
+    "VTOL approach d=604.9"
+   ],
+   [
+    416.7,
+    "VTOL airbrake v=22.1 d=165 sd=167 h=110.0"
+   ],
+   [
+    420.6,
+    "VTOL position1 v=21.7 d=82.8 h=110.1 dc=18.1"
+   ],
+   [
+    425.1,
+    "VTOL Overshoot d=0.1 cs=-3.3 yerr=-106.3"
+   ],
+   [
+    425.4,
+    "VTOL position2 started v=9.0 d=3.1 h=112.5"
+   ],
+   [
+    437.6,
+    "Land descend started"
+   ],
+   [
+    511.2,
+    "Land final started"
+   ],
+   [
+    522.7,
+    "SIM Hit ground at 0.498484 m/s"
+   ]
+  ]
+ },
+ "s7_r37a_21": {
+  "variant": "r37a",
+  "volt_case": "21",
+  "tag": "",
+  "overrides": [],
+  "hover": {
+   "ThO": 0.5223540716729815,
+   "ThH": 0.5207581520080566,
+   "lift_pwm_mean": 1770.751976284585,
+   "lift_pwm_max": 1772,
+   "curr_A": 68.48692479537705,
+   "volt_V": 21.0,
+   "THST_HOVER_learned_param": 0.5207641124725342
+  },
+  "transition": {
+   "start_t": 125.655551,
+   "airspeed_reached_t": 142.163945,
+   "done_t": 147.166943,
+   "failed_t": null,
+   "t_to_airspeed_min_s": 16.50839400000001,
+   "t_total_s": 21.511392,
+   "ground_dist_to_min_m": 202.60204196078098,
+   "alt_start": 30.12864875793457,
+   "alt_min": 30.014022827148438,
+   "alt_max": 30.131437301635742,
+   "alt_loss_max_m": 0.11462593078613281,
+   "alt_gain_max_m": 0.002788543701171875,
+   "pusher_ThO_mean": 95.64166731356032,
+   "lift_pwm_mean": 1584.0667752442996,
+   "pitch_mean_deg": 2.109809350676653,
+   "accel_at_min_ms2": 0.4960322691693148,
+   "volt_mean_V": 21.0,
+   "curr_peak_A": 102.50361633300781
+  },
+  "cruise22": {
+   "window": [
+    218.1,
+    243.4
+   ],
+   "airspeed": 22.997924579410103,
+   "ThO": 89.54404503051984,
+   "ThO_max": 90.11603546142578,
+   "curr_A": 27.467224173658476,
+   "volt_V": 21.0,
+   "pitch_deg": 2.1809856286199074
+  },
+  "cruise23": {
+   "window": [
+    291.1,
+    316.4
+   ],
+   "airspeed": 23.00032492772045,
+   "ThO": 89.50294590541294,
+   "ThO_max": 90.03837585449219,
+   "curr_A": 27.432201917479638,
+   "volt_V": 21.0,
+   "pitch_deg": 2.19411119052342
+  },
+  "climb": {
+   "window": [
+    371.7,
+    421.2
+   ],
+   "climb_ms": 1.2094533705924206,
+   "vtol_assist_samples": 0,
+   "energy_climb_ms": 1.2812870287340536,
+   "airspeed": 21.282912833201312,
+   "ThO": 99.1800395901163,
+   "curr_A": 37.40905438586584,
+   "volt_V": 21.0
+  },
+  "back_transition": {
+   "t_s": 8.823135999999977,
+   "alt_change_m": 2.9280166625976562,
+   "alt_max_gain_m": 4.0068206787109375,
+   "ground_dist_m": 169.4403016995431
+  },
+  "final_descent_CRt_mean": -0.49557522123893855,
+  "assist_after_transition_s": 0.0,
+  "retransitions": 0,
+  "hit_ground": [
+   "SIM Hit ground at 0.496862 m/s"
+  ],
+  "curr_peak_flight_A": 102.50361633300781,
+  "dist_home_end_m": 0.09005977158644009,
+  "mAh_used": 6239.318359375,
+  "model_offline": {
+   "volt_used_V": 21.0,
+   "at_airspeed_min": {
+    "T_N": 17.389997586347697,
+    "D_N": 11.417248203789493,
+    "mass_kg": 9.199950000000001,
+    "accel": 0.649215417753162,
+    "climb_equiv_ms": 1.39023252311609
+   },
+   "level_pusher_only_0_to_min": {
+    "t_s": 14.73999999999973,
+    "dist_m": 194.8258138021972
+   }
+  },
+  "messages": [
+   [
+    125.7,
+    "Transition started airspeed 0.4"
+   ],
+   [
+    142.2,
+    "Transition airspeed reached 21.0"
+   ],
+   [
+    147.2,
+    "Transition done"
+   ],
+   [
+    271.0,
+    "Set airspeed 23 m/s"
+   ],
+   [
+    344.1,
+    "Set airspeed 22 m/s"
+   ],
+   [
+    426.8,
+    "Mission: 12 VTOLLand"
+   ],
+   [
+    426.8,
+    "VTOL approach d=959.0"
+   ],
+   [
+    468.0,
+    "VTOL airbrake v=22.3 d=168 sd=169 h=109.9"
+   ],
+   [
+    472.0,
+    "VTOL position1 v=21.7 d=81.4 h=109.9 dc=18.0"
+   ],
+   [
+    476.6,
+    "VTOL Overshoot d=0.1 cs=-11.0 yerr=-179.3"
+   ],
+   [
+    476.9,
+    "VTOL position2 started v=9.0 d=2.8 h=111.8"
+   ],
+   [
+    481.6,
+    "Land descend started"
+   ],
+   [
+    554.7,
+    "Land final started"
+   ],
+   [
+    566.2,
+    "SIM Hit ground at 0.496862 m/s"
+   ]
+  ]
+ },
+ "s7_r37a_25": {
+  "variant": "r37a",
+  "volt_case": "25",
+  "tag": "",
+  "overrides": [],
+  "hover": {
+   "ThO": 0.4648109330770639,
+   "ThH": 0.46386271715164185,
+   "lift_pwm_mean": 1667.0509803921568,
+   "lift_pwm_max": 1670,
+   "curr_A": 58.86748462965509,
+   "volt_V": 24.430617500753964,
+   "THST_HOVER_learned_param": 0.46386879682540894
+  },
+  "transition": {
+   "start_t": 125.655551,
+   "airspeed_reached_t": 136.237983,
+   "done_t": 141.240981,
+   "failed_t": null,
+   "t_to_airspeed_min_s": 10.582432000000011,
+   "t_total_s": 15.585430000000002,
+   "ground_dist_to_min_m": 114.27618178684075,
+   "alt_start": 30.145214080810547,
+   "alt_min": 30.094614028930664,
+   "alt_max": 30.961502075195312,
+   "alt_loss_max_m": 0.05060005187988281,
+   "alt_gain_max_m": 0.8162879943847656,
+   "pusher_ThO_mean": 92.91914311962424,
+   "lift_pwm_mean": 1538.9644736842106,
+   "pitch_mean_deg": 2.007860590771931,
+   "accel_at_min_ms2": 1.313451056967326,
+   "volt_mean_V": 24.19868110475086,
+   "curr_peak_A": 102.78607177734375
+  },
+  "cruise22": {
+   "window": [
+    215.2,
+    240.7
+   ],
+   "airspeed": 22.996073180231555,
+   "ThO": 76.84787539581754,
+   "ThO_max": 77.47649383544922,
+   "curr_A": 23.577514184039572,
+   "volt_V": 24.47333974423616,
+   "pitch_deg": 2.2382175081220024
+  },
+  "cruise23": {
+   "window": [
+    288.4,
+    313.8
+   ],
+   "airspeed": 22.9979407078511,
+   "ThO": 77.07072337912447,
+   "ThO_max": 77.51676177978516,
+   "curr_A": 23.64062796890466,
+   "volt_V": 24.39652223716494,
+   "pitch_deg": 2.24562434954186
+  },
+  "climb": {
+   "window": [
+    368.5,
+    393.2
+   ],
+   "climb_ms": 2.4158690465286634,
+   "vtol_assist_samples": 0,
+   "energy_climb_ms": 2.5452998125312973,
+   "airspeed": 21.57037335772847,
+   "ThO": 96.91235727140803,
+   "curr_A": 46.50914485842683,
+   "volt_V": 24.112558276154274
+  },
+  "back_transition": {
+   "t_s": 8.74899899999997,
+   "alt_change_m": 2.1550674438476562,
+   "alt_max_gain_m": 4.08819580078125,
+   "ground_dist_m": 164.718159730071
+  },
+  "final_descent_CRt_mean": -0.4983443708609264,
+  "assist_after_transition_s": 0.0,
+  "retransitions": 0,
+  "hit_ground": [
+   "SIM Hit ground at 0.502820 m/s"
+  ],
+  "curr_peak_flight_A": 102.78607177734375,
+  "dist_home_end_m": 0.09005977158644009,
+  "mAh_used": 5193.99658203125,
+  "model_offline": {
+   "volt_used_V": 24.19868110475086,
+   "at_airspeed_min": {
+    "T_N": 24.42693981089677,
+    "D_N": 11.417248203789493,
+    "mass_kg": 9.199950000000001,
+    "accel": 1.4141045991670906,
+    "climb_equiv_ms": 3.028169311896407
+   },
+   "level_pusher_only_0_to_min": {
+    "t_s": 8.959999999999853,
+    "dist_m": 110.40056310669986
+   }
+  },
+  "messages": [
+   [
+    125.7,
+    "Transition started airspeed 0.8"
+   ],
+   [
+    136.2,
+    "Transition airspeed reached 21.0"
+   ],
+   [
+    141.2,
+    "Transition done"
+   ],
+   [
+    268.3,
+    "Set airspeed 23 m/s"
+   ],
+   [
+    341.3,
+    "Set airspeed 22 m/s"
+   ],
+   [
+    395.8,
+    "Mission: 12 VTOLLand"
+   ],
+   [
+    395.8,
+    "VTOL approach d=617.4"
+   ],
+   [
+    420.5,
+    "VTOL airbrake v=22.2 d=167 sd=168 h=110.1"
+   ],
+   [
+    424.4,
+    "VTOL position1 v=21.7 d=82.5 h=110.1 dc=18.1"
+   ],
+   [
+    429.0,
+    "VTOL Overshoot d=0.2 cs=2.2 yerr=-77.1"
+   ],
+   [
+    429.3,
+    "VTOL position2 started v=9.0 d=1.8 h=112.2"
+   ],
+   [
+    433.8,
+    "Land descend started"
+   ],
+   [
+    507.1,
+    "Land final started"
+   ],
+   [
+    518.6,
+    "SIM Hit ground at 0.502820 m/s"
+   ]
+  ]
+ },
+ "s7_r38_21": {
+  "variant": "r38",
+  "volt_case": "21",
+  "tag": "",
+  "overrides": [],
+  "hover": {
+   "ThO": 0.534053835544926,
+   "ThH": 0.5325455665588379,
+   "lift_pwm_mean": 1772.803875236295,
+   "lift_pwm_max": 1775,
+   "curr_A": 69.05151133634607,
+   "volt_V": 21.0,
+   "THST_HOVER_learned_param": 0.5325468182563782
+  },
+  "transition": {
+   "start_t": 125.655551,
+   "airspeed_reached_t": 142.430505,
+   "done_t": 147.433503,
+   "failed_t": null,
+   "t_to_airspeed_min_s": 16.774954000000008,
+   "t_total_s": 21.777952,
+   "ground_dist_to_min_m": 205.95179233315932,
+   "alt_start": 30.164207458496094,
+   "alt_min": 29.98063087463379,
+   "alt_max": 30.164207458496094,
+   "alt_loss_max_m": 0.1835765838623047,
+   "alt_gain_max_m": 0.0,
+   "pusher_ThO_mean": 95.12773534601385,
+   "lift_pwm_mean": 1597.8639705882354,
+   "pitch_mean_deg": 2.002095425625642,
+   "accel_at_min_ms2": 0.43482085267782195,
+   "volt_mean_V": 21.0,
+   "curr_peak_A": 103.06885528564453
+  },
+  "cruise22": {
+   "window": [
+    218.1,
+    243.4
+   ],
+   "airspeed": 22.996843275912973,
+   "ThO": 89.89326015155136,
+   "ThO_max": 90.51373291015625,
+   "curr_A": 27.796242417029614,
+   "volt_V": 21.0,
+   "pitch_deg": 2.2362814989854707
+  },
+  "cruise23": {
+   "window": [
+    291.1,
+    316.6
+   ],
+   "airspeed": 22.992335158395985,
+   "ThO": 89.8147052025383,
+   "ThO_max": 90.26152801513672,
+   "curr_A": 27.723973247740005,
+   "volt_V": 21.0,
+   "pitch_deg": 2.21131663100664
+  },
+  "climb": {
+   "window": [
+    371.8,
+    422.7
+   ],
+   "climb_ms": 1.1751384042403037,
+   "vtol_assist_samples": 0,
+   "energy_climb_ms": 1.2509324443130672,
+   "airspeed": 21.279655148630184,
+   "ThO": 99.24118835749884,
+   "curr_A": 37.47285842895508,
+   "volt_V": 21.0
+  },
+  "back_transition": {
+   "t_s": 8.75899499999997,
+   "alt_change_m": 2.1967926025390625,
+   "alt_max_gain_m": 3.925872802734375,
+   "ground_dist_m": 168.55757227892545
+  },
+  "final_descent_CRt_mean": -0.4980392156862749,
+  "assist_after_transition_s": 0.0,
+  "retransitions": 0,
+  "hit_ground": [
+   "SIM Hit ground at 0.507338 m/s"
+  ],
+  "curr_peak_flight_A": 103.06885528564453,
+  "dist_home_end_m": 0.0876641917558024,
+  "mAh_used": 6302.0390625,
+  "model_offline": {
+   "volt_used_V": 21.0,
+   "at_airspeed_min": {
+    "T_N": 17.389997586347697,
+    "D_N": 11.521873381538892,
+    "mass_kg": 9.25005,
+    "accel": 0.6343883767989151,
+    "climb_equiv_ms": 1.35848183760787
+   },
+   "level_pusher_only_0_to_min": {
+    "t_s": 14.919999999999726,
+    "dist_m": 197.69450004523992
+   }
+  },
+  "messages": [
+   [
+    125.7,
+    "Transition started airspeed 0.5"
+   ],
+   [
+    142.4,
+    "Transition airspeed reached 21.0"
+   ],
+   [
+    147.4,
+    "Transition done"
+   ],
+   [
+    271.1,
+    "Set airspeed 23 m/s"
+   ],
+   [
+    344.1,
+    "Set airspeed 22 m/s"
+   ],
+   [
+    427.8,
+    "Mission: 12 VTOLLand"
+   ],
+   [
+    427.8,
+    "VTOL approach d=975.1"
+   ],
+   [
+    469.8,
+    "VTOL airbrake v=22.3 d=167 sd=169 h=109.9"
+   ],
+   [
+    473.8,
+    "VTOL position1 v=21.7 d=82.6 h=109.9 dc=18.0"
+   ],
+   [
+    478.3,
+    "VTOL Overshoot d=0.2 cs=-10.2 yerr=162.3"
+   ],
+   [
+    478.6,
+    "VTOL position2 started v=9.0 d=2.1 h=111.7"
+   ],
+   [
+    483.2,
+    "Land descend started"
+   ],
+   [
+    556.3,
+    "Land final started"
+   ],
+   [
+    567.7,
+    "SIM Hit ground at 0.507338 m/s"
+   ]
+  ]
+ },
+ "s7_r38_25": {
+  "variant": "r38",
+  "volt_case": "25",
+  "tag": "",
+  "overrides": [],
+  "hover": {
+   "ThO": 0.4676657035583403,
+   "ThH": 0.46664220094680786,
+   "lift_pwm_mean": 1668.90469348659,
+   "lift_pwm_max": 1671,
+   "curr_A": 59.33759549947885,
+   "volt_V": 24.433396651194645,
+   "THST_HOVER_learned_param": 0.46664631366729736
+  },
+  "transition": {
+   "start_t": 125.355671,
+   "airspeed_reached_t": 135.934771,
+   "done_t": 140.937769,
+   "failed_t": null,
+   "t_to_airspeed_min_s": 10.579100000000011,
+   "t_total_s": 15.582098000000002,
+   "ground_dist_to_min_m": 116.1200406268302,
+   "alt_start": 30.161352157592773,
+   "alt_min": 30.103029251098633,
+   "alt_max": 30.8383846282959,
+   "alt_loss_max_m": 0.058322906494140625,
+   "alt_gain_max_m": 0.677032470703125,
+   "pusher_ThO_mean": 93.07179965972901,
+   "lift_pwm_mean": 1548.7393617021276,
+   "pitch_mean_deg": 2.041871796815823,
+   "accel_at_min_ms2": 1.3114132845993767,
+   "volt_mean_V": 24.219347433610395,
+   "curr_peak_A": 103.25618743896484
+  },
+  "cruise22": {
+   "window": [
+    215.1,
+    240.4
+   ],
+   "airspeed": 22.997698463169876,
+   "ThO": 77.06676561559142,
+   "ThO_max": 77.41423797607422,
+   "curr_A": 23.776895430235736,
+   "volt_V": 24.471922671900387,
+   "pitch_deg": 2.2385135559099063
+  },
+  "cruise23": {
+   "window": [
+    288.1,
+    313.4
+   ],
+   "airspeed": 23.000649507229145,
+   "ThO": 77.32324858917588,
+   "ThO_max": 77.810546875,
+   "curr_A": 23.855548858642578,
+   "volt_V": 24.39378904259723,
+   "pitch_deg": 2.2234631620564507
+  },
+  "climb": {
+   "window": [
+    368.2,
+    393.3
+   ],
+   "climb_ms": 2.3811166123759993,
+   "vtol_assist_samples": 0,
+   "energy_climb_ms": 2.5183496863915735,
+   "airspeed": 21.527786358449255,
+   "ThO": 97.04094712729483,
+   "curr_A": 46.84170646667481,
+   "volt_V": 24.10560663396662
+  },
+  "back_transition": {
+   "t_s": 8.769823999999971,
+   "alt_change_m": 2.5924453735351562,
+   "alt_max_gain_m": 3.3711013793945312,
+   "ground_dist_m": 168.4956272760136
+  },
+  "final_descent_CRt_mean": -0.4972380952380954,
+  "assist_after_transition_s": 0.0,
+  "retransitions": 0,
+  "hit_ground": [
+   "SIM Hit ground at 0.505244 m/s"
+  ],
+  "curr_peak_flight_A": 103.25618743896484,
+  "dist_home_end_m": 0.10046643826722254,
+  "mAh_used": 5384.0673828125,
+  "model_offline": {
+   "volt_used_V": 24.219347433610395,
+   "at_airspeed_min": {
+    "T_N": 24.476176519707586,
+    "D_N": 11.521873381538892,
+    "mass_kg": 9.25005,
+    "accel": 1.40045763408508,
+    "climb_equiv_ms": 2.9989456456370607
+   },
+   "level_pusher_only_0_to_min": {
+    "t_s": 9.009999999999852,
+    "dist_m": 111.10596782699868
+   }
+  },
+  "messages": [
+   [
+    125.4,
+    "Transition started airspeed 0.4"
+   ],
+   [
+    135.9,
+    "Transition airspeed reached 21.0"
+   ],
+   [
+    140.9,
+    "Transition done"
+   ],
+   [
+    268.0,
+    "Set airspeed 23 m/s"
+   ],
+   [
+    341.0,
+    "Set airspeed 22 m/s"
+   ],
+   [
+    395.9,
+    "Mission: 12 VTOLLand"
+   ],
+   [
+    395.9,
+    "VTOL approach d=619.6"
+   ],
+   [
+    420.6,
+    "VTOL airbrake v=22.3 d=167 sd=169 h=110.1"
+   ],
+   [
+    424.6,
+    "VTOL position1 v=21.6 d=82.7 h=110.1 dc=18.0"
+   ],
+   [
+    429.1,
+    "VTOL Overshoot d=0.2 cs=-4.6 yerr=-114.0"
+   ],
+   [
+    429.4,
+    "VTOL position2 started v=9.0 d=2.0 h=112.1"
+   ],
+   [
+    441.9,
+    "Land descend started"
+   ],
+   [
+    515.1,
+    "Land final started"
+   ],
+   [
+    526.6,
+    "SIM Hit ground at 0.505244 m/s"
+   ]
+  ]
+ }
+}

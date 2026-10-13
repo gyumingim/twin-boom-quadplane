@@ -1,0 +1,735 @@
+{
+ "_about": "rev3.1 통합 담당: 최종 빌드 파트를 Bambu Studio 2.5.0.66 CLI 로 슬라이스 (X1C 0.4, 0.20 Standard, Generic PLA ρ1.24, 서포트·브림 없음). modifier = 일반 3MF 안 modifier_part (채움 100 %), tools/slice_mod.py. 왼쪽 파트는 오른쪽과 같은 무게로 셈. 모델 g = manifest est_mass_g + meta.modifier_extra_g (꼬리 vase).",
+ "time": "2026-10-05T23:39:49",
+ "by_module": {
+  "tail": {
+   "model_g": 305.2,
+   "slice_g": 340.8,
+   "n": 17,
+   "diff_pct": 11.7
+  },
+  "nodes": {
+   "model_g": 178.4,
+   "slice_g": 171.4,
+   "n": 14,
+   "diff_pct": -3.9
+  },
+  "wing": {
+   "model_g": 1335.4,
+   "slice_g": 1304.7,
+   "n": 18,
+   "diff_pct": -2.3
+  },
+  "small": {
+   "model_g": 181.0,
+   "slice_g": 167.1,
+   "n": 11,
+   "diff_pct": -7.7
+  },
+  "fuselage": {
+   "model_g": 489.8,
+   "slice_g": 474.9,
+   "n": 10,
+   "diff_pct": -3.0
+  }
+ },
+ "total": {
+  "model_g": 2489.8,
+  "slice_g": 2458.9,
+  "missing": []
+ },
+ "parts": [
+  {
+   "name": "ail_R1",
+   "est_mass_g": 20.6,
+   "profile": {
+    "walls": 1,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "날개·보조익 (세워 출력). 기본 벽 1줄 0.45 + 자이로이드 5 %. 벽 2줄은 +38 % 무게 (보정 슬라이스 109 → 151 g / 194 mm 조각)"
+   },
+   "plain_g": 21.02,
+   "plain_time": "2h 11m 24s",
+   "mod_g": 22.33,
+   "mod_time": "2h 13m 55s",
+   "mod_err": null
+  },
+  {
+   "name": "ail_R2",
+   "est_mass_g": 23.4,
+   "profile": {
+    "walls": 1,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "날개·보조익 (세워 출력). 기본 벽 1줄 0.45 + 자이로이드 5 %. 벽 2줄은 +38 % 무게 (보정 슬라이스 109 → 151 g / 194 mm 조각)"
+   },
+   "plain_g": 21.74,
+   "plain_time": "2h 12m 50s",
+   "mod_g": 24.24,
+   "mod_time": "2h 18m 12s",
+   "mod_err": null
+  },
+  {
+   "name": "ail_R3",
+   "est_mass_g": 15.8,
+   "profile": {
+    "walls": 1,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "날개·보조익 (세워 출력). 기본 벽 1줄 0.45 + 자이로이드 5 %. 벽 2줄은 +38 % 무게 (보정 슬라이스 109 → 151 g / 194 mm 조각)"
+   },
+   "plain_g": 15.77,
+   "plain_time": "1h 45m 46s",
+   "mod_g": 16.88,
+   "mod_time": "1h 48m 1s",
+   "mod_err": null
+  },
+  {
+   "name": "fus_centre",
+   "est_mass_g": 156.2,
+   "profile": {
+    "walls": 2,
+    "infill": 0.0,
+    "pattern": "-",
+    "note": "모델이 실제 셸 — 채움 0 %, 얇은 벽 감지"
+   },
+   "plain_g": 163.67,
+   "plain_time": "6h 2m 42s"
+  },
+  {
+   "name": "fus_fc_plate",
+   "est_mass_g": 18.4,
+   "profile": {
+    "walls": 3,
+    "infill": 0.0681,
+    "pattern": "gyroid",
+    "note": "rev3 light"
+   },
+   "plain_g": 15.31,
+   "plain_time": "52m 38s"
+  },
+  {
+   "name": "fus_firewall",
+   "est_mass_g": 14.9,
+   "profile": {
+    "walls": 3,
+    "infill": 0.0681,
+    "pattern": "gyroid",
+    "note": "rev3 light"
+   },
+   "plain_g": 13.68,
+   "plain_time": "28m 48s"
+  },
+  {
+   "name": "fus_hatch",
+   "est_mass_g": 26.1,
+   "profile": {
+    "walls": 2,
+    "infill": 0.0,
+    "pattern": "-",
+    "note": "모델이 실제 셸 — 채움 0 %, 얇은 벽 감지"
+   },
+   "plain_g": 32.91,
+   "plain_time": "2h 57m 6s"
+  },
+  {
+   "name": "fus_joiner_x207_B",
+   "est_mass_g": 9.4,
+   "profile": {
+    "walls": 2,
+    "infill": 0.0,
+    "pattern": "-",
+    "note": "모델이 실제 셸 — 채움 0 %, 얇은 벽 감지"
+   },
+   "plain_g": 3.23,
+   "plain_time": "9m 18s"
+  },
+  {
+   "name": "fus_joiner_x207_R",
+   "est_mass_g": 7.5,
+   "profile": {
+    "walls": 2,
+    "infill": 0.0,
+    "pattern": "-",
+    "note": "모델이 실제 셸 — 채움 0 %, 얇은 벽 감지"
+   },
+   "plain_g": 2.77,
+   "plain_time": "8m 40s"
+  },
+  {
+   "name": "fus_nose_1",
+   "est_mass_g": 74.7,
+   "profile": {
+    "walls": 2,
+    "infill": 0.0,
+    "pattern": "-",
+    "note": "모델이 실제 셸 — 채움 0 %, 얇은 벽 감지"
+   },
+   "plain_g": 86.55,
+   "plain_time": "3h 12m 23s"
+  },
+  {
+   "name": "fus_nose_2",
+   "est_mass_g": 127.0,
+   "profile": {
+    "walls": 2,
+    "infill": 0.0,
+    "pattern": "-",
+    "note": "모델이 실제 셸 — 채움 0 %, 얇은 벽 감지"
+   },
+   "plain_g": 113.15,
+   "plain_time": "4h 22m 53s"
+  },
+  {
+   "name": "fus_tail",
+   "est_mass_g": 48.1,
+   "profile": {
+    "walls": 2,
+    "infill": 0.0,
+    "pattern": "-",
+    "note": "모델이 실제 셸 — 채움 0 %, 얇은 벽 감지"
+   },
+   "plain_g": 40.83,
+   "plain_time": "2h 8m 36s"
+  },
+  {
+   "name": "gear_arch_front_C",
+   "est_mass_g": 62.1,
+   "profile": {
+    "walls": 4,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "PLA 착륙장치 (사용자 결정: 블록류 5 % 자이로이드). 단면이 얇아 벽이 거의 전부"
+   },
+   "plain_g": 53.7,
+   "plain_time": "1h 24m 45s",
+   "mod_g": 57.6,
+   "mod_time": "1h 46m 6s",
+   "mod_err": null
+  },
+  {
+   "name": "gear_arch_rear_C",
+   "est_mass_g": 71.2,
+   "profile": {
+    "walls": 4,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "PLA 착륙장치 (사용자 결정: 블록류 5 % 자이로이드). 단면이 얇아 벽이 거의 전부"
+   },
+   "plain_g": 60.15,
+   "plain_time": "1h 34m 19s",
+   "mod_g": 64.16,
+   "mod_time": "1h 56m 52s",
+   "mod_err": null
+  },
+  {
+   "name": "gear_leg_front_R",
+   "est_mass_g": 10.2,
+   "profile": {
+    "walls": 4,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "PLA 착륙장치 (사용자 결정: 블록류 5 % 자이로이드). 단면이 얇아 벽이 거의 전부"
+   },
+   "plain_g": 9.13,
+   "plain_time": "19m 49s",
+   "mod_g": 9.58,
+   "mod_time": "22m 33s",
+   "mod_err": null
+  },
+  {
+   "name": "gear_leg_rear_R",
+   "est_mass_g": 9.9,
+   "profile": {
+    "walls": 4,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "PLA 착륙장치 (사용자 결정: 블록류 5 % 자이로이드). 단면이 얇아 벽이 거의 전부"
+   },
+   "plain_g": 8.88,
+   "plain_time": "19m 23s",
+   "mod_g": 9.34,
+   "mod_time": "22m 23s",
+   "mod_err": null
+  },
+  {
+   "name": "horn_ail_R",
+   "est_mass_g": 1.6,
+   "profile": {
+    "walls": 3,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "노드 클램프·꼬리 이음(포드·플러그)·방화벽·FC 판·혼. 벽 3~5줄, 인서트·클램프 자리는 modifier 100 %"
+   },
+   "plain_g": 1.38,
+   "plain_time": "7m 5s",
+   "mod_g": 1.62,
+   "mod_time": "7m 25s",
+   "mod_err": null
+  },
+  {
+   "name": "horn_ele",
+   "est_mass_g": 1.3,
+   "profile": {
+    "walls": 3,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "노드 클램프·꼬리 이음(포드·플러그)·방화벽·FC 판·혼. 벽 3~5줄, 인서트·클램프 자리는 modifier 100 %"
+   },
+   "plain_g": 1.23,
+   "plain_time": "6m 31s",
+   "mod_g": 1.32,
+   "mod_time": "6m 41s",
+   "mod_err": null
+  },
+  {
+   "name": "horn_rud_R",
+   "est_mass_g": 1.5,
+   "profile": {
+    "walls": 3,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "노드 클램프·꼬리 이음(포드·플러그)·방화벽·FC 판·혼. 벽 3~5줄, 인서트·클램프 자리는 modifier 100 %"
+   },
+   "plain_g": 1.32,
+   "plain_time": "6m 59s",
+   "mod_g": 1.49,
+   "mod_time": "7m 17s",
+   "mod_err": null
+  },
+  {
+   "name": "node_boom_nose_R",
+   "est_mass_g": 4.5,
+   "profile": {
+    "walls": 3,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "노드 클램프·꼬리 이음(포드·플러그)·방화벽·FC 판·혼. 벽 3~5줄, 인서트·클램프 자리는 modifier 100 %"
+   },
+   "plain_g": 4.25,
+   "plain_time": "21m 19s",
+   "mod_g": 4.3,
+   "mod_time": "21m 28s",
+   "mod_err": null
+  },
+  {
+   "name": "node_cap_main_R",
+   "est_mass_g": 15.8,
+   "profile": {
+    "walls": 3,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "노드 클램프·꼬리 이음(포드·플러그)·방화벽·FC 판·혼. 벽 3~5줄, 인서트·클램프 자리는 modifier 100 %"
+   },
+   "plain_g": 10.65,
+   "plain_time": "22m 3s",
+   "mod_g": 15.26,
+   "mod_time": "44m 11s",
+   "mod_err": null
+  },
+  {
+   "name": "node_cap_rear_R",
+   "est_mass_g": 10.2,
+   "profile": {
+    "walls": 3,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "노드 클램프·꼬리 이음(포드·플러그)·방화벽·FC 판·혼. 벽 3~5줄, 인서트·클램프 자리는 modifier 100 %"
+   },
+   "plain_g": 7.06,
+   "plain_time": "16m 59s",
+   "mod_g": 9.47,
+   "mod_time": "27m 27s",
+   "mod_err": null
+  },
+  {
+   "name": "node_clamp_main_R",
+   "est_mass_g": 34.3,
+   "profile": {
+    "walls": 3,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "노드 클램프·꼬리 이음(포드·플러그)·방화벽·FC 판·혼. 벽 3~5줄, 인서트·클램프 자리는 modifier 100 %"
+   },
+   "plain_g": 28.11,
+   "plain_time": "52m 47s",
+   "mod_g": 33.51,
+   "mod_time": "1h 20m 22s",
+   "mod_err": null
+  },
+  {
+   "name": "node_clamp_rear_R",
+   "est_mass_g": 18.8,
+   "profile": {
+    "walls": 3,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "노드 클램프·꼬리 이음(포드·플러그)·방화벽·FC 판·혼. 벽 3~5줄, 인서트·클램프 자리는 modifier 100 %"
+   },
+   "plain_g": 14.55,
+   "plain_time": "35m 26s",
+   "mod_g": 17.41,
+   "mod_time": "48m 1s",
+   "mod_err": null
+  },
+  {
+   "name": "node_spar_ring_in_R",
+   "est_mass_g": 2.8,
+   "profile": {
+    "walls": 3,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "노드 클램프·꼬리 이음(포드·플러그)·방화벽·FC 판·혼. 벽 3~5줄, 인서트·클램프 자리는 modifier 100 %"
+   },
+   "plain_g": 2.88,
+   "plain_time": "11m 6s",
+   "mod_g": 2.88,
+   "mod_time": "11m 10s",
+   "mod_err": null
+  },
+  {
+   "name": "node_spar_ring_out_R",
+   "est_mass_g": 2.8,
+   "profile": {
+    "walls": 3,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "노드 클램프·꼬리 이음(포드·플러그)·방화벽·FC 판·혼. 벽 3~5줄, 인서트·클램프 자리는 modifier 100 %"
+   },
+   "plain_g": 2.88,
+   "plain_time": "11m 6s",
+   "mod_g": 2.88,
+   "mod_time": "11m 10s",
+   "mod_err": null
+  },
+  {
+   "name": "servo_cover_R",
+   "est_mass_g": 5.3,
+   "profile": {
+    "walls": 3,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "노드 클램프·꼬리 이음(포드·플러그)·방화벽·FC 판·혼. 벽 3~5줄, 인서트·클램프 자리는 modifier 100 %"
+   },
+   "plain_g": 5.11,
+   "plain_time": "12m 7s"
+  },
+  {
+   "name": "tail_boom_plug_R",
+   "est_mass_g": 8.4,
+   "profile": {
+    "walls": 3,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "노드 클램프·꼬리 이음(포드·플러그)·방화벽·FC 판·혼. 벽 3~5줄, 인서트·클램프 자리는 modifier 100 %"
+   },
+   "plain_g": 6.11,
+   "plain_time": "18m 21s",
+   "mod_g": 6.56,
+   "mod_time": "20m 31s",
+   "mod_err": null
+  },
+  {
+   "name": "tail_elev_1",
+   "est_mass_g": 10.9,
+   "profile": {
+    "walls": 1,
+    "infill": 0.0,
+    "top": 0,
+    "bottom": 0,
+    "pattern": "-",
+    "note": "단일벽"
+   },
+   "plain_g": 8.73,
+   "plain_time": "1h 26m 42s",
+   "mod_g": 10.06,
+   "mod_time": "1h 36m 0s",
+   "mod_err": null
+  },
+  {
+   "name": "tail_elev_2",
+   "est_mass_g": 10.8,
+   "profile": {
+    "walls": 1,
+    "infill": 0.0,
+    "top": 0,
+    "bottom": 0,
+    "pattern": "-",
+    "note": "단일벽"
+   },
+   "plain_g": 8.58,
+   "plain_time": "1h 24m 18s",
+   "mod_g": 12.26,
+   "mod_time": "1h 43m 11s",
+   "mod_err": null
+  },
+  {
+   "name": "tail_elev_3",
+   "est_mass_g": 10.9,
+   "profile": {
+    "walls": 1,
+    "infill": 0.0,
+    "top": 0,
+    "bottom": 0,
+    "pattern": "-",
+    "note": "단일벽"
+   },
+   "plain_g": 8.73,
+   "plain_time": "1h 26m 5s",
+   "mod_g": 10.04,
+   "mod_time": "1h 35m 15s",
+   "mod_err": null
+  },
+  {
+   "name": "tail_fin_R",
+   "est_mass_g": 58.5,
+   "profile": {
+    "walls": 2,
+    "infill": 0.0,
+    "pattern": "-",
+    "note": "모델이 실제 셸 — 채움 0 %, 얇은 벽 감지"
+   },
+   "plain_g": 66.53,
+   "plain_time": "4h 37m 27s",
+   "mod_g": 67.56,
+   "mod_time": "4h 42m 6s",
+   "mod_err": null
+  },
+  {
+   "name": "tail_rod_cap_R",
+   "est_mass_g": 2.2,
+   "profile": {
+    "walls": 3,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "노드 클램프·꼬리 이음(포드·플러그)·방화벽·FC 판·혼. 벽 3~5줄, 인서트·클램프 자리는 modifier 100 %"
+   },
+   "plain_g": 2.21,
+   "plain_time": "9m 55s",
+   "mod_g": 2.11,
+   "mod_time": "10m 6s",
+   "mod_err": null
+  },
+  {
+   "name": "tail_rudder_R",
+   "est_mass_g": 8.9,
+   "profile": {
+    "walls": 1,
+    "infill": 0.0,
+    "top": 0,
+    "bottom": 0,
+    "pattern": "-",
+    "note": "단일벽"
+   },
+   "plain_g": 6.92,
+   "plain_time": "1h 7m 2s",
+   "mod_g": 10.1,
+   "mod_time": "1h 20m 50s",
+   "mod_err": null
+  },
+  {
+   "name": "tail_servo_cover_E",
+   "est_mass_g": 2.2,
+   "profile": {
+    "walls": 3,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "노드 클램프·꼬리 이음(포드·플러그)·방화벽·FC 판·혼. 벽 3~5줄, 인서트·클램프 자리는 modifier 100 %"
+   },
+   "plain_g": 2.1,
+   "plain_time": "7m 46s",
+   "mod_g": 2.1,
+   "mod_time": "7m 50s",
+   "mod_err": null
+  },
+  {
+   "name": "tail_servo_cover_R",
+   "est_mass_g": 2.8,
+   "profile": {
+    "walls": 3,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "노드 클램프·꼬리 이음(포드·플러그)·방화벽·FC 판·혼. 벽 3~5줄, 인서트·클램프 자리는 modifier 100 %"
+   },
+   "plain_g": 2.37,
+   "plain_time": "8m 18s",
+   "mod_g": 2.3,
+   "mod_time": "8m 16s",
+   "mod_err": null
+  },
+  {
+   "name": "tail_stab_1",
+   "est_mass_g": 29.5,
+   "profile": {
+    "walls": 2,
+    "infill": 0.0,
+    "pattern": "-",
+    "note": "모델이 실제 셸 — 채움 0 %, 얇은 벽 감지"
+   },
+   "plain_g": 41.42,
+   "plain_time": "2h 59m 5s",
+   "mod_g": 41.84,
+   "mod_time": "3h 0m 52s",
+   "mod_err": null
+  },
+  {
+   "name": "tail_stab_2",
+   "est_mass_g": 34.5,
+   "profile": {
+    "walls": 2,
+    "infill": 0.0,
+    "pattern": "-",
+    "note": "모델이 실제 셸 — 채움 0 %, 얇은 벽 감지"
+   },
+   "plain_g": 44.76,
+   "plain_time": "3h 12m 7s",
+   "mod_g": 45.41,
+   "mod_time": "3h 14m 28s",
+   "mod_err": null
+  },
+  {
+   "name": "tail_stab_3",
+   "est_mass_g": 29.5,
+   "profile": {
+    "walls": 2,
+    "infill": 0.0,
+    "pattern": "-",
+    "note": "모델이 실제 셸 — 채움 0 %, 얇은 벽 감지"
+   },
+   "plain_g": 41.42,
+   "plain_time": "2h 59m 22s",
+   "mod_g": 41.84,
+   "mod_time": "3h 1m 14s",
+   "mod_err": null
+  },
+  {
+   "name": "wing_CR",
+   "est_mass_g": 120.1,
+   "profile": {
+    "walls": 1,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "날개·보조익 (세워 출력). 기본 벽 1줄 0.45 + 자이로이드 5 %. 벽 2줄은 +38 % 무게 (보정 슬라이스 109 → 151 g / 194 mm 조각)"
+   },
+   "plain_g": 122.0,
+   "plain_time": "3h 19m 9s",
+   "mod_g": 122.75,
+   "mod_time": "3h 21m 26s",
+   "mod_err": null
+  },
+  {
+   "name": "wing_NR",
+   "est_mass_g": 114.9,
+   "profile": {
+    "walls": 1,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "날개·보조익 (세워 출력). 기본 벽 1줄 0.45 + 자이로이드 5 %. 벽 2줄은 +38 % 무게 (보정 슬라이스 109 → 151 g / 194 mm 조각)"
+   },
+   "plain_g": 100.81,
+   "plain_time": "3h 4m 50s",
+   "mod_g": 111.84,
+   "mod_time": "3h 50m 5s",
+   "mod_err": null
+  },
+  {
+   "name": "wing_OR1",
+   "est_mass_g": 124.1,
+   "profile": {
+    "walls": 1,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "날개·보조익 (세워 출력). 기본 벽 1줄 0.45 + 자이로이드 5 %. 벽 2줄은 +38 % 무게 (보정 슬라이스 109 → 151 g / 194 mm 조각)"
+   },
+   "plain_g": 114.45,
+   "plain_time": "3h 15m 29s",
+   "mod_g": 120.71,
+   "mod_time": "3h 41m 49s",
+   "mod_err": null
+  },
+  {
+   "name": "wing_OR2",
+   "est_mass_g": 123.1,
+   "profile": {
+    "walls": 1,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "날개·보조익 (세워 출력). 기본 벽 1줄 0.45 + 자이로이드 5 %. 벽 2줄은 +38 % 무게 (보정 슬라이스 109 → 151 g / 194 mm 조각)"
+   },
+   "plain_g": 109.52,
+   "plain_time": "3h 8m 19s",
+   "mod_g": 116.15,
+   "mod_time": "3h 36m 14s",
+   "mod_err": null
+  },
+  {
+   "name": "wing_OR3",
+   "est_mass_g": 120.4,
+   "profile": {
+    "walls": 1,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "날개·보조익 (세워 출력). 기본 벽 1줄 0.45 + 자이로이드 5 %. 벽 2줄은 +38 % 무게 (보정 슬라이스 109 → 151 g / 194 mm 조각)"
+   },
+   "plain_g": 110.08,
+   "plain_time": "2h 52m 20s",
+   "mod_g": 112.33,
+   "mod_time": "3h 3m 11s",
+   "mod_err": null
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+PLOP
+G F
+
+LOAD plane.avl
+MASS plane.mass
+MSET 0
+OPER
+A C 0.34497
+D2 PM 0
+M
+V 19.6000
+CD 0.012
+
+X
+ST st_plane_cruise.txt
+FT ft_plane_cruise.txt
+
+MODE
+N
+W
+eig_plane_cruise.eig
+
+
+
+
+
+QUIT

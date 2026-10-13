@@ -1,0 +1,91 @@
+{
+ "made": "2026-10-07T19:27:41",
+ "status": "CR-P1 피토판 (rev3.3 대기) — out/ 기본판에는 없음",
+ "source": {
+  "wing": "WING_PITOT=1 CAD_OUT=<폴더> python parts_wing.py (커밋 8c21f51)",
+  "fuselage": "FUS_PITOT=1 CAD_OUT=<폴더> python parts_fuselage.py (커밋 4659cc0)",
+  "git": "4659cc0"
+ },
+ "wing": {
+  "pitot_checks": "22/22",
+  "ok": false,
+  "mass_gate_ok": false,
+  "gate": "FAIL 1371.0 > 1345",
+  "solids_bed_interf": "20 솔리드 유효 · 240 이내 · 간섭 0 · 드라이버 길 15/15 (날개 담당 보고 7.2)"
+ },
+ "align": {
+  "ok": true,
+  "parts": 10,
+  "common_mm3": 0.0
+ },
+ "mass": {
+  "wing_g": 36.4,
+  "fus_g": 4.8,
+  "printed_g": 41.2,
+  "wing_total_g": 1371.0,
+  "wing_gate_g": 1345,
+  "parts": {
+   "wing_CR": {
+    "base_g": 120.1,
+    "pitot_g": 121.1,
+    "d_g": 1.0
+   },
+   "wing_CL": {
+    "base_g": 120.1,
+    "pitot_g": 121.1,
+    "d_g": 1.0
+   },
+   "wing_NR": {
+    "base_g": 114.8,
+    "pitot_g": 115.5,
+    "d_g": 0.7
+   },
+   "wing_NL": {
+    "base_g": 114.8,
+    "pitot_g": 115.5,
+    "d_g": 0.7
+   },
+   "wing_OR1": {
+    "base_g": 124.1,
+    "pitot_g": 125.2,
+    "d_g": 1.1
+   },
+   "wing_OR2": {
+    "base_g": 123.0,
+    "pitot_g": 132.9,
+    "d_g": 9.9
+   },
+   "pitot_cover_R": {
+    "base_g": 0.0,
+    "pitot_g": 5.5,
+    "d_g": 5.5
+   },
+   "wing_OL1": {
+    "base_g": 124.1,
+    "pitot_g": 125.2,
+    "d_g": 1.1
+   },
+   "wing_OL2": {
+    "base_g": 123.0,
+    "pitot_g": 132.9,
+    "d_g": 9.9
+   },
+   "pitot_cover_L": {
+    "base_g": 0.0,
+    "pitot_g": 5.5,
+    "d_g": 5.5
+   },
+   "fus_centre": {
+    "base_g": 158.0,
+    "pitot_g": 161.6,
+    "d_g": 3.6
+   },
+   "fus_fc_plate": {
+    "base_g": 18.4,
+    "pitot_g": 19.6,
+    "d_g": 1.2
+   }
+  },
+  "note": "모델 g (PLA 밀도, 슬라이서 보정 전). 구입품은 pitot_iface.json mass_total_g (추정)"
+ }
+}

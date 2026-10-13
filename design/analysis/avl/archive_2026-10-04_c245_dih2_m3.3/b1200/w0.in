@@ -1,0 +1,13 @@
+PLOP
+G F
+
+LOAD wing.avl
+OPER
+A A 0
+X
+FT ft_wing0.txt
+
+
+
+
+QUIT

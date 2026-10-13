@@ -35,11 +35,17 @@
     // 수직꼬리: 붐 중심 zB 에서 시위 cfr, zB+hf 에서 cft, TE 는 수직(x = xFinTE)
     const finC = z => T.cfr - (T.cfr - T.cft) * (z - B.z) / T.hf;
     const z0 = B.z + B.r, z1 = isPi ? T.zStabCL : B.z + T.hf;               // 붐 윗면 ~ (∩: 수평꼬리 시위선 / U: 핀 끝)
-    const fin = [z1, z0].map(z => ({ z, c: finC(z), x: T.xFinTE - finC(z) }));   // 위 → 아래 (AVL 권장 순서)
+    let fin = [z1, z0].map(z => ({ z, c: finC(z), x: T.xFinTE - finC(z), y: B.y }));   // 위 → 아래 (AVL 권장 순서)
+    // rev3.8 GV293 꼬리: 핀이 안쪽으로 cant° 기욺 (뿌리 y = 붐, 끝 y = Bfc/2), LE·TE 후퇴 swLE·swTE (computeDesign 6절과 같은 식)
+    const canted = isPi && T.cant != null && T.Bfc;
+    if (canted) {
+      const tC = Math.tan(T.cant * DEG), tL = Math.tan(T.swLE * DEG), tT = Math.tan(T.swTE * DEG), zr = T.zr != null ? T.zr : z0;
+      fin = [z1, z0].map(z => { const xl = T.X0 + tL * (z - zr), xt = T.xFinTE + tT * (z - zr); return { z, x: xl, c: xt - xl, y: B.y - (z - B.z) * tC }; });
+    }
     return {
-      W, T, B, F, isPi, wing,
-      stab: { x: T.xs, z: T.zStabCL, c: T.ch, half: W.yb, inc: G.aero.itStab || 0, tc: T.tcS, hinge: 1 - T.elevC / T.ch },
-      fin: { y: B.y, sec: fin, tc: T.tcF, rudC: T.rudC },
+      W, T, B, F, isPi, wing, canted,
+      stab: { x: T.xs, z: T.zStabCL, c: T.ch, half: canted ? T.Bfc / 2 : W.yb, inc: G.aero.itStab || 0, tc: T.tcS, hinge: 1 - T.elevC / T.ch },
+      fin: { y: B.y, sec: fin, tc: T.tcF, rudC: T.rudC, cant: canted ? T.cant : 0 },
       ail: { hinge: W.ail.hinge }
     };
   }
@@ -179,7 +185,7 @@
     ln('ANGLE'); ln('0.0');
     fn.sec.forEach((s, i) => {
       ln('SECTION'); ln('#Xle  Yle  Zle  Chord  Ainc  Nspan  Sspace');
-      ln([n(s.x, 2), n(fn.y, 2), n(s.z, 2), n(s.c, 2), '0.0', i ? 0 : Math.max(5, Math.round(NS * hFin / half)), i ? '0' : '1.0'].join('  '));
+      ln([n(s.x, 2), n(s.y, 2), n(s.z, 2), n(s.c, 2), '0.0', i ? 0 : Math.max(5, Math.round(NS * hFin / half)), i ? '0' : '1.0'].join('  '));
       ln('NACA'); ln(ncf);
       ln('CONTROL'); ln('#name  gain  Xhinge  XYZhvec  SgnDup   (두 방향타가 같은 쪽으로 → 대칭복사 부호 -1)');
       ln('rudder  1.0  ' + n(1 - fn.rudC / s.c, 3) + '  0. 0. 0.  -1.0');
@@ -292,9 +298,9 @@
     wingXml(2, { name: 'Main Wing', type: 'MAINWING', rgb: [186, 206, 250], pos: [W.xLE, 0, P.wing[0].z], secs: wsecs, mass: sumG('wing'),
       desc: '중앙 직사각형 + 외측 테이퍼, 상반각 외측만 ' + W.dih + '°, 설치각 ' + W.inc0 + '° → 끝 ' + W.incTip + '°' });
     wingXml(2, { name: 'Elevator', type: 'ELEVATOR', rgb: [228, 208, 160], pos: [st.x, 0, st.z], tilt: st.inc, secs: ssecs, mass: sumG('stab'),
-      desc: (P.isPi ? '∩ 꼬리: 수직꼬리 위' : 'U 꼬리: 붐 높이') + ', 폭 = 붐 간격' });
-    wingXml(2, { name: 'Fin', type: 'FIN', rgb: [200, 160, 160], pos: [fb.x, fn.y, fb.z], fin: true, dbl: true, secs: fsecs, mass: sumG('fin'),
-      desc: '쌍수직꼬리 (붐 위 y=±' + n(fn.y, 0) + ' mm)' });
+      desc: (P.isPi ? '∩ 꼬리: 수직꼬리 위' : 'U 꼬리: 붐 높이') + ', 폭 = ' + (P.canted ? '기운 두 핀 위끝 사이 Bfc ' + n(2 * st.half, 1) : '붐 간격') });
+    wingXml(2, { name: 'Fin', type: 'FIN', rgb: [200, 160, 160], pos: [fb.x, fb.y, fb.z], fin: true, dbl: true, secs: fsecs, mass: sumG('fin'),
+      desc: '쌍수직꼬리 (뿌리 y=±' + n(fb.y, 0) + ' mm' + (P.canted ? ', 안쪽 ' + fn.cant + '° 기울기 — XFLR5 에서는 수직으로 들어감, 기울기는 손으로' : '') + ')' });
     x(1, '</Plane>');
     x(0, '</explane>');
     return { xml: X.join('\n') + '\n', foils: { 'sd7062.dat': sd7062Dat(), ['naca' + nacaCode(st.tc) + '.dat']: nacaDat(st.tc), ['naca' + nacaCode(fn.tc) + '.dat']: nacaDat(fn.tc) } };
@@ -410,7 +416,7 @@
     s('    SetP(vid,"Span","XSec_1",' + f(hF) + '); SetP(vid,"Root_Chord","XSec_1",' + f(fb.c) + '); SetP(vid,"Tip_Chord","XSec_1",' + f(ft.c) + ');');
     s('    SetP(vid,"Sweep","XSec_1",' + f(swp) + '); SetP(vid,"Sweep_Location","XSec_1",0);');
     s('    SetP(vid,"Sym_Planar_Flag","Sym",0);');
-    s('    Place(vid, ' + f(fb.x) + ', ' + f(P.fin.y) + ', ' + f(fb.z) + '); SetP(vid,"X_Rel_Rotation","XForm",90);');
+    s('    Place(vid, ' + f(fb.x) + ', ' + f(fb.y) + ', ' + f(fb.z) + '); SetP(vid,"X_Rel_Rotation","XForm",' + f(90 + (P.fin.cant || 0)) + ');   // rev3.8: 90 + 안쪽 기울기');
     s('    SetP(vid,"Sym_Planar_Flag","Sym",SYM_XZ);');
     s('    Update();');
     s('    string vsurf = GetXSecSurf(vid, 0);');

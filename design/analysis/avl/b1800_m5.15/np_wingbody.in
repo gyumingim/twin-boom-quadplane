@@ -1,0 +1,15 @@
+PLOP
+G F
+
+LOAD wingbody.avl
+MASS vtol.mass
+MSET 0
+OPER
+A C 0.5
+X
+ST np_wingbody.txt
+
+
+
+
+QUIT

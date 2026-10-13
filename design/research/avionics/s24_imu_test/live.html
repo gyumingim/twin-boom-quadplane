@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S24 IMU 실시간</title>
+<style>
+:root{--bg:#f2f4f7;--card:#fff;--fg:#1a2028;--mut:#5b6672;--line:#d4dae0;--x:#d64545;--y:#2f9e5b;--z:#2f6fd6;--w:#8a5cc7;--ok:#2e8b57;--bad:#b23a3a}
+@media (prefers-color-scheme:dark){:root{--bg:#121619;--card:#1b2126;--fg:#e3e7eb;--mut:#9aa4ae;--line:#323a42;--x:#ff7b7b;--y:#6fd49a;--z:#7fa8ff;--w:#c4a3ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 system-ui,"Malgun Gothic",sans-serif;padding:14px 16px}
+main{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px}
+@media(max-width:980px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
+h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;margin:0 0 6px}.m{color:var(--mut);font-size:12.5px}
+#v3d{height:420px;border-radius:10px;overflow:hidden;background:#0f141a}
+canvas.plot{width:100%;height:150px;display:block;background:var(--bg);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:13px}th,td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}
+.pill{display:inline-block;padding:1px 9px;border-radius:99px;font-weight:600;font-size:12px}
+button{font:inherit;padding:4px 10px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+.ang{display:flex;gap:16px;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;margin:6px 0}
+.ang span small{font-size:12px;color:var(--mut);font-weight:400;margin-right:4px}
+</style></head><body>
+<header style="max-width:1400px;margin:0 auto 10px"><h1>Galaxy S24 IMU 실시간</h1>
+<div class="m">폰 앱 (IMU Rate, stream 모드) → USB (adb forward) → PC bridge → 이 페이지. 상태: <span id="st" class="pill">연결 중…</span> <span id="cnt" class="m"></span></div></header>
+<main>
+<section class="card">
+  <h2>3D 자세 (게임 회전벡터, 125 Hz)</h2>
+  <div class="ang"><span><small>Roll</small><b id="roll">-</b>°</span><span><small>Pitch</small><b id="pitch">-</b>°</span><span><small>Yaw</small><b id="yaw">-</b>°</span>
+    <button id="zero">방향 0 맞추기</button></div>
+  <div id="v3d"></div>
+  <p class="m">폰 화면 = 파랑, 윗변 = 빨강 띠, 카메라 = 검정 점. 게임 회전벡터는 나침반을 안 써서 yaw 가 천천히 흐를 수 있음. "방향 0 맞추기" 로 지금 방향을 정면으로.</p>
+</section>
+<section class="card">
+  <h2>받는 속도 · 지연 (최근 2초)</h2>
+  <table><thead><tr><th>센서</th><th>Hz</th><th>간격 중간 ms</th><th>간격 최대 ms</th><th>도착 지연 중간</th><th>99 %</th><th>최대</th></tr></thead><tbody id="tb"></tbody></table>
+  <h2 style="margin-top:12px">기압 고도 (12.5 Hz, 시작점 기준 m)</h2>
+  <canvas class="plot" id="pbaro"></canvas>
+  <div class="m" id="baro"></div>
+</section>
+<section class="card"><h2>가속도 (m/s², 500 Hz) <span class="m">x 빨강 · y 초록 · z 파랑</span></h2><canvas class="plot" id="pacc"></canvas></section>
+<section class="card"><h2>자이로 (deg/s, 500 Hz)</h2><canvas class="plot" id="pgyro"></canvas></section>
+</main>
+<script>window.onerror=function(m,u,l,c){var e=document.getElementById("st");if(e){e.textContent="JS 오류: "+m+" (줄 "+l+")";e.style.background="#b23a3a";e.style.color="#fff"}};</script>
+<script src="/three.min.js"></script>
+<script>
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+// ---------- 3D ----------
+const box=document.getElementById('v3d');
+const rd=new THREE.WebGLRenderer({antialias:true,powerPreference:'low-power'});rd.setPixelRatio(Math.min(devicePixelRatio,1.5));box.appendChild(rd.domElement);
+const sc=new THREE.Scene();sc.background=new THREE.Color(0x0f141a);
+const cam=new THREE.PerspectiveCamera(35,1,1,5000);cam.position.set(0,260,420);cam.lookAt(0,0,0);
+sc.add(new THREE.HemisphereLight(0xffffff,0x334455,0.9));const dl=new THREE.DirectionalLight(0xffffff,0.8);dl.position.set(200,400,300);sc.add(dl);
+const grid=new THREE.GridHelper(600,12,0x445566,0x2a3440);grid.position.y=-120;sc.add(grid);
+// world frame ENU (x east, y north, z up) -> three (y up): rotate -90° about x
+const world=new THREE.Group();world.rotation.x=-Math.PI/2;sc.add(world);
+const yawFix=new THREE.Group();world.add(yawFix);
+const phone=new THREE.Group();yawFix.add(phone);
+// device frame: x right, y top, z out of screen. S24 147 x 70.6 x 7.6 mm
+const body=new THREE.Mesh(new THREE.BoxGeometry(70.6,147,7.6),new THREE.MeshStandardMaterial({color:0x2b2f36,roughness:.5,metalness:.3}));phone.add(body);
+const screen=new THREE.Mesh(new THREE.PlaneGeometry(66,142),new THREE.MeshStandardMaterial({color:0x2f6fd6,emissive:0x0a2a5a,roughness:.3}));screen.position.z=3.85;phone.add(screen);
+const topBand=new THREE.Mesh(new THREE.BoxGeometry(70.8,8,7.8),new THREE.MeshStandardMaterial({color:0xd64545}));topBand.position.y=69.5;phone.add(topBand);
+const camDot=new THREE.Mesh(new THREE.CylinderGeometry(6,6,2,20),new THREE.MeshStandardMaterial({color:0x111111}));camDot.rotation.x=Math.PI/2;camDot.position.set(-20,55,-4.5);phone.add(camDot);
+const axes=new THREE.AxesHelper(110);phone.add(axes);   // device axes: red x, green y, blue z
+const wAxes=new THREE.AxesHelper(160);wAxes.material.transparent=true;wAxes.material.opacity=.35;world.add(wAxes);
+function rs(){const w=box.clientWidth,h=box.clientHeight;rd.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}addEventListener('resize',rs);rs();
+let q=null,yaw0=0;
+document.getElementById('zero').onclick=()=>{if(q){const e=new THREE.Euler().setFromQuaternion(q,'ZXY');yaw0=e.z;}};
+(function loop(){requestAnimationFrame(loop);if(q){phone.quaternion.copy(q);yawFix.rotation.z=-yaw0;}rd.render(sc,cam)})();
+// ---------- plots ----------
+const N=1500, buf={acc:[],gyro:[]};let baroBuf=[],baro0=null;
+function plot(id,arr,cols,scaleFixed){const c=document.getElementById(id),w=c.clientWidth,h=c.clientHeight;if(c.width!==w*devicePixelRatio){c.width=w*devicePixelRatio;c.height=h*devicePixelRatio}
+ const g=c.getContext('2d');g.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);g.clearRect(0,0,w,h);if(arr.length<2)return;
+ let mn=Infinity,mx=-Infinity;for(const p of arr)for(let i=0;i<cols.length;i++){mn=Math.min(mn,p[i]);mx=Math.max(mx,p[i])}
+ if(scaleFixed){mn=Math.min(mn,-scaleFixed);mx=Math.max(mx,scaleFixed)}const pad=(mx-mn)*.08||1;mn-=pad;mx+=pad;
+ g.strokeStyle=css('--line');g.lineWidth=1;const y0=h-(0-mn)/(mx-mn)*h;g.beginPath();g.moveTo(0,y0);g.lineTo(w,y0);g.stroke();
+ g.fillStyle=css('--mut');g.font='11px system-ui';g.fillText(mx.toFixed(2),4,12);g.fillText(mn.toFixed(2),4,h-4);
+ cols.forEach((col,i)=>{g.strokeStyle=css(col);g.lineWidth=1.3;g.beginPath();arr.forEach((p,j)=>{const x=j/(N-1)*w,y=h-(p[i]-mn)/(mx-mn)*h;j?g.lineTo(x,y):g.moveTo(x,y)});g.stroke()});}
+const R2D=180/Math.PI,names={acc:'가속도 500 Hz',gyro:'자이로 500 Hz',quat:'회전벡터 125 Hz',mag:'지자기 125 Hz',baro:'기압 12.5 Hz'};
+const es=new EventSource('/stream');
+es.onmessage=ev=>{const m=JSON.parse(ev.data),st=document.getElementById('st');
+ st.textContent=m.st.connected?'연결됨':'끊김 '+(m.st.err||'');st.style.background=m.st.connected?'var(--ok)':'var(--bad)';st.style.color='#fff';
+ document.getElementById('cnt').textContent='받은 줄 '+m.st.lines.toLocaleString();
+ for(const p of m.s.acc){buf.acc.push(p.slice(1,4))}for(const p of m.s.gyro){buf.gyro.push(p.slice(1,4).map(v=>v*R2D))}
+ for(const k of['acc','gyro'])if(buf[k].length>N)buf[k].splice(0,buf[k].length-N);
+ if(m.s.quat.length){const v=m.s.quat[m.s.quat.length-1].slice(1);let x=v[0],y=v[1],z=v[2],w=v.length>3?v[3]:Math.sqrt(Math.max(0,1-x*x-y*y-z*z));q=new THREE.Quaternion(x,y,z,w);
+  const e=new THREE.Euler().setFromQuaternion(q,'ZXY');document.getElementById('pitch').textContent=(e.x*R2D).toFixed(1);document.getElementById('roll').textContent=(e.y*R2D).toFixed(1);document.getElementById('yaw').textContent=((e.z-yaw0)*R2D).toFixed(1);}
+ for(const p of m.s.baro){const hpa=p[1];const alt=44330*(1-Math.pow(hpa/1013.25,0.1903));if(baro0===null)baro0=alt;baroBuf.push([alt-baro0]);document.getElementById('baro').textContent=hpa.toFixed(2)+' hPa · 상대 고도 '+(alt-baro0).toFixed(2)+' m'}
+ if(baroBuf.length>300)baroBuf.splice(0,baroBuf.length-300);
+ if(m.stats){document.getElementById('tb').innerHTML=Object.entries(m.stats).map(([k,s])=>s?`<tr><td>${names[k]||k}</td><td>${s.hz}</td><td>${s.dt50}</td><td>${s.dtmax}</td><td>${s.lat50}</td><td>${s.lat99}</td><td>${s.latmax}</td></tr>`:'').join('')}
+};
+(function draw(){requestAnimationFrame(draw);plot('pacc',buf.acc,['--x','--y','--z']);plot('pgyro',buf.gyro,['--x','--y','--z'],20);
+ const keep=N;const b=baroBuf.length>1?baroBuf:[];if(b.length){const c=document.getElementById('pbaro');const save=N;plotBaro(b)}})();
+function plotBaro(b){const c=document.getElementById('pbaro'),w=c.clientWidth,h=c.clientHeight;if(c.width!==w*devicePixelRatio){c.width=w*devicePixelRatio;c.height=h*devicePixelRatio}
+ const g=c.getContext('2d');g.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);g.clearRect(0,0,w,h);let mn=Math.min(...b.map(p=>p[0]),-0.5),mx=Math.max(...b.map(p=>p[0]),0.5);
+ g.fillStyle=css('--mut');g.font='11px system-ui';g.fillText(mx.toFixed(2)+' m',4,12);g.fillText(mn.toFixed(2)+' m',4,h-4);
+ g.strokeStyle=css('--w');g.lineWidth=1.6;g.beginPath();b.forEach((p,j)=>{const x=j/299*w,y=h-(p[0]-mn)/(mx-mn)*h;j?g.lineTo(x,y):g.moveTo(x,y)});g.stroke()}
+</script></body></html>

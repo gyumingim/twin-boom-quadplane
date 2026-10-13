@@ -86,25 +86,25 @@
    Building surface: Stab                                    
  ** Polar data for surface (all sections)
     Reading CD(CL) data for surface
-     CLneg    =   -0.649  CD@CLneg =    0.01956
-     CL@CDmin =   -0.000  CDmin    =    0.00997
-     CLpos    =    0.649  CD@CLpos =    0.01956
+     CLneg    =   -0.693  CD@CLneg =    0.01632
+     CL@CDmin =   -0.000  CDmin    =    0.01230
+     CLpos    =    0.693  CD@CLpos =    0.01632
   
    Building duplicate image-surface: Stab (YDUP)                             
 
    Building surface: FinR                                    
  ** Polar data for surface (all sections)
     Reading CD(CL) data for surface
-     CLneg    =   -0.649  CD@CLneg =    0.01956
-     CL@CDmin =   -0.000  CDmin    =    0.00997
-     CLpos    =    0.649  CD@CLpos =    0.01956
+     CLneg    =   -0.693  CD@CLneg =    0.01632
+     CL@CDmin =   -0.000  CDmin    =    0.01230
+     CLpos    =    0.693  CD@CLpos =    0.01632
 
    Building surface: FinL                                    
  ** Polar data for surface (all sections)
     Reading CD(CL) data for surface
-     CLneg    =   -0.649  CD@CLneg =    0.01956
-     CL@CDmin =   -0.000  CDmin    =    0.00997
-     CLpos    =    0.649  CD@CLpos =    0.01956
+     CLneg    =   -0.693  CD@CLneg =    0.01632
+     CL@CDmin =   -0.000  CDmin    =    0.01230
+     CLpos    =    0.693  CD@CLpos =    0.01632
 
    Building body: Fuselage                                
      Reading body shape from file: fus_body.dat
@@ -124,26 +124,26 @@
  AVL   c>  
  Mass distribution read ...
 
- Mass        =    3.300      Munit
- Mass        =    3.300      kg
+ Mass        =    9.250      Munit
+ Mass        =    9.250      kg
 
- Ref. x,y,z  =   0.5840       0.000      0.4345E-01  Lunit
- C.G. x,y,z  =   0.5840       0.000      0.4344E-01  Lunit
- C.G. x,y,z  =   0.5840       0.000      0.4344E-01  m
+ Ref. x,y,z  =   0.4470       0.000      0.2695E-01  Lunit
+ C.G. x,y,z  =   0.4470       0.000      0.2695E-01  Lunit
+ C.G. x,y,z  =   0.4470       0.000      0.2695E-01  m
 
- Ixx -Ixy -Ixz   |   0.2677      -0.000     -0.3969E-01  |
-      Iyy -Iyz = |               0.4779      -0.000      |  kg-m^2
-           Izz   |                           0.7247      |
+ Ixx -Ixy -Ixz   |   0.8305      -0.000     -0.1012      |
+      Iyy -Iyz = |               0.9638      -0.000      |  kg-m^2
+           Izz   |                            1.714      |
  - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  Apparent mass, inertia
 
  mxx  mxy  mxz   |    0.000       0.000       0.000      |
-      myy  myz = |               0.8150E-02 -0.4566E-19  |  kg
-           mzz   |                           0.1152      |
+      myy  myz = |               0.7574E-02  0.2075E-18  |  kg
+           mzz   |                           0.1073      |
 
- Ixx -Ixy -Ixz   |   0.2877E-01  0.3370E-17 -0.2274E-02  |
-      Iyy -Iyz = |               0.6291E-01 -0.1412E-18  |  kg-m^2
-           Izz   |                           0.1511E-01  |
+ Ixx -Ixy -Ixz   |   0.2620E-01 -0.3437E-17 -0.4415E-03  |
+      Iyy -Iyz = |               0.4172E-01 -0.3625E-18  |  kg-m^2
+           Izz   |                           0.1180E-01  |
 
  Use MSET to apply these mass,inertias to run cases
 
@@ -194,16 +194,16 @@
       V  velocity  =  0.000      m/s
       D  air dens. =  1.225      kg/m^3
       G  grav.acc. =  9.810      m/s^2
-      M  mass      =  3.300      kg
-      IXX Ixx      = 0.2677      kg-m^2
-      IYY Iyy      = 0.4779      kg-m^2
-      IZZ Izz      = 0.7247      kg-m^2
+      M  mass      =  9.250      kg
+      IXX Ixx      = 0.8305      kg-m^2
+      IYY Iyy      = 0.9638      kg-m^2
+      IZZ Izz      =  1.714      kg-m^2
       IXY Ixy      = -0.000      kg-m^2
       IYZ Iyz      = -0.000      kg-m^2
-      IZX Izx      = -.3969E-01  kg-m^2
-      X  X_cg      = 0.5840      Lunit
+      IZX Izx      = -.1012      kg-m^2
+      X  X_cg      = 0.4470      Lunit
       Y  Y_cg      =  0.000      Lunit
-      Z  Z_cg      = 0.4344E-01  Lunit
+      Z  Z_cg      = 0.2695E-01  Lunit
       CD CDo       =  0.000       
       LA dCL_a     =  0.000       
       LU dCL_u     =  0.000       
@@ -218,16 +218,16 @@
       V  velocity  =  0.000      m/s
       D  air dens. =  1.225      kg/m^3
       G  grav.acc. =  9.810      m/s^2
-      M  mass      =  3.300      kg
-      IXX Ixx      = 0.2677      kg-m^2
-      IYY Iyy      = 0.4779      kg-m^2
-      IZZ Izz      = 0.7247      kg-m^2
+      M  mass      =  9.250      kg
+      IXX Ixx      = 0.8305      kg-m^2
+      IYY Iyy      = 0.9638      kg-m^2
+      IZZ Izz      =  1.714      kg-m^2
       IXY Ixy      = -0.000      kg-m^2
       IYZ Iyz      = -0.000      kg-m^2
-      IZX Izx      = -.3969E-01  kg-m^2
-      X  X_cg      = 0.5840      Lunit
+      IZX Izx      = -.1012      kg-m^2
+      X  X_cg      = 0.4470      Lunit
       Y  Y_cg      =  0.000      Lunit
-      Z  Z_cg      = 0.4344E-01  Lunit
+      Z  Z_cg      = 0.2695E-01  Lunit
       CD CDo       =  0.000       
       LA dCL_a     =  0.000       
       LU dCL_u     =  0.000       
@@ -355,9 +355,10 @@
   Building bound-vortex velocity matrix...
 
  iter d(alpha)   d(beta)    d(pb/2V)   d(qc/2V)   d(rb/2V)   aileron    elevator   rudder     
-   1 -0.357E+01 -0.000E+00 -0.000E+00  0.103E-17 -0.000E+00 -0.000E+00  0.276E+01 -0.000E+00
-   2  0.193E-01 -0.000E+00  0.000E+00 -0.104E-17  0.000E+00 -0.000E+00 -0.787E-01 -0.000E+00
-   3 -0.756E-05 -0.000E+00 -0.000E+00  0.137E-19 -0.000E+00 -0.000E+00  0.147E-04 -0.000E+00
+   1 -0.382E+01 -0.000E+00 -0.000E+00 -0.000E+00 -0.000E+00 -0.000E+00  0.451E+01 -0.000E+00
+   2  0.239E-01 -0.000E+00  0.000E+00 -0.000E+00  0.000E+00 -0.000E+00 -0.985E-01 -0.000E+00
+   3 -0.868E-05 -0.000E+00 -0.000E+00 -0.000E+00 -0.000E+00 -0.000E+00  0.203E-04 -0.000E+00
+   4  0.272E-08 -0.000E+00  0.000E+00 -0.000E+00  0.000E+00 -0.000E+00 -0.189E-08 -0.000E+00
  ---------------------------------------------------------------
  Vortex Lattice Output -- Total Forces
 
@@ -366,29 +367,29 @@
      # Strips   = 116
      # Vortices =1088
 
-  Sref = 0.44100       Cref = 0.24500       Bref =  1.8000    
-  Xref = 0.58400       Yref =  0.0000       Zref = 0.43445E-01
+  Sref = 0.42300       Cref = 0.23500       Bref =  1.8000    
+  Xref = 0.44700       Yref =  0.0000       Zref = 0.26947E-01
 
  Standard axis orientation,  X fwd, Z down         
 
  Run case:  -unnamed-                              
 
-  Alpha =  -3.55368     pb/2V =  -0.00000     p'b/2V =  -0.00000
-  Beta  =   0.00000     qc/2V =  -0.00000
+  Alpha =  -3.79299     pb/2V =  -0.00000     p'b/2V =  -0.00000
+  Beta  =   0.00000     qc/2V =   0.00000
   Mach  =     0.000     rb/2V =  -0.00000     r'b/2V =  -0.00000
 
-  CXtot =  -0.02316     Cltot =  -0.00000     Cl'tot =  -0.00000
-  CYtot =  -0.00000     Cmtot =   0.00000
-  CZtot =  -0.09875     Cntot =  -0.00000     Cn'tot =  -0.00000
+  CXtot =  -0.02453     Cltot =  -0.00000     Cl'tot =  -0.00000
+  CYtot =   0.00000     Cmtot =   0.00000
+  CZtot =  -0.09859     Cntot =   0.00000     Cn'tot =   0.00000
 
   CLtot =   0.10000
-  CDtot =   0.01699
-  CDvis =   0.01779     CDind =-0.0008021
-  CLff  =   0.09517     CDff  = 0.0008561    | Trefftz
-  CYff  =  -0.00000         e =    0.4584    | Plane  
+  CDtot =   0.01795
+  CDvis =   0.01884     CDind =-0.0008846
+  CLff  =   0.09576     CDff  = 0.0007345    | Trefftz
+  CYff  =   0.00000         e =    0.5188    | Plane  
 
    aileron         =   0.00000
-   elevator        =   2.67994
+   elevator        =   4.41484
    rudder          =   0.00000
 
  ---------------------------------------------------------------
@@ -584,9 +585,9 @@
 
  .OPER (case 1/1)   c>  
  iter d(alpha)   d(beta)    d(pb/2V)   d(qc/2V)   d(rb/2V)   aileron    elevator   rudder     
-   1  0.121E+01 -0.000E+00  0.000E+00 -0.000E+00  0.000E+00 -0.000E+00 -0.786E+00 -0.000E+00
-   2  0.756E-03 -0.000E+00 -0.000E+00 -0.000E+00 -0.000E+00 -0.000E+00 -0.775E-02 -0.000E+00
-   3 -0.240E-06 -0.000E+00 -0.000E+00 -0.617E-25 -0.000E+00 -0.000E+00  0.244E-06 -0.000E+00
+   1  0.119E+01 -0.000E+00  0.000E+00 -0.198E-18  0.000E+00 -0.000E+00 -0.826E+00 -0.000E+00
+   2  0.115E-02 -0.000E+00 -0.000E+00  0.197E-18  0.000E+00 -0.000E+00 -0.102E-01 -0.000E+00
+   3 -0.331E-06 -0.000E+00 -0.000E+00  0.926E-21 -0.000E+00 -0.000E+00  0.367E-06 -0.000E+00
  ---------------------------------------------------------------
  Vortex Lattice Output -- Total Forces
 
@@ -595,29 +596,29 @@
      # Strips   = 116
      # Vortices =1088
 
-  Sref = 0.44100       Cref = 0.24500       Bref =  1.8000    
-  Xref = 0.58400       Yref =  0.0000       Zref = 0.43445E-01
+  Sref = 0.42300       Cref = 0.23500       Bref =  1.8000    
+  Xref = 0.44700       Yref =  0.0000       Zref = 0.26947E-01
 
  Standard axis orientation,  X fwd, Z down         
 
  Run case:  -unnamed-                              
 
-  Alpha =  -2.34579     pb/2V =  -0.00000     p'b/2V =  -0.00000
-  Beta  =   0.00000     qc/2V =  -0.00000
+  Alpha =  -2.60282     pb/2V =  -0.00000     p'b/2V =  -0.00000
+  Beta  =   0.00000     qc/2V =   0.00000
   Mach  =     0.000     rb/2V =  -0.00000     r'b/2V =  -0.00000
 
-  CXtot =  -0.02533     Cltot =  -0.00000     Cl'tot =  -0.00000
-  CYtot =  -0.00000     Cmtot =   0.00000
-  CZtot =  -0.19913     Cntot =  -0.00000     Cn'tot =  -0.00000
+  CXtot =  -0.02698     Cltot =  -0.00000     Cl'tot =  -0.00000
+  CYtot =  -0.00000     Cmtot =  -0.00000
+  CZtot =  -0.19898     Cntot =   0.00000     Cn'tot =   0.00000
 
   CLtot =   0.20000
-  CDtot =   0.01716
-  CDvis =   0.01655     CDind = 0.0006016
-  CLff  =   0.19470     CDff  = 0.0020654    | Trefftz
-  CYff  =  -0.00000         e =    0.7952    | Plane  
+  CDtot =   0.01792
+  CDvis =   0.01760     CDind = 0.0003149
+  CLff  =   0.19533     CDff  = 0.0018762    | Trefftz
+  CYff  =  -0.00000         e =    0.8451    | Plane  
 
    aileron         =   0.00000
-   elevator        =   1.88574
+   elevator        =   3.57843
    rudder          =   0.00000
 
  ---------------------------------------------------------------
@@ -813,9 +814,9 @@
 
  .OPER (case 1/1)   c>  
  iter d(alpha)   d(beta)    d(pb/2V)   d(qc/2V)   d(rb/2V)   aileron    elevator   rudder     
-   1  0.121E+01 -0.000E+00  0.000E+00 -0.259E-18  0.000E+00 -0.000E+00 -0.803E+00 -0.000E+00
-   2  0.144E-02 -0.000E+00 -0.000E+00  0.262E-18  0.000E+00 -0.000E+00 -0.868E-02 -0.000E+00
-   3 -0.382E-06 -0.000E+00 -0.000E+00 -0.307E-20 -0.000E+00 -0.000E+00  0.357E-06 -0.000E+00
+   1  0.119E+01 -0.000E+00 -0.000E+00  0.197E-18  0.000E+00 -0.000E+00 -0.848E+00 -0.000E+00
+   2  0.179E-02 -0.000E+00  0.000E+00 -0.196E-18  0.000E+00 -0.000E+00 -0.113E-01 -0.000E+00
+   3 -0.436E-06 -0.000E+00 -0.000E+00 -0.842E-21 -0.000E+00 -0.000E+00  0.466E-06 -0.000E+00
  ---------------------------------------------------------------
  Vortex Lattice Output -- Total Forces
 
@@ -824,29 +825,29 @@
      # Strips   = 116
      # Vortices =1088
 
-  Sref = 0.44100       Cref = 0.24500       Bref =  1.8000    
-  Xref = 0.58400       Yref =  0.0000       Zref = 0.43445E-01
+  Sref = 0.42300       Cref = 0.23500       Bref =  1.8000    
+  Xref = 0.44700       Yref =  0.0000       Zref = 0.26947E-01
 
  Standard axis orientation,  X fwd, Z down         
 
  Run case:  -unnamed-                              
 
-  Alpha =  -1.13470     pb/2V =  -0.00000     p'b/2V =  -0.00000
-  Beta  =   0.00000     qc/2V =   0.00000
+  Alpha =  -1.40879     pb/2V =  -0.00000     p'b/2V =  -0.00000
+  Beta  =   0.00000     qc/2V =  -0.00000
   Mach  =     0.000     rb/2V =  -0.00000     r'b/2V =  -0.00000
 
-  CXtot =  -0.02449     Cltot =  -0.00000     Cl'tot =  -0.00000
+  CXtot =  -0.02641     Cltot =  -0.00000     Cl'tot =  -0.00000
   CYtot =  -0.00000     Cmtot =  -0.00000
-  CZtot =  -0.29957     Cntot =  -0.00000     Cn'tot =  -0.00000
+  CZtot =  -0.29944     Cntot =   0.00000     Cn'tot =   0.00000
 
   CLtot =   0.30000
-  CDtot =   0.01855
-  CDvis =   0.01566     CDind = 0.0028936
-  CLff  =   0.29426     CDff  = 0.0041447    | Trefftz
-  CYff  =  -0.00000         e =    0.9052    | Plane  
+  CDtot =   0.01904
+  CDvis =   0.01671     CDind = 0.0023257
+  CLff  =   0.29494     CDff  = 0.0038513    | Trefftz
+  CYff  =  -0.00000         e =    0.9387    | Plane  
 
    aileron         =   0.00000
-   elevator        =   1.07418
+   elevator        =   2.71952
    rudder          =   0.00000
 
  ---------------------------------------------------------------
@@ -1042,9 +1043,9 @@
 
  .OPER (case 1/1)   c>  
  iter d(alpha)   d(beta)    d(pb/2V)   d(qc/2V)   d(rb/2V)   aileron    elevator   rudder     
-   1  0.121E+01 -0.000E+00 -0.000E+00  0.258E-18  0.000E+00 -0.000E+00 -0.821E+00 -0.000E+00
-   2  0.212E-02 -0.000E+00  0.000E+00 -0.257E-18 -0.000E+00 -0.000E+00 -0.951E-02 -0.000E+00
-   3 -0.451E-06 -0.000E+00 -0.000E+00 -0.841E-21 -0.000E+00 -0.000E+00  0.408E-06 -0.000E+00
+   1  0.120E+01 -0.000E+00  0.000E+00 -0.000E+00  0.000E+00 -0.000E+00 -0.871E+00 -0.000E+00
+   2  0.241E-02 -0.000E+00  0.000E+00 -0.000E+00  0.000E+00 -0.000E+00 -0.121E-01 -0.000E+00
+   3 -0.473E-06 -0.000E+00 -0.000E+00 -0.000E+00 -0.000E+00 -0.000E+00  0.497E-06 -0.000E+00
  ---------------------------------------------------------------
  Vortex Lattice Output -- Total Forces
 
@@ -1053,29 +1054,29 @@
      # Strips   = 116
      # Vortices =1088
 
-  Sref = 0.44100       Cref = 0.24500       Bref =  1.8000    
-  Xref = 0.58400       Yref =  0.0000       Zref = 0.43445E-01
+  Sref = 0.42300       Cref = 0.23500       Bref =  1.8000    
+  Xref = 0.44700       Yref =  0.0000       Zref = 0.26947E-01
 
  Standard axis orientation,  X fwd, Z down         
 
  Run case:  -unnamed-                              
 
-  Alpha =   0.08084     pb/2V =  -0.00000     p'b/2V =  -0.00000
+  Alpha =  -0.20976     pb/2V =  -0.00000     p'b/2V =  -0.00000
   Beta  =   0.00000     qc/2V =   0.00000
   Mach  =     0.000     rb/2V =  -0.00000     r'b/2V =  -0.00000
 
-  CXtot =  -0.02060     Cltot =   0.00000     Cl'tot =  -0.00000
+  CXtot =  -0.02276     Cltot =   0.00000     Cl'tot =   0.00000
   CYtot =  -0.00000     Cmtot =  -0.00000
-  CZtot =  -0.40003     Cntot =  -0.00000     Cn'tot =  -0.00000
+  CZtot =  -0.39992     Cntot =   0.00000     Cn'tot =   0.00000
 
   CLtot =   0.40000
-  CDtot =   0.02116
-  CDvis =   0.01509     CDind = 0.0060764
-  CLff  =   0.39390     CDff  = 0.0070966    | Trefftz
-  CYff  =  -0.00000         e =    0.9473    | Plane  
+  CDtot =   0.02129
+  CDvis =   0.01614     CDind = 0.0051486
+  CLff  =   0.39465     CDff  = 0.0066625    | Trefftz
+  CYff  =  -0.00000         e =    0.9715    | Plane  
 
    aileron         =   0.00000
-   elevator        =   0.24368
+   elevator        =   1.83656
    rudder          =   0.00000
 
  ---------------------------------------------------------------
@@ -1271,9 +1272,9 @@
 
  .OPER (case 1/1)   c>  
  iter d(alpha)   d(beta)    d(pb/2V)   d(qc/2V)   d(rb/2V)   aileron    elevator   rudder     
-   1  0.122E+01 -0.000E+00  0.000E+00 -0.000E+00 -0.000E+00 -0.000E+00 -0.841E+00 -0.000E+00
-   2  0.282E-02 -0.000E+00  0.000E+00 -0.000E+00 -0.000E+00 -0.000E+00 -0.104E-01 -0.000E+00
-   3 -0.440E-06 -0.000E+00 -0.000E+00 -0.000E+00 -0.000E+00 -0.000E+00  0.390E-06 -0.000E+00
+   1  0.120E+01 -0.000E+00  0.000E+00 -0.000E+00  0.000E+00 -0.000E+00 -0.896E+00 -0.000E+00
+   2  0.306E-02 -0.000E+00 -0.000E+00  0.304E-20 -0.000E+00 -0.000E+00 -0.130E-01 -0.000E+00
+   3 -0.442E-06 -0.000E+00 -0.000E+00 -0.304E-20 -0.000E+00 -0.000E+00  0.463E-06 -0.000E+00
  ---------------------------------------------------------------
  Vortex Lattice Output -- Total Forces
 
@@ -1282,29 +1283,29 @@
      # Strips   = 116
      # Vortices =1088
 
-  Sref = 0.44100       Cref = 0.24500       Bref =  1.8000    
-  Xref = 0.58400       Yref =  0.0000       Zref = 0.43445E-01
+  Sref = 0.42300       Cref = 0.23500       Bref =  1.8000    
+  Xref = 0.44700       Yref =  0.0000       Zref = 0.26947E-01
 
  Standard axis orientation,  X fwd, Z down         
 
  Run case:  -unnamed-                              
 
-  Alpha =   1.30210     pb/2V =  -0.00000     p'b/2V =  -0.00000
+  Alpha =   0.99545     pb/2V =  -0.00000     p'b/2V =  -0.00000
   Beta  =   0.00000     qc/2V =   0.00000
   Mach  =     0.000     rb/2V =  -0.00000     r'b/2V =  -0.00000
 
-  CXtot =  -0.01363     Cltot =   0.00000     Cl'tot =  -0.00000
+  CXtot =  -0.01600     Cltot =   0.00000     Cl'tot =   0.00000
   CYtot =  -0.00000     Cmtot =  -0.00000
-  CZtot =  -0.50044     Cntot =  -0.00000     Cn'tot =  -0.00000
+  CZtot =  -0.50035     Cntot =   0.00000     Cn'tot =   0.00000
 
   CLtot =   0.50000
-  CDtot =   0.02500
-  CDvis =   0.01485     CDind = 0.0101522
-  CLff  =   0.49368     CDff  = 0.0109260    | Trefftz
-  CYff  =  -0.00000         e =    0.9664    | Plane  
+  CDtot =   0.02469
+  CDvis =   0.01591     CDind = 0.0087841
+  CLff  =   0.49450     CDff  = 0.0103145    | Trefftz
+  CYff  =  -0.00000         e =    0.9852    | Plane  
 
    aileron         =   0.00000
-   elevator        =  -0.60739
+   elevator        =   0.92793
    rudder          =   0.00000
 
  ---------------------------------------------------------------
@@ -1500,9 +1501,9 @@
 
  .OPER (case 1/1)   c>  
  iter d(alpha)   d(beta)    d(pb/2V)   d(qc/2V)   d(rb/2V)   aileron    elevator   rudder     
-   1  0.122E+01 -0.000E+00 -0.000E+00  0.256E-18 -0.000E+00 -0.000E+00 -0.862E+00 -0.000E+00
-   2  0.355E-02 -0.000E+00  0.000E+00 -0.256E-18 -0.000E+00 -0.000E+00 -0.113E-01 -0.000E+00
-   3 -0.336E-06 -0.000E+00 -0.000E+00 -0.611E-21 -0.000E+00 -0.000E+00  0.289E-06 -0.000E+00
+   1  0.121E+01 -0.000E+00  0.000E+00 -0.000E+00 -0.000E+00 -0.000E+00 -0.922E+00 -0.000E+00
+   2  0.373E-02 -0.000E+00  0.000E+00 -0.000E+00 -0.000E+00 -0.000E+00 -0.139E-01 -0.000E+00
+   3 -0.331E-06 -0.000E+00 -0.000E+00 -0.000E+00 -0.000E+00 -0.000E+00  0.345E-06 -0.000E+00
  ---------------------------------------------------------------
  Vortex Lattice Output -- Total Forces
 
@@ -1511,29 +1512,29 @@
      # Strips   = 116
      # Vortices =1088
 
-  Sref = 0.44100       Cref = 0.24500       Bref =  1.8000    
-  Xref = 0.58400       Yref =  0.0000       Zref = 0.43445E-01
+  Sref = 0.42300       Cref = 0.23500       Bref =  1.8000    
+  Xref = 0.44700       Yref =  0.0000       Zref = 0.26947E-01
 
  Standard axis orientation,  X fwd, Z down         
 
  Run case:  -unnamed-                              
 
-  Alpha =   2.53039     pb/2V =  -0.00000     p'b/2V =  -0.00000
+  Alpha =   2.20805     pb/2V =  -0.00000     p'b/2V =  -0.00000
   Beta  =   0.00000     qc/2V =   0.00000
   Mach  =     0.000     rb/2V =  -0.00000     r'b/2V =  -0.00000
 
-  CXtot =  -0.00357     Cltot =   0.00000     Cl'tot =  -0.00000
-  CYtot =  -0.00000     Cmtot =   0.00000
-  CZtot =  -0.60074     Cntot =  -0.00000     Cn'tot =  -0.00000
+  CXtot =  -0.00612     Cltot =   0.00000     Cl'tot =   0.00000
+  CYtot =  -0.00000     Cmtot =  -0.00000
+  CZtot =  -0.60068     Cntot =   0.00000     Cn'tot =   0.00000
 
   CLtot =   0.60000
-  CDtot =   0.03009
-  CDvis =   0.01497     CDind = 0.0151230
-  CLff  =   0.59365     CDff  = 0.0156399    | Trefftz
-  CYff  =  -0.00000         e =    0.9763    | Plane  
+  CDtot =   0.02926
+  CDvis =   0.01602     CDind = 0.0132324
+  CLff  =   0.59455     CDff  = 0.0148138    | Trefftz
+  CYff  =  -0.00000         e =    0.9917    | Plane  
 
    aileron         =   0.00000
-   elevator        =  -1.48076
+   elevator        =  -0.00812
    rudder          =   0.00000
 
  ---------------------------------------------------------------
@@ -1729,9 +1730,9 @@
 
  .OPER (case 1/1)   c>  
  iter d(alpha)   d(beta)    d(pb/2V)   d(qc/2V)   d(rb/2V)   aileron    elevator   rudder     
-   1  0.123E+01 -0.000E+00  0.000E+00 -0.000E+00 -0.000E+00 -0.000E+00 -0.885E+00 -0.000E+00
-   2  0.432E-02 -0.000E+00  0.000E+00 -0.399E-20 -0.000E+00 -0.000E+00 -0.124E-01 -0.000E+00
-   3 -0.123E-06 -0.000E+00 -0.000E+00  0.399E-20 -0.000E+00 -0.000E+00  0.864E-07 -0.000E+00
+   1  0.122E+01 -0.000E+00  0.000E+00 -0.000E+00 -0.000E+00 -0.000E+00 -0.950E+00 -0.000E+00
+   2  0.444E-02 -0.000E+00 -0.000E+00  0.303E-20 -0.000E+00 -0.000E+00 -0.150E-01 -0.000E+00
+   3 -0.125E-06 -0.000E+00 -0.000E+00 -0.303E-20 -0.000E+00 -0.000E+00  0.128E-06 -0.000E+00
  ---------------------------------------------------------------
  Vortex Lattice Output -- Total Forces
 
@@ -1740,29 +1741,29 @@
      # Strips   = 116
      # Vortices =1088
 
-  Sref = 0.44100       Cref = 0.24500       Bref =  1.8000    
-  Xref = 0.58400       Yref =  0.0000       Zref = 0.43445E-01
+  Sref = 0.42300       Cref = 0.23500       Bref =  1.8000    
+  Xref = 0.44700       Yref =  0.0000       Zref = 0.26947E-01
 
  Standard axis orientation,  X fwd, Z down         
 
  Run case:  -unnamed-                              
 
-  Alpha =   3.76709     pb/2V =  -0.00000     p'b/2V =  -0.00000
-  Beta  =   0.00000     qc/2V =  -0.00000
+  Alpha =   3.42932     pb/2V =  -0.00000     p'b/2V =  -0.00000
+  Beta  =   0.00000     qc/2V =   0.00000
   Mach  =     0.000     rb/2V =  -0.00000     r'b/2V =  -0.00000
 
-  CXtot =   0.00962     Cltot =   0.00000     Cl'tot =  -0.00000
-  CYtot =  -0.00000     Cmtot =  -0.00000
-  CZtot =  -0.70088     Cntot =  -0.00000     Cn'tot =  -0.00000
+  CXtot =   0.00694     Cltot =   0.00000     Cl'tot =   0.00000
+  CYtot =  -0.00000     Cmtot =   0.00000
+  CZtot =  -0.70084     Cntot =   0.00000     Cn'tot =   0.00000
 
   CLtot =   0.70000
-  CDtot =   0.03645
-  CDvis =   0.01546     CDind = 0.0209903
-  CLff  =   0.69389     CDff  = 0.0212474    | Trefftz
-  CYff  =  -0.00000         e =    0.9818    | Plane  
+  CDtot =   0.03500
+  CDvis =   0.01651     CDind = 0.0184929
+  CLff  =   0.69486     CDff  = 0.0201689    | Trefftz
+  CYff  =  -0.00000         e =    0.9948    | Plane  
 
    aileron         =   0.00000
-   elevator        =  -2.37844
+   elevator        =  -0.97363
    rudder          =   0.00000
 
  ---------------------------------------------------------------
@@ -1958,9 +1959,9 @@
 
  .OPER (case 1/1)   c>  
  iter d(alpha)   d(beta)    d(pb/2V)   d(qc/2V)   d(rb/2V)   aileron    elevator   rudder     
-   1  0.124E+01 -0.000E+00  0.000E+00 -0.000E+00 -0.000E+00 -0.000E+00 -0.911E+00 -0.000E+00
-   2  0.514E-02 -0.000E+00  0.000E+00 -0.398E-20 -0.000E+00 -0.000E+00 -0.137E-01 -0.000E+00
-   3  0.220E-06 -0.000E+00 -0.000E+00  0.398E-20 -0.000E+00 -0.000E+00 -0.247E-06 -0.000E+00
+   1  0.123E+01 -0.000E+00  0.000E+00 -0.000E+00 -0.000E+00 -0.000E+00 -0.981E+00 -0.000E+00
+   2  0.520E-02 -0.000E+00  0.000E+00 -0.302E-20 -0.000E+00 -0.000E+00 -0.163E-01 -0.000E+00
+   3  0.194E-06 -0.000E+00 -0.000E+00  0.302E-20 -0.000E+00 -0.000E+00 -0.217E-06 -0.000E+00
  ---------------------------------------------------------------
  Vortex Lattice Output -- Total Forces
 
@@ -1969,29 +1970,29 @@
      # Strips   = 116
      # Vortices =1088
 
-  Sref = 0.44100       Cref = 0.24500       Bref =  1.8000    
-  Xref = 0.58400       Yref =  0.0000       Zref = 0.43445E-01
+  Sref = 0.42300       Cref = 0.23500       Bref =  1.8000    
+  Xref = 0.44700       Yref =  0.0000       Zref = 0.26947E-01
 
  Standard axis orientation,  X fwd, Z down         
 
  Run case:  -unnamed-                              
 
-  Alpha =   5.01366     pb/2V =  -0.00000     p'b/2V =  -0.00000
+  Alpha =   4.66063     pb/2V =  -0.00000     p'b/2V =  -0.00000
   Beta  =   0.00000     qc/2V =  -0.00000
   Mach  =     0.000     rb/2V =  -0.00000     r'b/2V =  -0.00000
 
-  CXtot =   0.02601     Cltot =   0.00000     Cl'tot =  -0.00000
+  CXtot =   0.02322     Cltot =   0.00000     Cl'tot =   0.00000
   CYtot =  -0.00000     Cmtot =  -0.00000
-  CZtot =  -0.80079     Cntot =  -0.00000     Cn'tot =  -0.00000
+  CZtot =  -0.80076     Cntot =   0.00000     Cn'tot =   0.00000
 
   CLtot =   0.80000
-  CDtot =   0.04407
-  CDvis =   0.01632     CDind = 0.0277551
-  CLff  =   0.79444     CDff  = 0.0277599    | Trefftz
-  CYff  =  -0.00000         e =    0.9850    | Plane  
+  CDtot =   0.04192
+  CDvis =   0.01736     CDind = 0.0245645
+  CLff  =   0.79547     CDff  = 0.0263902    | Trefftz
+  CYff  =  -0.00000         e =    0.9964    | Plane  
 
    aileron         =   0.00000
-   elevator        =  -3.30269
+   elevator        =  -1.97098
    rudder          =   0.00000
 
  ---------------------------------------------------------------
@@ -2187,9 +2188,9 @@
 
  .OPER (case 1/1)   c>  
  iter d(alpha)   d(beta)    d(pb/2V)   d(qc/2V)   d(rb/2V)   aileron    elevator   rudder     
-   1  0.125E+01 -0.000E+00  0.000E+00 -0.000E+00 -0.000E+00 -0.000E+00 -0.938E+00 -0.000E+00
-   2  0.601E-02 -0.000E+00  0.000E+00 -0.000E+00 -0.000E+00 -0.000E+00 -0.151E-01 -0.000E+00
-   3  0.717E-06 -0.000E+00  0.000E+00 -0.000E+00 -0.000E+00 -0.000E+00 -0.745E-06 -0.000E+00
+   1  0.124E+01 -0.000E+00  0.000E+00 -0.000E+00 -0.000E+00 -0.000E+00 -0.101E+01 -0.000E+00
+   2  0.601E-02 -0.000E+00 -0.000E+00  0.603E-20 -0.000E+00 -0.000E+00 -0.178E-01 -0.000E+00
+   3  0.649E-06 -0.000E+00  0.000E+00 -0.603E-20 -0.000E+00 -0.000E+00 -0.726E-06 -0.000E+00
  ---------------------------------------------------------------
  Vortex Lattice Output -- Total Forces
 
@@ -2198,29 +2199,29 @@
      # Strips   = 116
      # Vortices =1088
 
-  Sref = 0.44100       Cref = 0.24500       Bref =  1.8000    
-  Xref = 0.58400       Yref =  0.0000       Zref = 0.43445E-01
+  Sref = 0.42300       Cref = 0.23500       Bref =  1.8000    
+  Xref = 0.44700       Yref =  0.0000       Zref = 0.26947E-01
 
  Standard axis orientation,  X fwd, Z down         
 
  Run case:  -unnamed-                              
 
-  Alpha =   6.27165     pb/2V =  -0.00000     p'b/2V =  -0.00000
+  Alpha =   5.90340     pb/2V =  -0.00000     p'b/2V =  -0.00000
   Beta  =   0.00000     qc/2V =   0.00000
   Mach  =     0.000     rb/2V =  -0.00000     r'b/2V =  -0.00000
 
-  CXtot =   0.04567     Cltot =   0.00000     Cl'tot =  -0.00000
+  CXtot =   0.04280     Cltot =   0.00000     Cl'tot =   0.00000
   CYtot =  -0.00000     Cmtot =  -0.00000
-  CZtot =  -0.90040     Cntot =  -0.00000     Cn'tot =  -0.00000
+  CZtot =  -0.90037     Cntot =   0.00000     Cn'tot =   0.00000
 
   CLtot =   0.90000
-  CDtot =   0.05297
-  CDvis =   0.01755     CDind = 0.0354179
-  CLff  =   0.89537     CDff  = 0.0351914    | Trefftz
-  CYff  =  -0.00000         e =    0.9870    | Plane  
+  CDtot =   0.05003
+  CDvis =   0.01858     CDind = 0.0314456
+  CLff  =   0.89644     CDff  = 0.0334904    | Trefftz
+  CYff  =  -0.00000         e =    0.9972    | Plane  
 
    aileron         =   0.00000
-   elevator        =  -4.25609
+   elevator        =  -3.00288
    rudder          =   0.00000
 
  ---------------------------------------------------------------
@@ -2416,9 +2417,9 @@
 
  .OPER (case 1/1)   c>  
  iter d(alpha)   d(beta)    d(pb/2V)   d(qc/2V)   d(rb/2V)   aileron    elevator   rudder     
-   1  0.126E+01 -0.000E+00  0.000E+00 -0.254E-18 -0.000E+00 -0.000E+00 -0.969E+00 -0.000E+00
-   2  0.694E-02 -0.000E+00 -0.000E+00  0.254E-18 -0.000E+00 -0.000E+00 -0.166E-01 -0.000E+00
-   3  0.140E-05 -0.000E+00 -0.000E+00  0.922E-22 -0.000E+00 -0.000E+00 -0.145E-05 -0.000E+00
+   1  0.125E+01 -0.000E+00  0.000E+00 -0.000E+00 -0.000E+00 -0.000E+00 -0.105E+01 -0.000E+00
+   2  0.688E-02 -0.000E+00  0.000E+00 -0.602E-20 -0.000E+00 -0.000E+00 -0.195E-01 -0.000E+00
+   3  0.127E-05 -0.000E+00 -0.000E+00  0.602E-20 -0.000E+00 -0.000E+00 -0.144E-05 -0.000E+00
  ---------------------------------------------------------------
  Vortex Lattice Output -- Total Forces
 
@@ -2427,29 +2428,29 @@
      # Strips   = 116
      # Vortices =1088
 
-  Sref = 0.44100       Cref = 0.24500       Bref =  1.8000    
-  Xref = 0.58400       Yref =  0.0000       Zref = 0.43445E-01
+  Sref = 0.42300       Cref = 0.23500       Bref =  1.8000    
+  Xref = 0.44700       Yref =  0.0000       Zref = 0.26947E-01
 
  Standard axis orientation,  X fwd, Z down         
 
  Run case:  -unnamed-                              
 
-  Alpha =   7.54269     pb/2V =  -0.00000     p'b/2V =  -0.00000
-  Beta  =   0.00000     qc/2V =  -0.00000
+  Alpha =   7.15917     pb/2V =  -0.00000     p'b/2V =  -0.00000
+  Beta  =   0.00000     qc/2V =   0.00000
   Mach  =     0.000     rb/2V =  -0.00000     r'b/2V =  -0.00000
 
-  CXtot =   0.06867     Cltot =   0.00000     Cl'tot =  -0.00000
+  CXtot =   0.06577     Cltot =   0.00000     Cl'tot =   0.00000
   CYtot =  -0.00000     Cmtot =  -0.00000
-  CZtot =  -0.99964     Cntot =  -0.00000     Cn'tot =  -0.00000
+  CZtot =  -0.99960     Cntot =   0.00000     Cn'tot =   0.00000
 
   CLtot =   1.00000
-  CDtot =   0.06314
-  CDvis =   0.01916     CDind = 0.0439788
-  CLff  =   0.99675     CDff  = 0.0435586    | Trefftz
-  CYff  =  -0.00000         e =    0.9882    | Plane  
+  CDtot =   0.05932
+  CDvis =   0.02018     CDind = 0.0391335
+  CLff  =   0.99785     CDff  = 0.0414844    | Trefftz
+  CYff  =  -0.00000         e =    0.9975    | Plane  
 
    aileron         =   0.00000
-   elevator        =  -5.24154
+   elevator        =  -4.07240
    rudder          =   0.00000
 
  ---------------------------------------------------------------
@@ -2645,9 +2646,9 @@
 
  .OPER (case 1/1)   c>  
  iter d(alpha)   d(beta)    d(pb/2V)   d(qc/2V)   d(rb/2V)   aileron    elevator   rudder     
-   1  0.128E+01 -0.000E+00 -0.000E+00  0.254E-18 -0.000E+00 -0.000E+00 -0.100E+01 -0.000E+00
-   2  0.795E-02 -0.000E+00  0.000E+00 -0.254E-18 -0.000E+00 -0.000E+00 -0.184E-01 -0.000E+00
-   3  0.231E-05 -0.000E+00 -0.000E+00  0.553E-22 -0.000E+00 -0.000E+00 -0.243E-05 -0.000E+00
+   1  0.126E+01 -0.000E+00  0.000E+00 -0.000E+00 -0.000E+00 -0.000E+00 -0.109E+01 -0.000E+00
+   2  0.782E-02 -0.000E+00  0.000E+00 -0.000E+00 -0.000E+00 -0.000E+00 -0.214E-01 -0.000E+00
+   3  0.208E-05 -0.000E+00  0.000E+00 -0.000E+00 -0.000E+00 -0.000E+00 -0.243E-05 -0.000E+00
  ---------------------------------------------------------------
  Vortex Lattice Output -- Total Forces
 
@@ -2656,29 +2657,29 @@
      # Strips   = 116
      # Vortices =1088
 
-  Sref = 0.44100       Cref = 0.24500       Bref =  1.8000    
-  Xref = 0.58400       Yref =  0.0000       Zref = 0.43445E-01
+  Sref = 0.42300       Cref = 0.23500       Bref =  1.8000    
+  Xref = 0.44700       Yref =  0.0000       Zref = 0.26947E-01
 
  Standard axis orientation,  X fwd, Z down         
 
  Run case:  -unnamed-                              
 
-  Alpha =   8.82858     pb/2V =  -0.00000     p'b/2V =  -0.00000
-  Beta  =   0.00000     qc/2V =  -0.00000
+  Alpha =   8.42962     pb/2V =  -0.00000     p'b/2V =  -0.00000
+  Beta  =   0.00000     qc/2V =   0.00000
   Mach  =     0.000     rb/2V =  -0.00000     r'b/2V =  -0.00000
 
-  CXtot =   0.09512     Cltot =   0.00000     Cl'tot =  -0.00000
+  CXtot =   0.09222     Cltot =   0.00000     Cl'tot =   0.00000
   CYtot =  -0.00000     Cmtot =  -0.00000
-  CZtot =  -1.09842     Cntot =  -0.00000     Cn'tot =  -0.00000
+  CZtot =  -1.09835     Cntot =   0.00000     Cn'tot =   0.00000
 
   CLtot =   1.10000
-  CDtot =   0.07459
-  CDvis =   0.02116     CDind = 0.0534368
-  CLff  =   1.09866     CDff  = 0.0528809    | Trefftz
-  CYff  =  -0.00000         e =    0.9889    | Plane  
+  CDtot =   0.06979
+  CDvis =   0.02216     CDind = 0.0476247
+  CLff  =   1.09975     CDff  = 0.0503896    | Trefftz
+  CYff  =  -0.00000         e =    0.9974    | Plane  
 
    aileron         =   0.00000
-   elevator        =  -6.26231
+   elevator        =  -5.18306
    rudder          =   0.00000
 
  ---------------------------------------------------------------
@@ -2874,9 +2875,9 @@
 
  .OPER (case 1/1)   c>  
  iter d(alpha)   d(beta)    d(pb/2V)   d(qc/2V)   d(rb/2V)   aileron    elevator   rudder     
-   1  0.129E+01 -0.000E+00  0.000E+00 -0.254E-18 -0.000E+00 -0.000E+00 -0.104E+01 -0.000E+00
-   2  0.904E-02 -0.000E+00 -0.000E+00  0.255E-18 -0.000E+00 -0.000E+00 -0.205E-01 -0.000E+00
-   3  0.349E-05 -0.000E+00  0.000E+00 -0.215E-21 -0.000E+00 -0.000E+00 -0.375E-05 -0.000E+00
+   1  0.128E+01 -0.000E+00  0.000E+00 -0.000E+00 -0.000E+00 -0.000E+00 -0.113E+01 -0.000E+00
+   2  0.885E-02 -0.000E+00  0.000E+00 -0.601E-20 -0.000E+00 -0.000E+00 -0.236E-01 -0.000E+00
+   3  0.315E-05 -0.000E+00 -0.000E+00  0.601E-20 -0.000E+00 -0.000E+00 -0.382E-05 -0.000E+00
  ---------------------------------------------------------------
  Vortex Lattice Output -- Total Forces
 
@@ -2885,29 +2886,29 @@
      # Strips   = 116
      # Vortices =1088
 
-  Sref = 0.44100       Cref = 0.24500       Bref =  1.8000    
-  Xref = 0.58400       Yref =  0.0000       Zref = 0.43445E-01
+  Sref = 0.42300       Cref = 0.23500       Bref =  1.8000    
+  Xref = 0.44700       Yref =  0.0000       Zref = 0.26947E-01
 
  Standard axis orientation,  X fwd, Z down         
 
  Run case:  -unnamed-                              
 
-  Alpha =  10.13123     pb/2V =  -0.00000     p'b/2V =  -0.00000
+  Alpha =   9.71653     pb/2V =  -0.00000     p'b/2V =  -0.00000
   Beta  =   0.00000     qc/2V =  -0.00000
   Mach  =     0.000     rb/2V =  -0.00000     r'b/2V =  -0.00000
 
-  CXtot =   0.12512     Cltot =   0.00000     Cl'tot =  -0.00000
+  CXtot =   0.12225     Cltot =   0.00000     Cl'tot =   0.00000
   CYtot =  -0.00000     Cmtot =  -0.00000
-  CZtot =  -1.19665     Cntot =  -0.00000     Cn'tot =  -0.00000
+  CZtot =  -1.19653     Cntot =   0.00000     Cn'tot =   0.00000
 
   CLtot =   1.20000
-  CDtot =   0.08732
-  CDvis =   0.02353     CDind = 0.0637902
-  CLff  =   1.20117     CDff  = 0.0631809    | Trefftz
-  CYff  =  -0.00000         e =    0.9894    | Plane  
+  CDtot =   0.08145
+  CDvis =   0.02453     CDind = 0.0569145
+  CLff  =   1.20220     CDff  = 0.0602264    | Trefftz
+  CYff  =  -0.00000         e =    0.9973    | Plane  
 
    aileron         =   0.00000
-   elevator        =  -7.32214
+   elevator        =  -6.33896
    rudder          =   0.00000
 
  ---------------------------------------------------------------
@@ -3103,9 +3104,9 @@
 
  .OPER (case 1/1)   c>  
  iter d(alpha)   d(beta)    d(pb/2V)   d(qc/2V)   d(rb/2V)   aileron    elevator   rudder     
-   1  0.131E+01 -0.000E+00  0.000E+00 -0.000E+00 -0.000E+00 -0.000E+00 -0.108E+01 -0.000E+00
-   2  0.102E-01 -0.000E+00  0.000E+00 -0.000E+00 -0.000E+00 -0.000E+00 -0.220E-01 -0.000E+00
-   3  0.482E-05 -0.000E+00 -0.000E+00  0.972E-24 -0.000E+00 -0.000E+00 -0.414E-05 -0.000E+00
+   1  0.130E+01 -0.000E+00  0.000E+00 -0.000E+00 -0.000E+00 -0.000E+00 -0.118E+01 -0.000E+00
+   2  0.101E-01 -0.000E+00  0.000E+00 -0.000E+00 -0.000E+00 -0.000E+00 -0.272E-01 -0.000E+00
+   3  0.439E-05 -0.000E+00  0.000E+00 -0.000E+00 -0.000E+00 -0.000E+00 -0.421E-05 -0.000E+00
  ---------------------------------------------------------------
  Vortex Lattice Output -- Total Forces
 
@@ -3114,29 +3115,29 @@
      # Strips   = 116
      # Vortices =1088
 
-  Sref = 0.44100       Cref = 0.24500       Bref =  1.8000    
-  Xref = 0.58400       Yref =  0.0000       Zref = 0.43445E-01
+  Sref = 0.42300       Cref = 0.23500       Bref =  1.8000    
+  Xref = 0.44700       Yref =  0.0000       Zref = 0.26947E-01
 
  Standard axis orientation,  X fwd, Z down         
 
  Run case:  -unnamed-                              
 
-  Alpha =  11.45265     pb/2V =  -0.00000     p'b/2V =  -0.00000
+  Alpha =  11.02205     pb/2V =  -0.00000     p'b/2V =  -0.00000
   Beta  =   0.00000     qc/2V =   0.00000
   Mach  =     0.000     rb/2V =  -0.00000     r'b/2V =  -0.00000
 
-  CXtot =   0.15865     Cltot =   0.00000     Cl'tot =  -0.00000
+  CXtot =   0.15583     Cltot =   0.00000     Cl'tot =   0.00000
   CYtot =  -0.00000     Cmtot =   0.00000
-  CZtot =  -1.29427     Cntot =  -0.00000     Cn'tot =  -0.00000
+  CZtot =  -1.29408     Cntot =   0.00000     Cn'tot =   0.00000
 
   CLtot =   1.30000
-  CDtot =   0.10149
-  CDvis =   0.02646     CDind = 0.0750358
-  CLff  =   1.30435     CDff  = 0.0744846    | Trefftz
-  CYff  =  -0.00000         e =    0.9896    | Plane  
+  CDtot =   0.09445
+  CDvis =   0.02745     CDind = 0.0669971
+  CLff  =   1.30529     CDff  = 0.0710180    | Trefftz
+  CYff  =  -0.00000         e =    0.9970    | Plane  
 
    aileron         =   0.00000
-   elevator        =  -8.42448
+   elevator        =  -7.54632
    rudder          =   0.00000
 
  ---------------------------------------------------------------
@@ -3332,9 +3333,9 @@
 
  .OPER (case 1/1)   c>  
  iter d(alpha)   d(beta)    d(pb/2V)   d(qc/2V)   d(rb/2V)   aileron    elevator   rudder     
-   1  0.133E+01 -0.000E+00  0.000E+00 -0.255E-18 -0.000E+00 -0.000E+00 -0.112E+01 -0.000E+00
-   2  0.798E-02 -0.000E+00 -0.000E+00  0.254E-18 -0.000E+00 -0.000E+00  0.778E-02 -0.000E+00
-   3  0.446E-05 -0.000E+00 -0.000E+00  0.650E-21 -0.000E+00 -0.000E+00 -0.203E-05 -0.000E+00
+   1  0.131E+01 -0.000E+00  0.000E+00 -0.385E-18 -0.000E+00 -0.000E+00 -0.123E+01 -0.000E+00
+   2  0.668E-02 -0.000E+00 -0.000E+00  0.383E-18 -0.000E+00 -0.000E+00  0.137E-01 -0.000E+00
+   3  0.339E-05 -0.000E+00 -0.000E+00  0.216E-20 -0.000E+00 -0.000E+00 -0.126E-05 -0.000E+00
  ---------------------------------------------------------------
  Vortex Lattice Output -- Total Forces
 
@@ -3343,29 +3344,29 @@
      # Strips   = 116
      # Vortices =1088
 
-  Sref = 0.44100       Cref = 0.24500       Bref =  1.8000    
-  Xref = 0.58400       Yref =  0.0000       Zref = 0.43445E-01
+  Sref = 0.42300       Cref = 0.23500       Bref =  1.8000    
+  Xref = 0.44700       Yref =  0.0000       Zref = 0.26947E-01
 
  Standard axis orientation,  X fwd, Z down         
 
  Run case:  -unnamed-                              
 
-  Alpha =  12.79087     pb/2V =  -0.00000     p'b/2V =  -0.00000
+  Alpha =  12.34329     pb/2V =  -0.00000     p'b/2V =  -0.00000
   Beta  =   0.00000     qc/2V =   0.00000
   Mach  =     0.000     rb/2V =  -0.00000     r'b/2V =  -0.00000
 
-  CXtot =   0.18817     Cltot =   0.00000     Cl'tot =  -0.00000
+  CXtot =   0.18647     Cltot =   0.00000     Cl'tot =   0.00000
   CYtot =  -0.00000     Cmtot =   0.00000
-  CZtot =  -1.39291     Cntot =  -0.00000     Cn'tot =  -0.00000
+  CZtot =  -1.39232     Cntot =   0.00000     Cn'tot =   0.00000
 
   CLtot =   1.40000
-  CDtot =   0.12488
-  CDvis =   0.03773     CDind = 0.0871590
-  CLff  =   1.40829     CDff  = 0.0868115    | Trefftz
-  CYff  =  -0.00000         e =    0.9898    | Plane  
+  CDtot =   0.11548
+  CDvis =   0.03762     CDind = 0.0778601
+  CLff  =   1.40908     CDff  = 0.0827826    | Trefftz
+  CYff  =  -0.00000         e =    0.9967    | Plane  
 
    aileron         =   0.00000
-   elevator        =  -9.53440
+   elevator        =  -8.76281
    rudder          =   0.00000
 
  ---------------------------------------------------------------
@@ -3561,9 +3562,9 @@
 
  .OPER (case 1/1)   c>  
  iter d(alpha)   d(beta)    d(pb/2V)   d(qc/2V)   d(rb/2V)   aileron    elevator   rudder     
-   1  0.134E+01 -0.000E+00  0.000E+00 -0.000E+00 -0.000E+00 -0.000E+00 -0.110E+01 -0.000E+00
-   2  0.790E-02 -0.000E+00 -0.000E+00 -0.396E-20 -0.000E+00 -0.000E+00  0.183E-01 -0.000E+00
-   3  0.521E-05 -0.000E+00 -0.000E+00  0.396E-20 -0.000E+00 -0.000E+00 -0.137E-05 -0.000E+00
+   1  0.133E+01 -0.000E+00  0.000E+00 -0.000E+00 -0.000E+00 -0.000E+00 -0.119E+01 -0.000E+00
+   2  0.592E-02 -0.000E+00 -0.000E+00 -0.000E+00 -0.000E+00 -0.000E+00  0.297E-01 -0.000E+00
+   3  0.353E-05 -0.000E+00 -0.000E+00 -0.000E+00 -0.000E+00 -0.000E+00  0.690E-07 -0.000E+00
  ---------------------------------------------------------------
  Vortex Lattice Output -- Total Forces
 
@@ -3572,29 +3573,29 @@
      # Strips   = 116
      # Vortices =1088
 
-  Sref = 0.44100       Cref = 0.24500       Bref =  1.8000    
-  Xref = 0.58400       Yref =  0.0000       Zref = 0.43445E-01
+  Sref = 0.42300       Cref = 0.23500       Bref =  1.8000    
+  Xref = 0.44700       Yref =  0.0000       Zref = 0.26947E-01
 
  Standard axis orientation,  X fwd, Z down         
 
  Run case:  -unnamed-                              
 
-  Alpha =  14.14350     pb/2V =  -0.00000     p'b/2V =  -0.00000
+  Alpha =  13.67535     pb/2V =  -0.00000     p'b/2V =  -0.00000
   Beta  =   0.00000     qc/2V =   0.00000
   Mach  =     0.000     rb/2V =  -0.00000     r'b/2V =  -0.00000
 
-  CXtot =   0.20604     Cltot =   0.00000     Cl'tot =  -0.00000
+  CXtot =   0.20548     Cltot =   0.00000     Cl'tot =   0.00000
   CYtot =  -0.00000     Cmtot =   0.00000
-  CZtot =  -1.49497     Cntot =  -0.00000     Cn'tot =  -0.00000
+  CZtot =  -1.49377     Cntot =   0.00000     Cn'tot =   0.00000
 
   CLtot =   1.50000
-  CDtot =   0.16551
-  CDvis =   0.06536     CDind = 0.1001416
-  CLff  =   1.51307     CDff  = 0.1001817    | Trefftz
-  CYff  =  -0.00000         e =    0.9901    | Plane  
+  CDtot =   0.15351
+  CDvis =   0.06402     CDind = 0.0894873
+  CLff  =   1.51363     CDff  = 0.0955359    | Trefftz
+  CYff  =  -0.00000         e =    0.9966    | Plane  
 
    aileron         =   0.00000
-   elevator        = -10.61248
+   elevator        =  -9.92629
    rudder          =   0.00000
 
  ---------------------------------------------------------------
@@ -3790,9 +3791,9 @@
 
  .OPER (case 1/1)   c>  
  iter d(alpha)   d(beta)    d(pb/2V)   d(qc/2V)   d(rb/2V)   aileron    elevator   rudder     
-   1  0.136E+01 -0.000E+00  0.000E+00 -0.000E+00 -0.000E+00 -0.000E+00 -0.106E+01 -0.000E+00
-   2  0.845E-02 -0.000E+00 -0.000E+00 -0.000E+00 -0.000E+00 -0.000E+00  0.238E-01 -0.000E+00
-   3  0.647E-05 -0.000E+00  0.000E+00 -0.000E+00 -0.000E+00 -0.000E+00 -0.903E-06 -0.000E+00
+   1  0.134E+01 -0.000E+00  0.000E+00 -0.190E-18 -0.000E+00 -0.000E+00 -0.113E+01 -0.000E+00
+   2  0.632E-02 -0.000E+00 -0.000E+00  0.195E-18 -0.000E+00 -0.000E+00  0.353E-01 -0.000E+00
+   3  0.437E-05 -0.000E+00 -0.000E+00 -0.459E-20 -0.000E+00 -0.000E+00  0.692E-06 -0.000E+00
  ---------------------------------------------------------------
  Vortex Lattice Output -- Total Forces
 
@@ -3801,29 +3802,29 @@
      # Strips   = 116
      # Vortices =1088
 
-  Sref = 0.44100       Cref = 0.24500       Bref =  1.8000    
-  Xref = 0.58400       Yref =  0.0000       Zref = 0.43445E-01
+  Sref = 0.42300       Cref = 0.23500       Bref =  1.8000    
+  Xref = 0.44700       Yref =  0.0000       Zref = 0.26947E-01
 
  Standard axis orientation,  X fwd, Z down         
 
  Run case:  -unnamed-                              
 
-  Alpha =  15.51106     pb/2V =  -0.00000     p'b/2V =  -0.00000
-  Beta  =   0.00000     qc/2V =   0.00000
+  Alpha =  15.01828     pb/2V =  -0.00000     p'b/2V =  -0.00000
+  Beta  =   0.00000     qc/2V =  -0.00000
   Mach  =     0.000     rb/2V =  -0.00000     r'b/2V =  -0.00000
 
-  CXtot =   0.21021     Cltot =   0.00000     Cl'tot =  -0.00000
+  CXtot =   0.21078     Cltot =   0.00000     Cl'tot =   0.00000
   CYtot =  -0.00000     Cmtot =   0.00000
-  CZtot =  -1.60214     Cntot =  -0.00000     Cn'tot =  -0.00000
+  CZtot =  -1.60003     Cntot =   0.00000     Cn'tot =  -0.00000
 
   CLtot =   1.60000
-  CDtot =   0.22590
-  CDvis =   0.11193     CDind = 0.1139699
-  CLff  =   1.61876     CDff  = 0.1146252    | Trefftz
-  CYff  =  -0.00000         e =    0.9904    | Plane  
+  CDtot =   0.21103
+  CDvis =   0.10917     CDind = 0.1018660
+  CLff  =   1.61901     CDff  = 0.1093036    | Trefftz
+  CYff  =  -0.00000         e =    0.9966    | Plane  
 
    aileron         =   0.00000
-   elevator        = -11.64521
+   elevator        = -11.02113
    rudder          =   0.00000
 
  ---------------------------------------------------------------

@@ -1,0 +1,171 @@
+{
+ "time": "2026-10-08T18:41:24",
+ "slicer": "C:\\Program Files\\Bambu Studio\\bambu-studio.exe",
+ "t_s": 47.3,
+ "rows": [
+  {
+   "name": "ail_R1",
+   "est_mass_g": 18.6,
+   "profile": {
+    "walls": 1,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.03,
+    "pattern": "gyroid",
+    "note": "날개·보조익 (세워 출력). 기본 벽 1줄 0.45 + 자이로이드 3 % (DECISIONS 2026-10-08, rev3.3 까지 5 %). 벽 2줄은 +38 % 무게 (보정 슬라이스 109 → 151 g / 194 mm 조각)"
+   },
+   "plain_g": 16.74,
+   "plain_time": "2h 10m 50s",
+   "mod_g": 18.06,
+   "mod_time": "2h 13m 8s",
+   "mod_err": null
+  },
+  {
+   "name": "ail_R2",
+   "est_mass_g": 21.1,
+   "profile": {
+    "walls": 1,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.03,
+    "pattern": "gyroid",
+    "note": "날개·보조익 (세워 출력). 기본 벽 1줄 0.45 + 자이로이드 3 % (DECISIONS 2026-10-08, rev3.3 까지 5 %). 벽 2줄은 +38 % 무게 (보정 슬라이스 109 → 151 g / 194 mm 조각)"
+   },
+   "plain_g": 17.28,
+   "plain_time": "2h 12m 7s",
+   "mod_g": 19.82,
+   "mod_time": "2h 16m 56s",
+   "mod_err": null
+  },
+  {
+   "name": "ail_R3",
+   "est_mass_g": 14.2,
+   "profile": {
+    "walls": 1,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.03,
+    "pattern": "gyroid",
+    "note": "날개·보조익 (세워 출력). 기본 벽 1줄 0.45 + 자이로이드 3 % (DECISIONS 2026-10-08, rev3.3 까지 5 %). 벽 2줄은 +38 % 무게 (보정 슬라이스 109 → 151 g / 194 mm 조각)"
+   },
+   "plain_g": 12.46,
+   "plain_time": "1h 42m 50s",
+   "mod_g": 13.59,
+   "mod_time": "1h 44m 52s",
+   "mod_err": null
+  },
+  {
+   "name": "pitot_cover_R",
+   "est_mass_g": 5.6,
+   "profile": {
+    "walls": 3,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "노드 클램프·꼬리 이음(포드·플러그)·방화벽·FC 판·혼. 벽 3~5줄, 인서트·클램프 자리는 modifier 100 %"
+   },
+   "plain_g": 5.1,
+   "plain_time": "18m 19s"
+  },
+  {
+   "name": "servo_cover_R",
+   "est_mass_g": 5.3,
+   "profile": {
+    "walls": 3,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "노드 클램프·꼬리 이음(포드·플러그)·방화벽·FC 판·혼. 벽 3~5줄, 인서트·클램프 자리는 modifier 100 %"
+   },
+   "plain_g": 5.24,
+   "plain_time": "12m 9s"
+  },
+  {
+   "name": "wing_CR",
+   "est_mass_g": 102.1,
+   "profile": {
+    "walls": 1,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.03,
+    "pattern": "gyroid",
+    "note": "날개·보조익 (세워 출력). 기본 벽 1줄 0.45 + 자이로이드 3 % (DECISIONS 2026-10-08, rev3.3 까지 5 %). 벽 2줄은 +38 % 무게 (보정 슬라이스 109 → 151 g / 194 mm 조각)"
+   },
+   "plain_g": 102.02,
+   "plain_time": "2h 52m 55s",
+   "mod_g": 103.5,
+   "mod_time": "3h 9m 50s",
+   "mod_err": null
+  },
+  {
+   "name": "wing_NR",
+   "est_mass_g": 99.9,
+   "profile": {
+    "walls": 1,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.03,
+    "pattern": "gyroid",
+    "note": "날개·보조익 (세워 출력). 기본 벽 1줄 0.45 + 자이로이드 3 % (DECISIONS 2026-10-08, rev3.3 까지 5 %). 벽 2줄은 +38 % 무게 (보정 슬라이스 109 → 151 g / 194 mm 조각)"
+   },
+   "plain_g": 85.51,
+   "plain_time": "2h 46m 14s",
+   "mod_g": 97.58,
+   "mod_time": "3h 41m 1s",
+   "mod_err": null
+  },
+  {
+   "name": "wing_OR1",
+   "est_mass_g": 105.1,
+   "profile": {
+    "walls": 1,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.03,
+    "pattern": "gyroid",
+    "note": "날개·보조익 (세워 출력). 기본 벽 1줄 0.45 + 자이로이드 3 % (DECISIONS 2026-10-08, rev3.3 까지 5 %). 벽 2줄은 +38 % 무게 (보정 슬라이스 109 → 151 g / 194 mm 조각)"
+   },
+   "plain_g": 94.88,
+   "plain_time": "2h 59m 39s",
+   "mod_g": 102.48,
+   "mod_time": "3h 30m 23s",
+   "mod_err": null
+  },
+  {
+   "name": "wing_OR2",
+   "est_mass_g": 117.3,
+   "profile": {
+    "walls": 1,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.03,
+    "pattern": "gyroid",
+    "note": "날개·보조익 (세워 출력). 기본 벽 1줄 0.45 + 자이로이드 3 % (DECISIONS 2026-10-08, rev3.3 까지 5 %). 벽 2줄은 +38 % 무게 (보정 슬라이스 109 → 151 g / 194 mm 조각)"
+   },
+   "plain_g": 93.24,
+   "plain_time": "3h 4m 7s",
+   "mod_g": 106.12,
+   "mod_time": "3h 56m 52s",
+   "mod_err": null
+  },
+  {
+   "name": "wing_OR3",
+   "est_mass_g": 95.2,
+   "profile": {
+    "walls": 1,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.03,
+    "pattern": "gyroid",
+    "note": "날개·보조익 (세워 출력). 기본 벽 1줄 0.45 + 자이로이드 3 % (DECISIONS 2026-10-08, rev3.3 까지 5 %). 벽 2줄은 +38 % 무게 (보정 슬라이스 109 → 151 g / 194 mm 조각)"
+   },
+   "plain_g": 88.56,
+   "plain_time": "2h 39m 46s",
+   "mod_g": 90.87,
+   "mod_time": "2h 48m 48s",
+   "mod_err": null
+  }
+ ]
+}

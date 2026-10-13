@@ -1,0 +1,4 @@
+# S7 21 V 경우 전용 (SITL 시험용, 실기체에 넣지 말 것): 전압을 21 V 로 고정하므로 전압 기반 배터리 실패 안전을 끔
+BATT_FS_LOW_ACT 0
+BATT_FS_CRT_ACT 0
+BATT_ARM_VOLT 0

@@ -1,0 +1,27 @@
+PLOP
+G F
+
+LOAD plane.avl
+MASS vtol.mass
+MSET 0
+OPER
+A C 0.70215
+D2 PM 0
+M
+V 16.6648
+CD 0.025
+
+X
+ST st_vtol_slow.txt
+FT ft_vtol_slow.txt
+
+MODE
+N
+W
+eig_vtol_slow.eig
+
+
+
+
+
+QUIT

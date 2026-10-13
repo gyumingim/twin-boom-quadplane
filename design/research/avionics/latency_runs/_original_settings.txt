@@ -1,0 +1,27 @@
+airplane=0 wifi=1 bt=1 loc=3 wifiscan=1 blescan=1 nearby=null mobile=1
+true
+Game manager (game) commands:
+  help
+      Print this help text.
+  downscale
+      Deprecated. Please use `custom` command.
+IsStatusOverride: false
+ThermalEventListeners:
+	callbacks: 3
+	killed: false
+	broadcasts count: -1
+ThermalStatusListeners:
+	callbacks: 14
+	killed: false
+	broadcasts count: -1
+Thermal Status: 0
+Cached temperatures:
+	Temperature{mValue=0.0, mType=2, mName=SUBBAT, mStatus=0}
+	Temperature{mValue=58.4, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=45.1, mType=12, mName=CP, mStatus=0}
+	Temperature{mValue=44.4, mType=5, mName=PA, mStatus=0}
+	Temperature{mValue=30.3, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=28.0, mType=4, mName=USB, mStatus=0}
+	Temperature{mValue=35.9, mType=3, mName=SKIN, mStatus=0}
+HAL Ready: true
+HAL connection:

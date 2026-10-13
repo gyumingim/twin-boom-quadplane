@@ -1,0 +1,40 @@
+{
+ "sweep_deg": 45.0,
+ "boom_D": 25.0,
+ "boom_z": 54.5,
+ "z_ground": -185.0,
+ "legs": [
+  {
+   "leg": "front_R",
+   "x_top": 27,
+   "len_mm": 306.2,
+   "foot_x": 252.0,
+   "foot_z": -185.0
+  },
+  {
+   "leg": "front_L",
+   "x_top": 27,
+   "len_mm": 306.2,
+   "foot_x": 252.0,
+   "foot_z": -185.0
+  },
+  {
+   "leg": "rear_R",
+   "x_top": 945,
+   "len_mm": 306.2,
+   "foot_x": 1170.0,
+   "foot_z": -185.0
+  },
+  {
+   "leg": "rear_L",
+   "x_top": 945,
+   "len_mm": 306.2,
+   "foot_x": 1170.0,
+   "foot_z": -185.0
+  }
+ ],
+ "carbon_g": 101.4,
+ "carbon_g_now": 72.2,
+ "clamp_vol_cm3_each": 21.4,
+ "clamp_g_each_alu_est": 57.8
+}

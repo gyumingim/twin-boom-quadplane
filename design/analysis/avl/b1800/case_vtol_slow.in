@@ -5,11 +5,11 @@ LOAD plane.avl
 MASS vtol.mass
 MSET 0
 OPER
-A C 0.68513
+A C 0.71826
 D2 PM 0
 M
-V 13.2262
-CD 0.025
+V 22.0821
+CD 0.05778
 
 X
 ST st_vtol_slow.txt

@@ -6,8 +6,8 @@
      # Strips   =  80
      # Vortices = 800
 
-  Sref = 0.44100       Cref = 0.24500       Bref =  1.8000    
-  Xref = 0.58400       Yref =  0.0000       Zref = 0.43450E-01
+  Sref = 0.42300       Cref = 0.23500       Bref =  1.8000    
+  Xref = 0.44700       Yref =  0.0000       Zref = 0.26950E-01
 
  Standard axis orientation,  X fwd, Z down         
 
@@ -17,15 +17,15 @@
   Beta  =   0.00000     qc/2V =   0.00000
   Mach  =     0.000     rb/2V =  -0.00000     r'b/2V =  -0.00000
 
-  CXtot =  -0.02023     Cltot =  -0.00000     Cl'tot =  -0.00000
-  CYtot =  -0.00000     Cmtot =  -0.06120
-  CZtot =  -0.43946     Cntot =   0.00000     Cn'tot =   0.00000
+  CXtot =  -0.02042     Cltot =  -0.00000     Cl'tot =  -0.00000
+  CYtot =  -0.00000     Cmtot =  -0.04778
+  CZtot =  -0.45511     Cntot =  -0.00000     Cn'tot =  -0.00000
 
-  CLtot =   0.43946
-  CDtot =   0.02023
-  CDvis =   0.01183     CDind = 0.0084027
-  CLff  =   0.43920     CDff  = 0.0084006    | Trefftz
-  CYff  =  -0.00000         e =    0.9949    | Plane  
+  CLtot =   0.45511
+  CDtot =   0.02042
+  CDvis =   0.01178     CDind = 0.0086413
+  CLff  =   0.45518     CDff  = 0.0086390    | Trefftz
+  CYff  =  -0.00000         e =    0.9966    | Plane  
 
    aileron         =   0.00000
 

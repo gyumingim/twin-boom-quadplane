@@ -1,0 +1,1055 @@
+{
+ "made": "2026-10-05T10:38:24",
+ "inputs": {
+  "b": 2000.0,
+  "c": 235.0,
+  "source": "design/shape/draw_shape.py design()"
+ },
+ "step": "C:\\Users\\a3162\\Desktop\\비행기\\design\\shape\\mockup\\quadplane_mockup_b2000_c235.step",
+ "images": {
+  "iso": "C:\\Users\\a3162\\Desktop\\비행기\\design\\shape\\mockup\\img\\mockup_b2000_c235_iso.png",
+  "top": "C:\\Users\\a3162\\Desktop\\비행기\\design\\shape\\mockup\\img\\mockup_b2000_c235_top.png",
+  "side": "C:\\Users\\a3162\\Desktop\\비행기\\design\\shape\\mockup\\img\\mockup_b2000_c235_side.png",
+  "front": "C:\\Users\\a3162\\Desktop\\비행기\\design\\shape\\mockup\\img\\mockup_b2000_c235_front.png",
+  "closeup_tail": "C:\\Users\\a3162\\Desktop\\비행기\\design\\shape\\mockup\\img\\closeup_tail.png",
+  "closeup_tail_side": "C:\\Users\\a3162\\Desktop\\비행기\\design\\shape\\mockup\\img\\closeup_tail_side.png",
+  "closeup_le_root": "C:\\Users\\a3162\\Desktop\\비행기\\design\\shape\\mockup\\img\\closeup_le_root.png",
+  "closeup_te_root": "C:\\Users\\a3162\\Desktop\\비행기\\design\\shape\\mockup\\img\\closeup_te_root.png"
+ },
+ "nose": "vertex-nose",
+ "t_build_s": 7.6,
+ "t_render_s": 116.4,
+ "bbox": {
+  "min": [
+   -645.4,
+   -1000.0,
+   -155.0
+  ],
+  "max": [
+   985.0,
+   1000.0,
+   264.5
+  ],
+  "size": [
+   1630.4,
+   2000.0,
+   419.5
+  ]
+ },
+ "key": {
+  "L_total_rule": 1620.4,
+  "Lf": 860,
+  "W": 145,
+  "H": 140,
+  "xN": -505,
+  "xT": 355,
+  "xP_rule_R_P2": 395.0,
+  "xP_mockup": 417.0,
+  "yb": 350,
+  "d": 500,
+  "xf": -429.5,
+  "xr": 570.5,
+  "DL_in": 17,
+  "R": 215.9,
+  "Rp": 152.4,
+  "OD": 25,
+  "xs": 865,
+  "ch": 120,
+  "cv": 120,
+  "cfr": 165.0,
+  "hf": 180,
+  "zStab": 250.0,
+  "track": 360,
+  "hG": 85,
+  "xg": [
+   -60,
+   200
+  ],
+  "xCG": 70.5,
+  "Vh": 0.636,
+  "Vv": 0.0456,
+  "hatches": [
+   [
+    -333.0,
+    -150.0
+   ]
+  ],
+  "saddle_start_x": -128.0,
+  "L_airframe_nose_to_tailTE": 1490,
+  "boom_tube_x": [
+   -464.5,
+   942.8
+  ],
+  "L_overall_incl_prop_disks": 1630.4,
+  "pusher_checks": {
+   "wake6deg_to_stab": 22.5,
+   "rear_disk_to_pusher_plane": -62.4,
+   "tip_to_ground": 30.6,
+   "plane_behind_TE_c": 0.774
+  },
+  "front_cuts": [
+   -505,
+   -360.0,
+   -125,
+   0.0
+  ],
+  "root_fillet": {
+   "r_mid": 30.6,
+   "r_end": 11.8,
+   "le_ext": 51.7,
+   "le_droop": 23.5,
+   "te_ext": 28.2,
+   "y_end": 105.0,
+   "merged_half_width": 115.0,
+   "saddle_raise_max": 11.6,
+   "n_sections": 79
+  },
+  "failed_checks_draw_shape": [],
+  "failed_checks_mockup_tail": [],
+  "tail": {
+   "xs": 865,
+   "ch": 120,
+   "cfr": 165.0,
+   "c_tip": 120,
+   "hf": 180,
+   "lh": 836.25,
+   "te": 985,
+   "Vh": 0.636,
+   "Vv_formula": 0.0456,
+   "Vv_measured": 0.0456,
+   "Sv_one_fin_mm2": 25606.0,
+   "sweep_LE_deg": 17.3,
+   "R_bend": 30.0,
+   "R_bend_outer": 37.2,
+   "R_bend_inner": 22.8,
+   "t": 14.4,
+   "z_stab_chordline": 257.2,
+   "r_LE_fillet": 55,
+   "dorsal_start_x": 782.4,
+   "fin_root_LE_x": 820.0,
+   "rear_disk_edge_x": 786.4,
+   "fin_root_LE_minus_disk": 33.6,
+   "pod_D": 31.0,
+   "pod_x": [
+    752.4,
+    985
+   ],
+   "heel_R": 37.2,
+   "tube_end_x": 942.8,
+   "tube_grip": 190.4,
+   "elev_hinge_x": 949.0,
+   "elev_chord": 36.0,
+   "elev_half_span": 314.0,
+   "rudder_hinge_x": 937.0,
+   "rudder_chord": 48.0,
+   "rudder_z": [
+    100.7,
+    224.2
+   ],
+   "stab_joint_y": 310.0,
+   "stab_cuts_y": [
+    -310.0,
+    -103.3,
+    103.3,
+    310.0
+   ],
+   "elev_cuts_y": [
+    1.0,
+    158.0,
+    315.0
+   ],
+   "hinge_gap": 1.2,
+   "end_gap": 2.0,
+   "fillet_yz": 7.0,
+   "heel_edge_fillet": "loft (단면으로 닫음)",
+   "n_pod_sec": 64,
+   "t_tail_s": 4.3,
+   "rule_draw_shape": {
+    "xs": 855,
+    "cv": 135,
+    "cfr": 155.25,
+    "xB1": 975,
+    "Vh": 0.6284,
+    "Vv": 0.0459
+   },
+   "checks_mockup": [
+    [
+     "Vh",
+     0.636,
+     "0.55~0.75",
+     true
+    ],
+    [
+     "Vv (측정, 핀 투영)",
+     0.0456,
+     "0.045 ± 0.003 (R-T 목표), 0.035~0.055 (점검)",
+     true
+    ],
+    [
+     "수평판 시위 / 핀 뿌리 ≤ 230",
+     "120 / 165",
+     "≤ 230",
+     true
+    ],
+    [
+     "붐 튜브 길이 (2 m 재고)",
+     1407.3,
+     "≤ 1950",
+     true
+    ],
+    [
+     "후류(α−ε 6°) ↔ 수평판 (목업 xP)",
+     22.5,
+     "≥ 20",
+     true
+    ],
+    [
+     "뒤 디스크 가장자리 ↔ 핀 뿌리 LE",
+     33.6,
+     "≥ 0.15 R = 32.4",
+     true
+    ],
+    [
+     "수평판 AR",
+     5.83,
+     "≤ 7.0",
+     true
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "group": "fuselage",
+   "name": "fus_front_1",
+   "size": [
+    145.0,
+    142.8,
+    137.9
+   ],
+   "min": [
+    -505.0,
+    -71.4,
+    -69.0
+   ],
+   "n_solids": 1,
+   "volume_cm3": 1539.0
+  },
+  {
+   "group": "fuselage",
+   "name": "hatch",
+   "size": [
+    183.0,
+    115.6,
+    18.5
+   ],
+   "min": [
+    -333.0,
+    -57.8,
+    52.0
+   ],
+   "n_solids": 1,
+   "volume_cm3": 286.2
+  },
+  {
+   "group": "fuselage",
+   "name": "fus_front_2",
+   "size": [
+    235.0,
+    145.8,
+    140.9
+   ],
+   "min": [
+    -360.0,
+    -72.9,
+    -70.4
+   ],
+   "n_solids": 1,
+   "volume_cm3": 3868.2
+  },
+  {
+   "group": "fuselage",
+   "name": "fus_front_3",
+   "size": [
+    125.0,
+    165.7,
+    168.7
+   ],
+   "min": [
+    -125.0,
+    -82.8,
+    -70.0
+   ],
+   "n_solids": 1,
+   "volume_cm3": 2366.5
+  },
+  {
+   "group": "fuselage",
+   "name": "fus_rear_tailcone",
+   "size": [
+    120.0,
+    120.5,
+    113.9
+   ],
+   "min": [
+    235.0,
+    -60.3,
+    -29.6
+   ],
+   "n_solids": 1,
+   "volume_cm3": 625.6
+  },
+  {
+   "group": "centre",
+   "name": "merged_centre_fus_mid_plus_wing_root",
+   "size": [
+    235.0,
+    230.0,
+    182.3
+   ],
+   "min": [
+    -0.0,
+    -115.0,
+    -70.0
+   ],
+   "n_solids": 1,
+   "volume_cm3": 5147.5
+  },
+  {
+   "group": "wing",
+   "name": "centre_wing_R",
+   "size": [
+    235.0,
+    235.0,
+    33.6
+   ],
+   "min": [
+    0.0,
+    115.0,
+    69.9
+   ],
+   "n_solids": 1,
+   "volume_cm3": 1162.9
+  },
+  {
+   "group": "wing",
+   "name": "outer_wing_R1",
+   "size": [
+    235.0,
+    216.7,
+    33.6
+   ],
+   "min": [
+    0.0,
+    350.0,
+    69.9
+   ],
+   "n_solids": 1,
+   "volume_cm3": 1007.5
+  },
+  {
+   "group": "wing",
+   "name": "outer_wing_R2",
+   "size": [
+    175.7,
+    216.7,
+    33.6
+   ],
+   "min": [
+    0.0,
+    566.7,
+    69.9
+   ],
+   "n_solids": 1,
+   "volume_cm3": 988.4
+  },
+  {
+   "group": "wing",
+   "name": "outer_wing_R3",
+   "size": [
+    235.0,
+    216.7,
+    33.6
+   ],
+   "min": [
+    0.0,
+    783.3,
+    69.9
+   ],
+   "n_solids": 1,
+   "volume_cm3": 1015.3
+  },
+  {
+   "group": "wing",
+   "name": "aileron_R",
+   "size": [
+    58.3,
+    530.0,
+    13.3
+   ],
+   "min": [
+    176.7,
+    400.0,
+    77.0
+   ],
+   "n_solids": 1,
+   "volume_cm3": 197.0
+  },
+  {
+   "group": "wing",
+   "name": "centre_wing_L",
+   "size": [
+    235.0,
+    235.0,
+    33.6
+   ],
+   "min": [
+    0.0,
+    -350.0,
+    69.9
+   ],
+   "n_solids": 1,
+   "volume_cm3": 1162.9
+  },
+  {
+   "group": "wing",
+   "name": "outer_wing_L1",
+   "size": [
+    235.0,
+    216.7,
+    33.6
+   ],
+   "min": [
+    0.0,
+    -566.7,
+    69.9
+   ],
+   "n_solids": 1,
+   "volume_cm3": 1007.5
+  },
+  {
+   "group": "wing",
+   "name": "outer_wing_L2",
+   "size": [
+    175.7,
+    216.7,
+    33.6
+   ],
+   "min": [
+    0.0,
+    -783.3,
+    69.9
+   ],
+   "n_solids": 1,
+   "volume_cm3": 988.4
+  },
+  {
+   "group": "wing",
+   "name": "outer_wing_L3",
+   "size": [
+    235.0,
+    216.7,
+    33.6
+   ],
+   "min": [
+    0.0,
+    -1000.0,
+    69.9
+   ],
+   "n_solids": 1,
+   "volume_cm3": 1015.3
+  },
+  {
+   "group": "wing",
+   "name": "aileron_L",
+   "size": [
+    58.3,
+    530.0,
+    13.3
+   ],
+   "min": [
+    176.7,
+    -930.0,
+    77.0
+   ],
+   "n_solids": 1,
+   "volume_cm3": 197.0
+  },
+  {
+   "group": "booms",
+   "name": "boom_R_carbon_OD25",
+   "size": [
+    1407.3,
+    25.0,
+    25.0
+   ],
+   "min": [
+    -464.5,
+    337.5,
+    57.5
+   ],
+   "n_solids": 1,
+   "volume_cm3": 690.8
+  },
+  {
+   "group": "booms",
+   "name": "boom_cap_front_R",
+   "size": [
+    37.0,
+    28.2,
+    28.2
+   ],
+   "min": [
+    -486.5,
+    335.9,
+    55.9
+   ],
+   "n_solids": 1,
+   "volume_cm3": 18.5
+  },
+  {
+   "group": "booms",
+   "name": "nodeblock_R",
+   "size": [
+    129.2,
+    37.0,
+    24.5
+   ],
+   "min": [
+    35.2,
+    331.5,
+    51.5
+   ],
+   "n_solids": 1,
+   "volume_cm3": 117.2
+  },
+  {
+   "group": "lift",
+   "name": "lift_mount_R_front",
+   "size": [
+    44.0,
+    35.0,
+    46.0
+   ],
+   "min": [
+    -451.5,
+    332.5,
+    52.5
+   ],
+   "n_solids": 1,
+   "volume_cm3": 62.6
+  },
+  {
+   "group": "lift",
+   "name": "lift_motor_MN501S_R_front",
+   "size": [
+    56.0,
+    56.0,
+    34.0
+   ],
+   "min": [
+    -457.5,
+    322.0,
+    98.5
+   ],
+   "n_solids": 1,
+   "volume_cm3": 83.7
+  },
+  {
+   "group": "lift",
+   "name": "lift_prop_17in_R_front",
+   "size": [
+    431.8,
+    431.8,
+    2.0
+   ],
+   "min": [
+    -645.4,
+    134.1,
+    131.5
+   ],
+   "n_solids": 1,
+   "volume_cm3": 292.9
+  },
+  {
+   "group": "lift",
+   "name": "lift_mount_R_rear",
+   "size": [
+    44.0,
+    35.0,
+    46.0
+   ],
+   "min": [
+    548.5,
+    332.5,
+    52.5
+   ],
+   "n_solids": 1,
+   "volume_cm3": 62.6
+  },
+  {
+   "group": "lift",
+   "name": "lift_motor_MN501S_R_rear",
+   "size": [
+    56.0,
+    56.0,
+    34.0
+   ],
+   "min": [
+    542.5,
+    322.0,
+    98.5
+   ],
+   "n_solids": 1,
+   "volume_cm3": 83.7
+  },
+  {
+   "group": "lift",
+   "name": "lift_prop_17in_R_rear",
+   "size": [
+    431.8,
+    431.8,
+    2.0
+   ],
+   "min": [
+    354.6,
+    134.1,
+    131.5
+   ],
+   "n_solids": 1,
+   "volume_cm3": 292.9
+  },
+  {
+   "group": "booms",
+   "name": "boom_L_carbon_OD25",
+   "size": [
+    1407.3,
+    25.0,
+    25.0
+   ],
+   "min": [
+    -464.5,
+    -362.5,
+    57.5
+   ],
+   "n_solids": 1,
+   "volume_cm3": 690.8
+  },
+  {
+   "group": "booms",
+   "name": "boom_cap_front_L",
+   "size": [
+    37.0,
+    28.2,
+    28.2
+   ],
+   "min": [
+    -486.5,
+    -364.1,
+    55.9
+   ],
+   "n_solids": 1,
+   "volume_cm3": 18.5
+  },
+  {
+   "group": "booms",
+   "name": "nodeblock_L",
+   "size": [
+    129.2,
+    37.0,
+    24.5
+   ],
+   "min": [
+    35.2,
+    -368.5,
+    51.5
+   ],
+   "n_solids": 1,
+   "volume_cm3": 117.2
+  },
+  {
+   "group": "lift",
+   "name": "lift_mount_L_front",
+   "size": [
+    44.0,
+    35.0,
+    46.0
+   ],
+   "min": [
+    -451.5,
+    -367.5,
+    52.5
+   ],
+   "n_solids": 1,
+   "volume_cm3": 62.6
+  },
+  {
+   "group": "lift",
+   "name": "lift_motor_MN501S_L_front",
+   "size": [
+    56.0,
+    56.0,
+    34.0
+   ],
+   "min": [
+    -457.5,
+    -378.0,
+    98.5
+   ],
+   "n_solids": 1,
+   "volume_cm3": 83.7
+  },
+  {
+   "group": "lift",
+   "name": "lift_prop_17in_L_front",
+   "size": [
+    431.8,
+    431.8,
+    2.0
+   ],
+   "min": [
+    -645.4,
+    -565.9,
+    131.5
+   ],
+   "n_solids": 1,
+   "volume_cm3": 292.9
+  },
+  {
+   "group": "lift",
+   "name": "lift_mount_L_rear",
+   "size": [
+    44.0,
+    35.0,
+    46.0
+   ],
+   "min": [
+    548.5,
+    -367.5,
+    52.5
+   ],
+   "n_solids": 1,
+   "volume_cm3": 62.6
+  },
+  {
+   "group": "lift",
+   "name": "lift_motor_MN501S_L_rear",
+   "size": [
+    56.0,
+    56.0,
+    34.0
+   ],
+   "min": [
+    542.5,
+    -378.0,
+    98.5
+   ],
+   "n_solids": 1,
+   "volume_cm3": 83.7
+  },
+  {
+   "group": "lift",
+   "name": "lift_prop_17in_L_rear",
+   "size": [
+    431.8,
+    431.8,
+    2.0
+   ],
+   "min": [
+    354.6,
+    -565.9,
+    131.5
+   ],
+   "n_solids": 1,
+   "volume_cm3": 292.9
+  },
+  {
+   "group": "pusher",
+   "name": "pusher_mount_plate",
+   "size": [
+    11.0,
+    48.0,
+    48.0
+   ],
+   "min": [
+    353.0,
+    -24.0,
+    4.0
+   ],
+   "n_solids": 1,
+   "volume_cm3": 7.8
+  },
+  {
+   "group": "pusher",
+   "name": "pusher_motor_AT3520",
+   "size": [
+    50.0,
+    43.0,
+    43.0
+   ],
+   "min": [
+    364.0,
+    -21.5,
+    6.5
+   ],
+   "n_solids": 1,
+   "volume_cm3": 72.6
+  },
+  {
+   "group": "pusher",
+   "name": "pusher_spinner",
+   "size": [
+    30.0,
+    30.0,
+    30.0
+   ],
+   "min": [
+    416.0,
+    -15.0,
+    13.0
+   ],
+   "n_solids": 1,
+   "volume_cm3": 8.8
+  },
+  {
+   "group": "pusher",
+   "name": "pusher_prop_12in",
+   "size": [
+    2.0,
+    304.8,
+    304.8
+   ],
+   "min": [
+    416.0,
+    -152.4,
+    -124.4
+   ],
+   "n_solids": 1,
+   "volume_cm3": 145.9
+  },
+  {
+   "group": "tail",
+   "name": "fin_R_with_bend_pod",
+   "size": [
+    232.6,
+    55.5,
+    210.0
+   ],
+   "min": [
+    752.4,
+    310.0,
+    54.5
+   ],
+   "n_solids": 1,
+   "volume_cm3": 461.7
+  },
+  {
+   "group": "tail",
+   "name": "rudder_R",
+   "size": [
+    47.4,
+    12.1,
+    123.5
+   ],
+   "min": [
+    937.6,
+    344.0,
+    100.7
+   ],
+   "n_solids": 1,
+   "volume_cm3": 39.0
+  },
+  {
+   "group": "tail",
+   "name": "fin_L_with_bend_pod",
+   "size": [
+    232.6,
+    55.5,
+    210.0
+   ],
+   "min": [
+    752.4,
+    -365.5,
+    54.5
+   ],
+   "n_solids": 1,
+   "volume_cm3": 461.7
+  },
+  {
+   "group": "tail",
+   "name": "rudder_L",
+   "size": [
+    47.4,
+    12.1,
+    123.5
+   ],
+   "min": [
+    937.6,
+    -356.0,
+    100.7
+   ],
+   "n_solids": 1,
+   "volume_cm3": 39.0
+  },
+  {
+   "group": "tail",
+   "name": "h_stab_1",
+   "size": [
+    83.4,
+    206.7,
+    14.6
+   ],
+   "min": [
+    865.0,
+    -310.0,
+    249.9
+   ],
+   "n_solids": 1,
+   "volume_cm3": 212.4
+  },
+  {
+   "group": "tail",
+   "name": "h_stab_2",
+   "size": [
+    83.4,
+    206.7,
+    14.6
+   ],
+   "min": [
+    865.0,
+    -103.3,
+    249.9
+   ],
+   "n_solids": 1,
+   "volume_cm3": 212.4
+  },
+  {
+   "group": "tail",
+   "name": "h_stab_3",
+   "size": [
+    83.4,
+    206.7,
+    14.6
+   ],
+   "min": [
+    865.0,
+    103.3,
+    249.9
+   ],
+   "n_solids": 1,
+   "volume_cm3": 212.4
+  },
+  {
+   "group": "tail",
+   "name": "elevator_R1",
+   "size": [
+    35.4,
+    157.0,
+    9.2
+   ],
+   "min": [
+    949.6,
+    1.0,
+    252.6
+   ],
+   "n_solids": 1,
+   "volume_cm3": 29.2
+  },
+  {
+   "group": "tail",
+   "name": "elevator_R2",
+   "size": [
+    35.4,
+    157.0,
+    9.2
+   ],
+   "min": [
+    949.6,
+    158.0,
+    252.6
+   ],
+   "n_solids": 1,
+   "volume_cm3": 29.2
+  },
+  {
+   "group": "tail",
+   "name": "elevator_L1",
+   "size": [
+    35.4,
+    157.0,
+    9.2
+   ],
+   "min": [
+    949.6,
+    -158.0,
+    252.6
+   ],
+   "n_solids": 1,
+   "volume_cm3": 29.2
+  },
+  {
+   "group": "tail",
+   "name": "elevator_L2",
+   "size": [
+    35.4,
+    157.0,
+    9.2
+   ],
+   "min": [
+    949.6,
+    -315.0,
+    252.6
+   ],
+   "n_solids": 1,
+   "volume_cm3": 29.2
+  },
+  {
+   "group": "gear",
+   "name": "gear_arch_front",
+   "size": [
+    22.0,
+    368.6,
+    93.0
+   ],
+   "min": [
+    -71.0,
+    -184.3,
+    -155.0
+   ],
+   "n_solids": 1,
+   "volume_cm3": 53.4
+  },
+  {
+   "group": "gear",
+   "name": "gear_arch_rear",
+   "size": [
+    22.0,
+    370.4,
+    122.3
+   ],
+   "min": [
+    189.0,
+    -185.2,
+    -155.0
+   ],
+   "n_solids": 1,
+   "volume_cm3": 61.8
+  },
+  {
+   "group": "reference",
+   "name": "ref_CG_30pctMAC",
+   "size": [
+    16.0,
+    16.0,
+    16.0
+   ],
+   "min": [
+    62.5,
+    -8.0,
+    -8.0
+   ],
+   "n_solids": 1,
+   "volume_cm3": 2.1
+  }
+ ]
+}

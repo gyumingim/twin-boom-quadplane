@@ -1,0 +1,449 @@
+{
+ "ok": true,
+ "parts": {
+  "tool_clamp_coupon_upper": {
+   "valid": true,
+   "bbox_print": [
+    24.0,
+    45.0,
+    18.5
+   ],
+   "fits": true,
+   "vol_cm3": 13.4,
+   "mass_g": 10.59,
+   "modifier_cm3": 3.53,
+   "hw": {
+    "insert M3 insert (coupon upper split face)": 2
+   },
+   "hardware_detail": [
+    {
+     "kind": "insert",
+     "pos": [
+      12.0,
+      -18.0,
+      0.0
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "id": "coupon-upper-1",
+     "label": "M3 insert (coupon upper split face)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      12.0,
+      18.0,
+      0.0
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "id": "coupon-upper-2",
+     "label": "M3 insert (coupon upper split face)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    }
+   ],
+   "qty": 4,
+   "orientation": "분할면을 베드에 (실제 클램프와 같음)",
+   "groove_mouth_chamfer": 0.3,
+   "insert_chamfer": 1.0,
+   "check_after_print": "D2: 붐 토막이 홈 꼭대기까지 들어가는지 (입구 첫 층 퍼짐), 들어간 뒤 분할면 위로 나온 높이 잼",
+   "stl": "out_tools/stl/tool_clamp_coupon_upper.stl"
+  },
+  "tool_clamp_coupon_g03_cap": {
+   "valid": true,
+   "bbox_print": [
+    24.0,
+    45.0,
+    19.3
+   ],
+   "fits": true,
+   "vol_cm3": 13.7,
+   "mass_g": 12.31,
+   "modifier_cm3": 4.79,
+   "hw": {
+    "screw M3x20 SHCS clamp coupon cap -> upper insert": 2
+   },
+   "hardware_detail": [
+    {
+     "kind": "screw",
+     "pos": [
+      12.0,
+      -18.0,
+      -19.6
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "id": "tool_clamp_coupon_g03-1",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "screw_len": 20,
+     "head_surface": "lower",
+     "counterbore": [
+      6.0,
+      5.3
+     ],
+     "label": "M3x20 SHCS clamp coupon cap -> upper insert",
+     "d": 3.5,
+     "length": 19.3,
+     "engage": 5.7
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      12.0,
+      18.0,
+      -19.6
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "id": "tool_clamp_coupon_g03-2",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "screw_len": 20,
+     "head_surface": "lower",
+     "counterbore": [
+      6.0,
+      5.3
+     ],
+     "label": "M3x20 SHCS clamp coupon cap -> upper insert",
+     "d": 3.5,
+     "length": 19.3,
+     "engage": 5.7
+    }
+   ],
+   "split_gap": 0.3,
+   "residual_gap_est": 0.1,
+   "pin": false,
+   "stl": "out_tools/stl/tool_clamp_coupon_g03_cap.stl"
+  },
+  "tool_clamp_coupon_g08_cap": {
+   "valid": true,
+   "bbox_print": [
+    24.0,
+    45.0,
+    18.8
+   ],
+   "fits": true,
+   "vol_cm3": 13.47,
+   "mass_g": 12.07,
+   "modifier_cm3": 4.67,
+   "hw": {
+    "screw M3x20 SHCS clamp coupon cap -> upper insert": 2
+   },
+   "hardware_detail": [
+    {
+     "kind": "screw",
+     "pos": [
+      12.0,
+      -18.0,
+      -19.6
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "id": "tool_clamp_coupon_g08-1",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "screw_len": 20,
+     "head_surface": "lower",
+     "counterbore": [
+      6.0,
+      5.3
+     ],
+     "label": "M3x20 SHCS clamp coupon cap -> upper insert",
+     "d": 3.5,
+     "length": 18.8,
+     "engage": 5.7
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      12.0,
+      18.0,
+      -19.6
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "id": "tool_clamp_coupon_g08-2",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "screw_len": 20,
+     "head_surface": "lower",
+     "counterbore": [
+      6.0,
+      5.3
+     ],
+     "label": "M3x20 SHCS clamp coupon cap -> upper insert",
+     "d": 3.5,
+     "length": 18.8,
+     "engage": 5.7
+    }
+   ],
+   "split_gap": 0.8,
+   "residual_gap_est": 0.6,
+   "pin": false,
+   "stl": "out_tools/stl/tool_clamp_coupon_g08_cap.stl"
+  },
+  "tool_clamp_coupon_g12_cap": {
+   "valid": true,
+   "bbox_print": [
+    24.0,
+    45.0,
+    18.4
+   ],
+   "fits": true,
+   "vol_cm3": 13.29,
+   "mass_g": 11.87,
+   "modifier_cm3": 4.58,
+   "hw": {
+    "screw M3x20 SHCS clamp coupon cap -> upper insert": 2
+   },
+   "hardware_detail": [
+    {
+     "kind": "screw",
+     "pos": [
+      12.0,
+      -18.0,
+      -19.6
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "id": "tool_clamp_coupon_g12-1",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "screw_len": 20,
+     "head_surface": "lower",
+     "counterbore": [
+      6.0,
+      5.3
+     ],
+     "label": "M3x20 SHCS clamp coupon cap -> upper insert",
+     "d": 3.5,
+     "length": 18.4,
+     "engage": 5.7
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      12.0,
+      18.0,
+      -19.6
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "id": "tool_clamp_coupon_g12-2",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "screw_len": 20,
+     "head_surface": "lower",
+     "counterbore": [
+      6.0,
+      5.3
+     ],
+     "label": "M3x20 SHCS clamp coupon cap -> upper insert",
+     "d": 3.5,
+     "length": 18.4,
+     "engage": 5.7
+    }
+   ],
+   "split_gap": 1.2,
+   "residual_gap_est": 1.0,
+   "pin": false,
+   "stl": "out_tools/stl/tool_clamp_coupon_g12_cap.stl"
+  },
+  "tool_clamp_coupon_pin_cap": {
+   "valid": true,
+   "bbox_print": [
+    24.0,
+    45.0,
+    18.6
+   ],
+   "fits": true,
+   "vol_cm3": 13.4,
+   "mass_g": 12.01,
+   "modifier_cm3": 4.64,
+   "hw": {
+    "screw M3x20 SHCS clamp coupon cap -> upper insert": 2
+   },
+   "hardware_detail": [
+    {
+     "kind": "screw",
+     "pos": [
+      12.0,
+      -18.0,
+      -19.6
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "id": "tool_clamp_coupon_pin-1",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "screw_len": 20,
+     "head_surface": "lower",
+     "counterbore": [
+      6.0,
+      5.3
+     ],
+     "label": "M3x20 SHCS clamp coupon cap -> upper insert",
+     "d": 3.5,
+     "length": 18.6,
+     "engage": 5.7
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      12.0,
+      18.0,
+      -19.6
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "id": "tool_clamp_coupon_pin-2",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "screw_len": 20,
+     "head_surface": "lower",
+     "counterbore": [
+      6.0,
+      5.3
+     ],
+     "label": "M3x20 SHCS clamp coupon cap -> upper insert",
+     "d": 3.5,
+     "length": 18.6,
+     "engage": 5.7
+    }
+   ],
+   "split_gap": 1.0,
+   "residual_gap_est": 0.8,
+   "pin": true,
+   "pin_d": 3.2,
+   "pin_tip_rel_axis": -10.6,
+   "stl": "out_tools/stl/tool_clamp_coupon_pin_cap.stl"
+  }
+ },
+ "spec": {
+  "owner": "노드 담당 (parts_nodes.py) → design/cad/out_tools/ (기체 출력 목록·무게에 넣지 않음)",
+  "common": {
+   "length_x": 24.0,
+   "half_w": 22.5,
+   "groove_d": 25.2,
+   "split_z_rel_axis": 0.0,
+   "upper_top_rel_axis": 18.5,
+   "cap_bottom_rel_axis": -19.6,
+   "screws": [
+    {
+     "y_rel": -18.0,
+     "len": 20
+    },
+    {
+     "y_rel": 18.0,
+     "len": 20
+    }
+   ],
+   "inserts": "위 반쪽 분할면에서 위로 (cadlib.insert_hole)",
+   "cap_counterbore": "아랫면 Ø6×5.3",
+   "cap_cbore_depth": 5.3,
+   "print": "실제 클램프와 같은 방향·프로필 (분할면 베드, block + 붐 홈 둘레 3 mm · 보스 100 %)",
+   "stub": "카본 붐 토막 40 mm (붐을 자르고 남은 조각, 실측 지름 기록)"
+  },
+  "coupons": [
+   {
+    "id": "tool_clamp_coupon_g03",
+    "split_gap": 0.3,
+    "residual_gap_est": 0.1,
+    "pin": false
+   },
+   {
+    "id": "tool_clamp_coupon_g08",
+    "split_gap": 0.8,
+    "residual_gap_est": 0.6,
+    "pin": false
+   },
+   {
+    "id": "tool_clamp_coupon_g12",
+    "split_gap": 1.2,
+    "residual_gap_est": 1.0,
+    "pin": false
+   },
+   {
+    "id": "tool_clamp_coupon_pin",
+    "split_gap": 1.0,
+    "residual_gap_est": 0.8,
+    "pin": true,
+    "optional": true,
+    "why": "핀 Ø3.2 ↔ 드릴 구멍 Ø3.5 끼움 확인 + 지그 연습 (토막에 지그로 구멍 1개)"
+   }
+  ],
+  "test": [
+   "양쪽 나사를 번갈아 0.20 Nm 로 조인다 (토크 드라이버, rev3.5 FEA 74b6cb5 권장 — 예압 약 330 N, 캡 크리프 여유). 분할면 틈을 양쪽에서 필러 게이지로 잰다 (남는 틈).",
+   "토막을 호스 클램프 + 막대(100 mm) 로 잡고 손저울로 당겨 미끄러지는 비틀림(N·m)을 잰다 (시편은 바이스에, 핀 없는 3종).",
+   "24 시간 뒤 남는 틈과 나사 토크(풀림 표시선)를 다시 잰다 (크리프).",
+   "고르는 기준: 24 시간 뒤 남는 틈 ≥ 0.2, 나사 둘레·홈 균열 없음, 미끄럼 비틀림이 가장 큰 것. 비슷하면 기본 1.0 유지.",
+   "결과(값 · 사진)를 design/cad/reviews/ 에 적고, 통합 담당이 iface_wing_node.CLAMP_SPLIT_GAP · BOOM_OD_MEASURED 를 다음 리비전에서 바꾼다.",
+   "rev3.5 모멘트 시편 (FEA 6절 B3): 붐 토막 + 주 클램프 + 캡 을 바이스에 물리고 토막 끝에 추를 달아 끝 열림이 시작되는 모멘트를 잰다 — 나쁘면 iface_wing_node.MAIN_CLAMP_LONG (56 mm · 캡 나사 6) 을 켠다 (CAD_NODE_MAIN_LONG=1)."
+  ],
+  "note": "N5 (출력 방향 — 붐 축을 Z 로 세움) 시편은 같은 단면을 세워 한 세트 더 뽑을 수 있음 (노드 담당 선택)"
+ },
+ "profile": "block (벽 3 + 자이로이드 5 %) + 홈 둘레 3 · 보스 r 5 · 핀 r 3 = 100 %",
+ "note": "기체 출력 목록·무게 밖 (도구). 위 반쪽은 시편마다 1개 = 4개 출력",
+ "time": "2026-10-11T22:35:38",
+ "source": "parts_nodes.build_coupons (iface_boom.coupon_set)"
+}

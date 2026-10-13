@@ -1,0 +1,1269 @@
+{
+ "rev": "3.3 (chamfer 1.0 · screw y ±18 · spline top) + N1-N3 + rev3.3 review D1/D3/D4/D5 (2026-10-08)",
+ "rows": [
+  {
+   "name": "node_clamp_main_R",
+   "bbox_print": [
+    44.0,
+    52.0,
+    47.42
+   ],
+   "mass_g": 35.2,
+   "vol_cm3": 71.3,
+   "modifier_cm3": 7.82,
+   "mod_overlap_cm3": 3.18,
+   "breakdown": {
+    "g": 35.23,
+    "shell_g": 21.65,
+    "infill_g": 4.54,
+    "modifier_g": 9.03,
+    "f_eff": 0.0681,
+    "walls": 3,
+    "top": 5,
+    "bottom": 3
+   },
+   "profile": "block",
+   "valid": true,
+   "closed": true,
+   "fits": true,
+   "hw": {
+    "insert M3 insert (clamp split face, cap M3x20 from below)": 4
+   }
+  },
+  {
+   "name": "node_clamp_main_L",
+   "bbox_print": [
+    44.0,
+    52.0,
+    47.42
+   ],
+   "mass_g": 35.2,
+   "vol_cm3": 71.3,
+   "modifier_cm3": 7.82,
+   "mod_overlap_cm3": 3.18,
+   "breakdown": {
+    "g": 35.23,
+    "shell_g": 21.65,
+    "infill_g": 4.54,
+    "modifier_g": 9.03,
+    "f_eff": 0.0681,
+    "walls": 3,
+    "top": 5,
+    "bottom": 3
+   },
+   "profile": "block",
+   "valid": true,
+   "closed": true,
+   "fits": true,
+   "hw": {
+    "insert M3 insert (clamp split face, cap M3x20 from below)": 4
+   }
+  },
+  {
+   "name": "node_cap_main_R",
+   "bbox_print": [
+    44.0,
+    45.0,
+    18.6
+   ],
+   "mass_g": 16.0,
+   "vol_cm3": 23.7,
+   "modifier_cm3": 4.39,
+   "mod_overlap_cm3": 4.32,
+   "breakdown": {
+    "g": 15.97,
+    "shell_g": 9.55,
+    "infill_g": 1.35,
+    "modifier_g": 5.07,
+    "f_eff": 0.0681,
+    "walls": 3,
+    "top": 5,
+    "bottom": 3
+   },
+   "profile": "block",
+   "valid": true,
+   "closed": true,
+   "fits": true,
+   "hw": {
+    "screw M3x20 SHCS boom clamp cap -> node_clamp_main_R split-face insert (from below, vertical)": 4
+   }
+  },
+  {
+   "name": "node_cap_main_L",
+   "bbox_print": [
+    44.0,
+    45.0,
+    18.6
+   ],
+   "mass_g": 16.0,
+   "vol_cm3": 23.7,
+   "modifier_cm3": 4.39,
+   "mod_overlap_cm3": 4.32,
+   "breakdown": {
+    "g": 15.97,
+    "shell_g": 9.55,
+    "infill_g": 1.35,
+    "modifier_g": 5.07,
+    "f_eff": 0.0681,
+    "walls": 3,
+    "top": 5,
+    "bottom": 3
+   },
+   "profile": "block",
+   "valid": true,
+   "closed": true,
+   "fits": true,
+   "hw": {
+    "screw M3x20 SHCS boom clamp cap -> node_clamp_main_R split-face insert (from below, vertical)": 4
+   }
+  },
+  {
+   "name": "node_clamp_rear_R",
+   "bbox_print": [
+    28.0,
+    45.0,
+    40.64
+   ],
+   "mass_g": 20.1,
+   "vol_cm3": 34.1,
+   "modifier_cm3": 5.03,
+   "mod_overlap_cm3": 2.11,
+   "breakdown": {
+    "g": 20.12,
+    "shell_g": 12.27,
+    "infill_g": 2.05,
+    "modifier_g": 5.81,
+    "f_eff": 0.0681,
+    "walls": 3,
+    "top": 5,
+    "bottom": 3
+   },
+   "profile": "block",
+   "valid": true,
+   "closed": true,
+   "fits": true,
+   "hw": {
+    "insert M3 insert (clamp split face, cap M3x20 from below)": 4
+   }
+  },
+  {
+   "name": "node_clamp_rear_L",
+   "bbox_print": [
+    28.0,
+    45.0,
+    40.64
+   ],
+   "mass_g": 20.1,
+   "vol_cm3": 34.1,
+   "modifier_cm3": 5.03,
+   "mod_overlap_cm3": 2.11,
+   "breakdown": {
+    "g": 20.12,
+    "shell_g": 12.27,
+    "infill_g": 2.05,
+    "modifier_g": 5.81,
+    "f_eff": 0.0681,
+    "walls": 3,
+    "top": 5,
+    "bottom": 3
+   },
+   "profile": "block",
+   "valid": true,
+   "closed": true,
+   "fits": true,
+   "hw": {
+    "insert M3 insert (clamp split face, cap M3x20 from below)": 4
+   }
+  },
+  {
+   "name": "node_cap_rear_R",
+   "bbox_print": [
+    28.0,
+    45.0,
+    18.6
+   ],
+   "mass_g": 11.1,
+   "vol_cm3": 14.5,
+   "modifier_cm3": 3.01,
+   "mod_overlap_cm3": 3.65,
+   "breakdown": {
+    "g": 11.14,
+    "shell_g": 6.9,
+    "infill_g": 0.76,
+    "modifier_g": 3.48,
+    "f_eff": 0.0681,
+    "walls": 3,
+    "top": 5,
+    "bottom": 3
+   },
+   "profile": "block",
+   "valid": true,
+   "closed": true,
+   "fits": true,
+   "hw": {
+    "screw M3x20 SHCS boom clamp cap -> node_clamp_rear_R split-face insert (from below, vertical)": 4
+   }
+  },
+  {
+   "name": "node_cap_rear_L",
+   "bbox_print": [
+    28.0,
+    45.0,
+    18.6
+   ],
+   "mass_g": 11.1,
+   "vol_cm3": 14.5,
+   "modifier_cm3": 3.01,
+   "mod_overlap_cm3": 3.65,
+   "breakdown": {
+    "g": 11.14,
+    "shell_g": 6.9,
+    "infill_g": 0.76,
+    "modifier_g": 3.48,
+    "f_eff": 0.0681,
+    "walls": 3,
+    "top": 5,
+    "bottom": 3
+   },
+   "profile": "block",
+   "valid": true,
+   "closed": true,
+   "fits": true,
+   "hw": {
+    "screw M3x20 SHCS boom clamp cap -> node_clamp_rear_R split-face insert (from below, vertical)": 4
+   }
+  },
+  {
+   "name": "node_spar_ring_in_R",
+   "bbox_print": [
+    22.9,
+    22.9,
+    15.0
+   ],
+   "mass_g": 2.8,
+   "vol_cm3": 2.3,
+   "modifier_cm3": 2.28,
+   "mod_overlap_cm3": null,
+   "breakdown": {
+    "g": 2.82,
+    "shell_g": 2.8,
+    "infill_g": 0.0,
+    "modifier_g": 0.02,
+    "f_eff": 0.0681,
+    "walls": 3,
+    "top": 5,
+    "bottom": 3
+   },
+   "profile": "block",
+   "valid": true,
+   "closed": true,
+   "fits": true,
+   "hw": {}
+  },
+  {
+   "name": "node_spar_ring_in_L",
+   "bbox_print": [
+    22.9,
+    22.9,
+    15.0
+   ],
+   "mass_g": 2.8,
+   "vol_cm3": 2.3,
+   "modifier_cm3": 2.28,
+   "mod_overlap_cm3": null,
+   "breakdown": {
+    "g": 2.82,
+    "shell_g": 2.8,
+    "infill_g": 0.0,
+    "modifier_g": 0.02,
+    "f_eff": 0.0681,
+    "walls": 3,
+    "top": 5,
+    "bottom": 3
+   },
+   "profile": "block",
+   "valid": true,
+   "closed": true,
+   "fits": true,
+   "hw": {}
+  },
+  {
+   "name": "node_spar_ring_out_R",
+   "bbox_print": [
+    22.9,
+    22.9,
+    15.0
+   ],
+   "mass_g": 2.8,
+   "vol_cm3": 2.3,
+   "modifier_cm3": 2.28,
+   "mod_overlap_cm3": null,
+   "breakdown": {
+    "g": 2.82,
+    "shell_g": 2.8,
+    "infill_g": 0.0,
+    "modifier_g": 0.02,
+    "f_eff": 0.0681,
+    "walls": 3,
+    "top": 5,
+    "bottom": 3
+   },
+   "profile": "block",
+   "valid": true,
+   "closed": true,
+   "fits": true,
+   "hw": {}
+  },
+  {
+   "name": "node_spar_ring_out_L",
+   "bbox_print": [
+    22.9,
+    22.9,
+    15.0
+   ],
+   "mass_g": 2.8,
+   "vol_cm3": 2.3,
+   "modifier_cm3": 2.28,
+   "mod_overlap_cm3": null,
+   "breakdown": {
+    "g": 2.82,
+    "shell_g": 2.8,
+    "infill_g": 0.0,
+    "modifier_g": 0.02,
+    "f_eff": 0.0681,
+    "walls": 3,
+    "top": 5,
+    "bottom": 3
+   },
+   "profile": "block",
+   "valid": true,
+   "closed": true,
+   "fits": true,
+   "hw": {}
+  },
+  {
+   "name": "node_boom_nose_R",
+   "bbox_print": [
+    25.0,
+    25.0,
+    29.5
+   ],
+   "mass_g": 4.6,
+   "vol_cm3": 10.6,
+   "modifier_cm3": 0.27,
+   "mod_overlap_cm3": 0.0,
+   "breakdown": {
+    "g": 4.57,
+    "shell_g": 3.61,
+    "infill_g": 0.65,
+    "modifier_g": 0.31,
+    "f_eff": 0.0681,
+    "walls": 3,
+    "top": 5,
+    "bottom": 3
+   },
+   "profile": "block",
+   "valid": true,
+   "closed": true,
+   "fits": true,
+   "hw": {
+    "insert M3 insert (boom nose plug, radial from below)": 1,
+    "screw M3x8 SHCS boom nose plug: through Ø3.5 drill in carbon boom bottom (x -58) into plug insert": 1
+   }
+  },
+  {
+   "name": "node_boom_nose_L",
+   "bbox_print": [
+    25.0,
+    25.0,
+    29.5
+   ],
+   "mass_g": 4.6,
+   "vol_cm3": 10.6,
+   "modifier_cm3": 0.27,
+   "mod_overlap_cm3": 0.0,
+   "breakdown": {
+    "g": 4.57,
+    "shell_g": 3.61,
+    "infill_g": 0.65,
+    "modifier_g": 0.31,
+    "f_eff": 0.0681,
+    "walls": 3,
+    "top": 5,
+    "bottom": 3
+   },
+   "profile": "block",
+   "valid": true,
+   "closed": true,
+   "fits": true,
+   "hw": {
+    "insert M3 insert (boom nose plug, radial from below)": 1,
+    "screw M3x8 SHCS boom nose plug: through Ø3.5 drill in carbon boom bottom (x -58) into plug insert": 1
+   }
+  }
+ ],
+ "total_g": 185.2,
+ "budget": [
+  160,
+  186
+ ],
+ "user_target": [
+  160,
+  185
+ ],
+ "clamp_checks": [
+  {
+   "name": "main R cap screws = inserts = iface",
+   "ok": true,
+   "detail": "나사 4, 인서트 4, iface 4"
+  },
+  {
+   "name": "main L cap screws = inserts = iface",
+   "ok": true,
+   "detail": "나사 4, 인서트 4, iface 4"
+  },
+  {
+   "name": "main cap top = split − gap (N1)",
+   "ok": true,
+   "detail": "캡 윗면 53.500 (기대 53.500, 틈 1.0)"
+  },
+  {
+   "name": "main groove Ø = boom_groove_d (N1)",
+   "ok": true,
+   "detail": "홈 Ø25.200 (실측 None)"
+  },
+  {
+   "name": "main groove mouth chamfer 0.3 (D2)",
+   "ok": true,
+   "detail": "분할면 쪽 홈 두 가장자리"
+  },
+  {
+   "name": "main top = OML B-spline face (rev3.3, D3)",
+   "ok": true,
+   "detail": "창 안 16점 면 종류 ['BSPLINE'], OML 거리 최대 0.001 mm, 표본이 닿은 면 2, 겉면 +z 면 전부 2 ['BSPLINE']"
+  },
+  {
+   "name": "main cap insert chamfer 1.0 (D1)",
+   "ok": true,
+   "detail": "분할면 위 0.1 에서 r 3.10 재료 안"
+  },
+  {
+   "name": "main cap screw engage 4.5..6.7",
+   "ok": true,
+   "detail": "M3×20 → 분할면 인서트"
+  },
+  {
+   "name": "rear R cap screws = inserts = iface",
+   "ok": true,
+   "detail": "나사 4, 인서트 4, iface 4"
+  },
+  {
+   "name": "rear L cap screws = inserts = iface",
+   "ok": true,
+   "detail": "나사 4, 인서트 4, iface 4"
+  },
+  {
+   "name": "rear cap top = split − gap (N1)",
+   "ok": true,
+   "detail": "캡 윗면 53.500 (기대 53.500, 틈 1.0)"
+  },
+  {
+   "name": "rear groove Ø = boom_groove_d (N1)",
+   "ok": true,
+   "detail": "홈 Ø25.200 (실측 None)"
+  },
+  {
+   "name": "rear groove mouth chamfer 0.3 (D2)",
+   "ok": true,
+   "detail": "분할면 쪽 홈 두 가장자리"
+  },
+  {
+   "name": "rear top = OML B-spline face (rev3.3, D3)",
+   "ok": true,
+   "detail": "창 안 16점 면 종류 ['BSPLINE'], OML 거리 최대 0.000 mm, 표본이 닿은 면 2, 겉면 +z 면 전부 2 ['BSPLINE']"
+  },
+  {
+   "name": "rear cap insert chamfer 1.0 (D1)",
+   "ok": true,
+   "detail": "분할면 위 0.1 에서 r 3.10 재료 안"
+  },
+  {
+   "name": "rear cap screw engage 4.5..6.7",
+   "ok": true,
+   "detail": "M3×20 → 분할면 인서트"
+  },
+  {
+   "name": "main cap anti-rotation pin (N2)",
+   "ok": true,
+   "detail": "핀 Ø3.2 바닥 z 41.9 → 끝 z 43.9 (붐 안쪽 43.0)"
+  },
+  {
+   "name": "main cap L pin (mirror)",
+   "ok": true,
+   "detail": "왼쪽 캡 핀"
+  },
+  {
+   "name": "rear caps no pin",
+   "ok": true,
+   "detail": "뒤 캡 핀 없음 (한 붐에 노드 구멍 1개)"
+  },
+  {
+   "name": "pin x = boom node hole x",
+   "ok": true,
+   "detail": "473.75 vs 473.75"
+  },
+  {
+   "name": "pin tip into boom ≥ 0.5",
+   "ok": true,
+   "detail": "0.90 mm"
+  },
+  {
+   "name": "residual split gap > 0.2 (N1)",
+   "ok": true,
+   "detail": "남는 틈 추정 0.8"
+  },
+  {
+   "name": "NOSE_SCREW_X == iface_boom",
+   "ok": true,
+   "detail": "6.0"
+  },
+  {
+   "name": "insert ↔ groove wall ≥ 2.0 (N4)",
+   "ok": true,
+   "detail": "3.3 mm (나사 y ±18.0)"
+  },
+  {
+   "name": "insert ↔ side wall ≥ 2.0 (N4)",
+   "ok": true,
+   "detail": "모따기 아래 2.4 mm, 분할면 첫 층 1.4 mm (반폭 22.5)"
+  },
+  {
+   "name": "insert boss modifier Ø ≥ 8 (REQ 31, D1)",
+   "ok": true,
+   "detail": "clamp/cap MOD_BOSS_R Ø9.0, boom nose NOSE_BOSS_MOD_R Ø8.2"
+  }
+ ],
+ "groove_wall": {
+  "screw_dy": 18.0,
+  "insert_to_groove_mm": 3.3,
+  "split_face_wall_mm": 2.0,
+  "full_wall_from_split_mm": 1.0,
+  "split_face_wall_old_mm": 2.3,
+  "outer_wall_mm": 2.4,
+  "outer_wall_split_face_mm": 1.4,
+  "outer_wall_full_from_split_mm": 1.0,
+  "low_half_w": 22.5
+ },
+ "warn": [
+  "D4: 분할면 첫 층 인서트 ↔ 옆면(겉면) 벽 1.4 < 2.0 (z 1.0 부터 2.4). 반폭 22.5 = 창 반폭 상한이라 노드 쪽에서 못 넓힘 (선택지: 나사 y 를 안쪽으로 → 홈 쪽 벽 감소, 또는 창 반폭 확대 = wing_N/iface, 통합 담당)"
+ ],
+ "coupons": {
+  "ok": true,
+  "parts": {
+   "tool_clamp_coupon_upper": {
+    "valid": true,
+    "bbox_print": [
+     24.0,
+     45.0,
+     18.5
+    ],
+    "fits": true,
+    "vol_cm3": 13.4,
+    "mass_g": 10.59,
+    "modifier_cm3": 3.53,
+    "hw": {
+     "insert M3 insert (coupon upper split face)": 2
+    },
+    "hardware_detail": [
+     {
+      "kind": "insert",
+      "pos": [
+       12.0,
+       -18.0,
+       0.0
+      ],
+      "dir": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "id": "coupon-upper-1",
+      "label": "M3 insert (coupon upper split face)",
+      "d": 4.2,
+      "depth": 6.7,
+      "chamfer": 1.0
+     },
+     {
+      "kind": "insert",
+      "pos": [
+       12.0,
+       18.0,
+       0.0
+      ],
+      "dir": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "id": "coupon-upper-2",
+      "label": "M3 insert (coupon upper split face)",
+      "d": 4.2,
+      "depth": 6.7,
+      "chamfer": 1.0
+     }
+    ],
+    "qty": 4,
+    "orientation": "분할면을 베드에 (실제 클램프와 같음)",
+    "groove_mouth_chamfer": 0.3,
+    "insert_chamfer": 1.0,
+    "check_after_print": "D2: 붐 토막이 홈 꼭대기까지 들어가는지 (입구 첫 층 퍼짐), 들어간 뒤 분할면 위로 나온 높이 잼",
+    "stl": "out_tools/stl/tool_clamp_coupon_upper.stl"
+   },
+   "tool_clamp_coupon_g03_cap": {
+    "valid": true,
+    "bbox_print": [
+     24.0,
+     45.0,
+     19.3
+    ],
+    "fits": true,
+    "vol_cm3": 13.7,
+    "mass_g": 12.31,
+    "modifier_cm3": 4.79,
+    "hw": {
+     "screw M3x20 SHCS clamp coupon cap -> upper insert": 2
+    },
+    "hardware_detail": [
+     {
+      "kind": "screw",
+      "pos": [
+       12.0,
+       -18.0,
+       -19.6
+      ],
+      "dir": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "id": "tool_clamp_coupon_g03-1",
+      "axis": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "screw_len": 20,
+      "head_surface": "lower",
+      "counterbore": [
+       6.0,
+       5.3
+      ],
+      "label": "M3x20 SHCS clamp coupon cap -> upper insert",
+      "d": 3.5,
+      "length": 19.3,
+      "engage": 5.7
+     },
+     {
+      "kind": "screw",
+      "pos": [
+       12.0,
+       18.0,
+       -19.6
+      ],
+      "dir": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "id": "tool_clamp_coupon_g03-2",
+      "axis": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "screw_len": 20,
+      "head_surface": "lower",
+      "counterbore": [
+       6.0,
+       5.3
+      ],
+      "label": "M3x20 SHCS clamp coupon cap -> upper insert",
+      "d": 3.5,
+      "length": 19.3,
+      "engage": 5.7
+     }
+    ],
+    "split_gap": 0.3,
+    "residual_gap_est": 0.1,
+    "pin": false,
+    "stl": "out_tools/stl/tool_clamp_coupon_g03_cap.stl"
+   },
+   "tool_clamp_coupon_g08_cap": {
+    "valid": true,
+    "bbox_print": [
+     24.0,
+     45.0,
+     18.8
+    ],
+    "fits": true,
+    "vol_cm3": 13.47,
+    "mass_g": 12.07,
+    "modifier_cm3": 4.67,
+    "hw": {
+     "screw M3x20 SHCS clamp coupon cap -> upper insert": 2
+    },
+    "hardware_detail": [
+     {
+      "kind": "screw",
+      "pos": [
+       12.0,
+       -18.0,
+       -19.6
+      ],
+      "dir": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "id": "tool_clamp_coupon_g08-1",
+      "axis": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "screw_len": 20,
+      "head_surface": "lower",
+      "counterbore": [
+       6.0,
+       5.3
+      ],
+      "label": "M3x20 SHCS clamp coupon cap -> upper insert",
+      "d": 3.5,
+      "length": 18.8,
+      "engage": 5.7
+     },
+     {
+      "kind": "screw",
+      "pos": [
+       12.0,
+       18.0,
+       -19.6
+      ],
+      "dir": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "id": "tool_clamp_coupon_g08-2",
+      "axis": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "screw_len": 20,
+      "head_surface": "lower",
+      "counterbore": [
+       6.0,
+       5.3
+      ],
+      "label": "M3x20 SHCS clamp coupon cap -> upper insert",
+      "d": 3.5,
+      "length": 18.8,
+      "engage": 5.7
+     }
+    ],
+    "split_gap": 0.8,
+    "residual_gap_est": 0.6,
+    "pin": false,
+    "stl": "out_tools/stl/tool_clamp_coupon_g08_cap.stl"
+   },
+   "tool_clamp_coupon_g12_cap": {
+    "valid": true,
+    "bbox_print": [
+     24.0,
+     45.0,
+     18.4
+    ],
+    "fits": true,
+    "vol_cm3": 13.29,
+    "mass_g": 11.87,
+    "modifier_cm3": 4.58,
+    "hw": {
+     "screw M3x20 SHCS clamp coupon cap -> upper insert": 2
+    },
+    "hardware_detail": [
+     {
+      "kind": "screw",
+      "pos": [
+       12.0,
+       -18.0,
+       -19.6
+      ],
+      "dir": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "id": "tool_clamp_coupon_g12-1",
+      "axis": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "screw_len": 20,
+      "head_surface": "lower",
+      "counterbore": [
+       6.0,
+       5.3
+      ],
+      "label": "M3x20 SHCS clamp coupon cap -> upper insert",
+      "d": 3.5,
+      "length": 18.4,
+      "engage": 5.7
+     },
+     {
+      "kind": "screw",
+      "pos": [
+       12.0,
+       18.0,
+       -19.6
+      ],
+      "dir": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "id": "tool_clamp_coupon_g12-2",
+      "axis": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "screw_len": 20,
+      "head_surface": "lower",
+      "counterbore": [
+       6.0,
+       5.3
+      ],
+      "label": "M3x20 SHCS clamp coupon cap -> upper insert",
+      "d": 3.5,
+      "length": 18.4,
+      "engage": 5.7
+     }
+    ],
+    "split_gap": 1.2,
+    "residual_gap_est": 1.0,
+    "pin": false,
+    "stl": "out_tools/stl/tool_clamp_coupon_g12_cap.stl"
+   },
+   "tool_clamp_coupon_pin_cap": {
+    "valid": true,
+    "bbox_print": [
+     24.0,
+     45.0,
+     18.6
+    ],
+    "fits": true,
+    "vol_cm3": 13.4,
+    "mass_g": 12.01,
+    "modifier_cm3": 4.64,
+    "hw": {
+     "screw M3x20 SHCS clamp coupon cap -> upper insert": 2
+    },
+    "hardware_detail": [
+     {
+      "kind": "screw",
+      "pos": [
+       12.0,
+       -18.0,
+       -19.6
+      ],
+      "dir": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "id": "tool_clamp_coupon_pin-1",
+      "axis": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "screw_len": 20,
+      "head_surface": "lower",
+      "counterbore": [
+       6.0,
+       5.3
+      ],
+      "label": "M3x20 SHCS clamp coupon cap -> upper insert",
+      "d": 3.5,
+      "length": 18.6,
+      "engage": 5.7
+     },
+     {
+      "kind": "screw",
+      "pos": [
+       12.0,
+       18.0,
+       -19.6
+      ],
+      "dir": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "id": "tool_clamp_coupon_pin-2",
+      "axis": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "screw_len": 20,
+      "head_surface": "lower",
+      "counterbore": [
+       6.0,
+       5.3
+      ],
+      "label": "M3x20 SHCS clamp coupon cap -> upper insert",
+      "d": 3.5,
+      "length": 18.6,
+      "engage": 5.7
+     }
+    ],
+    "split_gap": 1.0,
+    "residual_gap_est": 0.8,
+    "pin": true,
+    "pin_d": 3.2,
+    "pin_tip_rel_axis": -10.6,
+    "stl": "out_tools/stl/tool_clamp_coupon_pin_cap.stl"
+   }
+  },
+  "spec": {
+   "owner": "노드 담당 (parts_nodes.py) → design/cad/out_tools/ (기체 출력 목록·무게에 넣지 않음)",
+   "common": {
+    "length_x": 24.0,
+    "half_w": 22.5,
+    "groove_d": 25.2,
+    "split_z_rel_axis": 0.0,
+    "upper_top_rel_axis": 18.5,
+    "cap_bottom_rel_axis": -19.6,
+    "screws": [
+     {
+      "y_rel": -18.0,
+      "len": 20
+     },
+     {
+      "y_rel": 18.0,
+      "len": 20
+     }
+    ],
+    "inserts": "위 반쪽 분할면에서 위로 (cadlib.insert_hole)",
+    "cap_counterbore": "아랫면 Ø6×5.3",
+    "cap_cbore_depth": 5.3,
+    "print": "실제 클램프와 같은 방향·프로필 (분할면 베드, block + 붐 홈 둘레 3 mm · 보스 100 %)",
+    "stub": "카본 붐 토막 40 mm (붐을 자르고 남은 조각, 실측 지름 기록)"
+   },
+   "coupons": [
+    {
+     "id": "tool_clamp_coupon_g03",
+     "split_gap": 0.3,
+     "residual_gap_est": 0.1,
+     "pin": false
+    },
+    {
+     "id": "tool_clamp_coupon_g08",
+     "split_gap": 0.8,
+     "residual_gap_est": 0.6,
+     "pin": false
+    },
+    {
+     "id": "tool_clamp_coupon_g12",
+     "split_gap": 1.2,
+     "residual_gap_est": 1.0,
+     "pin": false
+    },
+    {
+     "id": "tool_clamp_coupon_pin",
+     "split_gap": 1.0,
+     "residual_gap_est": 0.8,
+     "pin": true,
+     "optional": true,
+     "why": "핀 Ø3.2 ↔ 드릴 구멍 Ø3.5 끼움 확인 + 지그 연습 (토막에 지그로 구멍 1개)"
+    }
+   ],
+   "test": [
+    "양쪽 나사를 번갈아 0.20 Nm 로 조인다 (토크 드라이버, rev3.5 FEA 74b6cb5 권장 — 예압 약 330 N, 캡 크리프 여유). 분할면 틈을 양쪽에서 필러 게이지로 잰다 (남는 틈).",
+    "토막을 호스 클램프 + 막대(100 mm) 로 잡고 손저울로 당겨 미끄러지는 비틀림(N·m)을 잰다 (시편은 바이스에, 핀 없는 3종).",
+    "24 시간 뒤 남는 틈과 나사 토크(풀림 표시선)를 다시 잰다 (크리프).",
+    "고르는 기준: 24 시간 뒤 남는 틈 ≥ 0.2, 나사 둘레·홈 균열 없음, 미끄럼 비틀림이 가장 큰 것. 비슷하면 기본 1.0 유지.",
+    "결과(값 · 사진)를 design/cad/reviews/ 에 적고, 통합 담당이 iface_wing_node.CLAMP_SPLIT_GAP · BOOM_OD_MEASURED 를 다음 리비전에서 바꾼다.",
+    "rev3.5 모멘트 시편 (FEA 6절 B3): 붐 토막 + 주 클램프 + 캡 을 바이스에 물리고 토막 끝에 추를 달아 끝 열림이 시작되는 모멘트를 잰다 — 나쁘면 iface_wing_node.MAIN_CLAMP_LONG (56 mm · 캡 나사 6) 을 켠다 (CAD_NODE_MAIN_LONG=1)."
+   ],
+   "note": "N5 (출력 방향 — 붐 축을 Z 로 세움) 시편은 같은 단면을 세워 한 세트 더 뽑을 수 있음 (노드 담당 선택)"
+  },
+  "profile": "block (벽 3 + 자이로이드 5 %) + 홈 둘레 3 · 보스 r 5 · 핀 r 3 = 100 %",
+  "note": "기체 출력 목록·무게 밖 (도구). 위 반쪽은 시편마다 1개 = 4개 출력",
+  "time": "2026-10-11T22:35:38",
+  "source": "parts_nodes.build_coupons (iface_boom.coupon_set)"
+ },
+ "insert_walls": {
+  "node_clamp_main_R-cap-1": true,
+  "node_clamp_main_R-cap-2": true,
+  "node_clamp_main_R-cap-3": true,
+  "node_clamp_main_R-cap-4": true,
+  "node_clamp_rear_R-cap-1": true,
+  "node_clamp_rear_R-cap-2": true,
+  "node_clamp_rear_R-cap-3": true,
+  "node_clamp_rear_R-cap-4": true,
+  "[-58.0, 365.0, 43.1]": true
+ },
+ "screws": {
+  "20": 16,
+  "8": 2
+ },
+ "driver": [
+  {
+   "id": "node_cap_main_R-1",
+   "part": "node_cap_main_R",
+   "hits": []
+  },
+  {
+   "id": "node_cap_main_R-2",
+   "part": "node_cap_main_R",
+   "hits": []
+  },
+  {
+   "id": "node_cap_main_R-3",
+   "part": "node_cap_main_R",
+   "hits": []
+  },
+  {
+   "id": "node_cap_main_R-4",
+   "part": "node_cap_main_R",
+   "hits": []
+  },
+  {
+   "id": "node_cap_main_L-1",
+   "part": "node_cap_main_L",
+   "hits": []
+  },
+  {
+   "id": "node_cap_main_L-2",
+   "part": "node_cap_main_L",
+   "hits": []
+  },
+  {
+   "id": "node_cap_main_L-3",
+   "part": "node_cap_main_L",
+   "hits": []
+  },
+  {
+   "id": "node_cap_main_L-4",
+   "part": "node_cap_main_L",
+   "hits": []
+  },
+  {
+   "id": "node_cap_rear_R-1",
+   "part": "node_cap_rear_R",
+   "hits": []
+  },
+  {
+   "id": "node_cap_rear_R-2",
+   "part": "node_cap_rear_R",
+   "hits": []
+  },
+  {
+   "id": "node_cap_rear_R-3",
+   "part": "node_cap_rear_R",
+   "hits": []
+  },
+  {
+   "id": "node_cap_rear_R-4",
+   "part": "node_cap_rear_R",
+   "hits": []
+  },
+  {
+   "id": "node_cap_rear_L-1",
+   "part": "node_cap_rear_L",
+   "hits": []
+  },
+  {
+   "id": "node_cap_rear_L-2",
+   "part": "node_cap_rear_L",
+   "hits": []
+  },
+  {
+   "id": "node_cap_rear_L-3",
+   "part": "node_cap_rear_L",
+   "hits": []
+  },
+  {
+   "id": "node_cap_rear_L-4",
+   "part": "node_cap_rear_L",
+   "hits": []
+  },
+  {
+   "id": "node_boom_nose_R",
+   "part": "node_boom_nose_R",
+   "hits": []
+  },
+  {
+   "id": "node_boom_nose_L",
+   "part": "node_boom_nose_L",
+   "hits": []
+  }
+ ],
+ "interference": [],
+ "loads": {
+  "basis": "geom boom.MbF / boom.MbR (극한, SF 1.5 포함) — 추가 안전율 곱하지 않음; 판정 = 나사 1개 극한 하중 ≤ 인서트 뽑힘 / 1.5",
+  "clamp_span_mm": 82.25,
+  "front_motor_case": {
+   "M_Nm": 29.37,
+   "P_eq_N": 58.4,
+   "R_main_N": 415.5,
+   "R_rear_N": 357.1,
+   "tension_side": "뒤 캡 나사 4개 (붐 뒤쪽이 아래로 → 뒤 캡이 받침), 주 클램프 몸 지압"
+  },
+  "rear_case": {
+   "M_Nm": 34.49,
+   "P_eq_N": 77.5,
+   "R_main_N": 419.3,
+   "R_rear_N": 496.8,
+   "tension_side": "주 캡 나사 4개 (붐 앞쪽이 아래로 → 주 캡이 받침), 뒤 클램프 몸 지압"
+  },
+  "R_main_max_N": 419.3,
+  "R_rear_max_N": 496.8,
+  "main_cap_screws": 4,
+  "rear_cap_screws": 4,
+  "main_screw_N_each": 104.8,
+  "rear_screw_N_each": 124.2,
+  "insert_pullout_N_assumed": 500.0,
+  "limit_N_each": 333.3,
+  "main_ok": true,
+  "rear_ok": true,
+  "rear_margin": 2.68,
+  "main_margin": 3.18,
+  "boom_groove_bearing_MPa": {
+   "main": 0.38,
+   "rear": 0.7
+  },
+  "precondition": "뒤 클램프 반력은 뒤 튜브(또는 이음봉)가 클램프를 지나야만 날개로 감 — rear_tube_path 참고 (D2)"
+ },
+ "rear_tube_path": {
+  "rear_clamp_y": [
+   344.0,
+   386.0
+  ],
+  "centre_rear_tube_end_y": 400.0,
+  "outer_rear_tube_start_y": 403.0,
+  "covered_mm": 42.0,
+  "clamp_len_mm": 42.0,
+  "ok": true,
+  "fix_owner": "통합 담당 (geom J.LrC / node.yOut·insR, iface rear bores)",
+  "fix_options": [
+   "(가) 중앙·바깥 뒤 튜브를 클램프 가운데(y = 붐 y)에서 끝맞댐 + Ø8 카본 이음봉 ≥ 40 mm",
+   "(나) 바깥 뒤 튜브를 클램프 안쪽 끝 너머까지 늘려 관통"
+  ]
+ },
+ "info": {
+  "main": {
+   "groove_mouth_chamfer": 0.3,
+   "insert_chamfer": 1.0,
+   "zlow": 68.7,
+   "lo_range_at_boom_y": [
+    69.0,
+    69.89
+   ],
+   "boom_groove_d": 25.2,
+   "boom_od_measured": null,
+   "split_gap": 1.0,
+   "residual_gap_est": 0.8,
+   "low_half_w": 22.5,
+   "cap_screws": 4,
+   "spar_step_y": 362.5,
+   "spar_bore": [
+    25.2,
+    18.3
+   ],
+   "spar_z": 85.51,
+   "wall_above_spar_td": 2.75,
+   "web_boom_spar": 4.81
+  },
+  "cap_main": {
+   "end_chamfer": 4.0,
+   "ztop": 53.5,
+   "split_gap": 1.0,
+   "groove_d": 25.2,
+   "low_half_w": 22.5,
+   "chamfer": 6.5,
+   "web_under_groove": 7.0,
+   "cbore_depth": 5.3,
+   "torque_Nm": 0.2,
+   "anti_rot_pin": {
+    "pos": [
+     473.75,
+     365.0,
+     41.9
+    ],
+    "d": 3.2,
+    "len_above_floor": 2.0,
+    "z_tip": 43.9,
+    "boom_inner_z": 43.0,
+    "shear_est_N": 201.0,
+    "into_boom_mm": 0.9,
+    "hole_d": 3.5,
+    "radial_clr": 0.15,
+    "mod100_r": 3.0,
+    "shear_note": "세운 핀의 뿌리 전단면 = 층 경계 (층간 전단). 25 MPa 는 층 안 값이라 실제는 더 낮을 수 있음 (추정 120~200 N)"
+   }
+  },
+  "rear": {
+   "groove_mouth_chamfer": 0.3,
+   "insert_chamfer": 1.0,
+   "zlow": 69.68,
+   "lo_range_at_boom_y": [
+    69.98,
+    70.66
+   ],
+   "boom_groove_d": 25.2,
+   "boom_od_measured": null,
+   "split_gap": 1.0,
+   "residual_gap_est": 0.8,
+   "low_half_w": 22.5,
+   "cap_screws": 4,
+   "rear_bore": 10.2,
+   "rear_z": 81.27,
+   "web_boom_rear": 8.07
+  },
+  "cap_rear": {
+   "end_chamfer": 4.0,
+   "ztop": 53.5,
+   "split_gap": 1.0,
+   "groove_d": 25.2,
+   "low_half_w": 22.5,
+   "chamfer": 6.5,
+   "web_under_groove": 7.0,
+   "cbore_depth": 5.3,
+   "torque_Nm": 0.2
+  },
+  "spar_rings": {
+   "od": 22.9,
+   "id": 18.2,
+   "y_overlap": [
+    287.0,
+    362.0
+   ],
+   "ring_L": 15.0,
+   "ring_centre_gap_mm": 60.0,
+   "Mjoin_Nm": 57.85,
+   "ring_force_N": 964.1,
+   "ring_bearing_MPa": 3.57,
+   "note": "지압 = Mjoin / 고리 중심 간격 / (Ø바깥 스파 × 고리 길이), Mjoin 은 geom 극한값 (추정)"
+  },
+  "t_build_s": 0.5
+ },
+ "t_build_s": 0.6,
+ "t_total_s": 8.8,
+ "fail": [],
+ "time": "2026-10-11T22:35:38"
+}

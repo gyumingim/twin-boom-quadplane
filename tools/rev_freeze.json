@@ -1,0 +1,15 @@
+{
+ "rev": "rev3.8",
+ "time": "2026-10-11T23:50:58",
+ "hashes": {
+  "design/REQUIREMENTS.md": "200480be2c98",
+  "computeDesign 원천": "61b6f7224c60",
+  "design/cad/geom_1500.json inputs": "92f2a533454f",
+  "design/cad/geom_1800.json inputs": "0771f4264b3f",
+  "design/cad/geom_2050.json inputs": "010492459696",
+  "design/cad/geom_2200.json inputs": "622da1863189",
+  "design/cad/REV2_REQUIREMENTS.md": "7bfee4111239",
+  "design/cad/REV3_1_REQUIREMENTS.md": "3041f58fe5b4",
+  "design/cad/REV3_REQUIREMENTS.md": "564846807a6b"
+ }
+}

@@ -1,0 +1,210 @@
+{
+ "made": "2026-10-11 02:47",
+ "method": "manifold3d 메시 불리언 (check_mesh.npz = 면 방향 지킨 OCC 메시 tol 0.02, accvol.occ_mesh)",
+ "status": {
+  "hatch_A": "Error.NoError",
+  "hatch_B": "Error.NoError",
+  "rail_nose1": "Error.NoError",
+  "rail_nose2": "Error.NoError",
+  "skin_low": "Error.NoError",
+  "a_tongue": "Error.NoError"
+ },
+ "vol_mesh_mm3": {
+  "hatch_A": 22472.9,
+  "hatch_B": 27810.6,
+  "rail_nose1": 7319.4,
+  "rail_nose2": 10798.5,
+  "skin_low": 28761.4,
+  "a_tongue": 1267.9
+ },
+ "closed_interference_mm3": {
+  "hatch_A∩hatch_B": 0.0,
+  "hatch_A∩rail_nose1": 0.0,
+  "hatch_A∩rail_nose2": 0.0,
+  "hatch_A∩skin_low": 0.0,
+  "hatch_B∩rail_nose1": 0.0,
+  "hatch_B∩rail_nose2": 0.0,
+  "hatch_B∩skin_low": 0.0
+ },
+ "closed_min_gap_mm": {
+  "hatch_A↔hatch_B": 0.076,
+  "hatch_A↔rail_nose1": 0.261,
+  "hatch_A↔rail_nose2": 0.424,
+  "hatch_A↔skin_low": 0.3,
+  "hatch_B↔rail_nose1": 0.3,
+  "hatch_B↔rail_nose2": 0.26,
+  "hatch_B↔skin_low": 0.3
+ },
+ "open_A": {
+  "pivot_z": 18.2,
+  "pivots": {
+   "P0 지붕 뒤 모서리": [
+    12.6,
+    18.2
+   ],
+   "P0−2 (x 앞 2)": [
+    10.6,
+    18.2
+   ],
+   "P0+2 (x 뒤 2)": [
+    14.6,
+    18.2
+   ],
+   "혀 끝 아래": [
+    7.0,
+    16.2
+   ]
+  },
+  "deg": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "interference_mm3": {
+   "P0 지붕 뒤 모서리": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "P0−2 (x 앞 2)": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "P0+2 (x 뒤 2)": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.006,
+    0.092
+   ],
+   "혀 끝 아래": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.123,
+    1.626,
+    4.121,
+    7.259,
+    10.872,
+    14.844,
+    19.386
+   ]
+  },
+  "obstacles": "rail_nose1 + rail_nose2 (지붕 덧판·턱·세움턱·보스) + 이음선 아래 동체 외피 (x < 240) + 해치 B (닫힘)",
+  "slide_back_at_8deg_mm": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "slide_interference_mm3": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.548,
+   2.415
+  ]
+ },
+ "lift_B_mm": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10
+ ],
+ "lift_B_interference_mm3": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "overhang_mm2": {
+  "hatch_A (위 −x)": {
+   "total_mm2": 2392.2,
+   "bed_mm2": 105.9,
+   "혀·기수 (x<25)": 199.4,
+   "나사 패드 Ø11 (원통 아래쪽)": 126.2,
+   "리브 (45° 기울임 계단 0.5)": 1983.9,
+   "누름 띠 0.2": 82.7,
+   "기타": 0.0
+  },
+  "hatch_B (위 −x)": {
+   "total_mm2": 2168.5,
+   "bed_mm2": 106.7,
+   "혀·기수 (x<25)": 0.0,
+   "나사 패드 Ø11 (원통 아래쪽)": 105.9,
+   "리브 (45° 기울임 계단 0.5)": 1751.3,
+   "누름 띠 0.2": 0.0,
+   "기타": 311.3
+  },
+  "rail_nose1 (코1, 위 −x)": {
+   "total_mm2": 602.3,
+   "bed_mm2": 10.5,
+   "혀·기수 (x<25)": 238.1,
+   "기타": 364.1
+  },
+  "rail_nose2 (코2, 위 +x)": {
+   "total_mm2": 819.3,
+   "bed_mm2": 10.5,
+   "기타": 819.3
+  }
+ }
+}

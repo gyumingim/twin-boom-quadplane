@@ -1,0 +1,368 @@
+{
+ "time": "2026-10-09T00:26:36",
+ "frame_loads": {
+  "level|legF_R": {
+   "N": 998.0116251655345,
+   "M_Nmm": 22814.932463298934,
+   "T_Nmm": 0.0001338718549988016
+  },
+  "level|legF_L": {
+   "N": 998.0116251047002,
+   "M_Nmm": 22814.930907178685,
+   "T_Nmm": 0.00013387197154912656
+  },
+  "level|legR_R": {
+   "N": 1033.6956332425689,
+   "M_Nmm": 23306.09115017947,
+   "T_Nmm": 0.000361300913937157
+  },
+  "level|legR_L": {
+   "N": 1033.6956332532063,
+   "M_Nmm": 23306.08888130993,
+   "T_Nmm": 0.00036080496920476435
+  },
+  "nose_down5_front2|legF_R": {
+   "N": 993.6389594532448,
+   "M_Nmm": 20907.56775571862,
+   "T_Nmm": 0.0001330232780105689
+  },
+  "nose_down5_front2|legF_L": {
+   "N": 993.6389595041765,
+   "M_Nmm": 20907.571136371498,
+   "T_Nmm": 0.00013302951117566408
+  },
+  "nose_down5_front2|legR_R": {
+   "N": 1403.478199319914,
+   "M_Nmm": 27424.346389370952,
+   "T_Nmm": 0.0004267709018677124
+  },
+  "nose_down5_front2|legR_L": {
+   "N": 1403.4719947669655,
+   "M_Nmm": 27424.28937925804,
+   "T_Nmm": 0.00042705553551058983
+  },
+  "level_side_mu05|legF_R": {
+   "N": 998.0173291743777,
+   "M_Nmm": 23313.57079062438,
+   "T_Nmm": 0.0012458207319170356
+  },
+  "level_side_mu05|legF_L": {
+   "N": 998.0060566959728,
+   "M_Nmm": 22658.75084912585,
+   "T_Nmm": 0.0012443723437556287
+  },
+  "level_side_mu05|legR_R": {
+   "N": 1033.6909699517273,
+   "M_Nmm": 24978.983207884485,
+   "T_Nmm": 0.0005104908323971813
+  },
+  "level_side_mu05|legR_L": {
+   "N": 1033.7003835276337,
+   "M_Nmm": 22559.686143700776,
+   "T_Nmm": 0.0005126137396409547
+  },
+  "level_fwd_mu05|legF_R": {
+   "N": 1023.9867605277977,
+   "M_Nmm": 13090.17039192355,
+   "T_Nmm": 0.00012410559282471922
+  },
+  "level_fwd_mu05|legF_L": {
+   "N": 1023.9867605465624,
+   "M_Nmm": 13090.16929048664,
+   "T_Nmm": 0.000124104706017647
+  },
+  "level_fwd_mu05|legR_R": {
+   "N": 1012.5905464405369,
+   "M_Nmm": 43236.298809243024,
+   "T_Nmm": 0.00023202933471111464
+  },
+  "level_fwd_mu05|legR_L": {
+   "N": 1012.5905462614173,
+   "M_Nmm": 43236.29707102702,
+   "T_Nmm": 0.00023195511539597646
+  },
+  "roll5_side2|legF_R": {
+   "N": 998.0102370093882,
+   "M_Nmm": 15226.130203779137,
+   "T_Nmm": 0.00019520954720064765
+  },
+  "roll5_side2|legF_L": {
+   "N": 1376.6600419655442,
+   "M_Nmm": 16338.809498357215,
+   "T_Nmm": 0.000630041564363637
+  },
+  "roll5_side2|legR_R": {
+   "N": 1033.69604527692,
+   "M_Nmm": 18273.86504314294,
+   "T_Nmm": 0.00023693492403253913
+  },
+  "roll5_side2|legR_L": {
+   "N": 1363.513666158542,
+   "M_Nmm": 28598.664990478945,
+   "T_Nmm": 0.00045260807337399456
+  }
+ },
+ "picked": {
+  "N_max": [
+   1403.478199319914,
+   "nose_down5_front2|legR_R"
+  ],
+  "M_side": [
+   28598.664990478945,
+   "roll5_side2|legR_L"
+  ],
+  "M_fwd": [
+   43236.298809243024,
+   "level_fwd_mu05|legR_R"
+  ]
+ },
+ "cases": {
+  "design_131N_side_mu05_out": {
+   "N_ax": 131.0,
+   "Vx": 0.0,
+   "Vy": 65.5,
+   "M_mouth_Nm": 12.05,
+   "resultant_check": [
+    -0.1,
+    -7.0,
+    -0.2
+   ],
+   "vm": {
+    "robust": 21.28,
+    "max": 44.11
+   },
+   "p1": {
+    "robust": 20.16,
+    "max": 55.14
+   },
+   "szz": {
+    "robust": 16.59,
+    "max": 44.11
+   },
+   "pxy": {
+    "robust": 15.37,
+    "max": 49.45
+   },
+   "tauz": {
+    "robust": 9.42,
+    "max": 15.26
+   },
+   "boss_szz": 17.79,
+   "boss_vm": 21.6,
+   "socket_bearing_peak_MPa": 4.07,
+   "roof_bearing_MPa": 2.78,
+   "margin_z": 0.72,
+   "margin_xy": 1.63,
+   "margin_boss_z": 0.67
+  },
+  "design_131N_side_mu05_in": {
+   "N_ax": 131.0,
+   "Vx": 0.0,
+   "Vy": -65.5,
+   "M_mouth_Nm": 12.05,
+   "resultant_check": [
+    -1.2,
+    -44.2,
+    0.1
+   ],
+   "vm": {
+    "robust": 10.12,
+    "max": 13.11
+   },
+   "p1": {
+    "robust": 9.89,
+    "max": 14.7
+   },
+   "szz": {
+    "robust": 8.58,
+    "max": 13.85
+   },
+   "pxy": {
+    "robust": 8.68,
+    "max": 12.17
+   },
+   "tauz": {
+    "robust": 5.18,
+    "max": 5.84
+   },
+   "boss_szz": 8.85,
+   "boss_vm": 10.27,
+   "socket_bearing_peak_MPa": 4.07,
+   "roof_bearing_MPa": 2.78,
+   "margin_z": 1.4,
+   "margin_xy": 2.88,
+   "margin_boss_z": 1.36
+  },
+  "hard_side_out": {
+   "N_ax": 1363.5,
+   "Vx": 0.0,
+   "Vy": 155.4,
+   "M_mouth_Nm": 28.6,
+   "resultant_check": [
+    -0.3,
+    -16.6,
+    -0.4
+   ],
+   "vm": {
+    "robust": 50.51,
+    "max": 104.59
+   },
+   "p1": {
+    "robust": 47.85,
+    "max": 130.73
+   },
+   "szz": {
+    "robust": 39.39,
+    "max": 104.72
+   },
+   "pxy": {
+    "robust": 36.49,
+    "max": 117.23
+   },
+   "tauz": {
+    "robust": 22.35,
+    "max": 36.21
+   },
+   "boss_szz": 42.24,
+   "boss_vm": 51.28,
+   "socket_bearing_peak_MPa": 9.65,
+   "roof_bearing_MPa": 28.93,
+   "margin_z": 0.3,
+   "margin_xy": 0.69,
+   "margin_boss_z": 0.28
+  },
+  "hard_side_in": {
+   "N_ax": 1363.5,
+   "Vx": 0.0,
+   "Vy": -155.4,
+   "M_mouth_Nm": 28.6,
+   "resultant_check": [
+    -2.8,
+    -104.8,
+    0.3
+   ],
+   "vm": {
+    "robust": 24.01,
+    "max": 31.12
+   },
+   "p1": {
+    "robust": 23.47,
+    "max": 34.87
+   },
+   "szz": {
+    "robust": 20.36,
+    "max": 32.86
+   },
+   "pxy": {
+    "robust": 20.61,
+    "max": 28.9
+   },
+   "tauz": {
+    "robust": 12.29,
+    "max": 13.86
+   },
+   "boss_szz": 20.99,
+   "boss_vm": 24.37,
+   "socket_bearing_peak_MPa": 9.65,
+   "roof_bearing_MPa": 28.93,
+   "margin_z": 0.59,
+   "margin_xy": 1.21,
+   "margin_boss_z": 0.57
+  },
+  "hard_fwd": {
+   "N_ax": 1012.6,
+   "Vx": 235.0,
+   "Vy": 0.0,
+   "M_mouth_Nm": 43.24,
+   "resultant_check": [
+    147.9,
+    2.2,
+    -0.5
+   ],
+   "vm": {
+    "robust": 70.83,
+    "max": 203.53
+   },
+   "p1": {
+    "robust": 73.63,
+    "max": 241.01
+   },
+   "szz": {
+    "robust": 65.2,
+    "max": 211.23
+   },
+   "pxy": {
+    "robust": 48.71,
+    "max": 170.28
+   },
+   "tauz": {
+    "robust": 26.49,
+    "max": 97.68
+   },
+   "boss_szz": 71.87,
+   "boss_vm": 74.23,
+   "socket_bearing_peak_MPa": 14.59,
+   "roof_bearing_MPa": 21.49,
+   "margin_z": 0.18,
+   "margin_xy": 0.51,
+   "margin_boss_z": 0.17
+  },
+  "hard_axial_max": {
+   "N_ax": 1403.5,
+   "Vx": 0.0,
+   "Vy": 0.0,
+   "M_mouth_Nm": 0.0,
+   "resultant_check": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "vm": {
+    "robust": 4.34,
+    "max": 4.72
+   },
+   "p1": {
+    "robust": 0.71,
+    "max": 2.11
+   },
+   "szz": {
+    "robust": 0.59,
+    "max": 1.88
+   },
+   "pxy": {
+    "robust": 0.49,
+    "max": 0.9
+   },
+   "tauz": {
+    "robust": 1.13,
+    "max": 1.97
+   },
+   "boss_szz": 0.29,
+   "boss_vm": 0.31,
+   "socket_bearing_peak_MPa": 0.0,
+   "roof_bearing_MPa": 29.78,
+   "margin_z": 20.34,
+   "margin_xy": 51.02,
+   "margin_boss_z": 41.38
+  }
+ },
+ "torsion": {
+  "friction_Nm_P500": 12.73,
+  "friction_Nm_P300": 7.64,
+  "pla_pin_Nm_allow": 0.97,
+  "pla_pin_Nm_test": 2.41,
+  "steel_pin_screw_N": 502.5,
+  "steel_pin_screw_Nm_each": 6.28,
+  "demand": {
+   "design_side_mu05_Nm": 15.68,
+   "hard_side_mu05_Nm": 37.22,
+   "design_side_mu03_Nm": 9.41
+  },
+  "capacity_now_Nm": 8.61,
+  "margin_design_now": 0.55,
+  "margin_hard_now": 0.23,
+  "capacity_2_steel_pins_Nm": 20.2,
+  "margin_design_2pins": 1.29,
+  "margin_hard_2pins": 0.54
+ }
+}

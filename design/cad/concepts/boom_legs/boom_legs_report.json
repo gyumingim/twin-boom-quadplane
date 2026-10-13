@@ -1,0 +1,904 @@
+{
+ "generated": "2026-10-08 21:05:44",
+ "inputs": {
+  "b": 2050,
+  "mPlane": 7.3,
+  "mVtol": 8.9,
+  "Vs": 10.1,
+  "CLmax": 1.25,
+  "chord": 235,
+  "taper": 1,
+  "boomRatio": 0,
+  "tail": "pi",
+  "printer": "x1c",
+  "bedX": 256,
+  "bedY": 256,
+  "bedZ": 256,
+  "noseExt": 0,
+  "gear": "arch",
+  "VD": 28,
+  "liftMotor": "mn501s",
+  "liftProp": 18,
+  "cells": 0,
+  "pushMotor": "at3520",
+  "pushProp": 12,
+  "pushSupply": "shared",
+  "pushRule": "3d",
+  "battery": "gtech22000",
+  "batMah": 0,
+  "batC": 30,
+  "Vcr": 0,
+  "printG": 0,
+  "pitot": 1,
+  "sparStepUp": 1,
+  "wingBuild": "gyroid",
+  "wingWalls": 1,
+  "wingInfill": 3,
+  "reserve": 0.2,
+  "tLand": 90
+ },
+ "geom_json": "geom_2050.json",
+ "dims": {
+  "boom_OD": 25.0,
+  "boom_ID": 23.0,
+  "boom_y": 365.0,
+  "boom_z": 54.5,
+  "boom_x_front": -64.0,
+  "boom_x_rear": 1367.8,
+  "pod_x0": 1193.4133017323381,
+  "mount_front_x1": -46.5,
+  "plate_x0": -63.0,
+  "mount_rear_x1": 1018.5,
+  "lift_prop_z": 117.0,
+  "lift_xf": -29.0,
+  "lift_xr": 1001.0,
+  "lift_R": 228.6,
+  "push_x": 838.0,
+  "push_z": 32.5,
+  "push_R": 152.39999999999998,
+  "push_tip_z": -119.89999999999998,
+  "fus_bottom_z": -71,
+  "gear_ground_z_now": -151.0,
+  "x_leg_front": -78.0,
+  "x_leg_rear": 1150.0,
+  "z_bore_top": 39.0,
+  "z_elbow_bottom": -1.0,
+  "z_ground": -165.0,
+  "z_rod_bottom": -159.0,
+  "rod_L": 198.0,
+  "rod_exposed": 138.0,
+  "clr_push_tip": 45.10000000000002,
+  "clr_fus_bottom": 94.0,
+  "clr_push_now": 31.100000000000023,
+  "clr_fus_now": 80.0,
+  "ground_z_needed": -159.89999999999998,
+  "nose_hole_x": -58.0,
+  "node_x_main": 473.75,
+  "node_x_rear": 556.0,
+  "mass_vtol_kg": 8.9,
+  "FfootU": 130.9635
+ },
+ "front_elbow": {
+  "screw_seat_z": 38.2,
+  "screw_tip_z": 50.2,
+  "insert_entry_z": 43.1,
+  "engage_in_insert": 7.1,
+  "sleeve_x": [
+   -78.0,
+   -48.5
+  ],
+  "spigot_x": [
+   -64.0,
+   -28.0
+  ],
+  "grip_outer": 15.5,
+  "grip_inner": 36.0
+ },
+ "rear_elbow": {
+  "x": [
+   1125.0,
+   1175.0
+  ],
+  "screw_seat_z": 67.8,
+  "screw_tip_z": 47.8,
+  "insert_entry_z": 54.0,
+  "engage_in_insert": 6.2,
+  "pin_x": 1128.0,
+  "new_boom_hole_from_rear": 239.8,
+  "gap_to_pod": 18.4,
+  "gap_to_rear_mount": 106.5
+ },
+ "leg": {
+  "tube": "carbon roll-wrapped Ø16/14",
+  "L_mm": 198.0,
+  "n": 4,
+  "g_each_est": 14.5,
+  "socket_depth": 40.0,
+  "foot_socket": 20.0
+ },
+ "checks": {
+  "leg_elbow_front_R": {
+   "name": "leg_elbow_front_R",
+   "valid": true,
+   "n_solids": 1,
+   "vol_cm3": 53.98,
+   "bbox": [
+    65.5,
+    34.9,
+    71.0
+   ],
+   "fits_240": true,
+   "print_dims": [
+    65.5,
+    34.85,
+    71.0
+   ],
+   "orientation": "Z",
+   "rz": 0.0
+  },
+  "leg_elbow_front_L": {
+   "name": "leg_elbow_front_L",
+   "valid": true,
+   "n_solids": 1,
+   "vol_cm3": 53.98,
+   "bbox": [
+    65.5,
+    34.9,
+    71.0
+   ],
+   "fits_240": true,
+   "print_dims": [
+    65.5,
+    34.85,
+    71.0
+   ],
+   "orientation": "Z",
+   "rz": 0.0
+  },
+  "leg_clamp_rear_low_R": {
+   "name": "leg_clamp_rear_low_R",
+   "valid": true,
+   "n_solids": 1,
+   "vol_cm3": 41.56,
+   "bbox": [
+    50.0,
+    45.0,
+    55.0
+   ],
+   "fits_240": true,
+   "print_dims": [
+    50.0,
+    45.0,
+    55.0
+   ],
+   "orientation": "Z",
+   "rz": 0.0
+  },
+  "leg_clamp_rear_low_L": {
+   "name": "leg_clamp_rear_low_L",
+   "valid": true,
+   "n_solids": 1,
+   "vol_cm3": 41.56,
+   "bbox": [
+    50.0,
+    45.0,
+    55.0
+   ],
+   "fits_240": true,
+   "print_dims": [
+    50.0,
+    45.0,
+    55.0
+   ],
+   "orientation": "Z",
+   "rz": 0.0
+  },
+  "leg_clamp_rear_cap_R": {
+   "name": "leg_clamp_rear_cap_R",
+   "valid": true,
+   "n_solids": 1,
+   "vol_cm3": 25.44,
+   "bbox": [
+    50.0,
+    45.0,
+    17.0
+   ],
+   "fits_240": true,
+   "print_dims": [
+    50.0,
+    45.0,
+    17.0
+   ],
+   "orientation": "Z",
+   "rz": 0.0
+  },
+  "leg_clamp_rear_cap_L": {
+   "name": "leg_clamp_rear_cap_L",
+   "valid": true,
+   "n_solids": 1,
+   "vol_cm3": 25.44,
+   "bbox": [
+    50.0,
+    45.0,
+    17.0
+   ],
+   "fits_240": true,
+   "print_dims": [
+    50.0,
+    45.0,
+    17.0
+   ],
+   "orientation": "Z",
+   "rz": 0.0
+  },
+  "leg_foot_front_R": {
+   "name": "leg_foot_front_R",
+   "valid": true,
+   "n_solids": 1,
+   "vol_cm3": 16.74,
+   "bbox": [
+    40.0,
+    40.0,
+    28.0
+   ],
+   "fits_240": true,
+   "print_dims": [
+    40.0,
+    40.0,
+    28.0
+   ],
+   "orientation": "Z",
+   "rz": 0.0
+  },
+  "leg_foot_front_L": {
+   "name": "leg_foot_front_L",
+   "valid": true,
+   "n_solids": 1,
+   "vol_cm3": 16.74,
+   "bbox": [
+    40.0,
+    40.0,
+    28.0
+   ],
+   "fits_240": true,
+   "print_dims": [
+    40.0,
+    40.0,
+    28.0
+   ],
+   "orientation": "Z",
+   "rz": 0.0
+  },
+  "leg_foot_rear_R": {
+   "name": "leg_foot_rear_R",
+   "valid": true,
+   "n_solids": 1,
+   "vol_cm3": 16.74,
+   "bbox": [
+    40.0,
+    40.0,
+    28.0
+   ],
+   "fits_240": true,
+   "print_dims": [
+    40.0,
+    40.0,
+    28.0
+   ],
+   "orientation": "Z",
+   "rz": 0.0
+  },
+  "leg_foot_rear_L": {
+   "name": "leg_foot_rear_L",
+   "valid": true,
+   "n_solids": 1,
+   "vol_cm3": 16.74,
+   "bbox": [
+    40.0,
+    40.0,
+    28.0
+   ],
+   "fits_240": true,
+   "print_dims": [
+    40.0,
+    40.0,
+    28.0
+   ],
+   "orientation": "Z",
+   "rz": 0.0
+  }
+ },
+ "interference_mm3": {},
+ "interference_mount_mm3": {
+  "front_elbow ∩ mount_front": 0.0,
+  "rear_low ∩ mount_rear": 0.0,
+  "rear_cap ∩ mount_rear": 0.0
+ },
+ "mass": {
+  "leg_elbow_front_R": {
+   "profile": "gear",
+   "g_gyroid": 29.51,
+   "g_solid100": 66.9
+  },
+  "leg_elbow_front_L": {
+   "profile": "gear",
+   "g_gyroid": 29.51,
+   "g_solid100": 66.9
+  },
+  "leg_clamp_rear_low_R": {
+   "profile": "gear",
+   "g_gyroid": 24.75,
+   "g_solid100": 51.5
+  },
+  "leg_clamp_rear_low_L": {
+   "profile": "gear",
+   "g_gyroid": 24.75,
+   "g_solid100": 51.5
+  },
+  "leg_clamp_rear_cap_R": {
+   "profile": "gear",
+   "g_gyroid": 13.89,
+   "g_solid100": 31.5
+  },
+  "leg_clamp_rear_cap_L": {
+   "profile": "gear",
+   "g_gyroid": 13.89,
+   "g_solid100": 31.5
+  },
+  "leg_foot_front_R": {
+   "profile": "gear",
+   "g_gyroid": 11.35,
+   "g_solid100": 20.8
+  },
+  "leg_foot_front_L": {
+   "profile": "gear",
+   "g_gyroid": 11.35,
+   "g_solid100": 20.8
+  },
+  "leg_foot_rear_R": {
+   "profile": "gear",
+   "g_gyroid": 11.35,
+   "g_solid100": 20.8
+  },
+  "leg_foot_rear_L": {
+   "profile": "gear",
+   "g_gyroid": 11.35,
+   "g_solid100": 20.8
+  }
+ },
+ "mass_sum": {
+  "printed_gyroid_g": 181.7,
+  "printed_solid100_g": 383.0,
+  "rods_g": 57.8,
+  "hardware_g_est": 26.6,
+  "added_total_g": 266.1,
+  "removed_gear_printed_g": 173.5,
+  "removed_gear_hw_g_est": 13.600000000000001,
+  "removed_nose_plugs_g": 9.2,
+  "net_change_g": 69.8
+ },
+ "screws_total": {
+  "M3x12": 10,
+  "M3x20": 8
+ },
+ "inserts_total": 18,
+ "hardware_R": [
+  {
+   "part": "leg_elbow_front_R",
+   "kind": "bore",
+   "pos": [
+    -78.0,
+    365.0,
+    -1.0
+   ],
+   "dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "label": "carbon leg Ø16/14 socket",
+   "d": 16.2,
+   "length": 40.0,
+   "teardrop": false
+  },
+  {
+   "part": "leg_elbow_front_R",
+   "kind": "screw",
+   "pos": [
+    -69.5,
+    378.85,
+    11.0
+   ],
+   "dir": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "label": "M3x12 socket slit clamp",
+   "d": 3.5,
+   "length": 8.200000000000001,
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "id": "leg_elbow_front_R-slit",
+   "screw_len": 12,
+   "head_surface": "rear"
+  },
+  {
+   "part": "leg_elbow_front_R",
+   "kind": "insert",
+   "pos": [
+    -78.6,
+    378.85,
+    11.0
+   ],
+   "dir": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "label": "M3 insert (slit clamp)",
+   "d": 4.2,
+   "depth": 6.7,
+   "chamfer": 1.0
+  },
+  {
+   "part": "leg_elbow_front_R",
+   "kind": "screw",
+   "pos": [
+    -58.0,
+    365.0,
+    35.0
+   ],
+   "dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "label": "M3x12 through existing boom nose hole (Ø3.5) = anti-rotation + retention",
+   "d": 3.5,
+   "length": 8.600000000000001,
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "id": "leg_elbow_front_R-nose",
+   "screw_len": 12,
+   "head_surface": "lower"
+  },
+  {
+   "part": "leg_elbow_front_R",
+   "kind": "insert",
+   "pos": [
+    -58.0,
+    365.0,
+    43.1
+   ],
+   "dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "label": "M3 insert (spigot, radial from below)",
+   "d": 4.2,
+   "depth": 6.7,
+   "chamfer": 1.0
+  },
+  {
+   "part": "leg_clamp_rear_low_R",
+   "kind": "bore",
+   "pos": [
+    1150.0,
+    365.0,
+    -1.0
+   ],
+   "dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "label": "carbon leg Ø16/14 socket",
+   "d": 16.2,
+   "length": 40.0,
+   "teardrop": false
+  },
+  {
+   "part": "leg_clamp_rear_low_R",
+   "kind": "screw",
+   "pos": [
+    1158.5,
+    378.85,
+    11.0
+   ],
+   "dir": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "label": "M3x12 socket slit clamp",
+   "d": 3.5,
+   "length": 8.200000000000001,
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "id": "leg_clamp_rear_low_R-slit",
+   "screw_len": 12,
+   "head_surface": "rear"
+  },
+  {
+   "part": "leg_clamp_rear_low_R",
+   "kind": "insert",
+   "pos": [
+    1149.4,
+    378.85,
+    11.0
+   ],
+   "dir": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "label": "M3 insert (slit clamp)",
+   "d": 4.2,
+   "depth": 6.7,
+   "chamfer": 1.0
+  },
+  {
+   "part": "leg_clamp_rear_low_R",
+   "kind": "insert",
+   "pos": [
+    1135.0,
+    347.0,
+    54.0
+   ],
+   "dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "label": "M3 insert (rear clamp, from split face)",
+   "d": 4.2,
+   "depth": 6.7,
+   "chamfer": 1.0
+  },
+  {
+   "part": "leg_clamp_rear_low_R",
+   "kind": "insert",
+   "pos": [
+    1135.0,
+    383.0,
+    54.0
+   ],
+   "dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "label": "M3 insert (rear clamp, from split face)",
+   "d": 4.2,
+   "depth": 6.7,
+   "chamfer": 1.0
+  },
+  {
+   "part": "leg_clamp_rear_low_R",
+   "kind": "insert",
+   "pos": [
+    1165.0,
+    347.0,
+    54.0
+   ],
+   "dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "label": "M3 insert (rear clamp, from split face)",
+   "d": 4.2,
+   "depth": 6.7,
+   "chamfer": 1.0
+  },
+  {
+   "part": "leg_clamp_rear_low_R",
+   "kind": "insert",
+   "pos": [
+    1165.0,
+    383.0,
+    54.0
+   ],
+   "dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "label": "M3 insert (rear clamp, from split face)",
+   "d": 4.2,
+   "depth": 6.7,
+   "chamfer": 1.0
+  },
+  {
+   "part": "leg_clamp_rear_cap_R",
+   "kind": "screw",
+   "pos": [
+    1135.0,
+    347.0,
+    67.8
+   ],
+   "dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "label": "M3x20 rear clamp cap -> lower insert",
+   "id": "leg_clamp_rear_R-1",
+   "screw_len": 20,
+   "head_surface": "upper",
+   "d": 3.5
+  },
+  {
+   "part": "leg_clamp_rear_cap_R",
+   "kind": "screw",
+   "pos": [
+    1135.0,
+    383.0,
+    67.8
+   ],
+   "dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "label": "M3x20 rear clamp cap -> lower insert",
+   "id": "leg_clamp_rear_R-2",
+   "screw_len": 20,
+   "head_surface": "upper",
+   "d": 3.5
+  },
+  {
+   "part": "leg_clamp_rear_cap_R",
+   "kind": "screw",
+   "pos": [
+    1165.0,
+    347.0,
+    67.8
+   ],
+   "dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "label": "M3x20 rear clamp cap -> lower insert",
+   "id": "leg_clamp_rear_R-3",
+   "screw_len": 20,
+   "head_surface": "upper",
+   "d": 3.5
+  },
+  {
+   "part": "leg_clamp_rear_cap_R",
+   "kind": "screw",
+   "pos": [
+    1165.0,
+    383.0,
+    67.8
+   ],
+   "dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "label": "M3x20 rear clamp cap -> lower insert",
+   "id": "leg_clamp_rear_R-4",
+   "screw_len": 20,
+   "head_surface": "upper",
+   "d": 3.5
+  },
+  {
+   "part": "leg_foot_R",
+   "kind": "bore",
+   "pos": [
+    -78.0,
+    365.0,
+    -137.0
+   ],
+   "dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "label": "leg socket",
+   "d": 16.2,
+   "length": 22.0,
+   "teardrop": false
+  },
+  {
+   "part": "leg_foot_R",
+   "kind": "screw",
+   "pos": [
+    -69.5,
+    378.85,
+    -146.0
+   ],
+   "dir": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "label": "M3x12 socket slit clamp",
+   "d": 3.5,
+   "length": 8.200000000000001,
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "id": "leg_foot-slit",
+   "screw_len": 12,
+   "head_surface": "rear"
+  },
+  {
+   "part": "leg_foot_R",
+   "kind": "insert",
+   "pos": [
+    -78.6,
+    378.85,
+    -146.0
+   ],
+   "dir": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "label": "M3 insert (slit clamp)",
+   "d": 4.2,
+   "depth": 6.7,
+   "chamfer": 1.0
+  }
+ ],
+ "loads": {
+  "assume": {
+   "mass_kg": 8.9,
+   "v_sink_m_s": 1.5,
+   "E_carbon_MPa": 70000.0,
+   "legs": 4,
+   "spring": "붐 외팔보 (노드 클램프 고정) 굽힘만, 다리·PLA·발 눌림은 더 부드럽게 함 → 아래 값은 위쪽(보수) 추정"
+  },
+  "E_kin_J": 10.01,
+  "boom_I_mm4": 5438.0,
+  "boom_Z_mm3": 435.0,
+  "arm_front_mm": 551.8,
+  "arm_rear_mm": 594.0,
+  "k_front_N_mm": 6.8,
+  "k_rear_N_mm": 5.45,
+  "cases": {
+   "4legs": {
+    "defl_mm": 32.4,
+    "F_total_N": 793.0,
+    "n_g": 9.1,
+    "F_leg_N": 198.0,
+    "boom_root_M_Nm": 117.8,
+    "boom_sigma_MPa": 271.0
+   },
+   "2legs_same_end": {
+    "defl_mm": 45.3,
+    "F_total_N": 616.0,
+    "n_g": 7.1,
+    "F_leg_N": 308.0,
+    "boom_root_M_Nm": 183.1,
+    "boom_sigma_MPa": 421.0
+   },
+   "project_4g_x1.5": {
+    "F_leg_N": 131.0,
+    "n_g": 6.0,
+    "note": "computeDesign struct.FfootU (현재 착륙장치 설계 하중 = 4 g × 1.5 / 발 4개)",
+    "boom_root_M_Nm": 77.8,
+    "boom_sigma_MPa": 179.0,
+    "defl_mm": 24.0
+   }
+  },
+  "leg": {
+   "tube": "Ø16/14",
+   "I_mm4": 1331.0,
+   "Z_mm3": 166.4,
+   "L_cantilever_mm": 164.0,
+   "Euler_Pcr_N_K2": 8549.0,
+   "buckling_margin": 27.8,
+   "side_mu": 0.5,
+   "M_side_Nm": 25.3,
+   "sigma_side_MPa": 152.0,
+   "tip_side_defl_mm": 2.4,
+   "torque_on_boom_Nm": 33.8
+  },
+  "leg_alternatives": {
+   "Ø12/10": {
+    "sigma_side_MPa": 288.0,
+    "Pcr_N": 3384.0,
+    "g_per_m": 53.6
+   },
+   "Ø14/12": {
+    "sigma_side_MPa": 204.0,
+    "Pcr_N": 5573.0,
+    "g_per_m": 63.3
+   },
+   "Ø16/14": {
+    "sigma_side_MPa": 152.0,
+    "Pcr_N": 8549.0,
+    "g_per_m": 73.0
+   },
+   "Ø12 rod": {
+    "sigma_side_MPa": 149.0,
+    "Pcr_N": 6536.0,
+    "g_per_m": 175.3
+   }
+  },
+  "boom_sigma_vs_leg_x": [
+   {
+    "leg": "front",
+    "x": -78.0,
+    "arm": 551.8,
+    "sigma_proj_MPa": 166.0,
+    "sigma_4legs_energy_MPa": 251.0
+   },
+   {
+    "leg": "front",
+    "x": -23.5,
+    "arm": 497.2,
+    "sigma_proj_MPa": 150.0,
+    "sigma_4legs_energy_MPa": 226.0
+   },
+   {
+    "leg": "front",
+    "x": 100.0,
+    "arm": 373.8,
+    "sigma_proj_MPa": 113.0,
+    "sigma_4legs_energy_MPa": 170.0
+   },
+   {
+    "leg": "front",
+    "x": 250.0,
+    "arm": 223.8,
+    "sigma_proj_MPa": 67.0,
+    "sigma_4legs_energy_MPa": 102.0
+   },
+   {
+    "leg": "rear",
+    "x": 1150.0,
+    "arm": 594.0,
+    "sigma_proj_MPa": 179.0,
+    "sigma_4legs_energy_MPa": 270.0
+   },
+   {
+    "leg": "rear",
+    "x": 1030.5,
+    "arm": 474.5,
+    "sigma_proj_MPa": 143.0,
+    "sigma_4legs_energy_MPa": 216.0
+   },
+   {
+    "leg": "rear",
+    "x": 900.0,
+    "arm": 344.0,
+    "sigma_proj_MPa": 104.0,
+    "sigma_4legs_energy_MPa": 157.0
+   },
+   {
+    "leg": "rear",
+    "x": 750.0,
+    "arm": 194.0,
+    "sigma_proj_MPa": 58.0,
+    "sigma_4legs_energy_MPa": 88.0
+   }
+  ],
+  "boom_allow_MPa": 150,
+  "torsion": {
+   "h_axis_to_ground_mm": 219.5,
+   "T_proj_mu03_Nm": 8.6,
+   "T_energy_mu05_Nm": 33.8,
+   "pin_PLA_d3.2_cap_Nm_est": 3.0,
+   "screw_M3_bearing_CF_cap_Nm_est": 11.2,
+   "note": "옆 마찰 × (붐 축 ↔ 땅) = 붐 비틀림. PLA 핀 Ø3.2 전단 30 MPa, 카본 벽 1 mm 지압 300 MPa (추정)"
+  },
+  "node_couple_N": 1328.0,
+  "node_pitch_mm": 82.25
+ },
+ "elapsed_s": 1.6
+}

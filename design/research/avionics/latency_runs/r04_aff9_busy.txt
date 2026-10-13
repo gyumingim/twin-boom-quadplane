@@ -1,0 +1,33 @@
+# r04_aff9_busy 2026-10-13 16:11:21 args: --ez native true --el dur 60000 --ei nice -10 --ei affinity 512 --ez busy true --ez canary true --ei canaryaff 256 --ez dual true --ei dualaff 128
+Unknown command: get-fixed-performance-mode-enabled
+Thermal Status: 0
+	Temperature{mValue=58.4, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=35.9, mType=3, mName=SKIN, mStatus=0}
+	Temperature{mValue=35.8, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=33.1, mType=3, mName=SKIN, mStatus=0}
+	TemperatureThreshold{mType=3, mName=SKIN, mHotThrottlingThresholds=[36.0, 38.0, 40.0, 42.0, 45.0, 60.0, 90.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+RESULT NAME r04_aff9_busy SUSTAINED requested=false supported=false
+RESULT CONFIG dur_ms=60000 nice=-10(applied) aff=0x200 busy=1 adpf=0 aaudio=0 aaSpinUs=0 aaFrames=0 aaExcl=1 canary=1(aff 0x100) dual=1(aff 0x80)
+RESULT ADPF off
+RESULT AAUDIO off
+RESULT R1 Accel rate=499.7Hz n=29484 lat_ms[p50=0.345 p90=0.970 p99=1.427 p99.9=2.696 max=6.87] >5ms=2 >10ms=0
+RESULT R1 Gyro  rate=499.7Hz n=29484 lat_ms[p50=0.347 p90=0.973 p99=1.432 p99.9=3.094 max=6.87] >5ms=2 >10ms=0
+RESULT R1 ALL   n=58968 lat_ms[p50=0.346 p99=1.430 p99.9=2.890 max=6.87]
+RESULT R1 rxInterval_ms hist: <0.5=4424 0.5-1.5=6315 1.5-2.5=16954 2.5-3.5=6126 3.5-5=21 5-10=17 10-20=0 >20=0 max=7.90
+RESULT R1 batch(events/read) mean=1.74 max=8 reads=33858
+RESULT R1 loopGap_us(sampled) p50=0.7 p99=0.8 max=4641 >1ms=5 >3ms=3
+RESULT R1 SPIKE t=44.938s lat=6.87ms batch=8 spikesInRead=2 loopGap=0.02ms other=6.95ms canary=0.00ms cpu=9 -> UP
+RESULT R1 SPIKE t=53.323s lat=5.18ms batch=1 spikesInRead=1 loopGap=0.01ms other=5.20ms canary=0.00ms cpu=9 -> UP
+RESULT R1 SPIKE t=53.323s lat=5.20ms batch=1 spikesInRead=1 loopGap=0.00ms other=5.21ms canary=0.00ms cpu=9 -> UP
+RESULT R1 SPIKES events=4 episodes=3 verdict APP=0 UP=3 unknown=0 withSYS=0
+RESULT R2 Accel rate=499.7Hz n=29485 lat_ms[p50=0.377 p90=1.003 p99=1.459 p99.9=2.902 max=6.95] >5ms=2 >10ms=0
+RESULT R2 Gyro  rate=499.7Hz n=29485 lat_ms[p50=0.378 p90=1.004 p99=1.462 p99.9=3.144 max=6.95] >5ms=2 >10ms=0
+RESULT R2 ALL   n=58970 lat_ms[p50=0.377 p99=1.461 p99.9=2.953 max=6.95]
+RESULT R2 rxInterval_ms hist: <0.5=4431 0.5-1.5=6286 1.5-2.5=16953 2.5-3.5=6145 3.5-5=24 5-10=19 10-20=0 >20=0 max=7.96
+RESULT R2 batch(events/read) mean=1.74 max=8 reads=33859
+RESULT R2 SPIKE t=44.938s lat=6.95ms batch=8 spikesInRead=2 loopGap=-1.00ms other=6.87ms canary=0.00ms cpu=7 -> UP
+RESULT R2 SPIKE t=53.323s lat=5.20ms batch=1 spikesInRead=1 loopGap=-1.00ms other=5.18ms canary=0.00ms cpu=7 -> UP
+RESULT R2 SPIKE t=53.323s lat=5.21ms batch=1 spikesInRead=1 loopGap=-1.00ms other=5.20ms canary=0.00ms cpu=7 -> UP
+RESULT R2 SPIKES events=4 episodes=3 verdict APP=0 UP=3 unknown=0 withSYS=0
+RESULT CANARY n=59987 overshoot_ms p50=0.076 p99=0.101 p99.9=0.128 max=2.74 >2ms=2
+RESULT RAW /storage/emulated/0/Android/data/com.quadplane.imurate/files/r04_aff9_busy.csv

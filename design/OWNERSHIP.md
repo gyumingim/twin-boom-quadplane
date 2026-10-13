@@ -8,7 +8,7 @@
 | 역할 | 하는 일 | 쓰는 파일 (소유) | 읽기만 |
 |---|---|---|---|
 | **사용자** | 요구 확정, 리비전 시작·종료 승인, 비행 안전 항목 승인 | `design/REQUIREMENTS.md`, `design/DECISIONS.md` (에이전트는 사용자 지시가 있을 때만 대신 적음) | — |
-| **오케스트레이터 / 통합 담당 (integrator)** | 작업 나누기, 공용 파일·인터페이스 수정, 빌드 통합, 커밋 | `design/airframe_design.html`(computeDesign), `design/cad/cadlib.py`, `geom.py`, `geom_*.json`, `fus_common.py`, `iface_*.py`, `build_all.py`, `REV*_REQUIREMENTS.md`, `design/cad/README.md`, `design/CHANGE_REQUESTS.md`(정리), 루트 `PROGRESS.md`, `CLAUDE.md`, `AGENTS.md`, `design/OWNERSHIP.md`, `tools/` | 전부 |
+| **오케스트레이터 / 통합 담당 (integrator)** | 작업 나누기, 공용 파일·인터페이스 수정, 빌드 통합, 커밋 | `design/airframe_design.html`(computeDesign), `design/cad/cadlib.py`, `geom.py`, `geom_*.json`, `fus_common.py`, `iface_*.py`, `build_all.py`, `REV*_REQUIREMENTS.md`, `design/cad/README.md`, `design/cad/coupons/`(rev3.8 시편 STL), `design/cad/concepts/gv293_tail·wide_hatch·rev38_bond_vol`(개념 사본, 2026-10-11), `design/CHANGE_REQUESTS.md`(정리), 루트 `PROGRESS.md`, `CLAUDE.md`, `AGENTS.md`, `design/OWNERSHIP.md`, `tools/` | 전부 |
 | **날개 담당** | 중앙·외측 날개, 보조익, 서보 덮개 | `design/cad/parts_wing.py` | geom, cadlib, iface |
 | **동체 담당** | 동체 외피·중앙 몸체, 해치, 내부 | `design/cad/parts_fus_shell.py`, `parts_fus_hatch.py`, `parts_fus_internal.py`, `parts_fuselage.py` | `fus_common.py`, iface |
 | **노드 담당** | 노드 블록(날개↔붐), 붐 캡, 구입 모터 마운트 참조 | `design/cad/parts_nodes.py` | iface |

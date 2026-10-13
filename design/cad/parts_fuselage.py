@@ -1,1446 +1,990 @@
-"""parts_fuselage.py — 동체(포드) 출력 파트 (build123d 0.11, Fusion/MCP 없음)
+"""parts_fuselage.py — rev3 동체 모듈 실행 (build_all.py 가 부름)
 
-    python parts_fuselage.py            # 만들고 검사하고 out/stl, out/step, out/manifest.json 에 내보냄
-    python parts_fuselage.py b=2000     # 다른 날개폭 (geom.load 입력)
-    from parts_fuselage import build; parts = build()      # {이름: Part(dict)}
+    python parts_fuselage.py            # 만들고 검사하고 cl.OUT_DIR (CAD_OUT 환경변수) 의 stl/step/manifest 에 내보냄
+    python parts_fuselage.py --no-export   # 만들고 검사만
+    from parts_fuselage import build; parts, refs, oml, info = build()
 
-소스: airframe_design.html computeDesign (fus.st 단면표, 코 연장, 해치, 새들, 기어, 방화벽)
-      modules/parts.js partsDerive (K.sad, K.hatch, K.fw, K.gear, K.bat, K.fc)
-좌표: x 코 끝 0 → 뒤 +, y 오른쪽 +, z 위 +, mm.
+모듈:
+  parts_fus_shell.py     외형 Oml (목업 RootFillet 방식 단면 닫기) · 메시 커널 · 외피 조각 (코 1·2, 합친 중앙 조각, 꼬리) · 겹침 이음 · 이음판
+  parts_fus_hatch.py     해치 (나사 4, 자석 없음) · 방화벽 (AT3520 시판 마운트, 패턴 [확인 필요 B9])
+  parts_fus_internal.py  배터리 받침 (코 조각 일체) · 착륙장치 인서트 보스 + 반 격벽 · 전자장비 판
+출력: out/fus_rev3_check.json (검사 · OML 돌출 · 무게 · 예산), out/img/fus_rev3_*.png
 
-단면: JS 와 같은 둥근 사각형 (반폭 w, 윗면 zt, 아랫면 zb, 모서리 R rc). 각 단면을 64 점 주기 스플라인으로
-      만들어 매끈한 로프트. 코(x < st1.x)는 JS 의 rcf = 1 을 따라 완전 둥근 단면 (JS rcAt 는 rc 를 0 까지
-      선형 보간 — 코 끝이 각지는 것은 rcf 의도와 달라 바꿈).
+rev3.8 (2026-10-11, 동체 담당 — 계획서 design/cad/REV3_8_PLAN.md 2-B · 2-C, fus_common.BOND = True 일 때만. False 면 rev3.7a 그대로):
+  * 접착 이음 (CR-B1): x 207 U 커플러 링 → 접착 U 띠 fus_bond_band_x207, x 414 · 651 → 포드 단면 슬리브 + 뿌리 깃 (렌즈 구간 제외).
+    이음 나사 24 · 인서트 24 · 혀 · 패드 없음. 접착 이음 표 = info["bond"] (fus_rev3_check.json).
+  * 넓은 해치 A·B (CR-H1) + 둘레 턱 · 세움턱 · 기수/뒤 지붕 덧판 + 구입 토글 걸쇠 2 (CR-H2, 나사 M3×8 8 + 인서트 8) — 해치 나사 4 없음.
+  * 전자장비 칸 (CR-E1): FC 판 없음 → 코 2 에 폰 홀스터 · STM32 보드 · 수신기 · 푸셔 ESC 받침 (일체, 나사 없음).
 
-파트 구성 (자세한 것은 각 파트 meta):
-  외피 (LW-PLA, 실제 얇은 외피 tF)      fus_shell_s0..s3   — 분할 x = print.cuts.F, 코 위로 세워 출력.
-                                        분할면마다 외피 일체 플랜지 링 + M3×8 3개 (인서트) + 출력 핀 2개 — 칼라·접착 없음
-  해치 (LW-PLA, 외피)                   fus_hatch_a/b      — 따로 열리는 2장, 자석 6쌍, b 앞 턱에 a 가 얹힘
-  기어 마운트 (PLA)                     fus_gear_mount_<x> — 링 프레임 + 하드포인트 한 몸, 기어 볼트가 외피째 조임
-  뒤 아치 쐐기 (PLA)                    fus_gear_wedge_<x>
-  배터리 트레이 (PLA)                   fus_bat_tray       — 레일 일체 U 채널, 바닥 나사 M3×8 2
-  새들·FC 유닛 (PLA)                    fus_saddle_fc      — 새들판 + 날개 볼트 인서트 4 + FC 선반 + 기둥, 바닥 나사 2
-  방화벽 (PLA, 열차단판 필수)           fus_firewall       — 반경 M3 인서트 4, 모터 M3 4, 롱저론 소켓 2
-  참조 (STEP 만)                        ref: 롱저론 Ø4 ×2
-외형 (Mugin GV400 식): 타원 달걀형 코, 코→날개 앞전까지 오르는 등 페어링, 날개 아랫면에 0.5 틈으로 맞춘 새들,
-  좌우 오목 날개 뿌리 필렛, 뒷전 뒤 꼬리콘으로 매끈하게. 탑재 카메라(FPV·짐벌) 없음.
+rev3.2 (2026-10-06): 기본 커널 = NURBS (parts_fus_shell 머리말). `--mesh` (또는 FUS_KERNEL=mesh) = rev3.1 메시 커널.
+  NURBS 에서 p.shape = OCC BRep (겉면 B-spline), p.m = 검사용 닫힌 메시 (= STL 삼각형, _check_mesh).
+  rev3.2 리뷰 반영 (2026-10-06, reviews/rev3_2_fus_nurbs_review.md D1·D3·D5·D6):
+  * STL = 절대 처짐 0.01 mm / 0.2 rad + ForceFaceDeflection (mesh_abs). cadlib.export_stl (build123d '상대' 처짐) 은 이 프로세스에서만
+    _export_stl_abs 로 바꿔 끼움. 내보낸 삼각형으로 STL 점검 (stl_check / _stl_eval): 비다양체·열린 모서리 0, 곡면 오차 ≤ 0.05 mm,
+    |STL 부피 − BRep 부피| ≤ 0.5 % → 못 넘으면 BAD. BRep 모서리 허용 오차 (edge_tols) 는 참고로 기록.
+  * 부피·부피 중심 = 절대 처짐 메시 두 개 (0.01 · 0.02) Richardson 외삽 (mesh_props) — OCC 적분 쓰지 않음.
+rev3 수정 (2026-10-05, 리뷰 rev3_fus_review.md D1~D10):
+  * 외피 조각·해치·방화벽 = manifold3d 메시 불리언 (늘 닫힌 2-다양체) → MESH_TOL 로 줄여 평면 삼각형 BRep 솔리드 → export_part.
+    (매끈한 BRep 로프트 + OCC 불리언은 조각마다 수십~수백 초, 결과가 자주 무효 — D1·D3·C9)
+  * 무게: 부피 = BRepGProp eps 적분 (AccSolid). build123d 기본 .volume 은 로프트에서 9~18 % 틀렸음. fill 은 슬라이서 채움 뜻 그대로 (D2).
+    light 파트 (방화벽·FC 판) = LIGHT_RULES block (벽 1.05 + 채움 6.81 %) + 100 % modifier (rev3.3 리뷰 D1: out/stl/<파트>__mod100.stl 내보냄,
+    manifest est_mass_g 에 포함 — min(겹친 부피, 부피 − 벽 몫) · (1 − 채움), cadlib.gyroid_mass 와 같은 식).
+  * 검사 = 메시 기준 (솔리드 수, 열린 모서리, 인서트 벽, 구멍, OML 돌출 x 0.2 간격·허용 0.3, 겹침).
 """
 from __future__ import annotations
 
+import json
 import math
 import sys
 import time
-from dataclasses import dataclass, field
 from pathlib import Path
 
 CAD_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(CAD_DIR))
 
 import geom  # noqa: E402
+from build123d import Compound, Solid, Vector  # noqa: E402
 import cadlib as cl  # noqa: E402
-from build123d import (Compound, Edge, Face, Location, Plane, Pos, RectangleRounded, Rot, Solid,  # noqa: E402
-                       Vector, Vertex, Wire)
+import fus_common as fc  # noqa: E402
+import iface_wing_fus as IF  # noqa: E402
+import parts_fus_hatch  # noqa: E402
+import parts_fus_internal  # noqa: E402
+import parts_fus_shell as SH  # noqa: E402
 
-NOSE_UP = Rot(0, 90, 0)      # 모델 x → 아래 (코가 위, 뒤 분할면이 베드)
-NOSE_DOWN = Rot(0, -90, 0)   # 모델 x → 위
-FLIP = Rot(180, 0, 0)        # 위아래 뒤집기
-UPRIGHT = Rot(0, 0, 0)
-NOSE_X0 = 0.05               # 코 끝 평면 마개 위치 (x 0 의 꼭지점 대신, 지름 ≈ 3)
-
-
-# ====================================================================== 기본 도구
-def _s(shape):
-    """불리언 결과 → Solid (하나) 또는 Compound (여러 개)"""
-    if shape is None:
-        return None
-    sols = shape.solids() if hasattr(shape, "solids") else [shape]
-    if len(sols) == 1:
-        return sols[0]
-    return Compound(list(sols))
+ORIENT = {"fus_nose_1": fc.NOSE_UP, "fus_nose_2": fc.NOSE_DOWN, "fus_centre": fc.NOSE_UP, "fus_tail": fc.NOSE_UP}
+PRINT_NOTE = {"fus_nose_1": "뒤 분할면을 베드에 (코가 위) — 서포트 없음 (달걀 코 끝 Ø≈0 꼭지는 위)",
+              "fus_nose_2": "앞 분할면을 베드에 (뒤끝 혀가 위)",
+              "fus_centre": "시위 방향 = 출력 Z (앞 분할면 위, 뒤 분할면을 베드에) — 날개 뿌리가 옆으로 수평, 서포트 없음",
+              "fus_tail": "뒤 끝(방화벽 쪽)을 베드에, 앞끝 혀가 위"}
+RHO = 1.24
+NOSE_MIN_X = 0.06       # oml_check 코 끝 비교 x 하한 (NOSE_X0 0.05 마개 바로 뒤)
 
 
-CUT_WARN = []
+class AccSolid(Solid):
+    """build123d Solid 와 같고 .volume 만 정확한 적분 (BRepGProp eps 1e-4).
+    build123d 기본 .volume (eps 없음) 은 매끈한 로프트에서 9~18 % 틀림 (2026-10-05 시험: OML 14.48 → 정확 13.28 dm³ = 메시).
+    cadlib.export_part 가 part.volume 으로 무게를 내므로 fill 에 보정 계수를 넣지 않고 부피 자체를 바로잡는다 (리뷰 D2).
+    → 통합 담당 요청: cadlib 부피 계산을 eps 적분으로 (모든 모듈 로프트 파트에 해당)."""
+
+    @property
+    def volume(self):
+        return acc_volume(self)
 
 
-def cut(a, *bs):
-    """a − b … ; 결과 부피가 늘면 (OCC 불리언 실패) 경고 기록"""
-    for b in bs:
-        if b is not None:
-            v0 = a.volume
-            r = _s(a.cut(b))
-            if r.volume > v0 * (1 + 1e-6) + 1e-3:
-                rf = _fuzzy_cut(a, b)
-                if rf is not None and rf.is_valid and rf.volume <= v0 * (1 + 1e-6):
-                    r = rf
-                else:
-                    CUT_WARN.append(f"cut 전후 부피 계산 불일치 (OCC 적분; 구멍은 check 의 점 검사로 확인) {v0:.1f} → {r.volume:.1f} @ {b.bounding_box().center()}")
-            if a.is_valid and not r.is_valid:              # 결과가 무효면 퍼지 → 아주 작게 옮긴 도구 순으로 다시
-                for alt in (lambda: _fuzzy_cut(a, b, 1e-3), lambda: _s(a.cut(Pos(0.013, 0.007, 0.011) * b)),
-                            lambda: _s(a.cut(Pos(-0.011, 0.0, -0.009) * b))):
-                    r2 = alt()
-                    if r2 is not None and r2.is_valid:
-                        r = r2
-                        break
-                else:
-                    CUT_WARN.append(f"cut 결과 무효 @ {b.bounding_box().center()}")
-            a = r
-    return a
+_VOL = {}
 
 
-def _fuzzy_cut(a, b, tol=1e-3):
-    """OCC 퍼지 불리언 (거의 겹치는 면에서 일반 cut 이 실패할 때)"""
-    from OCP.BRepAlgoAPI import BRepAlgoAPI_Cut
-    from OCP.TopTools import TopTools_ListOfShape
-    try:
-        op = BRepAlgoAPI_Cut()
-        la, lb = TopTools_ListOfShape(), TopTools_ListOfShape()
-        la.Append(a.wrapped); lb.Append(b.wrapped)
-        op.SetArguments(la); op.SetTools(lb); op.SetFuzzyValue(tol); op.Build()
-        if not op.IsDone():
-            return None
-        return _s(Compound(op.Shape()))
-    except Exception:
-        return None
+def acc_volume(shape, eps=1e-4):
+    """부피 mm³.
+    메시 커널 (평면 BRep): BRepGProp eps 적분 (rev3.1 과 같음).
+    NURBS: mesh_props — 절대 처짐 BRepMesh (ForceFaceDeflection) 두 개 (STL_TOL · 2·STL_TOL) 의 부호 부피를 Richardson 외삽 (모양마다 한 번, 캐시).
+      얇은 외피 + 큰 B-spline 면에서 OCC 적분이 틀림 (2026-10-06, 합친 중앙 조각): eps 1e-4 → 55 914, eps 1e-3 → 57 029,
+      GK 1e-4 → 123 069 ~ 127 142 (실행마다 다름). 리뷰 rev3_2 D2·D3.
+      절대 처짐 메시 수렴 (합친 중앙 조각, 2026-10-06 fix): (0.02, 0.3) 127 249 · (0.01, 0.2) 127 302 · (0.005, 0.5) 127 331 ·
+      (0.003, 0.3) 127 343 mm³ → mesh_props 의 Richardson 외삽 (0.01 · 0.02) 127 355."""
+    return mesh_props(shape)[0]
 
 
-def fuse(a, *bs):
-    for b in bs:
-        if b is not None:
-            if a is None:
-                a = b
-                continue
-            r = _s(a.fuse(b))
-            if a.is_valid and b.is_valid and not r.is_valid:      # 무효면 아주 작게 옮겨 다시
-                for d in ((0.013, 0.007, 0.011), (-0.011, 0.0, -0.009)):
-                    r2 = _s(a.fuse(Pos(*d) * b))
-                    if r2.is_valid:
-                        r = r2
-                        break
-            a = r
-    if a is None:
-        return None
-    c = _s(a.clean())
-    return c if (c.is_valid or not a.is_valid) else a
+_PROPS = {}
 
 
-def common(a, b):
-    return _s(a.intersect(b))
+def mesh_props(shape):
+    """(부피 mm³, 부피 중심 (x, y, z) mm). 캐시.
+    NURBS: 절대 처짐 메시 두 개 (STL_TOL, 2·STL_TOL) 의 부호 부피 · 1차 모멘트를 Richardson 외삽.
+    메시 커널: BRepGProp eps 1e-4 (평면 삼각형 BRep 에서는 정확)."""
+    key = hash(shape.wrapped)
+    if key in _PROPS:
+        return _PROPS[key]
+    if not SH.is_nurbs():
+        from OCP.BRepGProp import BRepGProp
+        from OCP.GProp import GProp_GProps
+        p = GProp_GProps()
+        BRepGProp.VolumeProperties_s(shape.wrapped, p, 1e-4, False)
+        c = p.CentreOfMass()
+        r = (float(p.Mass()), (round(c.X(), 2), round(c.Y(), 2), round(c.Z(), 2)))
+    else:
+        # Richardson 외삽: 메시 부피 오차는 처짐 d 에 거의 비례 → V ≈ 2·V(d) − V(2d).
+        # V(d) = STL 삼각형 (STL_TOL / STL_ANG — 이미 있으면 그대로), V(2d) = 복사본을 (2·STL_TOL, VOL_ANG2) 로.
+        # 합친 중앙 조각: V(0.02) 127 249 · V(0.01) 127 302 → 127 355; 직접 고운 메시 0.005 → 127 331, 0.003 → 127 343 (차 ≤ 0.01 %).
+        # 0.005 직접 메시 (파트 합 약 70 s) 대신 약 10 s.
+        from OCP.BRepBuilderAPI import BRepBuilderAPI_Copy
+        if not _has_mesh(shape.wrapped):
+            mesh_abs(shape.wrapped, STL_TOL, STL_ANG)
+        v1, c1 = _vol_cg(_stl_tris(shape.wrapped))
+        cp = BRepBuilderAPI_Copy(shape.wrapped, True, False).Shape()   # 복사본 (삼각형 없이) — 원본의 STL 삼각형을 건드리지 않음
+        mesh_abs(cp, 2 * STL_TOL, VOL_ANG2, clean=False)
+        v2, c2 = _vol_cg(_stl_tris(cp))
+        v = 2 * v1 - v2
+        c = tuple(round((2 * v1 * a - v2 * b) / v, 2) for a, b in zip(c1, c2))
+        r = (v, c)
+    _PROPS[key] = r
+    return r
 
 
-def box(x0, x1, y0, y1, z0, z1) -> Solid:
-    return Solid.make_box(x1 - x0, y1 - y0, z1 - z0, Plane((x0, y0, z0)))
+STL_FULL_AT_BUILD = True        # main(): 내보낼 때는 False (내보낸 삼각형으로 점검)
+VOL_ANG2 = 0.3                  # 부피 외삽용 거친 메시 각도 (처짐 2·STL_TOL)
+STL_TOL, STL_ANG = 0.01, 0.2    # NURBS STL 절대 처짐 + ForceFaceDeflection. 리뷰 rev3_2 D1: build123d export_stl 은 '상대' 처짐이라
+                                # 큰 B-spline 면에서 오차 1.15 mm (삼각형 변 95~207 mm). 절대 0.01 만으로는 면 처짐이 모서리 쪽 값으로
+                                # 커져 1.5 mm → ForceFaceDeflection 으로 면 처짐을 강제하면 실제 오차 ≤ 0.04 mm (2026-10-06 fix)
+STL_MAX_DEV = 0.05              # STL 문턱: 삼각형 점 → 곡면 거리 (mm)
+STL_MAX_DVOL = 0.005            # STL 문턱: |STL 부피 − BRep 부피| / BRep 부피
+STL_RETRY = ((0.008, 0.2), (0.009, 0.2), (0.007, 0.2), (0.006, 0.2), (0.002, 0.2))   # 문턱을 못 넘으면 차례로 다시 메시 (rev3.3, 문턱 그대로). BRepMesh 결과가 처짐값에 들쭉날쭉 (nose_2: 0.01·0.005·0.003 실패, 0.008·0.002 통과)
 
 
-def cyl(p0, direction, length, d) -> Solid:
-    """p0 에서 direction 으로 length, 지름 d"""
-    return Solid.make_cylinder(d / 2, length, Plane(origin=Vector(p0), z_dir=Vector(direction).normalized()))
+def mesh_abs(wrapped, tol, ang, clean=True):
+    """절대 처짐 BRepMesh (ForceFaceDeflection — 면 처짐을 모서리 처짐으로 키우지 않음). wrapped = TopoDS_Shape.
+    clean=False 면 이미 있는 (같거나 더 고운) 삼각형은 OCC 가 그대로 둠."""
+    from OCP.BRepMesh import BRepMesh_IncrementalMesh
+    from OCP.BRepTools import BRepTools
+    from OCP.IMeshTools import IMeshTools_Parameters
+    if clean:
+        BRepTools.Clean_s(wrapped)
+    P = IMeshTools_Parameters()
+    P.Deflection, P.Angle, P.Relative, P.InParallel = tol, ang, False, True
+    P.ForceFaceDeflection = True
+    BRepMesh_IncrementalMesh(wrapped, P)
 
 
-def join_lofts(a, b, xj):
-    """같은 단면 와이어를 공유하는 두 로프트를 이음면(x = xj 평면 마개)을 빼고 꿰매 하나의 솔리드로 (불리언 fuse 대신)"""
-    from OCP.BRepBuilderAPI import BRepBuilderAPI_Sewing, BRepBuilderAPI_MakeSolid
-    from OCP.TopoDS import TopoDS
-    from OCP.TopAbs import TopAbs_SHELL
+def _has_mesh(wrapped):
+    """모든 면에 삼각형이 있는지"""
+    from OCP.BRep import BRep_Tool
+    from OCP.TopAbs import TopAbs_FACE
     from OCP.TopExp import TopExp_Explorer
-
-    def keep(f):
-        bb = f.bounding_box()
-        return not (abs(bb.min.X - xj) < 1e-4 and abs(bb.max.X - xj) < 1e-4)
-    sw = BRepBuilderAPI_Sewing(1e-4)
-    for f in [f for f in a.faces() if keep(f)] + [f for f in b.faces() if keep(f)]:
-        sw.Add(f.wrapped)
-    sw.Perform()
-    ex = TopExp_Explorer(sw.SewedShape(), TopAbs_SHELL)
-    mk = BRepBuilderAPI_MakeSolid()
+    from OCP.TopLoc import TopLoc_Location
+    from OCP.TopoDS import TopoDS
+    ex = TopExp_Explorer(wrapped, TopAbs_FACE)
     while ex.More():
-        mk.Add(TopoDS.Shell_s(ex.Current()))
+        if BRep_Tool.Triangulation_s(TopoDS.Face_s(ex.Current()), TopLoc_Location()) is None:
+            return False
         ex.Next()
-    s = Solid(mk.Solid())
-    if s.volume < 0:
-        s = Solid(s.wrapped.Reversed())
-    if not s.is_valid or abs(s.volume - (a.volume + b.volume)) > 1e-3 * (a.volume + b.volume):
-        s = fuse(a, b)                                     # 꿰매기 실패 시 불리언
-    return s
-
-
-def mirror_y(shape):
-    return shape.mirror(Plane.XZ)
-
-
-def largest(shape):
-    sols = shape.solids()
-    return max(sols, key=lambda s: s.volume) if sols else shape
-
-
-@dataclass
-class Part:
-    name: str
-    shape: object
-    material: str
-    construction: str
-    orient: object = UPRIGHT
-    hw: cl.HwLog = field(default_factory=cl.HwLog)
-    meta: dict = field(default_factory=dict)
-    inserts: list = field(default_factory=list)     # [(pos, dir)] → 벽 검사
-    fill: float | None = None
-
-
-# ====================================================================== 동체 기하
-class Fus:
-    """동체 단면·로프트 도구 (geom.Geom 기반)"""
-
-    # ---- Mugin 식 외형 상수 ----
-    XN = 100.0          # 타원 코 길이 (옆·바닥·폭) — 코 끝에서 접선 연속
-    XT = 330.0          # 등 페어링(윗면) 타원이 최고 높이에 닿는 x (해치 자석 x 295 와 떨어지게)
-    WING_CLR = 0.5      # 날개 아랫면과 동체 새들 사이 틈
-    DELTA0 = 10.0       # 날개 아래 로프트 윗면을 날개 아랫면보다 이만큼 올려 그린 뒤 날개 모양으로 잘라냄
-    RF_MAX, RF_END = 26.0, 9.0   # 날개 뿌리 필렛(오목) 반경: 가운데 / 앞·뒤 끝
-
-    def __init__(self, g):
-        self.g = g
-        self.F = g.fus
-        self.K = g.K
-        self.T = float(g.K.tF)                 # 외피 두께 (LW 2줄 = 0.88)
-        self.x_n = self.F.st[1].x
-        self._cache = {}
-        # 날개 y=0 단면 (중앙날개는 비틀림·상반각 없음 → x 만의 함수)
-        pts = g.wing_section_xz(0.0)
-        i0 = min(range(len(pts)), key=lambda i: pts[i][0])
-        lo = pts[i0:]                                       # LE → TE 아랫면 (x 증가)
-        self.wx0, self.wz0 = pts[i0]                        # 앞전 최전방점
-        self.wx1 = max(p[0] for p in pts)                   # 뒷전
-        self._lo = lo
-        self.xLEf = self.wx0 - self.WING_CLR                # 페어링 앞면 (날개 앞전 앞 0.5)
-        self.xTEf = self.wx1 + self.WING_CLR
-        self.zH = self.lower(self.xLEf, self.WING_CLR)            # 등 페어링 높이 = 날개 앞전 높이 (계단 없이 앞전으로 흘러듦)
-        f100 = g.fus_at(self.XN)
-        self._n_end = (f100.w, f100.zb, f100.rc)
-
-    # ---- 날개 아랫면 ----
-    def lower(self, x, off=0.0):
-        """날개(y=0) 아랫면을 법선 방향으로 off 만큼 띄운 곡선의 z (x 가 날개 범위 밖이면 None)"""
-        P = self._lo_off(off)
-        if x < P[0][0] or x > P[-1][0]:
-            return None
-        return geom._interp([p[0] for p in P], [p[1] for p in P], x)
-
-    def _lo_off(self, off):
-        key = ("lo", round(off, 3))
-        if key in self._cache:
-            return self._cache[key]
-        lo = self._lo
-        out = []
-        n = len(lo)
-        for i in range(n):
-            a, b = lo[max(0, i - 1)], lo[min(n - 1, i + 1)]
-            tx, tz = b[0] - a[0], b[1] - a[1]
-            L = math.hypot(tx, tz) or 1.0
-            nx, nz = tz / L, -tx / L                         # 아랫면의 바깥(아래·앞) 법선
-            if i == 0:
-                nx, nz = -1.0, 0.0
-            out.append((lo[i][0] + nx * off, lo[i][1] + nz * off))
-        # x 단조 보장
-        mono = [out[0]]
-        for p in out[1:]:
-            if p[0] > mono[-1][0] + 1e-6:
-                mono.append(p)
-        mono[-1] = (lo[-1][0] + off, mono[-1][1])
-        self._cache[key] = mono
-        return mono
-
-    def cut_z(self, x, inset=0.0):
-        """날개 자리 잘라냄 평면 z (inset 만큼 안쪽 면). 날개 범위 밖이면 None"""
-        return self.lower(x, self.WING_CLR + inset)
-
-    @staticmethod
-    def _ss(t):
-        t = min(1.0, max(0.0, t))
-        return t * t * (3 - 2 * t)
-
-    # ---- 외형 (Mugin 식) ----
-    RT_W = 8.0          # 날개 아래 동체 윗모서리 반경 (새들을 넓게, 필렛이 나머지를 메움)
-    RT_IN = 25.0        # 앞전 뒤 이 길이 동안 윗모서리 반경을 rc → RT_W 로
-
-    def region(self, x, inset=0.0):
-        return "front" if x <= self.xLEf + 1e-9 else "rear"
-
-    def prof(self, x, region=None):
-        """바깥 단면 (w, zt, zb, rc, rt).  rc = 아래 모서리 반경, rt = 위 모서리 반경.
-        코: 타원 (접선 연속). 윗면: 코 끝 → XT 타원으로 올라 날개 앞전까지 수평(zH) = 등 페어링 (region 'front').
-        날개 구간 (region 'rear', 앞전 뒤): 윗면 = 날개 아랫면 − 0.5 (새들), 위 모서리 반경 RT_W.
-        뒷전 뒤 40 mm: 원래 꼬리콘 높이·반경으로 매끈하게."""
-        g = self.g
-        x = min(max(x, 0.0), float(self.F.L))
-        region = region or self.region(x)
-        f = g.fus_at(x)
-        w, zt, zb, rc = f.w, f.zt, f.zb, f.rc
-        z0 = float(self.F.st[0].zt)                          # 코 끝 높이 (-5)
-        if x < self.XN:                                      # 코 (옆·바닥·폭): 타원 사분원, 끝에서 기울기 0
-            e = math.sqrt(max(0.0, 1 - (1 - x / self.XN) ** 2))
-            wN, zbN, rcN = self._n_end
-            w = wN * e
-            zb = z0 + (zbN - z0) * e
-        rt = None
-        if region == "front":
-            if x < self.XT:
-                zt = z0 + (self.zH - z0) * math.sqrt(max(0.0, 1 - (1 - x / self.XT) ** 2))
-            else:
-                zt = self.zH
-        else:
-            if x <= self.wx1:
-                zt = self.lower(max(x, self.xLEf), self.WING_CLR)
-                rt = rc + (self.RT_W - rc) * self._ss((x - self.xLEf) / self.RT_IN)
-            elif x <= self.wx1 + 40:
-                zte = self.lower(self.wx1, self.WING_CLR)
-                s_ = self._ss((x - self.wx1) / 40.0)
-                zt = zte * (1 - s_) + f.zt * s_
-        hh = (zt - zb) / 2
-        if x < self.XN:
-            full = min(w, hh)
-            rc = full + (min(self._n_end[2], full) - full) * self._ss(x / self.XN) if full > 0 else 0.0
-        rc = min(rc, w, hh)
-        if rt is None:
-            rt = rc
-            if region == "rear" and x > self.wx1:              # 뒷전 뒤 LT 동안 RT_W → rc
-                rt = self.RT_W + (rc - self.RT_W) * self._ss((x - self.wx1) / self.RT_OUT)
-        rt = min(rt, w, hh)
-        return w, zt, zb, rc, rt
-
-    # ---- 단면 ----
-    def sec2(self, x, inset=0.0, region=None):
-        """(w, zt, zb, r_bottom, r_top) — inset 만큼 안쪽"""
-        w, zt, zb, rc, rt = self.prof(x, region)
-        w, zt, zb = w - inset, zt - inset, zb + inset
-        hh = (zt - zb) / 2
-        return w, zt, zb, max(0.8, min(rc - inset, w, hh)), max(0.8, min(rt - inset, w, hh))
-
-    def sec(self, x, inset=0.0, region=None):
-        """(w, zt, zb, r) — r 는 위 모서리 반경 (윗면 관련 계산용; 아래는 bot_z 가 sec2 사용)"""
-        w, zt, zb, rb, rt = self.sec2(x, inset, region)
-        return w, zt, zb, rt
-
-    def pts(self, x, inset=0.0, n=96, region=None):
-        w, zt, zb, rb, rt = self.sec2(x, inset, region)
-        q = math.pi / 2
-        lzt = (zt - rt)          # 옆벽 위끝 z
-        lzb = (zb + rb)          # 옆벽 아래끝 z
-        segs = [
-            (max(0.0, lzt - (lzt + lzb) / 2), lambda t: (w, (lzt + lzb) / 2 + t * (lzt - (lzt + lzb) / 2))),
-            (q * rt, lambda t: (w - rt + rt * math.cos(t * q), lzt + rt * math.sin(t * q))),
-            (2 * (w - rt), lambda t: (w - rt - 2 * (w - rt) * t, zt)),
-            (q * rt, lambda t: (-(w - rt) - rt * math.sin(t * q), lzt + rt * math.cos(t * q))),
-            (max(0.0, lzt - lzb), lambda t: (-w, lzt - (lzt - lzb) * t)),
-            (q * rb, lambda t: (-(w - rb) - rb * math.cos(t * q), lzb - rb * math.sin(t * q))),
-            (2 * (w - rb), lambda t: (-(w - rb) + 2 * (w - rb) * t, zb)),
-            (q * rb, lambda t: ((w - rb) + rb * math.sin(t * q), lzb - rb * math.cos(t * q))),
-            (max(0.0, (lzt + lzb) / 2 - lzb), lambda t: (w, lzb + t * ((lzt + lzb) / 2 - lzb))),
-        ]
-        P = sum(s_[0] for s_ in segs)
-        out = []
-        for i in range(n):
-            s_ = P * i / n
-            y = z = None
-            for L, fn in segs:
-                if L > 1e-9 and s_ <= L + 1e-12:
-                    y, z = fn(s_ / L)
-                    break
-                s_ -= L
-            if y is None:
-                y, z = w, (lzt + lzb) / 2
-            out.append(Vector(x, y, z))
-        return out
-
-    def wire(self, x, inset=0.0, region=None):
-        return Wire([Edge.make_spline(self.pts(x, inset, region=region), periodic=True)])
-
-    def top_z(self, x, y, inset=0.0):
-        w, zt, zb, r = self.sec(x, inset)
-        a = abs(y)
-        if a <= w - r:
-            z = zt
-        else:
-            d = min(a - (w - r), r)
-            z = zt - r + math.sqrt(max(0.0, r * r - d * d))
-        c = self.cut_z(x, inset)
-        return min(z, c) if c is not None else z
-
-    def bot_z(self, x, y, inset=0.0):
-        w, zt, zb, r, _rt = self.sec2(x, inset)
-        a = abs(y)
-        if a <= w - r:
-            return zb
-        d = min(a - (w - r), r)
-        return zb + r - math.sqrt(max(0.0, r * r - d * d))
-
-    def arc_normal(self, x, y, inset):
-        """윗면 모서리 원호 위 점(y 기준)과 바깥 법선 (y,z). 원호 중심은 inset 과 무관 (동심)."""
-        w, zt, zb, r = self.sec(x, inset)
-        yc, zc = w - r, zt - r
-        s = 1 if y >= 0 else -1
-        a = abs(y)
-        if a <= yc:
-            return Vector(x, y, zt), Vector(0, 0, 1)
-        sn = min(1.0, (a - yc) / r)
-        cs = math.sqrt(1 - sn * sn)
-        return Vector(x, s * (yc + r * sn), zc + r * cs), Vector(0, s * sn, cs)
-
-    # ---- 로프트 ----
-    def _grid(self):
-        """전역 로프트 단면 위치 (모든 바디가 같은 단면을 써야 안·밖 로프트 차집합이 안정적 — 다르면 OCC 불리언이 틀림)"""
-        if "grid" in self._cache:
-            return self._cache["grid"]
-        L = float(self.F.L)
-        xs = {float(s.x) for s in self.F.st}
-        xs.update(float(v) for v in self.g.cuts("F"))
-        xs.update((0.5, 1, 2, 3.5, 5, 7, 9.5, 12, 15, 20, 26, 33, 41, 50, 60, 72, 86))
-        k = 0
-        while k * 12.0 < L:
-            xs.add(k * 12.0)
-            k += 1
-        dense = [(self.xLEf - 24, self.xLEf + 30, 3.0), (self.wx1 - 50, self.wx1 + 45, 5.0), (self.xLEf + 30, self.wx1 - 50, 8.0)]
-        for d0, d1, st in dense:
-            k = 0
-            while d0 + k * st <= d1:
-                xs.add(round(d0 + k * st, 3))
-                k += 1
-        xs.update((self.xLEf, self.wx1, self.xTEf))
-        xs = sorted(x for x in xs if 0 < x < L)
-        out = [xs[0]]
-        for x in xs[1:]:
-            if x - out[-1] >= 1.5:
-                out.append(x)
-        self._cache["grid"] = out
-        return out
-
-    def _xs(self, xa, xb, step=12.0):
-        return [xa] + [x for x in self._grid() if xa + 0.75 < x < xb - 0.75] + [xb]
-
-    def body(self, inset, xa, xb, fillet=True):
-        """동체 겉면을 inset 만큼 안쪽으로 줄인 솔리드, x xa..xb (xa <= 0 이면 코 끝 꼭지점). fillet=False: 날개 뿌리 필렛 없이"""
-        key = (round(inset, 3), round(xa, 3), round(xb, 3), fillet)
-        if key in self._cache:
-            return self._cache[key]
-        if xa <= 0:
-            # 코 끝: 꼭지점 로프트는 메시 균열 → x = NOSE_X0 (+inset) 의 아주 작은 평면 마개 (Ø ≈ 3, 타원 코라 눈에 안 띔)
-            xt = NOSE_X0 + max(0.0, inset)
-            xs = [xt] + [x for x in self._xs(0.0, xb) if x > xt + 0.4]
-        else:
-            xs = self._xs(xa, xb)
-        # 등 페어링(앞) / 날개 새들(뒤) 은 x = xLEf 에서 나눠 따로 로프트 (같은 단면을 공유, 윗면 기울기만 꺾임 —
-        # 한 로프트로 하면 꺾인 곳에서 스플라인이 출렁임)
-        xsp = self.xLEf
-        if xs[0] < xsp - 0.3 and xs[-1] > xsp + 0.3:
-            fr = [x for x in xs if x < xsp - 0.75] + [xsp]
-            rr = [xsp] + [x for x in xs if x > xsp + 0.75]
-            wj = self.wire(xsp, inset, "front")                # 이음 단면 와이어 하나를 두 로프트가 같이 씀
-            a = Solid.make_loft([self.wire(x, inset, "front") for x in fr[:-1]] + [wj], ruled=False)
-            b = Solid.make_loft([wj] + [self.wire(x, inset, "rear") for x in rr[1:]], ruled=False)
-            s = join_lofts(a, b, xsp)
-        else:
-            reg = "front" if xs[-1] <= xsp + 0.3 else "rear"
-            s = Solid.make_loft([self.wire(x, inset, reg) for x in xs], ruled=False)
-        # 날개 뿌리 필렛 (좌우)
-        xs0, xs1 = self.wx0 + 1.0 + inset, self.wx1 + self.LT - inset
-        if fillet and xa < xs1 and xb > xs0 and inset <= self.T + 0.15:     # 더 깊은 안쪽 바디(내부 파트용)는 필렛 없이 (필렛 속은 빈 공간)
-            s0 = s
-            for d in (0.0, 0.02, 0.05, 0.1, -0.03):             # OCC 가 특정 간격에서 틀린 솔리드를 내면 필렛을 아주 조금 바꿔 다시
-                s = s0
-                for sr in self.strake(inset + d, max(xa, xs0), min(xb, xs1)):
-                    s = fuse(s, sr, mirror_y(sr))
-                if s.is_valid and len(s.solids()) == 1 and _closed_mesh(s)[0] == 0:
-                    break
-            else:
-                CUT_WARN.append(f"필렛 합치기 실패 (메시 열림/무효) inset {inset} x {xa:.0f}–{xb:.0f}")
-        s = largest(s) if len(s.solids()) > 1 else s
-        self._cache[key] = s
-        return s
-
-    # ---- 날개 뿌리 필렛 ----
-    def rf(self, x):
-        return self.RF_END + (self.RF_MAX - self.RF_END) * self._ss((x - self.wx0) / 45.0) * self._ss((self.wx1 - x) / 70.0)
-
-    @staticmethod
-    def _pod_y(sec_, z):
-        w, zt, zb, r = sec_
-        if z > zt - r:
-            dz = min(z - (zt - r), r)
-            return (w - r) + math.sqrt(max(0.0, r * r - dz * dz))
-        if z < zb + r:
-            dz = min((zb + r) - z, r)
-            return (w - r) + math.sqrt(max(0.0, r * r - dz * dz))
-        return w
-
-    LF, LT = 0.0, 0.0            # 필렛은 날개 앞전~뒷전 구간만 (앞·뒤로 늘리면 불리언 실패)
-    RT_OUT = 55.0                # 뒷전 뒤 이 길이 동안 동체 윗모서리 반경 RT_W → 원래 rc
-
-    def s_rf(self, x):
-        """필렛 반경: 앞전 앞 LF 에서 0 → 앞전 RF_END → 가운데 RF_MAX → 뒷전 RF_END → 뒷전 뒤 LT 에서 0"""
-        if x < self.wx0 + 1.0:
-            return self.RF_END
-        if x > self.wx1:
-            return max(0.8, self.RF_END * (1 - self._ss((x - self.wx1) / self.LT)))
-        return self.rf(x)
-
-    def s_level(self, x, inset):
-        """필렛 윗면 높이: 날개 구간 = 날개 아랫면 −0.5, 앞: 앞전 높이 유지, 뒤: 동체 모서리 속으로 내려감"""
-        if x < self.wx0 + 1.0:
-            return self.cut_z(self.wx0 + 1.0, 0.0) - inset
-        if x > self.wx1:
-            r = self.sec(x, 0.0)[3]
-            return self.cut_z(self.wx1, 0.0) - (0.75 * r + 0.5) * self._ss((x - self.wx1) / self.LT) - inset
-        return self.cut_z(x, inset)
-
-    def strake_pts(self, x, inset):
-        """오른쪽 필렛 단면 (점 20개). 동체 옆면에서 날개 아랫면(또는 앞·뒤 연장부 윗면)까지 오목 원호."""
-        so = self.sec(x, 0.0)
-        si = self.sec(x, inset)
-        zc0 = self.s_level(x, 0.0)
-        zc = self.s_level(x, inset)
-        Rf = self.s_rf(x)
-        Cz = zc0 - Rf
-        yw0 = self._pod_y(so, Cz)
-        Cy = yw0 + Rf - 0.6                      # 원호 시작을 동체 벽 0.6 안쪽에 (접선 접촉은 불리언 실패)
-        R = Rf + inset
-        lip = min(1.2, 0.12 * Rf + 0.1)
-        se = min(0.97, max(0.2, (zc - lip - Cz) / R))
-        fe = math.asin(se)
-        pts = []
-        ztop = zc - 0.5                          # 동체 윗면(새들)보다 0.5 낮게 — 같은 높이면 불리언이 접면에서 실패
-        zbot = Cz - 3.0
-        for k in range(8):                       # 동체 안쪽 경계 (외피 안쪽 1.5): 위 → 아래
-            z = ztop + (zbot - ztop) * k / 7
-            y = self._pod_y(si, min(z, si[1] - 0.01)) - 1.5
-            if z > si[1]:
-                y = si[0] - si[3] - 1.5
-            pts.append((y, z))
-        for k in range(11):                      # 오목 원호 (벽 → 날개)
-            f = fe * k / 10
-            pts.append((Cy - R * math.cos(f), Cz + R * math.sin(f)))
-        pts.append((pts[-1][0], ztop))
-        return [Vector(x, y, z) for y, z in pts]
-
-    def strake_wire(self, x, inset):
-        """필렛 단면 와이어: 안쪽 경계 스플라인 + 선 + 오목 원호 스플라인 + 립 선 + 윗선 (모서리 5개 → 로프트 면 5개)"""
-        P = self.strake_pts(x, inset)
-        inn, arc, top = P[:8], P[8:19], P[19]
-        es = [Edge.make_spline(inn), Edge.make_line(inn[-1], arc[0]), Edge.make_spline(arc),
-              Edge.make_line(arc[-1], top), Edge.make_line(top, inn[0])]
-        return Wire(es)
-
-    def strake(self, inset, x0, x1):
-        """필렛 솔리드 목록 (앞 연장 / 날개 구간 / 뒤 연장 을 따로 로프트 — 한 번에 하면 동체와 합칠 때 불리언 실패)"""
-        brk = [x0] + [v for v in (self.wx0 + 1.0, self.wx1) if x0 + 2 < v < x1 - 2] + [x1]
-        out = []
-        for a, b in zip(brk[:-1], brk[1:]):
-            n = max(2, int(math.ceil((b - a) / 12.0)) + 1)
-            xs = [a + (b - a) * i / (n - 1) for i in range(n)]
-            try:
-                out.append(Solid.make_loft([self.strake_wire(x, inset) for x in xs], ruled=False))
-            except Exception as e:  # noqa: BLE001
-                CUT_WARN.append(f"필렛 로프트 실패 inset {inset} x {a:.0f}–{b:.0f}: {e}")
-        return out
-
-    def wing_tool(self, inset):
-        """날개(y=0 단면)를 위로 쓸어 올린 영역 — 아랫면에서 (0.5 + inset) 아래부터 위 전부"""
-        key = ("tool", round(inset, 3))
-        if key in self._cache:
-            return self._cache[key]
-        P = self._lo_off(self.WING_CLR + inset)
-        top = 400.0
-        cv = [Vector(px, -160, pz) for px, pz in P]
-        a, b = Vector(P[0][0], -160, top), Vector(P[-1][0], -160, top)
-        f = Face(Wire([Edge.make_line(a, cv[0]), Edge.make_spline(cv), Edge.make_line(cv[-1], b), Edge.make_line(b, a)]))
-        t = Solid.extrude(f, Vector(0, 320, 0))
-        self._cache[key] = t
-        return t
-
-    def band(self, a, b, xa, xb, fillet=True):
-        """겉면에서 a ~ b 깊이 사이의 띠 (x xa..xb)"""
-        return cut(self.body(a, xa, xb, fillet), self.body(b, xa - 1, xb + 1, fillet))
-
-    # ---- 해치 윤곽 ----
-    def hw(self, x):
-        return max(4.0, self.g.fus_at(x).w - 6.0)
-
-    def outline_prism(self, d, xa, xb, z0=0.0, z1=150.0, step=4.0):
-        n = max(8, int(math.ceil((xb - xa) / step)))
-        xs = [xa + (xb - xa) * i / n for i in range(n + 1)]
-        up = [Vector(x, self.hw(x) + d, z0) for x in xs]
-        lo = [Vector(x, -(self.hw(x) + d), z0) for x in reversed(xs)]
-        f = Face(Wire.make_polygon(up + lo, close=True))
-        return Solid.extrude(f, Vector(0, 0, z1 - z0))
-
-
-def rrect_prism(x0, x1, w, zt, zb, r):
-    """정확한 둥근 사각형(YZ) 프리즘 x0..x1"""
-    f = RectangleRounded(2 * w, zt - zb, r).faces()[0]
-    pl = Plane(origin=(x0, 0, 0), x_dir=(0, 1, 0), z_dir=(1, 0, 0))
-    f = pl.location * Pos(0, (zt + zb) / 2, 0) * f
-    return Solid.extrude(f, Vector(x1 - x0, 0, 0))
-
-
-# ====================================================================== 빌드
-def build(g=None, verbose=True):
-    g = g or geom.load()
-    t_start = time.time()
-    fz = Fus(g)
-    F, K, W, P = g.fus, g.K, g.wing, g.payload
-    T = fz.T
-    L = float(F.L)
-    cutsF = [float(c) for c in g.cuts("F")]
-    hx1, hx2 = float(K.hatch.x1), float(K.hatch.x2)
-    sad = K.sad
-    zSad = float(F.zSad)
-    zPl = float(sad.zPl)                       # 보강판 윗면 (= zSad − tF)
-    fw = K.fw
-    gear = K.gear
-    parts: dict[str, Part] = {}
-
-    def log(msg):
-        if verbose:
-            print(f"  [{time.time() - t_start:6.1f}s] {msg}", flush=True)
-
-    # ------------------------------------------------------------ 공통: 위쪽 비움(해치·새들판 자리)
-    def top_clear(x, grow=0.0):
-        """x 위치 내부 링 부품이 해치 칼선/립 또는 새들 보강판과 겹치지 않게 지울 영역"""
-        sh = []
-        if hx1 - 12 <= x <= hx2 + 12:
-            h = fz.hw(min(max(x, hx1), hx2)) + 4.5 - grow
-            zs = fz.top_z(x, h, T) - 3.0
-            sh.append(box(x - 30, x + 30, -h, h, zs + grow, 200))
-        if sad.x0 - 2 <= x <= sad.x1 + 2:
-            sh.append(box(x - 30, x + 30, -200, 200, zPl - float(sad.tPlate) - 0.3 + grow, 200))
-        return fuse(None, *sh) if sh else None
-
-    # ------------------------------------------------------------ 분할면 이음: 외피 일체 플랜지 + M3 나사 (접착 없음)
-    # 앞 조각(A, x ≤ c): 링 x c−4..c + 나사 보스 Ø12 x c−6..c (Ø3.5 + 앞면 카운터보어 Ø6×3.2) + 핀 소켓 Ø4.3×4.5
-    # 뒤 조각(B, x ≥ c): 링 x c..c+3 (깊이 4.5) + 인서트 보스 Ø12 x c..c+8 (Ø4.2×6.7, 맞댐면에서 압입) + 출력 핀 Ø4×4
-    # 나사 3개 = 좌우 옆 가운데 + 바닥 가운데, 핀 2개 = 아래 모서리 45°. 위(해치·새들)는 비움 → U 자 링.
-    J_RING, J_BOSS_D, J_PIN_D, J_IN = 6.0, 12.0, 10.0, T + 5.0
-    JA_T, JB_T, JA_BOSS, JB_BOSS = 4.0, 3.0, 6.0, 8.0
-    PIN_D, PIN_L, SOCK_D, SOCK_L = 4.0, 4.0, 4.3, 4.5
-
-    def joint_pts(c):
-        w, zt, zb, rb, rt = fz.sec2(c, J_IN)
-        zmid = ((zt - rt) + (zb + rb)) / 2
-        scr = [(w, zmid), (-w, zmid), (0.0, zb)]
-        q = math.sqrt(0.5)
-        pins = [(s * ((w - rb) + rb * q), (zb + rb) - rb * q) for s in (1, -1)]
-        return scr, pins
-
-    def joint_top_cut(c, grow=0.0):
-        if sad.x0 - 2 <= c <= sad.x1 + 2:       # 새들·FC 유닛이 이 분할면을 지나 끼워짐 → 너트블록 아래까지 비움
-            zc_ = zPl - float(sad.tPlate) - float(sad.blk.h) - 1.5 + grow
-            return box(c - 30, c + 30, -200, 200, zc_, 200)
-        return top_clear(c, grow)
-
-    def joint_body(c, side, grow=0.0):
-        """이음 덩어리 (구멍 전). side 'A' (앞 조각 뒤끝) / 'B' (뒤 조각 앞끝)"""
-        scr, pins = joint_pts(c)
-        if side == "A":
-            x0r, x1r = c - JA_T - grow, c + grow
-            sh = [fz.band(T * 0.5, T + J_RING + grow, x0r, x1r, False)]
-            for (y, z) in scr:
-                sh.append(cyl((c - JA_BOSS - grow, y, z), (1, 0, 0), JA_BOSS + 2 * grow, J_BOSS_D + 2 * grow))
-            for (y, z) in pins:
-                sh.append(cyl((c - JA_BOSS - grow, y, z), (1, 0, 0), JA_BOSS + 2 * grow, J_PIN_D + 2 * grow))
-            xa_, xb_ = c - JA_BOSS - 1 - grow, c + grow
-        else:
-            sh = [fz.band(T * 0.5, T + 4.5 + grow, c - grow, c + JB_T + grow, False)]     # 깊이 4.5 (출력 시 오버행 ≤ 4)
-            for (y, z) in scr:
-                sh.append(cyl((c - grow, y, z), (1, 0, 0), JB_BOSS + 2 * grow, J_BOSS_D + 2 * grow))
-                tip = Solid.make_cone(J_BOSS_D / 2 + grow, 1.0, 5.0 + grow,
-                                      Plane(origin=Vector(c + JB_BOSS - 0.01, y, z), z_dir=Vector(1, 0, 0)))
-                sh.append(tip)
-            for (y, z) in pins:
-                sh.append(cyl((c - grow, y, z), (1, 0, 0), 4.0 + 2 * grow, J_PIN_D + 2 * grow))
-                sh.append(Solid.make_cone(J_PIN_D / 2 + grow, 1.0, 4.0 + grow,
-                                          Plane(origin=Vector(c + 3.99, y, z), z_dir=Vector(1, 0, 0))))
-            xa_, xb_ = c - grow, c + JB_BOSS + 6 + grow
-        # 링(띠)은 이미 겉면 안쪽 — 보스만 겉면(T/2)으로 자름 (같은 로프트 면끼리 common 은 OCC 가 실패)
-        nr = 1
-        bos = common(fuse(None, *sh[nr:]), fz.body(T * 0.5, xa_ - 1, xb_ + 1, False))
-        J = fuse(fuse(None, *sh[:nr]), bos)
-        tc = joint_top_cut(c, grow)
-        J = cut(J, tc) if tc is not None else J
-        if side == "B" and grow == 0.0:          # 출력 핀 (앞으로 PIN_L, 끝 0.6 챔퍼)
-            for (y, z) in pins:
-                pn = fuse(cyl((c - PIN_L + 0.6, y, z), (1, 0, 0), PIN_L - 0.6 + 0.3, PIN_D),
-                          Solid.make_cone(PIN_D / 2 - 0.6, PIN_D / 2, 0.6, Plane(origin=Vector(c - PIN_L, y, z), z_dir=Vector(1, 0, 0))))
-                J = fuse(J, pn)
-        return J
-
-    def joint_holes(S, c, side, hwl, ins):
-        scr, pins = joint_pts(c)
-        if side == "A":
-            for (y, z) in scr:
-                S = cut(S, cl.clearance_hole((c - JA_BOSS, y, z), (1, 0, 0), length=JA_BOSS, counterbore=True, log=hwl,
-                                             label="M3×8 분할면 이음 (머리 앞면 카운터보어)"))
-            for (y, z) in pins:
-                S = cut(S, cyl((c + 0.5, y, z), (-1, 0, 0), SOCK_L + 0.5, SOCK_D))
-                hwl.add("bore", (c, y, z), (-1, 0, 0), label="이음 핀 소켓 Ø4.3×4.5", d=SOCK_D, length=SOCK_L)
-        else:
-            for (y, z) in scr:
-                S = cut(S, cl.insert_hole((c, y, z), (1, 0, 0), log=hwl, label="M3 인서트 분할면 이음"))
-                S = cut(S, cyl((c + cl.INSERT_DEPTH - 0.1, y, z), (1, 0, 0), 4.0, cl.SCREW_D))
-                ins.append(((c, y, z), (1, 0, 0)))
-        return S
-
-    keepout = None
-    for c in cutsF:
-        for sd in ("A", "B"):
-            k = joint_body(c, sd, 0.4)
-            keepout = k if keepout is None else fuse(keepout, k)
-    log("이음 금지영역")
-
-    # ------------------------------------------------------------ 바닥 나사 패드 (외피 안쪽 두께 4.4 → 아래에서 머리 카운터보어 Ø6×3.2)
-    PAD_T, PAD_D = 4.4, 12.0
-
-    def floor_pad(x, y):
-        zp = max(fz.bot_z(x + dx, y + dy) for dx in (-3.5, 0, 3.5) for dy in (-3.5, 0, 3.5)) + PAD_T
-        zs = fz.bot_z(x, y)
-        pad = common(cyl((x, y, zs - 3), (0, 0, 1), zp - zs + 3, PAD_D), fz.body(T * 0.5, x - 8, x + 8, False))
-        return pad, zs, zp
-
-    tray_scr_x = [115.0, 265.0]
-    sfc_col = [(603.0, 20.0), (603.0, -20.0)]
-    floor_scr = [(x, 0.0) for x in tray_scr_x] + sfc_col
-    FP = {p: floor_pad(*p) for p in floor_scr}
-    log("바닥 패드")
-
-    # ------------------------------------------------------------ 해치 관련 공통
-    xs_h = round((hx1 + hx2) / 2)                 # 해치 분할
-    xm_a = xs_h - 14.0                             # 앞 해치(a) 뒤쪽 자석 (해치 2장이 따로 열림 → 접착·다월 없음)
-    mags = [(float(K.hatch.xm), s) for s in (1, -1)] + [(float(K.hatch.xr), s) for s in (1, -1)] + [(xm_a, s) for s in (1, -1)]
-    MAG_D, MAG_H = 6.2, 3.2                        # Ø6×3 N52 + 0.2 / 깊이
-    PAD_IN = 4.0                                   # 해치 패드 깊이 (외피 안쪽에서)
-
-    def mag_geom(xm, s):
-        h = fz.hw(xm)
-        ym = s * (h - 5.0)
-        p_h, n = fz.arc_normal(xm, ym, T + PAD_IN)          # 해치 패드 아랫면 점
-        p_f, _ = fz.arc_normal(xm, ym, T + PAD_IN + 0.1)    # 동체 패드 윗면 점
-        ylo, yhi = (h - 11.0, h - 0.6) if s > 0 else (-(h - 0.6), -(h - 11.0))      # 해치 윤곽(−0.3)과 면이 겹치지 않게
-        hatch_pad = common(fz.band(T * 0.5, T + PAD_IN, xm - 6, xm + 6), box(xm - 6, xm + 6, ylo, yhi, 0, 200))
-        hatch_pocket = cyl(p_h - n * 0.35, n, MAG_H + 0.35, MAG_D)      # 입구 쪽으로 0.35 넘겨 자름 (곡면과 거의 겹치는 마개 → 메시 균열)
-        cy0, cy1 = (h + 0.3, h + 4.0) if s > 0 else (-(h + 4.0), -(h + 0.3))
-        fy0, fy1 = (h - 11.0, h + 4.0) if s > 0 else (-(h + 4.0), -(h - 11.0))
-        col = common(fz.band(T * 0.5, T + PAD_IN + 4.0, xm - 7, xm + 7), box(xm - 7, xm + 7, cy0, cy1, 0, 200))
-        shelf = common(fz.band(T + PAD_IN + 0.1, T + PAD_IN + 4.0, xm - 7, xm + 7), box(xm - 7, xm + 7, fy0, fy1, 0, 200))
-        fus_pad = fuse(col, shelf)
-        fus_pocket = cyl(p_f + n * 0.35, -n, MAG_H + 0.35, MAG_D)
-        cy0c, cy1c = (h - 11.5, h + 0.05) if s > 0 else (-(h + 0.05), -(h - 11.5))
-        clear = common(fz.band(T * 0.5, T + PAD_IN + 0.1, xm - 6.5, xm + 6.5), box(xm - 6.5, xm + 6.5, cy0c, cy1c, 0, 200))
-        return hatch_pad, hatch_pocket, fus_pad, fus_pocket, clear, (p_h, p_f, n)
-
-    MG = {(xm, s): mag_geom(xm, s) for xm, s in mags}
-    log("자석 패드")
-
-    # ------------------------------------------------------------ 외피 분할 조각
-    sock_x0 = float(fw.x0) - float(fw.lip)              # 방화벽 턱 앞 (789)
-    fw_scr_x = sock_x0 + 4.0                            # 반경 볼트 x (턱 6 의 가운데보다 약간 뒤 → 보스 벽 ≥ 1.6)
-    # 반경 볼트 z: parts.js 값(40.97 / 17.03)은 방화벽 모서리 R 에 너무 가까워 인서트 벽 1.6 이 안 나옴 → 모서리 쪽에서 1.5 안으로
-    _fwzc, _fwhh, _fwrc = float(fw.zc), float(fw.hh), float(fw.rc)
-    _zlim = _fwhh - _fwrc + 3.6                         # 중심에서 ± 이 값 이내
-    fw_scr = [(float(yy), _fwzc + max(-_zlim, min(_zlim, float(zz) - _fwzc))) for (yy, zz) in fw.scr]
-    edges = [0.0] + cutsF + [L]
-    shell_meta_common = {
-        "construction_choice": "shell — 실제 얇은 외피 tF %.2f (LW-PLA 2줄 벽 0.44×2), 채움 없음. 내부 립·자석 패드·소켓·날개 뿌리 필렛 일체" % T,
-        "print": "코가 위 (뒤 분할면을 베드에), 서포트 없음. 립/패드 아래 오버행 ≤ 4 mm",
-    }
-    for k in range(len(edges) - 1):
-        xa, xb = edges[k], edges[k + 1]
-        name = f"fus_shell_s{k}"
-        hwl = cl.HwLog()
-        outer = fz.body(0.0, xa, xb)
-        inner = fz.body(T, xa - 1 if xa > 0 else 0.0, xb + 1)
-        S = cut(outer, inner)
-        notes = []
-        # 날개 새들: 동체 윗면 = 날개 아랫면 − 0.5 (Fus.body 가 날개 모양으로 잘라냄) → 받침 채움 필요 없음
-        if xa < fz.xTEf and xb > fz.xLEf:
-            notes.append(f"Mugin 식 날개-동체 블렌드: 등 페어링이 코에서 날개 앞전 높이(z {fz.zH:.1f})까지 오르고, x {fz.xLEf:.1f}–{fz.xTEf:.1f} 은 "
-                         f"날개 아랫면 −{fz.WING_CLR} 로 잘린 새들 + 좌우 오목 필렛 R {fz.RF_END:g}–{fz.RF_MAX:g} (날개는 위로 들어 떼어냄)")
-        # 해치 립 (옆 + 뒤, 앞은 해치 혀가 들어감)
-        if xa < hx2 + 4 and xb > hx1:
-            lx0, lx1 = max(xa, hx1), min(xb, hx2 + 4)
-            zl = min(fz.top_z(x, fz.hw(x) + 4, T) for x in [lx0 + (lx1 - lx0) * i / 8 for i in range(9)]) - 3
-            reg = cut(fz.outline_prism(4.0, hx1, hx2 + 4, zl), fz.outline_prism(-4.0, hx1 - 1, hx2 - 4, zl - 1))
-            reg = common(reg, box(lx0, lx1, -200, 200, zl, 200))
-            lip = common(fz.band(T * 0.5, T + 1.6, lx0 - 0.5, lx1 + 0.5), reg)
-            S = fuse(S, lip)
-            # 자석 패드 (동체 쪽)
-            for (xm, s), mg in MG.items():
-                if xa + 8 <= xm <= xb - 8:
-                    S = cut(fuse(S, mg[2]), mg[3])
-            # 해치 개구부 (칼선 0.6 = 양쪽 0.3)
-            opening = cut(fz.outline_prism(0.3, hx1 - 0.3, hx2 + 0.3, 0), fz.body(T + 0.1, xa - 1 if xa > 0 else 0, xb + 1))
-            S = cut(S, opening)
-            for (xm, s), mg in MG.items():
-                if xa + 8 <= xm <= xb - 8:
-                    S = cut(S, mg[4])
-                    hwl.add("magnet", mg[5][1], -mg[5][2], label="Ø6×3 N52 자석 포켓 Ø6.2×3.2 (동체)")
-            notes.append(f"해치 개구부 x {hx1:g}–{hx2:g} (동체 반폭 −6, 칼선 0.6), 립 8×1.6 (4 mm 걸침) 옆·뒤")
-        if xa <= 0:
-            notes.append("코: 타원(달걀형) 닫힌 외피 — 카메라 구멍·턱 창 없음, 옆·위에서 접선 연속")
-        # 분할면 이음 플랜지 (앞끝 = B, 뒤끝 = A)
-        ins_s = []
-        for c, sd in ((xa, "B"), (xb, "A")):
-            if any(abs(c - q) < 1e-6 for q in cutsF):
-                S = fuse(S, joint_body(c, sd))
-                S = joint_holes(S, c, sd, hwl, ins_s)
-                notes.append(f"x {c:g} 이음 ({'뒤 조각 앞끝: 인서트 3 + 핀 2' if sd == 'B' else '앞 조각 뒤끝: M3×8 통과 3 (카운터보어) + 핀 소켓 2'})")
-        # 바닥 나사 패드 (트레이 · 새들FC 유닛 고정, 머리는 아래 카운터보어에 묻힘)
-        for (px, py), (pad, zs, zp) in FP.items():
-            if xa + 8 < px < xb - 8:
-                S = fuse(S, pad)
-                S = cut(S, cl.clearance_hole((px, py, zs), (0, 0, 1), length=zp - zs + 0.5, counterbore=True, log=hwl,
-                                             label="M3×8 바닥 나사 (머리 Ø6×3.2 묻힘)"))
-                notes.append(f"바닥 나사 패드 ({px:g}, {py:g}) 두께 {PAD_T}")
-        # 날개 볼트 통과 (새들 외피)
-        for b in sad.bolts:
-            for s in (1, -1):
-                if xa < b.x < xb:
-                    S = cut(S, cl.clearance_hole((b.x, s * b.y, fz.top_z(b.x, b.y) + 0.5), (0, 0, -1), length=6, counterbore=False, log=hwl,
-                                                 label="M3 날개 볼트 통과 (머리는 날개 쪽 카운터보어)"))
-        # 배선 슬롯
-        sl = sad.slot
-        if xa < sl.x1 and xb > sl.x0:
-            S = cut(S, box(max(xa, sl.x0), min(xb, sl.x1), -sl.w / 2, sl.w / 2, 40, 80))
-            notes.append(f"배선 슬롯 x {sl.x0}–{sl.x1} × {sl.w}")
-        # 기어 볼트 통과
-        for a_ in gear.arch:
-            for yb_ in gear.boltY:
-                if xa < a_.x < xb:
-                    S = cut(S, cl.clearance_hole((a_.x, yb_, fz.bot_z(a_.x, yb_) - 1), (0, 0, 1), length=6, counterbore=False,
-                                                 log=hwl, label="M3 기어 볼트 통과"))
-        # 꼬리 끝: 방화벽 소켓 (외피 안쪽을 방화벽 윤곽 +0.1 까지 채움 + 앞 멈춤턱 1.5)
-        if xb >= L - 1e-6:
-            fwp = (float(fw.w), float(fw.zt), float(fw.zb), float(fw.rc))
-            sock = fz.body(T * 0.5, sock_x0 - 5, L)
-            sock = cut(sock, rrect_prism(sock_x0, L + 1, fwp[0] + 0.1, fwp[1] + 0.1, fwp[2] - 0.1, fwp[3] + 0.1))
-            sock = cut(sock, rrect_prism(sock_x0 - 6, sock_x0 + 0.1, fwp[0] - 1.4, fwp[1] - 1.4, fwp[2] + 1.4, fwp[3] - 1.4))
-            S = fuse(S, sock)
-            for (yy, zz) in fw_scr:
-                s = 1 if yy > 0 else -1
-                S = cut(S, cl.clearance_hole((fw_scr_x, s * (fz.sec(fw_scr_x)[0] + 0.5), zz), (0, -s, 0),
-                                             length=fz.sec(fw_scr_x)[0] - fwp[0] + 1.0, counterbore=False, log=hwl,
-                                             label="M3 방화벽 반경 볼트 통과 (버튼 머리, 외피 위)"))
-            notes.append(f"방화벽 소켓 x {sock_x0:g}–{L:g}: 외피 안쪽을 방화벽 윤곽+0.1 로 채움 (꼬리콘 벽 ≥ 2.4 권장 대응), 앞 멈춤턱 1.5")
-        S = largest(S) if len(S.solids()) > 1 else S
-        parts[name] = Part(name, S, "LW", "shell", NOSE_UP, hwl, inserts=ins_s,
-                           meta={**shell_meta_common, "x_range": [xa, xb], "notes": notes})
-        log(f"{name} 완료")
-
-    # ------------------------------------------------------------ 해치
-    hwl_a, hwl_b = cl.HwLog(), cl.HwLog()
-    H = cut(fz.body(0.0, hx1 - 12, hx2 + 2), fz.body(T, hx1 - 13, hx2 + 3))
-    H = common(H, fz.outline_prism(-0.3, hx1 + 0.3, hx2 - 0.3, 0))
-    H = cut(H, cyl((hx2, 0, 0), (0, 0, 1), 150, float(K.hatch.notch)))
-    # 앞 걸쇠 혀 2
-    tY, tW, tL = float(K.hatch.tongY), float(K.hatch.tongW), float(K.hatch.tongL)
-    for s in (1, -1):
-        y0, y1 = s * tY - tW / 2, s * tY + tW / 2
-        tg = common(fz.band(T + 0.1, T + 1.7, hx1 - tL - 1, hx1 + 9), box(hx1 - tL, hx1 + 8, y0, y1, 0, 200))
-        tga = common(fz.band(T * 0.5, T + 1.7, hx1, hx1 + 9), box(hx1 + 0.3, hx1 + 8, y0, y1, 0, 200))
-        H = fuse(H, tg, tga)
-    # 자석 패드 (해치 쪽)
-    for (xm, s), mg in MG.items():
-        H = cut(fuse(H, mg[0]), mg[1])
-    # 가로 보강 리브 (xm)
-    xm0 = float(K.hatch.xm)
-    H = fuse(H, common(fz.band(T * 0.5, T + 4, xm0 - 3, xm0 + 3), box(xm0 - 2, xm0 + 2, -(fz.hw(xm0) - 11), fz.hw(xm0) - 11, 0, 200)))
-    # 분할: 해치 2장이 따로 열림 (칼선 0.3). 뒤 해치(b) 앞끝에 턱(레지) — 앞 해치(a) 뒤끝이 그 위에 얹힘. 접착·다월 없음
-    hs = fz.hw(xs_h)
-    KERF = 0.15
-    HA = largest(common(H, box(hx1 - 30, xs_h - KERF, -200, 200, -200, 200)))
-    HB = largest(common(H, box(xs_h + KERF, hx2 + 30, -200, 200, -200, 200)))
-    ledge = fuse(common(fz.band(T + 0.1, T + 3.5, xs_h - 8, xs_h + 1), box(xs_h - 7, xs_h + 0.5, -(hs - 12), hs - 12, 0, 200)),
-                 common(fz.band(T * 0.5, T + 3.5, xs_h - 1, xs_h + 6), box(xs_h + 0.3, xs_h + 5, -(hs - 12), hs - 12, 0, 200)))
-    HB = fuse(HB, ledge)
-    for (xm, s), mg in MG.items():
-        (hwl_a if xm < xs_h else hwl_b).add("magnet", mg[5][0], mg[5][2], label="Ø6×3 N52 자석 포켓 Ø6.2×3.2 (해치)")
-    hmeta = {"construction_choice": shell_meta_common["construction_choice"],
-             "print": "뒤끝 면을 베드에 세워서 (외피가 수직 벽) — 서포트 없음",
-             "joint": f"해치 2장 따로: b(x {xs_h}–{hx2:g}) 를 먼저 자석 4개로 닫고, a(x {hx1:g}–{xs_h}) 는 앞 혀 2개를 외피 아래로 넣고 "
-                      f"뒤끝을 b 의 턱(7 mm) 위에 얹어 자석 2개로 닫음",
-             "notes": [f"해치 x {hx1:g}–{hx2:g}, 동체 반폭 −6 윤곽, 칼선 0.6 (양쪽 0.3), 두 해치 사이 0.3",
-                       f"앞 걸쇠 혀 {tW:g}×{tL:g} ×2 (y ±{tY:.1f}) — 동체 외피 아래로 들어감",
-                       f"자석 Ø6×3 6쌍 (x {xm_a:g}, {float(K.hatch.xm):g}, {float(K.hatch.xr):g}), 립 위(해치 가장자리 −5)",
-                       f"손가락 홈 Ø{K.hatch.notch} (뒤), 가로 리브 4×4 (x {xm0:g})"]}
-    parts["fus_hatch_a"] = Part("fus_hatch_a", HA, "LW", "shell", NOSE_UP, hwl_a, meta=dict(hmeta, x_range=[hx1, xs_h]))
-    parts["fus_hatch_b"] = Part("fus_hatch_b", largest(HB), "LW", "shell", NOSE_UP, hwl_b, meta=dict(hmeta, x_range=[xs_h, hx2]))
-    log("해치 완료")
-
-    # ------------------------------------------------------------ 기어 마운트 (링 프레임 + 하드포인트 한 몸) + 뒤 쐐기
-    # 기어 볼트(M3, 아래에서) 가 기어 다리 → (쐐기) → 외피 → 마운트 인서트를 한 번에 조임 → 접착 없음
-    def frame(x0, depth, thick=2.5):
-        fr = fz.band(T + 0.05, T + depth, x0 - thick / 2, x0 + thick / 2)
-        tc = top_clear(x0)
-        return cut(fr, tc) if tc is not None else fr
-
-    gx = [float(a.x) for a in gear.arch]
-    hpL, hpW, hpT = float(gear.hp.L), float(gear.hp.W), float(gear.hp.t)
-    rods = [(float(r[0]), float(r[1])) for r in fw.rods]
-    lon_d = 4.0
-    frame_x = []
-    gear_len = {}
-    for i, a_ in enumerate(gear.arch):
-        xg = float(a_.x)
-        hwl = cl.HwLog()
-        x0 = xg - hpL / 2 - 1.25
-        frame_x.append(x0)
-        FR = frame(x0, 6.0)
-        extra = ""
-        if i == len(gx) - 1:       # 뒤: 롱저론 가로대 + 소켓
-            zr = rods[0][1]
-            inner = fz.body(T + 0.05, x0 - 1.25, x0 + 1.25)
-            FR = fuse(FR, common(inner, box(x0 - 1.25, x0 + 1.25, -200, 200, zr - 7, zr + 7)))
-            for (yy, zz) in rods:
-                FR = fuse(FR, common(cyl((x0 - 1.25, yy, zz), (1, 0, 0), 11.25, 8.6), fz.body(T + 0.05, x0 - 2, x0 + 11)))
-            extra = f" + 롱저론 가로대 z {zr - 7:.0f}–{zr + 7:.0f}, Ø4 롱저론 구멍 Ø4.2 보스 Ø8.6×10 (y ±{abs(rods[0][0]):.1f})"
-        # 하드포인트 겉면/프레임 이음 방식: OCC 메시가 열리는 경우가 있어 몇 가지 (겉면 inset, 프레임 겹침) 를 차례로 시도
-        for hp_in, ov in ((T + 0.1, 0.0), (T + 0.05, 0.01), (T + 0.1, 1.0), (T + 0.15, 0.0), (T + 0.2, 0.5)):
-            hwl = cl.HwLog()
-            inner = fz.body(hp_in, xg - hpL / 2 - 2, xg + hpL / 2 + 2)
-            sl_ = math.degrees(math.atan((fz.bot_z(xg + 5, 0, T + 0.05) - fz.bot_z(xg - 5, 0, T + 0.05)) / 10))
-            z0f = fz.bot_z(xg, 0, T + 0.05)
-            slab = Pos(xg, 0, z0f) * Rot(0, -sl_, 0) * box(-40, 40, -hpW / 2, hpW / 2, -100, hpT)
-            HP = common(common(inner, slab), box(xg - hpL / 2 - ov, xg + hpL / 2, -hpW / 2, hpW / 2, -200, 0))
-            HP = fuse(FR, HP)
-            ins = []
-            zbolt = []
-            for yb_ in gear.boltY:
-                zf = [fz.bot_z(xg + dx, yb_, T + 0.05) for dx in (-4.5, 0, 4.5)]
-                ze = max(zf) + hpT / math.cos(math.radians(sl_)) + 0.5
-                HP = fuse(HP, common(cyl((xg, yb_, min(zf) - 1), (0, 0, 1), ze - min(zf) + 1, 9.0), inner))
-                HP = cut(HP, cyl((xg, yb_, ze), (0, 0, 1), 20, 9.2))
-                HP = cut(HP, cl.insert_hole((xg, yb_, ze), (0, 0, -1), log=hwl, label="M3 인서트 기어 볼트"))
-                HP = cut(HP, cyl((xg, yb_, ze - cl.INSERT_DEPTH + 0.1), (0, 0, -1), 30, cl.SCREW_D))
-                ins.append(((xg, yb_, ze), (0, 0, -1)))
-                zbolt.append(ze)
-            if i == len(gx) - 1:
-                for (yy, zz) in rods:
-                    HP = cut(HP, cl.bore((x0 - 1.25, yy, zz), (1, 0, 0), 11.25, lon_d, log=hwl, label="Ø4 롱저론 통과"))
-            HP = cut(HP, keepout)
-            HP = largest(HP)
-            if HP.is_valid and _closed_mesh(HP)[0] == 0:
-                break
-            log(f"기어 마운트 {xg:g}: 메시 열림 → 다른 방식으로 다시 (inset {hp_in:.2f}, 겹침 {ov})")
-        nm = f"fus_gear_mount_{xg:.0f}"
-        # 볼트 길이: 기어 다리 tG + 쐐기 + 외피 바깥 → 인서트 위끝 − 1 (나사산 물림)
-        zbot = min(fz.bot_z(xg, yb_) for yb_ in gear.boltY)
-        zw = None
-        if float(a_.wedge) > 0:
-            wt = float(gear.wTop) / 2
-            zw = min(fz.bot_z(xg + dx, yy) for dx in (-hpL / 2, 0, hpL / 2) for yy in (0, wt)) - 1.5
-        zlow = (zw if zw is not None else zbot) - float(gear.tG)
-        need = max(zbolt) - 1.0 - zlow
-        gear_len[nm] = need
-        parts[nm] = Part(nm, largest(HP), "PLA", "solid", NOSE_DOWN, hwl, inserts=ins, meta={
-            "construction_choice": "solid PLA (하중 부품, 벽 5줄 · 채움 100 %)",
-            "what": f"기어 마운트 x {xg:g}: 앞 링 프레임 x {x0:g} (깊이 6 × 2.5){extra} + 바닥 하드포인트 {hpL:g}×{hpW:g}×{hpT:g} (바닥 곡면 따라), 인서트 보스 Ø9",
-            "bolts": f"아치 볼트 M3 ×{len(gear.boltY)} (y {', '.join(f'{v:g}' for v in gear.boltY)}), 아래에서 외피 Ø3.5 → 인서트 (나사 물림 길이 기준 {need:.1f} mm)",
-            "fix": "기어 볼트가 외피를 사이에 두고 마운트를 조임 — 접착 없음",
-            "merge": "예전 fus_frame_* + fus_gear_hp_* 2개 → 1개", "print": "프레임 앞면을 베드에 (x 위로)"}, fill=1.0)
-        if zw is not None:
-            hwl2 = cl.HwLog()
-            WG = cut(box(xg - hpL / 2, xg + hpL / 2, -wt, wt, zw, 0), fz.body(0.0, xg - hpL / 2 - 2, xg + hpL / 2 + 2))
-            for yb_ in gear.boltY:
-                WG = cut(WG, cl.clearance_hole((xg, yb_, zw), (0, 0, 1), length=40, counterbore=False, log=hwl2, label="M3 기어 볼트 통과"))
-            nm2 = f"fus_gear_wedge_{xg:.0f}"
-            parts[nm2] = Part(nm2, largest(WG), "PLA", "solid", UPRIGHT, hwl2, meta={
-                "construction_choice": "solid PLA",
-                "what": f"뒤 아치 쐐기 x {xg:g}: 윗면 동체 바닥 곡면, 아랫면 z {zw:.1f} 수평 (바닥 기울기 {a_.slope:.1f}° 보정, 최대 {fz.bot_z(xg + hpL / 2, 0) - zw:.1f} mm)",
-                "fix": "기어 볼트로 기어 다리와 외피 사이에 끼워 조임", "print": "수평 아랫면을 베드에"}, fill=1.0)
-    log("기어 마운트 완료")
-
-    # ------------------------------------------------------------ 배터리 트레이 (레일 일체 U 채널, 한 조각, 바닥 나사 2)
-    bat = K.bat
-    z1 = float(bat.z1)
-    tb = float(bat.t)
-    TRAY_L = 232.0                             # 한 조각 (베드 240 안)
-    tx0 = float(bat.x1)                        # 배터리 앞끝 (코 안쪽, 카메라 칸 없어짐)
-    tx1 = min(tx0 + TRAY_L, frame_x[0] - 1.25 - 2.5)
-
-    def tray(xa, xb):
-        inner = fz.body(T + 1.0, xa - 1, xb + 1)
-        pl = common(inner, box(xa, xb, -200, 200, z1, z1 + tb))
-        fl = common(fz.band(T + 0.05, T + 1.65, xa - 1, xb + 1), box(xa, xb, -200, 200, z1 - 8, z1 + tb))
-        return fuse(pl, fl)
-    TA = tray(tx0, tx1)
-    hwl = cl.HwLog()
-    ins = []
-    for bx in tray_scr_x:                      # 바닥 나사 보스 (아래에서 인서트)
-        zp = FP[(bx, 0.0)][2] + 0.2
-        TA = fuse(TA, cyl((bx, 0, zp), (0, 0, 1), z1 + 0.5 - zp, 9.0))
-    xs_slot = []
-    xc = float(g.parts.xBat)
-    for f_ in (-0.3, 0.3):
-        xs_slot.append(round(min(max(xc + f_ * float(bat.len), tx0 + 14), tx1 - 14), 1))
-    xs_slot.append(round(tx1 - 18, 1))
-    ys = float(bat.bw) / 2 + 4
-    slots = [box(x - 11, x + 11, s * ys - 1.5, s * ys + 1.5, z1 - 30, z1 + 10) for x in xs_slot for s in (1, -1)]
-    holes = []
-    x = tx0 + 18
-    while x < tx1 - 12:
-        if all(abs(x - q) > 22 for q in xs_slot) and all(abs(x - q) > 16 for q in tray_scr_x):
-            holes.append(cyl((x, 0, z1 - 5), (0, 0, 1), 15, 18.0))
-        x += 30
-    TA = cut(TA, *slots, *holes, keepout)
-    for bx in tray_scr_x:
-        zp = FP[(bx, 0.0)][2] + 0.2
-        TA = cut(TA, cl.insert_hole((bx, 0, zp), (0, 0, 1), log=hwl, label="M3 인서트 트레이 바닥 나사"))
-        ins.append(((bx, 0, zp), (0, 0, 1)))
-    tmeta = {"construction_choice": "solid PLA (벽 4줄, 채움 100 %)", "print": "트레이 윗면을 베드에 (뒤집어서), 레일 플랜지·보스가 위로",
-             "what": f"배터리 트레이 {tb} + 옆 레일 플랜지 8, 윗면 z {z1 + tb:g} — 한 조각, 아래 인서트 보스 Ø9 ×2 (x {tray_scr_x})",
-             "range": f"x {tx0:g}–{tx1:g} (CG 맞춤 배터리 중심 x {xc:.0f}, 배터리 길이 {float(bat.len):.0f}; 벨크로 위치로 CG 조정)",
-             "fix": "동체 바닥 아래에서 M3×8 2개 (머리는 바닥 패드 카운터보어에 묻힘) — 접착 없음, 해치로 넣고 뺌",
-             "slots": f"벨크로 슬롯 22×3 at x {xs_slot}, y ±{ys:g}"}
-    parts["fus_bat_tray"] = Part("fus_bat_tray", largest(TA), "PLA", "solid", FLIP, hwl, inserts=ins, meta=dict(tmeta), fill=1.0)
-    log("배터리 트레이 완료")
-
-    # ------------------------------------------------------------ 새들 · FC 유닛 (새들 보강판 + 너트블록 + FC 선반 + 기둥, 한 몸)
-    hwl = cl.HwLog()
-    ins = []
-    x0s, x1s = float(sad.x0), float(sad.x1)
-    inner = fz.body(T + 0.05, x0s - 1, x1s + 1)
-    SP = common(inner, box(x0s, x1s, -200, 200, zPl - float(sad.tPlate), 200))
-    a_, hb = float(sad.blk.a), float(sad.blk.h)
-    for b in sad.bolts:
-        for s in (1, -1):
-            y = s * b.y
-            ze = min(fz.top_z(b.x, abs(y) + d, T + 0.05) for d in (-3.6, 0, 3.6)) - 0.05
-            zbk = min(zPl - float(sad.tPlate) - hb, ze - cl.INSERT_DEPTH - 3.0)
-            SP = fuse(SP, common(inner, box(b.x - a_ / 2, b.x + a_ / 2, y - a_ / 2, y + a_ / 2, zbk, 200)))
-    # FC 선반 (옆 플랜지 없음 — 분할면 x 578 링·보스 안쪽을 지나 끼워지게 반폭 ≤ 47)
-    fc = K.fc
-    fx0, fx1, fz1, ft = float(fc.x1), float(fc.x2), float(fc.z1), float(fc.t)
-    FHW = 47.0
-    fx1e = max(fx1, sfc_col[0][0] + 6.0)
-    SH = box(fx0, fx1e, -FHW, FHW, fz1, fz1 + ft)
-    xm = float(fc.xm)
-    zt_ = fz1 + ft
-    for dx in (-15.25, 15.25):
-        for dy in (-15.25, 15.25):
-            SH = fuse(SH, cyl((xm + dx, dy, zt_ - 7.7), (0, 0, 1), 7.7, 8.0))
-    # 앞 걸이 벽 (너트블록 → 선반), 뒤 기둥 Ø10 (바닥 패드 → 새들판)
-    b0 = sad.bolts[0]
-    for s in (1, -1):
-        SH = fuse(SH, box(b0.x - 6, b0.x + 6, s * b0.y - 6 if s > 0 else -b0.y - 6, s * b0.y + 6 if s > 0 else -b0.y + 6, fz1, zPl - float(sad.tPlate) - hb + 0.5))
-    U = fuse(SP, SH)
-    for (cx, cy) in sfc_col:
-        zp = FP[(cx, cy)][2] + 0.2
-        U = fuse(U, cyl((cx, cy, zp), (0, 0, 1), zPl - zp - 0.5, 10.0))
-    # 구멍
-    for b in sad.bolts:
-        for s in (1, -1):
-            y = s * b.y
-            ze = min(fz.top_z(b.x, abs(y) + d, T + 0.05) for d in (-3.6, 0, 3.6)) - 0.05
-            U = cut(U, cyl((b.x, y, ze), (0, 0, 1), 10, 7.4))
-            U = cut(U, cl.insert_hole((b.x, y, ze), (0, 0, -1), log=hwl, label="M3 인서트 날개 볼트"))
-            U = cut(U, cyl((b.x, y, ze - cl.INSERT_DEPTH + 0.1), (0, 0, -1), 20, cl.SCREW_D))
-            ins.append(((b.x, y, ze), (0, 0, -1)))
-    for dx in (-15.25, 15.25):
-        for dy in (-15.25, 15.25):
-            U = cut(U, cl.insert_hole((xm + dx, dy, zt_), (0, 0, -1), log=hwl, label="M3 인서트 FC 30.5"))
-            ins.append(((xm + dx, dy, zt_), (0, 0, -1)))
-    for dx in (-10, 10):
-        for dy in (-10, 10):
-            U = cut(U, cyl((xm + dx, dy, fz1 - 1), (0, 0, 1), ft + 2, 2.2))
-            hwl.add("hole", (xm + dx, dy, zt_), (0, 0, -1), label="M2 FC 20×20 Ø2.2 (자가 탭)", d=2.2)
-    U = cut(U, box(fx0 + 5, fx0 + 19, 24, 30, 0, 40), box(fx1 - 19, fx1 - 5, -30, -24, 0, 40))   # 배선 구멍
-    sl = sad.slot
-    U = cut(U, box(sl.x0, sl.x1, -sl.w / 2, sl.w / 2, 40, 100))
-    for (cx, cy) in sfc_col:
-        zp = FP[(cx, cy)][2] + 0.2
-        U = cut(U, cl.insert_hole((cx, cy, zp), (0, 0, 1), log=hwl, label="M3 인서트 바닥 나사 (기둥)"))
-        ins.append(((cx, cy, zp), (0, 0, 1)))
-    U = cut(U, keepout)
-    parts["fus_saddle_fc"] = Part("fus_saddle_fc", largest(U), "PLA", "solid", FLIP, hwl, inserts=ins, meta={
-        "construction_choice": "solid PLA (하중 부품, 벽 5줄 · 채움 100 %)",
-        "what": f"새들 보강판 x {x0s:g}–{x1s:g} (두께 {sad.tPlate}) + 너트블록 {a_:g}×{a_:g}×{hb:g} ×4 + FC 선반 x {fx0:g}–{fx1e:g} 반폭 {FHW:g} (윗면 z {zt_:g}) "
-                f"+ 앞 걸이 벽 2 + 뒤 기둥 Ø10 ×2 ({sfc_col[0][0]:g}, ±{abs(sfc_col[0][1]):g})",
-        "bolts": f"날개 볼트 4 (x {', '.join(str(b.x) for b in sad.bolts)}, y ±{sad.bolts[0].y}) M3 인서트; FC 30.5 M3 인서트 4 + 20×20 M2 Ø2.2 4; 바닥 나사 M3×8 2 (기둥 아래 인서트)",
-        "fix": "바닥 아래에서 M3×8 2개 + 날개 볼트 4개 — 접착 없음",
-        "assembly": "외피 s2·s3 를 잇기 전에 s3 앞 열린 끝으로 넣고 s2 를 씌움 (x 578 링 위쪽은 너트블록 아래까지 비워 둠)",
-        "merge": "예전 fus_saddle_plate + fus_fc_shelf 2개 → 1개",
-        "deviation": "parts.js 는 M4 나일론 + M4 인서트 — 출력 규칙(M3 만)에 맞춰 M3 (극한 인장 %.0f N/개 ≪ M3 나일론 ~300 N)" % g.struct.FboltWing,
-        "print": "판 윗면을 베드에 (뒤집어서), 블록·선반·기둥이 위로 (선반 아래는 걸이 벽·기둥에서 다리 놓기 — 짧은 브리지)"}, fill=1.0)
-    log("새들·FC 유닛 완료")
-
-    # ------------------------------------------------------------ 방화벽 (PLA + 열차단)
-    hwl = cl.HwLog()
-    fwp = (float(fw.w), float(fw.zt), float(fw.zb), float(fw.rc))
-    lipT = float(fw.lipT)
-    FWs = rrect_prism(float(fw.x0), L, *fwp)
-    lip = cut(rrect_prism(sock_x0, float(fw.x0) + 0.01, *fwp),
-              rrect_prism(sock_x0 - 1, float(fw.x0) + 0.5, fwp[0] - lipT, fwp[1] - lipT, fwp[2] + lipT, fwp[3] - lipT))
-    FWs = fuse(FWs, lip)
-    ins = []
-    for (yy, zz) in fw_scr:
-        s = 1 if yy > 0 else -1
-        boss = common(cyl((fw_scr_x, s * fwp[0], zz), (0, -s, 0), cl.INSERT_DEPTH + 1.0, 8.0), rrect_prism(sock_x0, L, *fwp))
-        FWs = fuse(FWs, boss)
-    for (yy, zz) in fw_scr:
-        s = 1 if yy > 0 else -1
-        FWs = cut(FWs, cl.insert_hole((fw_scr_x, s * fwp[0], zz), (0, -s, 0), log=hwl, label="M3 인서트 방화벽 반경 볼트"))
-        ins.append(((fw_scr_x, s * fwp[0], zz), (0, -s, 0)))
-    zc = float(fw.zc)
-    for (py, pz) in fw.pat.pts:
-        FWs = cut(FWs, cl.clearance_hole((float(fw.x0), py, zc + pz), (1, 0, 0), length=float(fw.t), log=hwl, label="M3 푸셔 모터 볼트"))
-    FWs = cut(FWs, cyl((float(fw.x0) - 1, 0, zc), (1, 0, 0), 10, float(fw.dCtr)))
-    if fw.wireOK:
-        FWs = cut(FWs, box(float(fw.x0) - 1, L + 1, -9, 9, float(fw.wireZ) - 4, float(fw.wireZ) + 4))
-    sock_len = 15.0
-    for (yy, zz) in rods:
-        FWs = fuse(FWs, common(cyl((float(fw.x0) - sock_len, yy, zz), (1, 0, 0), sock_len + 0.5, 8.6),
-                               rrect_prism(sock_x0 - sock_len, L, fwp[0] - 0.05, fwp[1], fwp[2], fwp[3])))
-        FWs = cut(FWs, cl.bore((float(fw.x0) - sock_len, yy, zz), (1, 0, 0), sock_len, lon_d, log=hwl, label="Ø4 롱저론 소켓 깊이 15"))
-    parts["fus_firewall"] = Part("fus_firewall", largest(FWs), "PLA", "solid", NOSE_UP, hwl, inserts=ins, meta={
-        "construction_choice": "solid PLA 100 % 채움 (하중 부품, 예전 PA-CF)",
-        "heat": "PLA 는 약 55–60 °C 에서 물러짐 → 푸셔 모터를 방화벽에 바로 붙이지 말고 1 mm 알루미늄(또는 G10) 열차단판 + 나일론 스페이서 5 mm 로 띄우고, 모터 뒤 공기 흐름이 막히지 않게 할 것. 비행 직후 모터 온도 확인",
-        "what": f"방화벽 판 {fw.t} (x {fw.x0}–{fw.x1}), 턱 {fw.lip}×{fw.lipT}, S11 단면 −{T + 0.2:.2f}; 모터 패턴 {fw.pat.t}, 중앙 Ø{fw.dCtr}, 배선 장공 18×8 (z {fw.wireZ})",
-        "bolts": f"반경 M3 인서트 4 (x {fw_scr_x:g}, y ±{fwp[0]:.2f}, z {', '.join(f'{p[1]:.1f}' for p in fw_scr[:2])} — parts.js z 를 모서리 R 에서 안쪽으로 옮김 (인서트 벽 1.6)), 보스 Ø8; 모터 M3 Ø3.5 + 앞면 카운터보어 Ø6×3.2",
-        "longerons": f"Ø4 카본봉 소켓 Ø4.2 깊이 15 (y ±{abs(rods[0][0]):.2f}, z {rods[0][1]:g}) → 뒤 기어 프레임 x {frame_x[-1]:g} 까지",
-        "deviation": "parts.js 인서트 Ø4.0×5.7, 모터 구멍 Ø3.4 → 규칙 Ø4.2×6.7, Ø3.5. 반경 볼트 머리는 외피(0.88+소켓 1.5) 위 버튼 머리 — 카운터보어 깊이 3.2 불가",
-        "print": "뒷면(x %g)을 베드에, 턱이 위로" % L}, fill=1.0)
-    log("방화벽 완료")
-
-    # ------------------------------------------------------------ 겹침 정리
-    trim_overlaps(parts, log)
-
-    # ------------------------------------------------------------ 참조 (구입품)
-    refs = {
-        "fus_ref_longerons": (fuse(*[cl.ref_tube((frame_x[-1] - 1.25, yy, zz), (float(fw.x0), yy, zz), lon_d) for (yy, zz) in rods]),
-                              f"Ø4 카본봉 롱저론 ×2, 길이 {float(fw.x0) - frame_x[-1] + 1.25:.0f}"),
-    }
-    log(f"빌드 끝 ({len(parts)} 파트)")
-    return parts, refs, fz
-
-
-# ====================================================================== 겹침 정리
-def _priority(n):
-    """겹칠 때 남는 쪽 (작을수록 우선). 해치 > 외피 > 방화벽 > 칼라 > 격벽·프레임 > 새들판 > 기어 > 나머지"""
-    for k, key in enumerate(("fus_hatch", "fus_shell", "fus_firewall", "fus_gear_mount", "fus_saddle", "fus_gear")):
-        if n.startswith(key):
-            return k
-    return 9
-
-
-def trim_overlaps(parts: dict, log=print, tol=0.5):
-    """파트끼리 겹치는 부분을 우선순위가 낮은 파트에서 빼냄.
-    조립 검사(build_all.py)에서 찾은 문제: 외피 로프트(코 구간 포함 긴 스플라인 로프트)와 칼라 · 선반 · 프레임이
-    각자 다른 단면 간격으로 로프트돼 0.2–0.9 mm 겹침, 프레임 474 바깥이 외피 바깥면까지 나옴, 해치 립이 외피 두께의
-    절반(T/2)에서 시작해 해치 외피와 0.44 겹침, 방화벽 턱이 꼬리 끝 소켓 멈춤턱과 겹침.
-    판정: 메시 교차(manifold3d) 부피 > tol 이고 평균 두께 ≥ 0.05 (맞닿은 면의 메시 오차 제외). 메시 실패면 OCC 교차."""
-    from build123d import Solid as _So
-    names = list(parts)
-    mesh = {}
-
-    def M(n):
-        if n not in mesh:
-            try:
-                mesh[n] = cl.to_manifold(parts[n].shape, 0.01)
-            except Exception:
-                mesh[n] = None
-        return mesh[n]
-
-    def bb_hit(a, b):
-        A, B = a.bounding_box(), b.bounding_box()
-        return all(tuple(A.min)[i] < tuple(B.max)[i] - 0.01 and tuple(B.min)[i] < tuple(A.max)[i] - 0.01 for i in range(3))
-
-    done = []
-    for i in range(len(names)):
-        for j in range(i + 1, len(names)):
-            a, b = names[i], names[j]
-            if not bb_hit(parts[a].shape, parts[b].shape):
-                continue
-            ma, mb = M(a), M(b)
-            if ma is not None and mb is not None:
-                v, th = cl.mesh_overlap(ma, mb)
-                if v <= tol or th < 0.05:
-                    continue
-            else:
-                c_ = common(parts[a].shape, parts[b].shape)
-                v, th = (c_.volume if c_ is not None else 0.0), None
-                if v <= tol:
-                    continue
-            win, lose = (a, b) if _priority(a) <= _priority(b) else (b, a)
-            # 잘라낸 결과의 STL 이 열리면 (OCC 가 얇은 조각을 남김) 퍼지 cut → 역할 바꾸기 순으로 시도
-            for w_, l_, how in ((win, lose, "cut"), (win, lose, "fuzzy"), (lose, win, "cut")):
-                sh = parts[l_].shape
-                r_ = largest(cut(sh, parts[w_].shape)) if how == "cut" else _fuzzy_cut(sh, parts[w_].shape, 1e-3)
-                if r_ is not None and r_.is_valid and len(r_.solids()) == 1 and _closed_mesh(r_)[0] == 0:
-                    win, lose = w_, l_
-                    break
-            else:
-                log(f"겹침 정리 건너뜀 (잘라내면 메시가 열림): {a} × {b} {v:.1f} mm³")
-                continue
-            P = parts[lose]
-            v0 = P.shape.volume
-            P.shape = r_
-            mesh.pop(lose, None)
-            P.meta.setdefault("trimmed_by", []).append(f"{win} ({v:.1f} mm³)")
-            done.append((lose, win, round(v, 1), round(v0 - P.shape.volume, 1)))
-            log(f"겹침 정리: {lose} − {win}  (겹침 {v:.1f} mm³, 줄어든 부피 {v0 - P.shape.volume:.1f})")
-    return done
-
-
-# ====================================================================== 검사 · 내보내기
-def _closed_mesh(shape, tol=0.05):
-    """STL 메시(OCC BRepMesh) 모서리가 모두 두 삼각형에 공유되는지 → (열린 모서리 수, 전체)"""
-    import struct, tempfile, os
-    from build123d import export_stl
-    fd, fn = tempfile.mkstemp(suffix=".stl"); os.close(fd)
+    return True
+
+
+def _stl_bytes(wrapped):
+    """현재 삼각형 그대로 이진 STL 바이트 (StlAPI_Writer)"""
+    import os as _os
+    import tempfile
+    from OCP.StlAPI import StlAPI_Writer
+    fd, fn = tempfile.mkstemp(suffix=".stl")
+    _os.close(fd)
     try:
-        export_stl(shape, fn, tolerance=tol, angular_tolerance=0.2, ascii_format=False)
-        data = open(fn, "rb").read()
+        w = StlAPI_Writer()
+        w.ASCIIMode = False
+        w.Write(wrapped, fn)
+        return open(fn, "rb").read()
     finally:
-        os.remove(fn)
-    n = struct.unpack_from("<I", data, 80)[0]
-    key, edges = {}, {}
-    for i in range(n):
-        v = struct.unpack_from("<12f", data, 84 + 50 * i)
-        ids = [key.setdefault((round(v[3 + 3 * k], 4), round(v[4 + 3 * k], 4), round(v[5 + 3 * k], 4)), len(key)) for k in range(3)]
-        for a, b in ((ids[0], ids[1]), (ids[1], ids[2]), (ids[2], ids[0])):
-            if a != b:
-                e = (min(a, b), max(a, b)); edges[e] = edges.get(e, 0) + 1
-    bad = sum(1 for c in edges.values() if c != 2)
-    return bad, len(edges)
+        _os.remove(fn)
 
 
-def _tris(shape, tol=0.5):
-    """STL 경유 삼각형 목록 [[(x,y,z)*3], ...] (build123d tessellate 가 일부 면에서 실패하므로)"""
-    import struct, tempfile, os
-    from build123d import export_stl
-    fd, fn = tempfile.mkstemp(suffix=".stl"); os.close(fd)
-    try:
-        export_stl(shape, fn, tolerance=tol, angular_tolerance=0.5, ascii_format=False)
-        data = open(fn, "rb").read()
-    finally:
-        os.remove(fn)
+def _stl_tris(wrapped=None, data=None):
+    """삼각형 배열 (n, 3, 3) — 이진 STL 바이트에서 (없으면 현재 삼각형으로 만듦)"""
+    import struct
+    import numpy as np
+    data = _stl_bytes(wrapped) if data is None else data
     n = struct.unpack_from("<I", data, 80)[0]
-    out = []
-    for i in range(n):
-        v = struct.unpack_from("<12f", data, 84 + 50 * i)
-        out.append([(v[3], v[4], v[5]), (v[6], v[7], v[8]), (v[9], v[10], v[11])])
+    return np.frombuffer(data, dtype=np.dtype([("n", "<f4", 3), ("v", "<f4", 9), ("a", "<u2")]), count=n,
+                         offset=84)["v"].reshape(-1, 3, 3).astype(np.float64)
+
+
+def _vol_cg(v):
+    """삼각형 (n,3,3) → (부피, 부피 중심). 부호 부피 합 (작은 틈은 무관)"""
+    import numpy as np
+    o = v.reshape(-1, 3).mean(axis=0)
+    w = v - o
+    dv = np.einsum("ij,ij->i", w[:, 0], np.cross(w[:, 1], w[:, 2])) / 6.0
+    vol = float(dv.sum())
+    c = (w.sum(axis=1) / 4.0 * dv[:, None]).sum(axis=0) / vol + o
+    return abs(vol), tuple(round(float(x), 2) for x in c)
+
+
+def _bad_edges(v):
+    """삼각형 (n,3,3) 의 비다양체·열린 모서리 수 (꼭짓점 1e-4 병합)"""
+    import numpy as np
+    _, inv = np.unique(np.round(v.reshape(-1, 3) * 1e4).astype(np.int64), axis=0, return_inverse=True)
+    tri = inv.reshape(-1, 3)
+    tri = tri[(tri[:, 0] != tri[:, 1]) & (tri[:, 1] != tri[:, 2]) & (tri[:, 0] != tri[:, 2])]
+    e = np.sort(np.concatenate([tri[:, [0, 1]], tri[:, [1, 2]], tri[:, [2, 0]]]), axis=1)
+    _, cnt = np.unique(e, axis=0, return_counts=True)
+    return int((cnt != 2).sum())
+
+
+def _bspline_eval(bs):
+    """Geom_BSplineSurface → 벡터화 계산기 f(uv (n,2)) → (n,3)  (scipy NdBSpline; 주기 곡면은 비주기로 바꾼 복사본)"""
+    import numpy as np
+    from OCP.Geom import Geom_BSplineSurface
+    from scipy.interpolate import NdBSpline
+    s = bs.Copy()                   # OCP 는 파생형 (Geom_BSplineSurface) 으로 돌려줌
+    if not isinstance(s, Geom_BSplineSurface):
+        raise TypeError(type(s))
+    if s.IsUPeriodic():
+        s.SetUNotPeriodic()
+    if s.IsVPeriodic():
+        s.SetVNotPeriodic()
+    nu, nv = s.NbUPoles(), s.NbVPoles()
+    ku, kv = s.UKnotSequence(), s.VKnotSequence()
+    tu = np.array([ku.Value(i) for i in range(1, ku.Length() + 1)])
+    tv = np.array([kv.Value(i) for i in range(1, kv.Length() + 1)])
+    rat = s.IsURational() or s.IsVRational()
+    C = np.empty((nu, nv, 4))
+    for i in range(1, nu + 1):
+        for j in range(1, nv + 1):
+            p = s.Pole(i, j)
+            w = s.Weight(i, j) if rat else 1.0
+            C[i - 1, j - 1] = (p.X() * w, p.Y() * w, p.Z() * w, w)
+    nd = NdBSpline((tu, tv), C, (s.UDegree(), s.VDegree()))
+
+    def f(uv):
+        r = nd(uv)
+        return r[:, :3] / r[:, 3:4]
+    return f
+
+
+_DEV_W = ((1 / 3, 1 / 3, 1 / 3), (.5, .5, 0), (0, .5, .5), (.5, 0, .5), (2 / 3, 1 / 6, 1 / 6), (1 / 6, 2 / 3, 1 / 6), (1 / 6, 1 / 6, 2 / 3))
+
+
+def mesh_dev(wrapped, thr=0.025):
+    """현재 삼각형의 곡면 오차 (mm). 곡면 면마다 (B-spline 은 벡터화, 원통·원뿔 등은 점마다) 삼각형 점 7개
+    (무게중심 · 변 가운데 3 · 1/6 점 3) 를 UV 로 보간 → 그 UV 의 곡면 점과 거리 (= 곡면까지 거리의 상한).
+    상한이 thr 를 넘는 점만 ShapeAnalysis_Surface 로 실제 거리를 잼 (날개 LE 부리처럼 UV 가 몹시 찌그러진 곳).
+    반환 {"max", "face", "at", "n_over" (STL_MAX_DEV 넘는 점 + 삼각형 없는 면 수), "n_tri"}. 평면 면은 오차 0."""
+    import numpy as np
+    from OCP.BRep import BRep_Tool
+    from OCP.BRepAdaptor import BRepAdaptor_Surface
+    from OCP.GeomAbs import GeomAbs_BSplineSurface, GeomAbs_Plane
+    from OCP.ShapeAnalysis import ShapeAnalysis_Surface
+    from OCP.TopAbs import TopAbs_FACE
+    from OCP.TopExp import TopExp_Explorer
+    from OCP.TopLoc import TopLoc_Location
+    from OCP.TopoDS import TopoDS
+    from OCP.gp import gp_Pnt, gp_Pnt2d
+    W = np.array(_DEV_W)
+    cache, out = {}, {"max": 0.0, "face": None, "at": None, "n_over": 0, "n_tri": 0}
+    ex = TopExp_Explorer(wrapped, TopAbs_FACE)
+    fi = -1
+    while ex.More():
+        f = TopoDS.Face_s(ex.Current())
+        ex.Next()
+        fi += 1
+        loc = TopLoc_Location()
+        tri = BRep_Tool.Triangulation_s(f, loc)
+        if tri is None:
+            out["n_over"] += 1          # 삼각형 없는 면 = STL 구멍
+            continue
+        out["n_tri"] += tri.NbTriangles()
+        ad = BRepAdaptor_Surface(f, False)     # 면 위치 적용된 곡면 (BSpline() 도 위치 적용 복사본) ↔ 삼각형 점도 위치 적용
+        typ = ad.GetType()
+        if typ == GeomAbs_Plane or not tri.HasUVNodes():
+            continue
+        n, nt = tri.NbNodes(), tri.NbTriangles()
+        tr = loc.Transformation()
+        P = np.array([(lambda q: (q.X(), q.Y(), q.Z()))(tri.Node(k).Transformed(tr)) for k in range(1, n + 1)])
+        UV = np.array([(lambda q: (q.X(), q.Y()))(tri.UVNode(k)) for k in range(1, n + 1)])
+        T = np.array([(lambda t: (t.Value(1), t.Value(2), t.Value(3)))(tri.Triangle(k)) for k in range(1, nt + 1)]) - 1
+        if typ == GeomAbs_BSplineSurface:
+            bs = ad.BSpline()
+            p1, pn = bs.Pole(1, 1), bs.Pole(bs.NbUPoles(), bs.NbVPoles())
+            key = (bs.NbUPoles(), bs.NbVPoles(), bs.Bounds(), p1.X(), p1.Y(), p1.Z(), pn.X(), pn.Y(), pn.Z())
+            ev = cache.get(key)
+            if ev is None:
+                ev = cache[key] = _bspline_eval(bs)
+        else:
+            def ev(uv, ad=ad):
+                return np.array([(lambda q: (q.X(), q.Y(), q.Z()))(ad.Value(u, v)) for u, v in uv])
+        sas = None
+        for w in W:
+            q = np.einsum("j,ijk->ik", w, P[T])
+            uv = np.einsum("j,ijk->ik", w, UV[T])
+            d = np.linalg.norm(ev(uv) - q, axis=1)
+            lo = np.where(d <= thr, d, -1.0)
+            k = int(np.argmax(lo))
+            if lo[k] > out["max"]:
+                out.update(max=float(lo[k]), face=fi, at=[round(float(x), 1) for x in q[k]], type=str(typ).split("_")[-1])
+            sus = np.nonzero(d > thr)[0]
+            if len(sus) == 0:
+                continue
+            # 실제 거리의 상한을 좁힘 (벡터화): 삼각형 UV 상자 (10 % 넓힘) 에 9×9 격자 → 가장 가까운 격자점 둘레로 1/4 씩 줄여 3 단계
+            # (마지막 간격 = 상자/128). 격자점은 참 곡면 점이라 결과는 늘 실제 거리의 상한. 그래도 문턱을 넘으면 국소 투영
+            # (ShapeAnalysis_Surface). 전역 투영 (Extrema) 은 렌즈 끝·좁은 면에서 엉뚱한 극값을 돌려줘 0.15~0.39 mm 를 잘못 냈음 (2026-10-06).
+            lo_uv, hi_uv = UV[T[sus]].min(axis=1), UV[T[sus]].max(axis=1)
+            pad = (hi_uv - lo_uv) * 0.1 + 1e-9
+            cen, half = (lo_uv + hi_uv) / 2, (hi_uv - lo_uv) / 2 + pad
+            t = np.linspace(-1.0, 1.0, 9)
+            umin, umax, vmin, vmax = ad.FirstUParameter(), ad.LastUParameter(), ad.FirstVParameter(), ad.LastVParameter()
+            Q = q[sus]
+            for _lvl in range(3):
+                uu = cen[:, 0, None] + half[:, 0, None] * t[None, :]
+                vv = cen[:, 1, None] + half[:, 1, None] * t[None, :]
+                G = np.stack(np.broadcast_arrays(uu[:, :, None], vv[:, None, :]), axis=-1).reshape(len(sus), -1, 2)
+                G[..., 0] = np.clip(G[..., 0], umin, umax)
+                G[..., 1] = np.clip(G[..., 1], vmin, vmax)
+                Sg = ev(G.reshape(-1, 2)).reshape(G.shape[0], G.shape[1], 3)
+                dg = np.linalg.norm(Sg - Q[:, None, :], axis=-1)
+                j = dg.argmin(axis=1)
+                gmin = dg[np.arange(len(sus)), j]
+                cen = G[np.arange(len(sus)), j]
+                half = half / 4
+            garg_uv = cen
+            for i_, k in enumerate(sus):
+                g = float(gmin[i_])
+                if g > thr:                  # 격자 상한이 thr 를 넘는 점만 국소 투영으로 좁힘 (드묾)
+                    if sas is None:
+                        sas = ShapeAnalysis_Surface(BRep_Tool.Surface_s(f))
+                    sas.NextValueOfUV(gp_Pnt2d(*garg_uv[i_]), gp_Pnt(*q[k]), 1e-5)
+                    g = min(g, sas.Gap())
+                if g > STL_MAX_DEV:
+                    out["n_over"] += 1
+                if g > out["max"]:
+                    out.update(max=float(g), face=fi, at=[round(float(x), 1) for x in q[k]], type=str(typ).split("_")[-1])
+    out["max"] = round(out["max"], 4)
     return out
 
 
-def best_rz(shape, loc, bed=cl.BED, margin=cl.MARGIN):
-    lim = bed - 2 * margin
-    s0 = cl.orient(shape, loc)
-    best = None
-    for rz in range(0, 90, 5):
-        bb = (Rot(0, 0, rz) * s0).bounding_box()
-        d = [bb.size.X, bb.size.Y, bb.size.Z]
-        slack = min(lim - v for v in d)
-        if best is None or slack > best[0]:
-            best = (slack, rz, d)
-        if slack >= 0 and rz == 0:
+def _stl_eval(wrapped, v, vol_ref=None, full=True):
+    """삼각형 v (n,3,3) (= 쓸 STL) 과 그 삼각형을 가진 형상 wrapped 로 STL 점검 값. full=False 면 모서리만."""
+    r = {"n_tri": int(len(v)), "bad_edges": _bad_edges(v),
+         "limits": {"dev_mm": STL_MAX_DEV, "dvol": STL_MAX_DVOL, "mesh": [STL_TOL, STL_ANG, "abs", "ForceFaceDeflection"]}}
+    if not full:
+        return r
+    dev = mesh_dev(wrapped)
+    vs, _ = _vol_cg(v)
+    r.update(dev_max_mm=dev["max"], dev_at=dev["at"], dev_face=[dev["face"], dev.get("type")], dev_n_over=dev["n_over"], vol_stl=round(vs, 1))
+    r["edge_tol"] = edge_tols(wrapped)
+    if vol_ref:
+        stl_ok(r, vol_ref)
+    return r
+
+
+def edge_tols(wrapped, lim=STL_MAX_DEV):
+    """BRep 모서리 허용 오차 (불리언 교선 근사 오차). 경계 삼각형은 이 만큼 다듬은 면 밖으로 나갈 수 있음 — mesh_dev (곡면 기준) 가
+    보지 못하는 몫이라 따로 기록 (문턱 판정에는 넣지 않음, 보고서 참고). 반환 {"max", "n_over", "at": [(tol, 자리)…]}"""
+    from OCP.BRep import BRep_Tool
+    from OCP.BRepAdaptor import BRepAdaptor_Curve
+    from OCP.TopAbs import TopAbs_EDGE
+    from OCP.TopExp import TopExp
+    from OCP.TopTools import TopTools_IndexedMapOfShape
+    from OCP.TopoDS import TopoDS
+    mp = TopTools_IndexedMapOfShape()
+    TopExp.MapShapes_s(wrapped, TopAbs_EDGE, mp)
+    rows = []
+    for k in range(1, mp.Extent() + 1):
+        e = TopoDS.Edge_s(mp.FindKey(k))
+        t = BRep_Tool.Tolerance_s(e)
+        if t > lim:
+            c = BRepAdaptor_Curve(e)
+            p = c.Value((c.FirstParameter() + c.LastParameter()) / 2)
+            rows.append((round(t, 3), [round(p.X(), 1), round(p.Y(), 1), round(p.Z(), 1)]))
+    rows.sort(reverse=True)
+    mx = max([BRep_Tool.Tolerance_s(TopoDS.Edge_s(mp.FindKey(k))) for k in range(1, mp.Extent() + 1)] or [0.0])
+    return {"max": round(mx, 4), "n_over": len(rows), "at": rows[:12]}
+
+
+def stl_ok(r, vol_ref):
+    """문턱 판정: 모서리 0, 곡면 오차 ≤ STL_MAX_DEV (넘는 점 0), |부피 차| ≤ STL_MAX_DVOL (기준 = acc_volume, 0.01 · 0.02 메시 Richardson 외삽)"""
+    dv = (r["vol_stl"] - vol_ref) / vol_ref
+    r.update(vol_ref=round(vol_ref, 1), dvol=round(dv, 5))
+    r["ok"] = (r["bad_edges"] == 0 and r["dev_max_mm"] <= STL_MAX_DEV and r["dev_n_over"] == 0 and abs(dv) <= STL_MAX_DVOL)
+    return r
+
+
+def stl_check(shape, full=True):
+    """내보낼 STL 점검 (리뷰 rev3_2 D1): 절대 처짐 (STL_TOL / STL_ANG, ForceFaceDeflection) 으로 다시 메시 →
+    비다양체·열린 모서리 · 곡면 오차 · 부피 차. 삼각형은 shape 에 남음.
+    내보낼 때는 _export_stl_abs 가 실제로 쓴 삼각형으로 같은 점검을 다시 하고 그 값이 최종 (export_parts)."""
+    mesh_abs(shape.wrapped, STL_TOL, STL_ANG)
+    v = _stl_tris(shape.wrapped)
+    return _stl_eval(shape.wrapped, v, acc_volume(shape) if full else None, full)
+
+
+_STL_LOG = {}
+
+
+def _export_stl_abs(to_export, file_path, tolerance=STL_TOL, angular_tolerance=STL_ANG, ascii_format=False):
+    """cadlib.export_stl 대신 (이 모듈 프로세스 안에서만, NURBS): build123d export_stl 은 '상대' 처짐 (리뷰 D1) →
+    절대 처짐 + ForceFaceDeflection 메시 (이미 같은 설정 삼각형이 있으면 그대로) 를 쓰고,
+    쓴 파일의 삼각형 · 형상의 삼각형으로 STL 점검 (모서리 · 곡면 오차 · 부피) → _STL_LOG[파일] (부피 기준은 export_parts 가 채움)."""
+    from pathlib import Path as _P
+    from OCP.StlAPI import StlAPI_Writer
+    t0 = time.time()
+    if not _has_mesh(to_export.wrapped):  # stl_check 가 만든 삼각형 (같은 설정) 을 그대로 씀
+        mesh_abs(to_export.wrapped, tolerance, angular_tolerance)
+    w = StlAPI_Writer()
+    w.ASCIIMode = bool(ascii_format)
+    ok = w.Write(to_export.wrapped, str(file_path))
+    if ok and not ascii_format:
+        r = _stl_eval(to_export.wrapped, _stl_tris(data=_P(file_path).read_bytes()))
+        mesh_used = [tolerance, angular_tolerance]
+        if not _stl_pass(r):
+            # rev3.3: 같은 설정이 B-spline 면 안쪽에 긴 삼각형 (변 ~10 mm, 곡면 오차 0.11) 을 남긴 경우가 있었음 (fus_nose_2 바닥,
+            # 배터리 칸이 6 mm 앞으로 옮겨진 뒤). 문턱은 그대로 두고 더 고운 설정으로 다시 메시해 처음 통과하는 것을 씀.
+            tried = [dict(r, mesh=mesh_used)]
+            for tol2, ang2 in STL_RETRY:
+                mesh_abs(to_export.wrapped, tol2, ang2, clean=True)
+                ok = w.Write(to_export.wrapped, str(file_path))
+                r2 = _stl_eval(to_export.wrapped, _stl_tris(data=_P(file_path).read_bytes()))
+                tried.append(dict(r2, mesh=[tol2, ang2]))
+                if _stl_pass(r2):
+                    r, mesh_used = r2, [tol2, ang2]
+                    break
+            else:
+                best = min(tried, key=lambda q: (q["bad_edges"], q["dev_n_over"], q["dev_max_mm"]))
+                tol2, ang2 = best["mesh"]
+                if [tol2, ang2] != [STL_RETRY[-1][0], STL_RETRY[-1][1]]:
+                    mesh_abs(to_export.wrapped, tol2, ang2, clean=True)
+                    ok = w.Write(to_export.wrapped, str(file_path))
+                    best = _stl_eval(to_export.wrapped, _stl_tris(data=_P(file_path).read_bytes()))
+                r, mesh_used = best, [tol2, ang2]
+            r["retry"] = [{"mesh": q["mesh"], "dev_max_mm": q["dev_max_mm"], "dev_n_over": q["dev_n_over"], "bad_edges": q["bad_edges"]} for q in tried]
+            r["limits"] = dict(r["limits"], mesh=[*mesh_used, "abs", "ForceFaceDeflection"])
+        _STL_LOG[str(_P(file_path))] = r
+        _STL_LOG[str(_P(file_path))]["t_s"] = round(time.time() - t0, 1)
+    return ok
+
+
+def _stl_pass(r):
+    """문턱 (부피 빼고 — 부피 기준은 export_parts 가 채움): 모서리 0, 곡면 오차 ≤ STL_MAX_DEV, 넘는 점 0"""
+    return r["bad_edges"] == 0 and r["dev_max_mm"] <= STL_MAX_DEV and r["dev_n_over"] == 0
+
+
+def _patch_cadlib_volume():
+    """cadlib.acc_volume (eps 적분, 통합 담당 파일) 이 NURBS 동체에서 틀리므로 이 모듈 프로세스 안에서만 acc_volume (메시 부피) 로 바꿈.
+    cadlib.export_stl (build123d, 상대 처짐) 도 절대 처짐 _export_stl_abs 로 바꿈 (리뷰 rev3_2 D1).
+    → 통합 담당 요청: cadlib.acc_volume · export_stl 의 NURBS 대응 (reviews/rev3_2_fus_nurbs_build.md 7장)."""
+    cl.export_stl = _export_stl_abs
+    def gk(shape, eps: float = 1e-4) -> float:
+        try:
+            v = acc_volume(shape, eps)
+            if v > 0:
+                return v
+        except Exception:  # noqa: BLE001
+            pass
+        return float(shape.volume)
+    cl.acc_volume = gk
+
+
+def _mesh_tris(p):
+    import numpy as np
+    mesh = p.m.to_mesh64()
+    V = np.asarray(mesh.vert_properties)[:, :3].astype(float)
+    return V[np.asarray(mesh.tri_verts).astype(np.int64)]
+
+
+def finish(shells, log=print):
+    """조각마다 모아 둔 형상을 한 번에 (rev3.2, 커널 공통 식):
+        속' = (속 ∪ 개구부) − 더할 것 (패드·혀·받침·보스·격벽·턱 — 겉면 밖으로 나간 몫은 몸이 자름)
+        조각 = (몸 − 속') ∪ 밖으로 나간 것 (분할면 너머 혀) − (혀 자리 + 구멍 + 티어드롭)   (C9)"""
+    for name, d in shells.items():
+        t0 = time.time()
+        cav = d["cav"]
+        if d.get("pre"):
+            cav = SH.k_add(cav, *d["pre"])
+        if d.get("add"):
+            cav = SH.k_sub(cav, *(d["add"] if SH.is_nurbs() else [SH.m_of(d["add"])]))
+        M = SH.k_sub(d["body"], cav)
+        if d.get("add_out"):
+            M = SH.k_add(M, *(d["add_out"] if SH.is_nurbs() else [SH.m_of(d["add_out"])]))
+        tools = d.get("pre_tools", []) + d.get("tools", []) + SH.teardrop_tools(d["hw"].items, d["up"])
+        if tools:
+            M = SH.k_sub(M, *(tools if SH.is_nurbs() else [SH.m_of(tools)]))
+        d["m"] = M
+        d["t_finish"] = round(time.time() - t0, 1)
+        log(f"{name}: 해치·내부·방화벽 형상 합침 (더함 {len(SH._flat(d.get('add', [])))}, 밖 {len(SH._flat(d.get('add_out', [])))}, "
+            f"도구 {len(tools)}, {d['t_finish']} s)")
+
+
+def to_brep(name, M, log=print):
+    """메시 → (가장 큰 조각, MESH_TOL 로 줄인 메시, 평면 삼각형 BRep)"""
+    parts_ = M.decompose()
+    if len(parts_) > 1:
+        vs = sorted((q.volume() for q in parts_), reverse=True)
+        fc.CUT_WARN.append(f"{name}: 메시 조각 {len(vs)}개 → 가장 큰 것 ({vs[0]:.0f}) 만, 버린 것 {sum(vs[1:]):.1f} mm³")
+        M = max(parts_, key=lambda q: q.volume())
+    import manifold3d as m3
+    import numpy as np
+
+    def fresh(Mx):
+        """원래 면 관계를 지운 새 메시 — simplify 가 불리언 원래 면(도구 면) 경계를 지키느라 얇은 삼각형을 남기지 않게"""
+        mm = Mx.to_mesh64()
+        return m3.Manifold(m3.Mesh64(vert_properties=np.asarray(mm.vert_properties)[:, :3].copy(),
+                                     tri_verts=np.asarray(mm.tri_verts).astype(np.uint64)))
+    Ms = fresh(M)
+    for _ in range(6):                     # simplify 는 한 번에 다 줄이지 못함 (얇은 삼각형이 남아 BRep 무효) → 줄지 않을 때까지
+        M2 = fresh(Ms.simplify(SH.MESH_TOL))
+        if M2.status() != m3.Error.NoError or M2.is_empty():
             break
-    return best
+        done = M2.num_tri() >= Ms.num_tri()
+        Ms = M2
+        if done:
+            break
+    B = AccSolid(SH.m2brep(Ms).wrapped)
+    return Ms, B
+
+
+def _one_solid(name, s):
+    """불리언 결과 (Solid / Compound) → Solid 하나. 여러 개면 가장 큰 것 + 경고 (메시 to_brep 와 같은 규칙)"""
+    sols = s.solids() if hasattr(s, "solids") else [s]
+    if len(sols) == 1:
+        return sols[0]
+    vs = sorted((acc_volume(q) for q in sols), reverse=True)
+    fc.CUT_WARN.append(f"{name}: 솔리드 {len(vs)}개 → 가장 큰 것 ({vs[0]:.0f}) 만, 버린 것 {sum(vs[1:]):.1f} mm³")
+    return max(sols, key=acc_volume)
+
+
+def _tess_manifold(shape, tol, ang, q):
+    """cadlib.to_manifold 과 같지만 각도 허용·꼭짓점 병합 격자를 고를 수 있음.
+    절대 처짐 (mesh_abs, clean=False) — 이미 있는 STL 삼각형 (0.01) 은 OCC 가 그대로 씀 → 검사 메시 = 내보낸 STL 과 같은 삼각형."""
+    import manifold3d as m3
+    import numpy as np
+    if not _has_mesh(shape.wrapped):      # 이미 STL 삼각형 (stl_check) 이 있으면 그대로 — BRepMesh 는 clean=False 여도 각도가 다르면 다시 만듦
+        mesh_abs(shape.wrapped, tol, ang, clean=False)
+    v = _stl_tris(shape.wrapped).reshape(-1, 3)
+    uq, inv = np.unique(np.round(v * q).astype(np.int64), axis=0, return_inverse=True)
+    tri = inv.reshape(-1, 3).astype(np.uint32)
+    tri = tri[(tri[:, 0] != tri[:, 1]) & (tri[:, 1] != tri[:, 2]) & (tri[:, 0] != tri[:, 2])]
+    mm = m3.Mesh(vert_properties=(uq / q).astype(np.float32), tri_verts=tri)
+    M = m3.Manifold(mm)
+    if M.status() != m3.Error.NoError:
+        mm.merge()                       # 열린 모서리 양쪽 꼭짓점을 허용 오차 안에서 합침 (BRepMesh 작은 면 경계 어긋남)
+        M = m3.Manifold(mm)
+    return None if (M.status() != m3.Error.NoError or M.is_empty()) else M
+
+
+def _unify(shape):
+    from build123d import Compound
+    from OCP.ShapeUpgrade import ShapeUpgrade_UnifySameDomain
+    u = ShapeUpgrade_UnifySameDomain(shape.wrapped, True, True, False)
+    u.Build()
+    return Compound(u.Shape())
+
+
+def _check_mesh(name, shape):
+    """NURBS BRep → 검사·그림용 닫힌 메시 (BRepMesh 0.03 / 0.2 rad). 닫히지 않으면 병합 격자 1e-3 → 허용 오차 0.06"""
+    import os as _os
+    if _os.environ.get("FUS_DUMP"):
+        from OCP.BRepTools import BRepTools
+        _os.makedirs(_os.environ["FUS_DUMP"], exist_ok=True)
+        BRepTools.Write_s(shape.wrapped, _os.path.join(_os.environ["FUS_DUMP"], name + ".brep"))
+    for tol, ang, q in ((0.03, 0.2, 1e4), (0.03, 0.2, 1e3), (0.06, 0.3, 1e3), (0.1, 0.5, 1e3)):
+        M = _tess_manifold(shape, tol, ang, q)     # 이미 STL_TOL 삼각형이 있으면 그대로 씀 (BRepMesh 는 거칠게 다시 만들지 않음)
+        if M is not None:
+            return M
+    raise RuntimeError(f"{name}: 검사용 메시가 닫히지 않음")
+
+
+def build(g=None, verbose=True):
+    g = g or geom.load()
+    t0 = time.time()
+
+    def log(m):
+        if verbose:
+            print(f"  [{time.time() - t0:6.1f}s] {m}", flush=True)
+    oml = SH.Oml(g)
+    shells, joiners = SH.build_shells(g, oml, log=log)
+    if SH.bond_on():     # rev3.8 (fus_common.BOND): 넓은 해치 A·B + 걸쇠 (CR-H1·H2) — 접착 띠 윗끝·매끈한 받는 외피에 기댐 (계획서 3b 순서 C → B)
+        hatches, hinfo = parts_fus_hatch.build_hatch38(g, oml, shells, log=log)
+    else:
+        hatch, hinfo = parts_fus_hatch.build_hatch(g, oml, shells, log=log)
+        hatches = [hatch]
+    fwp = parts_fus_hatch.build_firewall(g, oml, shells, log=log)
+    fcp, binfo = parts_fus_internal.add_internal(g, oml, shells, log=log)
+    finish(shells, log)
+    parts = {}
+    nurbs = SH.is_nurbs()
+    kern = ({"kernel": "nurbs (OCC B-spline 곡면 + OCC 불리언)", "sections": len(oml.grid()), "points": SH.NURBS_NS,
+             "poles_u": SH.NURBS_NP, "v": "PCHIP C1 (겹 매듭 2)", "fuzzy": SH.FUZZY}
+            if nurbs else {"kernel": "manifold3d", "tol": SH.MESH_TOL, "sections": len(oml.grid()), "points": SH.N_SEC})
+    meta_common = {"rev": "3.2" if nurbs else 3, "geom": Path(g.path).name if getattr(g, "path", None) else None, "T": oml.T,
+                   "fillet": {"r_mid_c": 0.13, "r_end_c": 0.05, "le_ext_c": 0.22, "te_ext_c": 0.12, "src": "iface_fillet.py"},
+                   "mesh": kern}
+    for name, d in shells.items():
+        meta = {**meta_common, "x_range": [round(v, 2) for v in d["x"]], "notes": d["notes"], "print": PRINT_NOTE[name],
+                "t_finish_s": d.get("t_finish")}
+        if name == "fus_centre":
+            meta["joint"] = IF.summary(g)
+        p = fc.Part(name, None, "PLA", "shell", ORIENT[name], d["hw"], inserts=d["ins"], meta=meta)
+        p.m = d["m"]
+        if nurbs:
+            p.shape, p.m = p.m, None
+        parts[name] = p
+    for p in (*joiners, *hatches, fwp, *([fcp] if fcp is not None else [])):
+        if nurbs or isinstance(p.shape, Solid):
+            p.m = None if nurbs else SH.m_of(p.shape, 0.005)
+        else:
+            p.m, p.shape = p.shape, None
+        parts[p.name] = p
+    for n, p in parts.items():
+        if nurbs:
+            p.shape = AccSolid(_one_solid(n, p.shape).wrapped)
+            p.stl = stl_check(p.shape, full=STL_FULL_AT_BUILD)
+            if p.stl["bad_edges"]:           # 불리언이 남긴 넓이 0 조각 면 → BRepMesh 실패 → 같은 곡면 면 합치기
+                u = _unify(p.shape)
+                if u.is_valid and len(u.solids()) == 1:
+                    p.shape = AccSolid(u.solids()[0].wrapped)
+                    p.stl = stl_check(p.shape, full=STL_FULL_AT_BUILD)
+                    log(f"{n}: STL 비다양체 모서리 → UnifySameDomain")
+            p.stl_bad = p.stl["bad_edges"]
+            if "ok" in p.stl:
+                log(f"{n}: STL 점검 삼각형 {p.stl['n_tri']} · 곡면 오차 최대 {p.stl['dev_max_mm']} mm · 부피 차 {p.stl['dvol'] * 100:+.3f} % · "
+                    f"모서리 {p.stl['bad_edges']} → {'OK' if p.stl['ok'] else 'BAD'} (최대 자리 {p.stl['dev_at']} {p.stl['dev_face']})")
+            p.m = _check_mesh(n, p.shape)
+        elif p.shape is None:
+            p.m, p.shape = to_brep(n, p.m, log)
+        else:
+            p.shape = AccSolid(p.shape.wrapped)
+    log("NURBS BRep (검사용 메시 = BRepMesh 0.03)" if nurbs else "메시 → BRep (평면 삼각형)")
+    info = {"kernel": SH.KERNEL, "rev38": SH.bond_on(), "hatch": hinfo, "battery": binfo, "t_build_s": round(time.time() - t0, 1), "grid_n": len(oml.grid()),
+            "refined": getattr(oml, "n_refined", 0), "op_warn": list(SH.OP_LOG),
+            "loft_s": {str(k[1]): v for k, v in oml._cache.items() if isinstance(k, tuple) and k[0] == "t"}}
+    if SH.bond_on():
+        info["bond"] = SH.bond_table(oml, g)
+    log(f"빌드 끝 ({len(parts)} 파트)")
+    return parts, {}, oml, info
+
+
+def _mod_solids(p):
+    """light 파트의 modifier 100 % 솔리드 (build123d 형상만; 메시 커널의 manifold 는 거름)"""
+    return [q for q in (getattr(p, "modifiers", None) or []) if q is not None and hasattr(q, "wrapped")]
+
+
+def mod_overlap(p):
+    """modifier 솔리드 ∩ 파트 부피 mm³ (캐시). 솔리드가 없으면 meta modifier_100 의 *_mm3 합 (메시 커널 예비)."""
+    if getattr(p, "_mod_v", None) is not None:
+        return p._mod_v
+    mods = _mod_solids(p)
+    v = None
+    if mods:
+        try:
+            mc = mods[0] if len(mods) == 1 else Compound(children=mods)
+            v = abs(float(acc_volume(p.shape & mc)))
+        except Exception as e:  # noqa: BLE001
+            print(f"[경고] {p.name}: modifier 겹친 부피 실패 {e} → meta 합", file=sys.stderr)
+    if v is None:
+        v = sum(x for k, x in (p.meta.get("modifier_100") or {}).items() if k.endswith("_mm3"))
+    p._mod_v = v
+    return v
+
+
+def light_mass_mod(p):
+    """light 파트 무게 g = cadlib.light_mass (벽 + 채움) + modifier 100 % 몫.
+       modifier 몫 = min(겹친 부피, 부피 − 벽 몫) · (1 − 채움) — cadlib.gyroid_mass 의 modifier 식과 같음 (벽 몫과 겹쳐 두 번 세지 않음, 리뷰 rev3.3 D2).
+       → (g, 무게에 넣은 modifier 부피 mm³, 겹친 부피 mm³). export_parts 가 같은 값을 export_part(modifier_mm3=) 로 넘김 → manifest 와 같음."""
+    lr = p.meta.get("light", {})
+    wall, inf = lr.get("wall", 1.2), (p.fill if p.fill is not None else lr.get("infill", 0.15))
+    vb, area = acc_volume(p.shape), float(p.shape.area)
+    shell = min(vb, area * wall)
+    ov = mod_overlap(p)
+    mod_eff = max(0.0, min(ov, vb - shell))
+    g = cl.light_mass(p.shape, wall, inf, RHO) + mod_eff * (1.0 - inf) * RHO / 1000
+    return g, mod_eff, ov
+
+
+def mass_fix(parts):
+    """무게 (g) = manifest est_mass_g 와 같은 식: shell = 부피 × ρ, light = light_mass_mod (벽 + 채움 + modifier 100 %, 리뷰 rev3.3 D1·D2)."""
+    out = {}
+    for n, p in parts.items():
+        vb = p.shape.volume
+        vm, am = p.m.volume(), p.m.surface_area()
+        if p.construction == "light":
+            gm, mod_eff, ov = light_mass_mod(p)
+            p.meta["mass_with_modifier_g"] = round(gm, 1)
+            p.meta["modifier_100"]["overlap_mm3"] = round(ov, 1)
+            p.meta["modifier_100"]["counted_mm3"] = round(mod_eff, 1)
+            p.meta["modifier_100"]["full_solid_g"] = round(acc_volume(p.shape) * RHO / 1000, 1)
+            mass = gm
+            if gm > p.meta["modifier_100"]["full_solid_g"] + 0.05:      # 리뷰 D2: 꽉 찬 무게보다 클 수 없음
+                print(f"[경고] {n}: light 무게 {gm:.1f} g > 꽉 찬 {p.meta['modifier_100']['full_solid_g']} g", file=sys.stderr)
+        else:
+            mass = vb * RHO / 1000
+        p.meta["mass_basis"] = {"vol_mm3": round(vb, 1), "mesh_vol_mm3": round(vm, 1), "area_mm2": round(am, 1),
+                                "cg_mm": list(mesh_props(p.shape)[1]),
+                                "note": ("부피 · 부피 중심 = 절대 처짐 메시 (0.01 · 0.02 mm, Richardson 외삽) 부호 부피 · 1차 모멘트 (OCC 적분은 NURBS 얇은 외피에서 틀림, 리뷰 rev3_2 D2)"
+                                         if SH.is_nurbs() else "부피 = BRepGProp eps 1e-4 적분 (AccSolid) = 메시 부피")
+                                        + ". light = 벽 + 채움 + modifier 100 % (min(겹친 부피, 부피 − 벽 몫) · (1 − 채움), cadlib.gyroid_mass 식)"}
+        out[n] = round(mass, 1)
+    return out
+
+
+def _wall_pts(pos, d, depth=cl.INSERT_DEPTH, wall=cl.INSERT_WALL, n=12):
+    """cadlib.insert_wall_ok 와 같은 점 (반지름 2.1 + wall − 0.05, 깊이 3곳)"""
+    pl = cl._plane(pos, d)
+    R = cl.INSERT_D / 2 + wall - 0.05
+    out = []
+    for zz in (-cl.INSERT_CHAMFER - 0.3, -depth / 2, -depth + 0.3):
+        for i in range(n):
+            a = 2 * math.pi * i / n
+            q = pl.from_local_coords(Vector(R * math.cos(a), R * math.sin(a), zz))
+            out.append((q.X, q.Y, q.Z))
+    return out
 
 
 def check(parts):
+    """fus_common.check 와 같은 항목을 메시로 (평면 삼각형 BRep 의 is_inside 는 점당 0.6 s 라 느림)"""
     rep = {}
     for n, p in parts.items():
         s = p.shape
-        sols = s.solids()
-        r = {"solids": len(sols), "valid": bool(s.is_valid), "volume": round(s.volume, 1)}
-        slack, rz, d = best_rz(s, p.orient)
-        r.update(fits=slack >= 0, rz=rz, dims=[round(v, 1) for v in d], slack=round(slack, 1))
-        bad, ne = _closed_mesh(s)
+        r = {"solids": len(p.m.decompose()), "valid": bool(s.is_valid), "volume": round(s.volume, 1),
+             "brep_solids": len(s.solids()), "face_types": SH.face_types(s), "stl_bad_edges": getattr(p, "stl_bad", None),
+             "stl": getattr(p, "stl", None)}
+        slack, rz, dd = fc.best_rz(s, p.orient)
+        r.update(fits=slack >= 0, rz=rz, dims=[round(v, 1) for v in dd], slack=round(slack, 1))
+        if getattr(p, "stl", None) is not None:      # NURBS: 내보낼 STL 삼각형 그대로 (fc._closed_mesh 의 상대 처짐 다시 메시는 작은 면 삼각형을 바꿈)
+            bad = p.stl["bad_edges"]
+        else:
+            bad, ne = fc._closed_mesh(s)
         r["open_edges"] = bad
-        r["inserts_wall_ok"] = all(cl.insert_wall_ok(s, pos, dr) for pos, dr in p.inserts) if p.inserts else None
-        miss = []
-        for it in p.hw.items:              # 기록된 구멍 축 위 점이 재료 밖인지 (구멍이 실제로 뚫렸는지)
+        wall_bad = []
+        for pos, dr in p.inserts:
+            if not all(SH.m_points_inside(p.m, _wall_pts(pos, dr))):
+                wall_bad.append([round(v, 1) for v in pos])
+        r["inserts_wall_ok"] = (not wall_bad) if p.inserts else None
+        r["inserts_bad"] = wall_bad or None
+        qs, miss = [], []
+        for it in p.hw.items:
             if it["kind"] in ("insert", "screw", "bore"):
-                d = Vector(*it["dir"])
-                q = Vector(*it["pos"]) + d * (1.2 if it["kind"] == "screw" else 3.0)
-                if s.is_inside(q):
-                    miss.append(it["pos"])
+                dv = Vector(*it["dir"])
+                q = Vector(*it["pos"]) + dv * (1.2 if it["kind"] == "screw" else 3.0)
+                qs.append(((q.X, q.Y, q.Z), it["pos"]))
+        if qs:
+            ins = SH.m_points_inside(p.m, [q for q, _ in qs])
+            miss = [pp for (q, pp), i in zip(qs, ins) if i]
         r["holes_ok"] = not miss
         r["holes_missing"] = miss
-        r["ok"] = r["solids"] == 1 and r["valid"] and r["fits"] and bad == 0 and r["inserts_wall_ok"] is not False and not miss
+        r["ok"] = (r["solids"] == 1 and r["brep_solids"] == 1 and r["valid"] and r["fits"] and bad == 0 and not r["stl_bad_edges"]
+                   and (r["stl"] is None or r["stl"].get("ok", True))
+                   and r["inserts_wall_ok"] is not False and not miss)
         rep[n] = r
     return rep
 
 
-def export_all(parts, refs, rep):
-    import json
-    m = json.loads(cl.MANIFEST.read_text(encoding="utf-8")) if cl.MANIFEST.exists() else {"parts": {}}
+def export_parts(parts, rep):
+    """fus_common.export_all 과 같지만 light 파트의 벽 두께(meta light.wall)를 넘김 (export_all 은 wall 을 안 넘겨 기본 0.5)"""
+    import json as _json
+    m = _json.loads(cl.MANIFEST.read_text(encoding="utf-8")) if cl.MANIFEST.exists() else {"parts": {}}
     for k in [k for k in m.get("parts", {}) if k.startswith("fus_")] + [k for k in m.get("refs", {}) if k.startswith("fus_")]:
         cl.remove_from_manifest(k)
     out = {}
     for n, p in parts.items():
         r = rep[n]
         meta = dict(p.meta)
-        meta["check"] = {k: r[k] for k in ("solids", "valid", "open_edges", "inserts_wall_ok", "holes_ok", "dims", "slack")}
+        meta["check"] = {k: r[k] for k in ("solids", "valid", "open_edges", "stl_bad_edges", "stl", "face_types", "inserts_wall_ok",
+                                           "holes_ok", "dims", "slack")}
+        wall = (p.meta.get("light") or {}).get("wall", 0.5)
+        kw = {"stl_tol": STL_TOL, "stl_ang": STL_ANG} if SH.is_nurbs() else {}
+        if p.construction == "light":      # rev3.3 리뷰 D1: modifier 100 % → __mod100.stl + manifest 무게 (mass_fix 와 같은 값)
+            mods = _mod_solids(p)
+            kw.update(modifiers=mods or None, modifier_mm3=light_mass_mod(p)[1])
         out[n] = cl.export_part(p.shape, n, p.material, orientation=p.orient, rz=r["rz"], construction=p.construction,
-                                fill=p.fill, hw=p.hw, meta=meta)
-    for n, (s, what) in refs.items():
-        cl.export_ref(s, n, what)
+                                fill=p.fill, wall=wall, hw=p.hw, meta=meta, **kw)
+        if p.construction == "light":
+            em, fm = out[n]["est_mass_g"], round(light_mass_mod(p)[0], 1)
+            if abs(em - fm) > 0.15 or (_mod_solids(p) and not out[n].get("modifier_stl")):
+                print(f"[경고] {n}: manifest {em} g ↔ mass_fix {fm} g, modifier_stl {out[n].get('modifier_stl')}", file=sys.stderr)
+                r["ok"] = False
+        st = _STL_LOG.get(str(cl.STL_DIR / f"{n}.stl"))
+        if r.get("stl") is not None and st is not None:      # 최종 STL 점검 = 실제로 쓴 삼각형 (리뷰 D1)
+            stl_ok(st, acc_volume(p.shape))
+            st["edge_tol"] = edge_tols(p.shape.wrapped)      # 기체 좌표로
+            st["dev_at_frame"] = "STL (출력 방향) 좌표"
+            st["build_n_tri"] = r["stl"]["n_tri"]
+            r["stl"] = st
+            r["stl_bad_edges"] = st["bad_edges"]
+            r["ok"] = r["ok"] and st["ok"] and st["bad_edges"] == 0
     return out
 
 
-# ====================================================================== 그림
-def render(parts, refs, fz, out_dir=None):
+def oml_check(parts, oml, g, tol=0.3):
+    """이론 외형(단면 + 합친 조각은 날개 뿌리) 밖으로 tol 넘게 나간 메시 꼭짓점 (x 0.2 간격 단면과 비교)"""
+    import numpy as np
+    from shapely.geometry import Point
+    from shapely.geometry import box as sbox
+    from shapely.geometry import Polygon
+    up, lo = g.wing_surf(0.0)
+    wpoly = Polygon(g.wing_section_xz(0.0)).buffer(0)
+    SF = IF.STUB_FACE_Y
+    out = {}
+    for n, p in parts.items():
+        mesh = p.m.to_mesh64()
+        V = np.unique(np.round(np.asarray(mesh.vert_properties)[:, :3], 2), axis=0)
+        bad, worst, at = 0, 0.0, None
+        polys = {}
+        for x, y, z in V[:: max(1, len(V) // 12000)]:
+            if n == "fus_centre" and abs(y) > SF + 0.3:
+                continue                                           # 혀 (중앙날개 C 속)
+            if n == "fus_centre" and abs(y) <= SF + 0.2 and wpoly.distance(Point(x, z)) <= tol:
+                continue                                           # 날개 뿌리 겉형 (xz 익형 단면) 안 — 그 점의 x 에서 바로 비교
+            xk = round(min(max(x, 0.6), oml.L) * 5) / 5
+            if x < 5.0:                    # 달걀 코 끝 (단면 크기 ~ √x): 0.2 반올림이 0.5 mm 넘게 틀림 → 그 x 그대로
+                xk = round(min(max(x, NOSE_MIN_X), oml.L), 3)
+            if xk not in polys:
+                P = oml.section(xk)
+                if n == "fus_centre" and oml.xw0 <= xk <= oml.xw1:
+                    P = P.union(sbox(-SF - 0.2, lo(xk), SF + 0.2, up(xk)))
+                polys[xk] = P
+            d = polys[xk].exterior.distance(Point(y, z)) if not polys[xk].contains(Point(y, z)) else 0.0
+            if d > tol:
+                bad += 1
+                if d > worst:
+                    worst, at = d, [round(x, 1), round(y, 1), round(z, 1)]
+        out[n] = {"n_out": bad, "max_mm": round(worst, 2), "at": at}
+    return out
+
+
+def interference(parts):
+    """서로 닿는 파트 쌍의 겹침 부피 (메시)"""
+    names = list(parts)
+    res = {}
+    for i, a in enumerate(names):
+        for b in names[i + 1:]:
+            A, B = parts[a].m.bounding_box(), parts[b].m.bounding_box()
+            if A[3] < B[0] or B[3] < A[0] or A[4] < B[1] or B[4] < A[1] or A[5] < B[2] or B[5] < A[2]:
+                continue
+            I = parts[a].m ^ parts[b].m
+            v = I.volume()
+            ar = I.surface_area()
+            t = 2 * v / ar if ar > 0 else 0.0
+            if v > 1.0:
+                res[f"{a} × {b}"] = {"mm3": round(v, 1), "thick": round(t, 3)}
+    return res
+
+
+def render(parts, out_dir):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+    import numpy as np
     from mpl_toolkits.mplot3d.art3d import Poly3DCollection
-    out_dir = Path(out_dir or (cl.OUT_DIR / "img"))
+    out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    col = {"LW": "#d9c9a3", "PLA": "#3b82f6", "PETG": "#3b82f6", "PACF": "#374151", "REF": "#ef4444"}
-    mesh = {}
-    for n, p in parts.items():
-        mesh[n] = (p.material, _tris(p.shape, 0.6))
-    for n, (s, _) in refs.items():
-        mesh[n] = ("REF", _tris(s, 0.6))
-
-    def draw(ax, names, elev, azim, alpha_shell=0.35, explode=None):
-        for n in names:
-            mat, tris = mesh[n]
-            if explode:
-                dx, dy, dz = explode.get(n, (0, 0, 0))
-                tris = [[(a + dx, b + dy, c + dz) for a, b, c in tri] for tri in tris]
-            pc = Poly3DCollection(tris, facecolors=col[mat], edgecolors=col[mat], linewidths=0,
-                                  alpha=alpha_shell if mat == "LW" else 0.95, shade=True,
-                                  lightsource=matplotlib.colors.LightSource(azdeg=225, altdeg=45))
-            ax.add_collection3d(pc)
-        ax.set_xlim(-10, 830); ax.set_ylim(-420, 420); ax.set_zlim(-420, 420)
-        ax.set_box_aspect((1, 1, 1))
-        ax.view_init(elev=elev, azim=azim)
-        ax.set_axis_off()
-
-    allp = list(mesh)
-    # 1) 조립 (외피 반투명)
-    fig = plt.figure(figsize=(16, 9), dpi=110)
-    ax = fig.add_subplot(1, 2, 1, projection="3d"); draw(ax, allp, 22, -58); ax.set_title("조립 (외피 반투명)", fontsize=12)
-    inside = [n for n in allp if not n.startswith("fus_shell") and not n.startswith("fus_hatch")]
-    ax = fig.add_subplot(1, 2, 2, projection="3d"); draw(ax, inside, 28, -58); ax.set_title("내부 파트만", fontsize=12)
-    for a in fig.axes:
-        a.set_xlim(-10, 830); a.set_ylim(-140, 140); a.set_zlim(-140, 140); a.set_box_aspect((840, 280, 280))
-    fig.tight_layout(); fig.savefig(out_dir / "fuselage_assembly.png"); plt.close(fig)
-
-    # 2) 분해 (조각 분리)
-    ex = {}
-    for n in allp:
-        if n.startswith("fus_shell_s"):
-            k = int(n[-1]); ex[n] = (40 * k, 0, 0)
-        elif n.startswith("fus_hatch"):
-            ex[n] = (40 if n.endswith("a") else 80, 0, 90)
-    fig = plt.figure(figsize=(16, 7), dpi=110)
-    ax = fig.add_subplot(1, 1, 1, projection="3d")
-    draw(ax, [n for n in allp if n.startswith("fus_shell") or n.startswith("fus_hatch")], 18, -62, alpha_shell=0.9, explode=ex)
-    ax.set_xlim(-10, 960); ax.set_ylim(-140, 140); ax.set_zlim(-140, 200); ax.set_box_aspect((970, 280, 340))
-    ax.set_title("외피 4조각 + 해치 2조각 (분해)", fontsize=12)
-    fig.tight_layout(); fig.savefig(out_dir / "fuselage_exploded.png"); plt.close(fig)
-
-    # 3) 측면 / 평면 투영 (윤곽 선)
-    fig, axs = plt.subplots(2, 1, figsize=(16, 9), dpi=110)
-    for ax, (i, j, lab) in zip(axs, [(0, 2, "측면 x–z"), (0, 1, "평면 x–y")]):
-        for n in allp:
-            mat, tris = mesh[n]
-            for tri in tris[::1]:
-                ax.fill([p[i] for p in tri], [p[j] for p in tri], color=col[mat], alpha=0.04 if mat == "LW" else 0.25, lw=0)
-        ax.set_aspect("equal"); ax.set_title(lab); ax.grid(alpha=0.3)
-        for c in fz.g.cuts("F"):
-            ax.axvline(c, color="r", ls="--", lw=0.8)
-    fig.tight_layout(); fig.savefig(out_dir / "fuselage_views.png"); plt.close(fig)
-
-    # 4) 출력 방향 썸네일 (베드 240 상자)
-    names = list(parts)
-    nc = 6
-    nr = math.ceil(len(names) / nc)
-    fig = plt.figure(figsize=(3.2 * nc, 3.3 * nr), dpi=90)
-    for k, n in enumerate(names):
-        p = parts[n]
-        _, rz, _ = best_rz(p.shape, p.orient)
-        s = Rot(0, 0, rz) * cl.orient(p.shape, p.orient)
-        bb = s.bounding_box()
-        s = Pos(-(bb.min.X + bb.max.X) / 2, -(bb.min.Y + bb.max.Y) / 2, -bb.min.Z) * s
-        tris = _tris(s, 0.8)
-        ax = fig.add_subplot(nr, nc, k + 1, projection="3d")
-        ax.add_collection3d(Poly3DCollection(tris, facecolors=col[p.material], edgecolors=col[p.material], linewidths=0, shade=True,
-                                             lightsource=matplotlib.colors.LightSource(azdeg=225, altdeg=45)))
-        h = 120
-        for zz in (0, 240):
-            ax.plot([-h, h, h, -h, -h], [-h, -h, h, h, -h], [zz] * 5, color="k", lw=0.4)
-        ax.set_xlim(-h, h); ax.set_ylim(-h, h); ax.set_zlim(0, 240); ax.set_box_aspect((1, 1, 1))
-        ax.view_init(20, -60); ax.set_axis_off()
-        bbs = s.bounding_box().size
-        ax.set_title(f"{n}\n{bbs.X:.0f}×{bbs.Y:.0f}×{bbs.Z:.0f}", fontsize=8)
-    fig.tight_layout(); fig.savefig(out_dir / "fuselage_print.png"); plt.close(fig)
-    return sorted(str(p) for p in out_dir.glob("fuselage_*.png"))
-
-
-def save_cache(d, parts, refs):
-    """빌드 결과 BREP 캐시 (검사·그림만 다시 할 때 --reuse)"""
-    import json
-    from build123d import export_brep
-    d.mkdir(parents=True, exist_ok=True)
-    idx = {"parts": {}, "refs": {}}
-    for n, p in parts.items():
-        export_brep(p.shape, str(d / f"{n}.brep"))
-        idx["parts"][n] = {"material": p.material, "construction": p.construction, "orient": [list(tuple(p.orient)[0]), list(tuple(p.orient)[1])],
-                           "hw": p.hw.items, "meta": p.meta, "inserts": [[list(map(float, a)), list(map(float, b))] for a, b in p.inserts], "fill": p.fill}
-    for n, (s, what) in refs.items():
-        export_brep(s, str(d / f"{n}.brep")); idx["refs"][n] = what
-    (d / "index.json").write_text(json.dumps(idx, ensure_ascii=False, default=str), encoding="utf-8")
-
-
-def load_cache(d, g):
-    import json
-    from build123d import import_brep
-    idx = json.loads((d / "index.json").read_text(encoding="utf-8"))
-    parts = {}
-    for n, e in idx["parts"].items():
-        hw = cl.HwLog(); hw.items = e["hw"]
-        o = Location(tuple(e["orient"][0]), tuple(e["orient"][1]))
-        parts[n] = Part(n, _s(import_brep(str(d / f"{n}.brep"))), e["material"], e["construction"], o, hw, e["meta"],
-                        [tuple(map(tuple, x)) for x in e["inserts"]], e["fill"])
-    refs = {n: (import_brep(str(d / f"{n}.brep")), w) for n, w in idx["refs"].items()}
-    return parts, refs, Fus(g)
-
-
-# ====================================================================== main
-if __name__ == "__main__":
-    kw = {}
-    for a in sys.argv[1:]:
-        if "=" not in a:
-            continue
-        k, v = a.split("=")
-        kw[k] = v if v == "auto" else float(v)
-    try:
-        import matplotlib
-        matplotlib.rcParams["font.family"] = ["Malgun Gothic", "DejaVu Sans"]
-        matplotlib.rcParams["axes.unicode_minus"] = False
-    except Exception:
-        pass
-    g = geom.load(**kw)
-    print(f"동체 빌드: b={g.b}, L={g.fus.L}, 분할 {g.cuts('F')}")
-    cache = cl.OUT_DIR / "cache" / "fus"
-    if "--reuse" in sys.argv and (cache / "index.json").exists():
-        parts, refs, fz = load_cache(cache, g)
-        if trim_overlaps(parts, lambda m: print("  " + m, flush=True)):     # 예전 캐시면 겹침 정리 후 다시 저장
-            save_cache(cache, parts, refs)
+    col = {"fus_nose_1": "#60a5fa", "fus_nose_2": "#93c5fd", "fus_centre": "#f59e0b", "fus_tail": "#60a5fa", "fus_hatch": "#10b981",
+           "fus_firewall": "#ef4444", "fus_fc_plate": "#a855f7", "fus_hatch_A": "#10b981", "fus_hatch_B": "#34d399", "fus_bond_band_x207": "#a855f7"}
+    if SH.is_nurbs():       # 검사 메시는 STL 삼각형 (0.01 mm, 조각당 최대 116 만) → 그림용으로만 0.05 mm 로 줄임 (그림 시간)
+        from types import SimpleNamespace
+        tris = {n: _mesh_tris(SimpleNamespace(m=p.m.simplify(0.05))) for n, p in parts.items()}
     else:
-        parts, refs, fz = build(g)
-        save_cache(cache, parts, refs)
+        tris = {n: _mesh_tris(p) for n, p in parts.items()}
+    files = []
+    for tag, views, expl in (("iso", ((24, -55), (24, 125)), 0.0), ("exploded", ((22, -60),), 1.0), ("side_top", ((0, -90), (90, -90)), 0.0)):
+        fig = plt.figure(figsize=(7.5 * len(views), 6.5))
+        for i, (el, az) in enumerate(views):
+            ax = fig.add_subplot(1, len(views), i + 1, projection="3d")
+            for n, t in tris.items():
+                if not len(t):
+                    continue
+                dz = 0.0
+                if expl:
+                    dz = {"fus_hatch": 90.0, "fus_hatch_A": 90.0, "fus_hatch_B": 110.0, "fus_fc_plate": -40.0, "fus_firewall": 0.0}.get(n, 0.0)
+                    dx = {"fus_nose_1": -60, "fus_nose_2": -30, "fus_tail": 40, "fus_firewall": 90}.get(n, 0)
+                    t = t + np.array([dx, 0, dz])
+                nrm = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
+                nrm /= np.linalg.norm(nrm, axis=1, keepdims=True) + 1e-12
+                e, a = np.radians(el), np.radians(az)
+                vd = np.array([np.cos(e) * np.cos(a), np.cos(e) * np.sin(a), np.sin(e)])
+                base = np.array(matplotlib.colors.to_rgb(col.get(n, "#9ca3af")))
+                sh = 0.35 + 0.65 * np.abs(nrm @ vd)
+                ax.add_collection3d(Poly3DCollection(t, facecolors=np.clip(np.outer(sh, base), 0, 1), edgecolor="none"))
+            ax.set_xlim(-80, 880); ax.set_ylim(-480, 480); ax.set_zlim(-480, 480)
+            ax.set_box_aspect((1, 1, 1)); ax.view_init(el, az); ax.set_axis_off()
+        fig.suptitle(f"rev3 동체 ({tag}) — 코 1·2 파랑, 합친 중앙 조각 주황, 해치 초록, 방화벽 빨강, FC 판 보라", fontsize=10)
+        fig.tight_layout()
+        fn = out_dir / f"fus_rev3_{tag}.png"
+        fig.savefig(fn, dpi=95)
+        plt.close(fig)
+        files.append(str(fn))
+    return files
+
+
+def main():
+    kw = fc.cli_kw()
+    if "--mesh" in sys.argv:
+        SH.set_kernel("mesh")
+    if SH.is_nurbs():
+        _patch_cadlib_volume()
+    g = geom.load(**kw)
+    t0 = time.time()
+    print(f"동체 rev3 빌드 ({SH.KERNEL}): b={g.b}, L={g.fus.L}, 분할 {[round(c, 1) for c in IF.fus_cuts(g)]}", flush=True)
+    export = "--no-export" not in sys.argv
+    globals()["STL_FULL_AT_BUILD"] = not export
+    parts, refs, oml, info = build(g)
+    tt = {}
+    t1 = time.time()
+    masses = mass_fix(parts)
+    tt["mass"] = time.time() - t1
+    t1 = time.time()
     rep = check(parts)
-    if CUT_WARN:
-        print("불리언 경고:")
-        for w_ in CUT_WARN:
-            print("  " + w_)
-    bad = [n for n, r in rep.items() if not r["ok"]]
+    tt["check"] = time.time() - t1
+    t1 = time.time()
+    om = oml_check(parts, oml, g)
+    tt["oml"] = time.time() - t1
+    t_chk = time.time()
+    itf = interference(parts)
+    tt["interference"] = time.time() - t_chk
+    tot = sum(masses.values())
+    tot_manifest = tot      # rev3.3 리뷰 D1·D2: mass_fix = manifest est_mass_g 식 (modifier 100 % 포함), export 뒤 manifest 값으로 다시 확인
+    bud = cl.mass_budget(float(g.b))["fuselage"]
+    if export:
+        t_exp = time.time()
+        for n, p in parts.items():
+            p.meta["oml_check"] = om[n]
+            p.meta["t_build_s"] = info["t_build_s"]
+        export_parts(parts, rep)
+        info["t_export_s"] = round(time.time() - t_exp, 1)
+    info["t_steps_s"] = {k: round(v, 1) for k, v in tt.items()}
+    print(f"  시간: 빌드 {info['t_build_s']} s · " + " · ".join(f"{k} {v:.0f} s" for k, v in tt.items())
+          + (f" · 내보내기 {info['t_export_s']} s (그중 STL 쓰기·점검 {sum(v.get('t_s', 0) for v in _STL_LOG.values()):.0f} s)"
+             if export else ""), flush=True)
+    bad = []
     for n, r in rep.items():
-        print(f"  {'OK ' if r['ok'] else 'BAD'} {n:24s} solids={r['solids']} valid={r['valid']} open={r['open_edges']} "
-              f"ins={r['inserts_wall_ok']} holes={r['holes_ok']} print={r['dims']} rz={r['rz']} slack={r['slack']}")
-    ents = export_all(parts, refs, rep)
-    tot = sum(e["est_mass_g"] for e in ents.values())
-    print(f"내보냄 {len(ents)} 파트, 추정 질량 합 {tot:.0f} g")
-    imgs = render(parts, refs, fz)
-    print("그림:", *imgs, sep="\n  ")
-    sys.exit(1 if bad else 0)
+        ok = r["ok"] and om[n]["n_out"] == 0
+        if not ok:
+            bad.append(n)
+        print(f"  {'OK ' if ok else 'BAD'} {n:20s} {masses[n]:6.1f} g  solids={r['solids']}/{r['brep_solids']} valid={r['valid']} open={r['open_edges']} stl_bad={r['stl_bad_edges']} "
+              f"ins={r['inserts_wall_ok']} holes={r['holes_ok']} print={r['dims']} rz={r['rz']} OML out={om[n]['n_out']} ({om[n]['max_mm']}) "
+              f"faces={r['face_types']}")
+        if r.get("stl") and "ok" in r["stl"]:
+            st = r["stl"]
+            print(f"    STL: 삼각형 {st['n_tri']} · 곡면 오차 최대 {st['dev_max_mm']} mm (문턱 {STL_MAX_DEV}, 넘는 점 {st['dev_n_over']}) · "
+                  f"부피 {st['vol_stl']:.0f} / BRep {st['vol_ref']:.0f} ({st['dvol'] * 100:+.3f} %, 문턱 ±{STL_MAX_DVOL * 100:.1f}) · "
+                  f"모서리 {st['bad_edges']} → {'OK' if st['ok'] else 'BAD'}"
+                  + (f" | BRep 모서리 허용오차 최대 {st['edge_tol']['max']} ({st['edge_tol']['n_over']} 개 > {STL_MAX_DEV}, 참고)"
+                     if st.get("edge_tol", {}).get("n_over") else ""))
+        if r["inserts_bad"]:
+            print(f"    인서트 벽 부족: {r['inserts_bad']}")
+        if r["holes_missing"]:
+            print(f"    구멍 안 뚫림: {r['holes_missing']}")
+    if export:
+        try:
+            man = json.loads(cl.MANIFEST.read_text(encoding="utf-8"))["parts"]
+            tot_manifest = sum(float(man[n]["est_mass_g"]) for n in parts)
+            if abs(tot_manifest - tot) > 0.5:
+                print(f"  [경고] manifest 합 {tot_manifest:.1f} g ↔ mass_fix 합 {tot:.1f} g")
+        except Exception as e:  # noqa: BLE001
+            print(f"  [경고] manifest 다시 읽기 실패 {e}")
+    def _verdict(v):
+        return 'OK' if v <= bud[0] else ('관문 안' if v <= bud[1] else 'OVER')
+    # rev3.3: 관문 판정 기준 = manifest est_mass_g (cadlib.budget_report · build_all [예산] · verify 와 같은 값). modifier 100 % 포함 합은 참고
+    print(f"  무게 합 (manifest est_mass_g, modifier 100 % 포함, 관문 기준) {tot_manifest:.1f} g — 목표 {bud[0]} / 관문 {bud[1]} → {_verdict(tot_manifest)}"
+          + "".join(f" | {n} {masses[n]:.1f} g (modifier {parts[n].meta['modifier_100'].get('counted_mm3')} mm³)"
+                    for n in parts if parts[n].construction == "light"))
+    print(f"  겹침 {itf or '없음'}  ({time.time() - t_chk:.0f} s)")
+    if fc.CUT_WARN:
+        print("  불리언 경고:", *fc.CUT_WARN, sep="\n    ")
+    info.update(t_total_s=round(time.time() - t0, 1))
+    res = {"made": time.strftime("%Y-%m-%dT%H:%M:%S"), "b": g.b, "kernel": SH.KERNEL,
+           "parts": {n: {**{k: rep[n][k] for k in ("solids", "brep_solids", "valid", "open_edges", "stl_bad_edges", "stl", "face_types",
+           "inserts_wall_ok", "holes_ok", "dims", "rz", "slack", "fits")}, "inserts_bad": rep[n].get("inserts_bad"), "mass_g": masses[n], "oml": om[n], "cg_mm": parts[n].meta.get("mass_basis", {}).get("cg_mm"),
+           "construction": parts[n].construction, "faces": len(parts[n].shape.faces())} for n in parts},
+           "mass_total_g": round(tot, 1), "mass_total_manifest_g": round(tot_manifest, 1), "budget": bud,
+           "interference": itf, "cut_warn": list(fc.CUT_WARN), "info": info}
+    if export:
+        cl.OUT_DIR.mkdir(parents=True, exist_ok=True)
+        info.update(t_total_s=round(time.time() - t0, 1))
+        (cl.OUT_DIR / "fus_rev3_check.json").write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+        try:
+            print("그림:", *render(parts, cl.OUT_DIR / "img"), sep="\n  ")
+        except Exception as e:  # noqa: BLE001
+            print("그림 실패:", e)
+    print(f"끝 {time.time() - t0:.0f} s")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

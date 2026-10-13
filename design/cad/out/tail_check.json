@@ -1,0 +1,1671 @@
+{
+ "ok": true,
+ "rev": "3.8",
+ "time": "2026-10-11T23:13:13",
+ "b": 2050.0,
+ "t_total_s": 2250.7,
+ "parts": {
+  "tail_fin_R": {
+   "bbox_print": [
+    202.9,
+    200.72,
+    233.73
+   ],
+   "fits": true,
+   "mass_g": 84.6,
+   "mod_g": 0.0,
+   "mass_mesh_g": 84.6,
+   "cons": "shell",
+   "orientation": "Z",
+   "rz": -28,
+   "hw": {
+    "insert lap insert ← tail_stab_R-lapR270-1": 1,
+    "insert lap insert ← tail_stab_R-lapR270-2": 1,
+    "insert rod cap insert ← tail_rod_cap_R-1": 1,
+    "insert rod cap insert ← tail_rod_cap2_R-1": 1,
+    "insert servo cover insert ← tail_servo_cover_R-1": 1,
+    "insert servo cover insert ← tail_servo_cover_R-2": 1,
+    "screw M3x12": 2
+   }
+  },
+  "tail_fin_L": {
+   "bbox_print": [
+    202.9,
+    200.72,
+    233.73
+   ],
+   "fits": true,
+   "mass_g": 84.6,
+   "mod_g": 0.0,
+   "mass_mesh_g": 84.6,
+   "cons": "shell",
+   "orientation": "Z",
+   "rz": 28,
+   "hw": {
+    "insert lap insert ← tail_stab_L-lapL270-1": 1,
+    "insert lap insert ← tail_stab_L-lapL270-2": 1,
+    "insert rod cap insert ← tail_rod_cap_L-1": 1,
+    "insert rod cap insert ← tail_rod_cap2_L-1": 1,
+    "insert servo cover insert ← tail_servo_cover_L-1": 1,
+    "insert servo cover insert ← tail_servo_cover_L-2": 1,
+    "screw M3x12": 2
+   }
+  },
+  "tail_stab_C": {
+   "bbox_print": [
+    102.81,
+    16.8,
+    222.01
+   ],
+   "fits": true,
+   "mass_g": 45.5,
+   "mod_g": 0.0,
+   "mass_mesh_g": 45.5,
+   "cons": "gyroid",
+   "orientation": "Y",
+   "rz": 0.0,
+   "hw": {
+    "screw M3x8": 4
+   }
+  },
+  "tail_stab_R": {
+   "bbox_print": [
+    102.81,
+    16.8,
+    181.0
+   ],
+   "fits": true,
+   "mass_g": 47.2,
+   "mod_g": 0.0,
+   "mass_mesh_g": 47.2,
+   "cons": "gyroid",
+   "orientation": "Y",
+   "rz": 0.0,
+   "hw": {
+    "insert lap insert ← tail_stab_C-lapR100-1": 1,
+    "insert lap insert ← tail_stab_C-lapR100-2": 1,
+    "screw M3x8": 2,
+    "insert servo cover insert ← tail_servo_cover_ER-1": 1,
+    "insert servo cover insert ← tail_servo_cover_ER-2": 1
+   }
+  },
+  "tail_stab_L": {
+   "bbox_print": [
+    102.81,
+    16.8,
+    181.0
+   ],
+   "fits": true,
+   "mass_g": 47.2,
+   "mod_g": 0.0,
+   "mass_mesh_g": 47.2,
+   "cons": "gyroid",
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(-90, 0, 0))",
+   "rz": 0.0,
+   "hw": {
+    "insert lap insert ← tail_stab_C-lapL100-1": 1,
+    "insert lap insert ← tail_stab_C-lapL100-2": 1,
+    "screw M3x8": 2,
+    "insert servo cover insert ← tail_servo_cover_EL-1": 1,
+    "insert servo cover insert ← tail_servo_cover_EL-2": 1
+   }
+  },
+  "tail_elev_in_R": {
+   "bbox_print": [
+    40.79,
+    9.89,
+    214.35
+   ],
+   "fits": true,
+   "mass_g": 12.2,
+   "mod_g": 4.5,
+   "mass_mesh_g": 12.2,
+   "cons": "vase",
+   "orientation": "Y",
+   "rz": 0.0,
+   "hw": {
+    "screw M3x8": 1
+   }
+  },
+  "tail_elev_in_L": {
+   "bbox_print": [
+    40.79,
+    9.89,
+    214.35
+   ],
+   "fits": true,
+   "mass_g": 12.2,
+   "mod_g": 4.5,
+   "mass_mesh_g": 12.2,
+   "cons": "vase",
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(-90, 0, 0))",
+   "rz": 0.0,
+   "hw": {
+    "screw M3x8": 1
+   }
+  },
+  "tail_elev_out_R": {
+   "bbox_print": [
+    40.79,
+    9.89,
+    74.95
+   ],
+   "fits": true,
+   "mass_g": 4.1,
+   "mod_g": 1.2,
+   "mass_mesh_g": 4.1,
+   "cons": "vase",
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(-90, 0, 0))",
+   "rz": 0.0,
+   "hw": {}
+  },
+  "tail_elev_out_L": {
+   "bbox_print": [
+    40.79,
+    9.89,
+    74.95
+   ],
+   "fits": true,
+   "mass_g": 4.1,
+   "mod_g": 1.2,
+   "mass_mesh_g": 4.1,
+   "cons": "vase",
+   "orientation": "Y",
+   "rz": 0.0,
+   "hw": {}
+  },
+  "tail_rudder_R": {
+   "bbox_print": [
+    73.63,
+    12.11,
+    154.57
+   ],
+   "fits": true,
+   "mass_g": 8.9,
+   "mod_g": 3.4,
+   "mass_mesh_g": 8.9,
+   "cons": "vase",
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(-15, 0, 0))",
+   "rz": 0.0,
+   "hw": {
+    "screw M3x8": 1
+   }
+  },
+  "tail_rudder_L": {
+   "bbox_print": [
+    73.63,
+    12.11,
+    154.57
+   ],
+   "fits": true,
+   "mass_g": 8.9,
+   "mod_g": 3.4,
+   "mass_mesh_g": 8.9,
+   "cons": "vase",
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(15, 0, 0))",
+   "rz": 0.0,
+   "hw": {
+    "screw M3x8": 1
+   }
+  },
+  "tail_boom_plug_R": {
+   "bbox_print": [
+    119.87,
+    22.8,
+    22.0
+   ],
+   "fits": true,
+   "mass_g": 8.3,
+   "mod_g": 0.0,
+   "mass_mesh_g": 8.3,
+   "cons": "gyroid",
+   "orientation": "Z",
+   "rz": 0.0,
+   "hw": {
+    "insert pod insert ← tail_pod_R-1": 1,
+    "insert pod insert ← tail_pod_R-2": 1
+   }
+  },
+  "tail_boom_plug_L": {
+   "bbox_print": [
+    119.87,
+    22.8,
+    22.0
+   ],
+   "fits": true,
+   "mass_g": 8.3,
+   "mod_g": 0.0,
+   "mass_mesh_g": 8.3,
+   "cons": "gyroid",
+   "orientation": "Z",
+   "rz": 0.0,
+   "hw": {
+    "insert pod insert ← tail_pod_L-1": 1,
+    "insert pod insert ← tail_pod_L-2": 1
+   }
+  },
+  "tail_servo_cover_ER": {
+   "bbox_print": [
+    24.3,
+    34.5,
+    5.17
+   ],
+   "fits": true,
+   "mass_g": 3.0,
+   "mod_g": 0.0,
+   "mass_mesh_g": 3.0,
+   "cons": "gyroid",
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(180, 0, 0))",
+   "rz": 0.0,
+   "hw": {
+    "screw M3x8": 2
+   }
+  },
+  "tail_servo_cover_EL": {
+   "bbox_print": [
+    24.3,
+    34.5,
+    5.17
+   ],
+   "fits": true,
+   "mass_g": 3.0,
+   "mod_g": 0.0,
+   "mass_mesh_g": 3.0,
+   "cons": "gyroid",
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(180, 0, 0))",
+   "rz": 0.0,
+   "hw": {
+    "screw M3x8": 2
+   }
+  },
+  "tail_servo_cover_R": {
+   "bbox_print": [
+    24.3,
+    34.5,
+    5.05
+   ],
+   "fits": true,
+   "mass_g": 3.1,
+   "mod_g": 0.0,
+   "mass_mesh_g": 3.1,
+   "cons": "gyroid",
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(-105, 0, 0))",
+   "rz": 0.0,
+   "hw": {
+    "screw M3x8": 2
+   }
+  },
+  "tail_servo_cover_L": {
+   "bbox_print": [
+    24.3,
+    34.5,
+    5.05
+   ],
+   "fits": true,
+   "mass_g": 3.1,
+   "mod_g": 0.0,
+   "mass_mesh_g": 3.1,
+   "cons": "gyroid",
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(105, 0, 0))",
+   "rz": 0.0,
+   "hw": {
+    "screw M3x8": 2
+   }
+  },
+  "tail_rod_cap_R": {
+   "bbox_print": [
+    24.55,
+    26.81,
+    5.12
+   ],
+   "fits": true,
+   "mass_g": 1.3,
+   "mod_g": 0.0,
+   "mass_mesh_g": 1.3,
+   "cons": "gyroid",
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(-143.651, 0, 0))",
+   "rz": 0.0,
+   "hw": {
+    "screw M3x8": 1
+   }
+  },
+  "tail_rod_cap_L": {
+   "bbox_print": [
+    24.55,
+    26.81,
+    5.12
+   ],
+   "fits": true,
+   "mass_g": 1.3,
+   "mod_g": 0.0,
+   "mass_mesh_g": 1.3,
+   "cons": "gyroid",
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(143.651, 0, 0))",
+   "rz": 0.0,
+   "hw": {
+    "screw M3x8": 1
+   }
+  },
+  "tail_rod_cap2_R": {
+   "bbox_print": [
+    28.07,
+    28.07,
+    6.97
+   ],
+   "fits": true,
+   "mass_g": 1.6,
+   "mod_g": 0.0,
+   "mass_mesh_g": 1.6,
+   "cons": "gyroid",
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(-135.94, 0, 0))",
+   "rz": 0.0,
+   "hw": {
+    "screw M3x8": 1
+   }
+  },
+  "tail_rod_cap2_L": {
+   "bbox_print": [
+    28.07,
+    28.07,
+    6.97
+   ],
+   "fits": true,
+   "mass_g": 1.6,
+   "mod_g": 0.0,
+   "mass_mesh_g": 1.6,
+   "cons": "gyroid",
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(135.94, 0, 0))",
+   "rz": 0.0,
+   "hw": {
+    "screw M3x8": 1
+   }
+  }
+ },
+ "n_parts": 21,
+ "names_ok": true,
+ "screws": {
+  "M3x12": 4,
+  "M3x8": 24
+ },
+ "checks": [
+  {
+   "name": "tail_fin_R",
+   "valid": true,
+   "n_solids": 1,
+   "closed": true,
+   "vol_cm3": 62.79,
+   "faces": {
+    "BSplineSurface": 56,
+    "Plane": 610,
+    "Cylinder": 91,
+    "Cone": 6,
+    "SurfaceOfExtrusion": 17
+   }
+  },
+  {
+   "name": "tail_fin_L",
+   "valid": true,
+   "n_solids": 1,
+   "closed": true,
+   "vol_cm3": 62.79,
+   "faces": {
+    "BSplineSurface": 56,
+    "Plane": 610,
+    "Cylinder": 91,
+    "Cone": 6,
+    "SurfaceOfExtrusion": 17
+   }
+  },
+  {
+   "name": "tail_stab_C",
+   "valid": true,
+   "n_solids": 1,
+   "closed": true,
+   "vol_cm3": 237.3,
+   "faces": {
+    "SurfaceOfExtrusion": 9,
+    "Cylinder": 13,
+    "Plane": 33
+   }
+  },
+  {
+   "name": "tail_stab_R",
+   "valid": true,
+   "n_solids": 1,
+   "closed": true,
+   "vol_cm3": 184.79,
+   "faces": {
+    "SurfaceOfExtrusion": 10,
+    "Plane": 68,
+    "Cone": 4,
+    "Cylinder": 22
+   }
+  },
+  {
+   "name": "tail_stab_L",
+   "valid": true,
+   "n_solids": 1,
+   "closed": true,
+   "vol_cm3": 184.79,
+   "faces": {
+    "SurfaceOfExtrusion": 10,
+    "Plane": 68,
+    "Cone": 4,
+    "Cylinder": 22
+   }
+  },
+  {
+   "name": "tail_elev_in_R",
+   "valid": true,
+   "n_solids": 1,
+   "closed": true,
+   "vol_cm3": 46.47,
+   "faces": {
+    "SurfaceOfExtrusion": 2,
+    "Plane": 42,
+    "Cylinder": 6
+   }
+  },
+  {
+   "name": "tail_elev_in_L",
+   "valid": true,
+   "n_solids": 1,
+   "closed": true,
+   "vol_cm3": 46.47,
+   "faces": {
+    "SurfaceOfExtrusion": 2,
+    "Plane": 42,
+    "Cylinder": 6
+   }
+  },
+  {
+   "name": "tail_elev_out_R",
+   "valid": true,
+   "n_solids": 1,
+   "closed": true,
+   "vol_cm3": 15.2,
+   "faces": {
+    "SurfaceOfExtrusion": 2,
+    "Plane": 19,
+    "Cylinder": 2
+   }
+  },
+  {
+   "name": "tail_elev_out_L",
+   "valid": true,
+   "n_solids": 1,
+   "closed": true,
+   "vol_cm3": 15.2,
+   "faces": {
+    "SurfaceOfExtrusion": 2,
+    "Plane": 19,
+    "Cylinder": 2
+   }
+  },
+  {
+   "name": "tail_rudder_R",
+   "valid": true,
+   "n_solids": 1,
+   "closed": true,
+   "vol_cm3": 35.59,
+   "faces": {
+    "BSplineSurface": 11,
+    "Plane": 22,
+    "Cylinder": 6
+   }
+  },
+  {
+   "name": "tail_rudder_L",
+   "valid": true,
+   "n_solids": 1,
+   "closed": true,
+   "vol_cm3": 35.59,
+   "faces": {
+    "BSplineSurface": 11,
+    "Plane": 22,
+    "Cylinder": 6
+   }
+  },
+  {
+   "name": "tail_boom_plug_R",
+   "valid": true,
+   "n_solids": 1,
+   "closed": true,
+   "vol_cm3": 8.74,
+   "faces": {
+    "Cylinder": 6,
+    "Plane": 14,
+    "Cone": 2
+   }
+  },
+  {
+   "name": "tail_boom_plug_L",
+   "valid": true,
+   "n_solids": 1,
+   "closed": true,
+   "vol_cm3": 8.74,
+   "faces": {
+    "Cylinder": 6,
+    "Plane": 14,
+    "Cone": 2
+   }
+  },
+  {
+   "name": "tail_servo_cover_ER",
+   "valid": true,
+   "n_solids": 1,
+   "closed": true,
+   "vol_cm3": 3.09,
+   "faces": {
+    "SurfaceOfExtrusion": 1,
+    "Cylinder": 4,
+    "Plane": 17
+   }
+  },
+  {
+   "name": "tail_servo_cover_EL",
+   "valid": true,
+   "n_solids": 1,
+   "closed": true,
+   "vol_cm3": 3.09,
+   "faces": {
+    "SurfaceOfExtrusion": 1,
+    "Cylinder": 4,
+    "Plane": 17
+   }
+  },
+  {
+   "name": "tail_servo_cover_R",
+   "valid": true,
+   "n_solids": 1,
+   "closed": true,
+   "vol_cm3": 3.28,
+   "faces": {
+    "BSplineSurface": 1,
+    "Cylinder": 4,
+    "Plane": 17
+   }
+  },
+  {
+   "name": "tail_servo_cover_L",
+   "valid": true,
+   "n_solids": 1,
+   "closed": true,
+   "vol_cm3": 3.28,
+   "faces": {
+    "BSplineSurface": 1,
+    "Cylinder": 4,
+    "Plane": 17
+   }
+  },
+  {
+   "name": "tail_rod_cap_R",
+   "valid": true,
+   "n_solids": 1,
+   "closed": true,
+   "vol_cm3": 1.02,
+   "faces": {
+    "BSplineSurface": 3,
+    "Cylinder": 6,
+    "Plane": 2
+   }
+  },
+  {
+   "name": "tail_rod_cap_L",
+   "valid": true,
+   "n_solids": 1,
+   "closed": true,
+   "vol_cm3": 1.02,
+   "faces": {
+    "BSplineSurface": 3,
+    "Cylinder": 6,
+    "Plane": 2
+   }
+  },
+  {
+   "name": "tail_rod_cap2_R",
+   "valid": true,
+   "n_solids": 1,
+   "closed": true,
+   "vol_cm3": 1.29,
+   "faces": {
+    "Cylinder": 5,
+    "Plane": 2,
+    "BSplineSurface": 3
+   }
+  },
+  {
+   "name": "tail_rod_cap2_L",
+   "valid": true,
+   "n_solids": 1,
+   "closed": true,
+   "vol_cm3": 1.29,
+   "faces": {
+    "Cylinder": 5,
+    "Plane": 2,
+    "BSplineSurface": 3
+   }
+  }
+ ],
+ "interference": [],
+ "oml_out_mm3": {
+  "tail_fin_R": 0,
+  "tail_stab_C": 0,
+  "tail_stab_R": 0,
+  "tail_elev_in_R": 0,
+  "tail_elev_out_R": 0,
+  "tail_rudder_R": 0,
+  "tail_servo_cover_ER": 0,
+  "tail_servo_cover_R": 0,
+  "tail_rod_cap_R": 0,
+  "tail_rod_cap2_R": 0
+ },
+ "inserts": [
+  [
+   "tail_fin_R",
+   "lap insert ← tail_stab_R-lapR270-1",
+   true
+  ],
+  [
+   "tail_fin_R",
+   "lap insert ← tail_stab_R-lapR270-2",
+   true
+  ],
+  [
+   "tail_fin_R",
+   "rod cap insert ← tail_rod_cap_R-1",
+   true
+  ],
+  [
+   "tail_fin_R",
+   "rod cap insert ← tail_rod_cap2_R-1",
+   true
+  ],
+  [
+   "tail_fin_R",
+   "servo cover insert ← tail_servo_cover_R-1",
+   true
+  ],
+  [
+   "tail_fin_R",
+   "servo cover insert ← tail_servo_cover_R-2",
+   true
+  ],
+  [
+   "tail_stab_R",
+   "lap insert ← tail_stab_C-lapR100-1",
+   true
+  ],
+  [
+   "tail_stab_R",
+   "lap insert ← tail_stab_C-lapR100-2",
+   true
+  ],
+  [
+   "tail_stab_R",
+   "servo cover insert ← tail_servo_cover_ER-1",
+   true
+  ],
+  [
+   "tail_stab_R",
+   "servo cover insert ← tail_servo_cover_ER-2",
+   true
+  ]
+ ],
+ "lap": [
+  {
+   "id": "tail_stab_C-lapR100-1",
+   "x": 1336.28,
+   "y": 105.5,
+   "z_head": 256.71,
+   "insert_in": "tail_stab_R",
+   "insert_floor": 3.9,
+   "reach": 6.65,
+   "pos_insert": [
+    1336.28,
+    105.5,
+    261.2552131463748
+   ]
+  },
+  {
+   "id": "tail_stab_C-lapR100-2",
+   "x": 1379.06,
+   "y": 105.5,
+   "z_head": 256.55,
+   "insert_in": "tail_stab_R",
+   "insert_floor": 4.21,
+   "reach": 6.65,
+   "pos_insert": [
+    1379.06,
+    105.5,
+    261.09815027293484
+   ]
+  },
+  {
+   "id": "tail_stab_C-lapL100-1",
+   "x": 1336.28,
+   "y": -105.5,
+   "z_head": 256.71,
+   "insert_in": "tail_stab_L",
+   "insert_floor": 3.9,
+   "reach": 6.65,
+   "pos_insert": [
+    1336.28,
+    -105.5,
+    261.2552131463748
+   ]
+  },
+  {
+   "id": "tail_stab_C-lapL100-2",
+   "x": 1379.06,
+   "y": -105.5,
+   "z_head": 256.55,
+   "insert_in": "tail_stab_L",
+   "insert_floor": 4.21,
+   "reach": 6.65,
+   "pos_insert": [
+    1379.06,
+    -105.5,
+    261.09815027293484
+   ]
+  },
+  {
+   "id": "tail_stab_R-lapR270-1",
+   "x": 1336.28,
+   "y": 275.5,
+   "z_head": 256.71,
+   "insert_in": "tail_fin_R",
+   "insert_floor": 3.9,
+   "reach": 6.65,
+   "pos_insert": [
+    1336.28,
+    275.5,
+    261.2552131463748
+   ]
+  },
+  {
+   "id": "tail_stab_R-lapR270-2",
+   "x": 1379.06,
+   "y": 275.5,
+   "z_head": 256.55,
+   "insert_in": "tail_fin_R",
+   "insert_floor": 4.21,
+   "reach": 6.65,
+   "pos_insert": [
+    1379.06,
+    275.5,
+    261.09815027293484
+   ]
+  }
+ ],
+ "horn_checks": {
+  "rod_wall_min": 0.9,
+  "sweep_deg": [
+   -30.0,
+   -25.0,
+   -15.0,
+   0.0,
+   15.0,
+   25.0,
+   30.0
+  ],
+  "horn_ele_R": {
+   "pocket_to_rod_bore_wall": 1.4,
+   "wall_ok": true,
+   "protrude": 5.08,
+   "pocket": 2.92,
+   "sweep_vs": "tail_stab_R",
+   "sweep": [
+    {
+     "deg": -30.0,
+     "overlap_mm3": 0.0,
+     "gap_mm": 7.27
+    },
+    {
+     "deg": -25.0,
+     "overlap_mm3": 0.0,
+     "gap_mm": 7.32
+    },
+    {
+     "deg": -15.0,
+     "overlap_mm3": 0.0,
+     "gap_mm": 7.34
+    },
+    {
+     "deg": 0.0,
+     "overlap_mm3": 0.0,
+     "gap_mm": 7.2
+    },
+    {
+     "deg": 15.0,
+     "overlap_mm3": 0.0,
+     "gap_mm": 5.67
+    },
+    {
+     "deg": 25.0,
+     "overlap_mm3": 0.0,
+     "gap_mm": 4.55
+    },
+    {
+     "deg": 30.0,
+     "overlap_mm3": 0.0,
+     "gap_mm": 3.96
+    }
+   ],
+   "sweep_ok": true
+  },
+  "horn_rud_R": {
+   "pocket_to_rod_bore_wall": 1.52,
+   "wall_ok": true,
+   "protrude": 5.0,
+   "pocket": 3.0,
+   "sweep_vs": "tail_fin_R",
+   "sweep": [
+    {
+     "deg": -30.0,
+     "overlap_mm3": 0.0,
+     "gap_mm": 2.5
+    },
+    {
+     "deg": -25.0,
+     "overlap_mm3": 0.0,
+     "gap_mm": 3.09
+    },
+    {
+     "deg": -15.0,
+     "overlap_mm3": 0.0,
+     "gap_mm": 4.24
+    },
+    {
+     "deg": 0.0,
+     "overlap_mm3": 0.0,
+     "gap_mm": 5.8
+    },
+    {
+     "deg": 15.0,
+     "overlap_mm3": 0.0,
+     "gap_mm": 6.02
+    },
+    {
+     "deg": 25.0,
+     "overlap_mm3": 0.0,
+     "gap_mm": 6.09
+    },
+    {
+     "deg": 30.0,
+     "overlap_mm3": 0.0,
+     "gap_mm": 6.11
+    }
+   ],
+   "sweep_ok": true
+  },
+  "ok": true
+ },
+ "surface_sweep": {
+  "deg": [
+   -30.0,
+   -15.0,
+   15.0,
+   30.0
+  ],
+  "tail_elev_in_R vs tail_stab_C": {
+   "sweep": [
+    {
+     "deg": -30.0,
+     "overlap_mm3": 0.0,
+     "gap_mm": 0.6
+    },
+    {
+     "deg": -15.0,
+     "overlap_mm3": 0.0,
+     "gap_mm": 0.78
+    },
+    {
+     "deg": 15.0,
+     "overlap_mm3": 0.0,
+     "gap_mm": 0.78
+    },
+    {
+     "deg": 30.0,
+     "overlap_mm3": 0.0,
+     "gap_mm": 0.6
+    }
+   ],
+   "ok": true
+  },
+  "tail_elev_in_R vs tail_stab_R": {
+   "sweep": [
+    {
+     "deg": -30.0,
+     "overlap_mm3": 0.0,
+     "gap_mm": 0.6
+    },
+    {
+     "deg": -15.0,
+     "overlap_mm3": 0.0,
+     "gap_mm": 0.78
+    },
+    {
+     "deg": 15.0,
+     "overlap_mm3": 0.0,
+     "gap_mm": 0.78
+    },
+    {
+     "deg": 30.0,
+     "overlap_mm3": 0.0,
+     "gap_mm": 0.6
+    }
+   ],
+   "ok": true
+  },
+  "tail_elev_out_R vs tail_stab_R": {
+   "sweep": [
+    {
+     "deg": -30.0,
+     "overlap_mm3": 0.0,
+     "gap_mm": 0.6
+    },
+    {
+     "deg": -15.0,
+     "overlap_mm3": 0.0,
+     "gap_mm": 0.78
+    },
+    {
+     "deg": 15.0,
+     "overlap_mm3": 0.0,
+     "gap_mm": 0.78
+    },
+    {
+     "deg": 30.0,
+     "overlap_mm3": 0.0,
+     "gap_mm": 0.6
+    }
+   ],
+   "ok": true
+  },
+  "tail_elev_out_R vs tail_fin_R": {
+   "sweep": [
+    {
+     "deg": -30.0,
+     "overlap_mm3": 0.0,
+     "gap_mm": 0.6
+    },
+    {
+     "deg": -15.0,
+     "overlap_mm3": 0.0,
+     "gap_mm": 0.78
+    },
+    {
+     "deg": 15.0,
+     "overlap_mm3": 0.0,
+     "gap_mm": 0.78
+    },
+    {
+     "deg": 30.0,
+     "overlap_mm3": 0.0,
+     "gap_mm": 0.6
+    }
+   ],
+   "ok": true
+  },
+  "tail_rudder_R vs tail_fin_R": {
+   "sweep": [
+    {
+     "deg": -30.0,
+     "overlap_mm3": 0.0,
+     "gap_mm": 0.46
+    },
+    {
+     "deg": -15.0,
+     "overlap_mm3": 0.0,
+     "gap_mm": 0.58
+    },
+    {
+     "deg": 15.0,
+     "overlap_mm3": 0.0,
+     "gap_mm": 0.58
+    },
+    {
+     "deg": 30.0,
+     "overlap_mm3": 0.0,
+     "gap_mm": 0.46
+    }
+   ],
+   "ok": true
+  },
+  "ok": true
+ },
+ "clearance": {
+  "rear_disk_3D_min_gap": 39.7,
+  "at": [
+   1235.9,
+   361.4,
+   77.8
+  ],
+  "disk_ok": true,
+  "stab_under_above_pusher_tip": 71.0,
+  "pusher_ok": true,
+  "pusher_wake_margin_at_stab_LE": 0.9,
+  "wake_ok": true,
+  "fin_overhang_over45_above_z150_cm2": 48.6,
+  "overhang_ok": true,
+  "note": "rev3.7 기준: 원판 틈 39.0, 푸셔 끝 위 69.6, 아래 향 면 81 cm² (개념 v2 check.py 와 같은 식, 겉 OML 메시)"
+ },
+ "skin_check": {
+  "probe_mm": [
+   0.1,
+   0.3
+  ],
+  "layer_vol_mm3": 32226.3,
+  "n_open": 10,
+  "designed": {
+   "방향타 힌지 틈·V 홈·너클 홈": 3,
+   "방향타 서보 덮개 둘레": 2,
+   "방향타 봉 마개 둘레": 2,
+   "봉 마개 둘레": 2,
+   "나사 카운터보어": 1
+  },
+  "designed_vol_mm3": {
+   "방향타 힌지 틈·V 홈·너클 홈": 413.564,
+   "방향타 서보 덮개 둘레": 11.32,
+   "방향타 봉 마개 둘레": 8.467,
+   "봉 마개 둘레": 8.143,
+   "나사 카운터보어": 5.684
+  },
+  "unexpected": [],
+  "ok": true,
+  "not_checked": "왼쪽 파트 (거울), 붐 플러그 (붐 속)",
+  "t_s": 571.6
+ },
+ "skin_thick_check": {
+  "limit_mm": 0.42,
+  "cavities": {
+   "fin+bend": {
+    "min_mm": 0.4204,
+    "at": [
+     1274.5,
+     354.3,
+     103.4
+    ],
+    "min_pts_mm": 0.4207,
+    "n_pts": 33583,
+    "n_pts_lt_limit": 0
+   },
+   "stub": {
+    "min_mm": 0.4499,
+    "at": [
+     1314.7,
+     276.5,
+     263.9
+    ],
+    "min_pts_mm": 0.4499,
+    "n_pts": 4527,
+    "n_pts_lt_limit": 0
+   },
+   "pod": {
+    "min_mm": 0.4517,
+    "at": [
+     1398.4,
+     363.6,
+     47.4
+    ],
+    "min_pts_mm": 0.4517,
+    "n_pts": 19687,
+    "n_pts_lt_limit": 0
+   }
+  },
+  "ok": true,
+  "t_s": 101.9,
+  "how": "min(공동 메시 꼭짓점 (tol 0.005, KD 로 가까운 2000 점) ↔ 핀 조각 겉 셸, 공동 면 ↔ 겉 면) BRepExtrema"
+ },
+ "mass_g": 394.1,
+ "mass_mesh_g": 394.1,
+ "mass_gate_g": 412.3,
+ "modifier_g": 18.2,
+ "budget": [
+  200,
+  413
+ ],
+ "status": "GATE",
+ "vol": {
+  "Vh_cad": 0.6587,
+  "Vh_geom": 0.6587,
+  "VhRef": 0.6548,
+  "Vh_ok": true,
+  "VvCos2_geom": 0.0458,
+  "VvT": 0.045,
+  "Vv_ok": true,
+  "lh": 874.9,
+  "Bfc_cad": 617.6,
+  "ch": 138.0
+ },
+ "removed": [],
+ "info": {
+  "t_build_s": 752.3,
+  "elev": {
+   "horn": {
+    "id": "horn_ele_R",
+    "centre": [
+     1428.4,
+     154.0,
+     260.42
+    ],
+    "pocket": 2.92,
+    "protrude": 5.08,
+    "protrude_over_5": true,
+    "thick_at_screw": 8.22,
+    "screw_head": [
+     1422.4,
+     154.0,
+     268.39
+    ],
+    "floor_under_cbore": 1.85,
+    "thread_engage_in_horn": 6.15,
+    "pocket_x": [
+     1417.25,
+     1439.55
+    ],
+    "pocket_front_minus_rod_bore_aft_x": 1.25,
+    "pocket_floor_to_rod_bore_z": -0.66
+   },
+   "horn_y": 154.0,
+   "hinge_rod_x": 1414.4,
+   "centre_gap": 1.0,
+   "bore_stop_y": 2.0,
+   "pieces_y": [
+    [
+     0.5,
+     214.85
+    ],
+    [
+     215.15,
+     283.8
+    ]
+   ],
+   "piece_gap": 0.3,
+   "knuckles_in": [
+    40.0,
+    125.0,
+    200.0
+   ],
+   "knuckles_out": [
+    250.0
+   ],
+   "torque_key": {
+    "x": [
+     1416.9,
+     1425.9
+    ],
+    "t": 1.8,
+    "L": 6.3,
+    "slot_depth": 6.5,
+    "thickness_at_key_end": 7.45,
+    "how": "바깥 조각 안쪽 끝의 날이 안 조각 끝면 홈(앞으로 열림)에 들어감 — 바깥 조각 먼저 너클에 끼우고 안 조각을 −x 로 밀어 넣음"
+   },
+   "rod": "반쪽마다 Ø3 D컷 1개 (y 2.5 → T2y + 3), 가운데 끝 막힘 — 두 반쪽은 묶이지 않음 (서보 2)",
+   "hinge_band_mm": 3.0
+  },
+  "rudder": {
+   "horn": {
+    "id": "horn_rud_R",
+    "centre": [
+     1391.96,
+     348.83,
+     99.15
+    ],
+    "s_w": [
+     33.34,
+     -4.06
+    ],
+    "pocket": 3.0,
+    "protrude": 5.0,
+    "protrude_over_5": false,
+    "thick_at_screw": 8.6,
+    "screw_head": [
+     1385.96,
+     356.91,
+     101.31
+    ],
+    "floor_under_cbore": 2.16,
+    "thread_engage_in_horn": 5.84,
+    "pocket_x": [
+     1380.81,
+     1403.11
+    ],
+    "pocket_floor_to_rod_bore_w": -0.04
+   },
+   "chord": 41.9,
+   "hinge_x_root": 1372.2,
+   "hinge_rod": "Ø2 카본 (굽힘 윗면 출구로 넣고 tail_rod_cap2 가 막음)"
+  },
+  "plug": {
+   "D": 22.8,
+   "x": [
+    1228.2,
+    1348.1
+   ],
+   "flat_z": 43.9,
+   "tip_relief_top_floor": [
+    10.4,
+    10.4
+   ]
+  },
+  "fin": {
+   "pod_ribs_x": [
+    1201.8,
+    1283.2,
+    1368.7
+   ],
+   "t_oml_s": 0.8,
+   "t_shell_s": 710.6,
+   "t_total_s": 749.3,
+   "stab_rod_socket": [
+    270.0,
+    292.5
+   ],
+   "stab_rod_socket_len": 22.5,
+   "elev_rod_socket_y": [
+    283.8,
+    291.8
+   ],
+   "rudder_servo": {
+    "servo": "9~13 g 슬림 (≥ 1.5 kg·cm)",
+    "confirmed": false,
+    "x": [
+     1329.5,
+     1353.8
+    ],
+    "s": [
+     36.3,
+     61.1
+    ],
+    "z_path": [
+     103.1,
+     127.1
+    ],
+    "w_servo": [
+     -3.61,
+     6.69
+    ],
+    "cover_min_t": 3.67,
+    "screws": [
+     {
+      "id": "tail_servo_cover_R-1",
+      "x": 1335.0,
+      "z_path": 132.1,
+      "insert_floor": 5.85
+     },
+     {
+      "id": "tail_servo_cover_R-2",
+      "x": 1348.3,
+      "z_path": 132.1,
+      "insert_floor": 4.76
+     }
+    ],
+    "iface_x": 1338.11,
+    "moved_x_mm": 3.5
+   },
+   "knuckle_z": [
+    125.0,
+    170.0,
+    212.0
+   ],
+   "pod_sections": 25,
+   "pod_cavity_sections": 22,
+   "pod_cavity_slope_k_max": 1.34,
+   "bend_ribs_x": [
+    1318.2,
+    1326.2,
+    1334.2,
+    1374.2,
+    1382.2,
+    1406.2,
+    1414.2,
+    1422.2,
+    1430.2
+   ],
+   "pod_top_ribs_n": 26,
+   "fin_ribs_z": [
+    94.0,
+    150.0,
+    195.0
+   ],
+   "spar": {
+    "z0": 70.1,
+    "top": [
+     1352.31,
+     312.47,
+     250.53
+    ]
+   },
+   "rod_cap": {
+    "exit": [
+     1355.81,
+     308.54,
+     265.22
+    ],
+    "axis": [
+     0.2243,
+     -0.2522,
+     0.9413
+    ],
+    "normal": [
+     0.0,
+     0.5927,
+     0.8054
+    ],
+    "psi_deg": 53.7,
+    "axis_vs_normal_deg": 52.5,
+    "screw": {
+     "id": "tail_rod_cap_R-1",
+     "pos": [
+      1345.81,
+      308.45,
+      265.1
+     ],
+     "dir": [
+      -0.0,
+      -0.59,
+      -0.81
+     ],
+     "screw_len": 8,
+     "head_surface": "bend_top",
+     "pin": [
+      1345.81,
+      305.75,
+      261.43
+     ],
+     "thick_along_n": 16.53,
+     "insert_floor": 5.28
+    },
+    "rod_top": [
+     1352.31,
+     312.47,
+     250.53
+    ],
+    "t": 2.0,
+    "lobe_t": 4.4
+   },
+   "rod_cap2": {
+    "exit": [
+     1412.26,
+     310.09,
+     259.41
+    ],
+    "axis": [
+     0.2011,
+     -0.2535,
+     0.9462
+    ],
+    "normal": [
+     0.0,
+     0.6954,
+     0.7186
+    ],
+    "psi_deg": 45.9,
+    "axis_vs_normal_deg": 59.8,
+    "screw": {
+     "id": "tail_rod_cap2_R-1",
+     "pos": [
+      1396.26,
+      311.11,
+      260.46
+     ],
+     "dir": [
+      -0.0,
+      -0.7,
+      -0.72
+     ],
+     "screw_len": 8,
+     "head_surface": "bend_top",
+     "pin": [
+      1396.26,
+      307.94,
+      257.19
+     ],
+     "thick_along_n": 12.87,
+     "insert_floor": 1.62
+    },
+    "rod_top": [
+     1410.57,
+     312.22,
+     251.47
+    ],
+    "t": 2.0,
+    "lobe_t": 4.4
+   },
+   "wire_branch": [
+    [
+     1349.8,
+     350.3,
+     115.4
+    ],
+    [
+     1358.8,
+     350.2,
+     115.4
+    ]
+   ]
+  },
+  "servo_E": {
+   "servo": "9~13 g 슬림 (≥ 1.5 kg·cm)",
+   "confirmed": false,
+   "x": [
+    1363.2,
+    1387.5
+   ],
+   "y": [
+    126.2,
+    151.0
+   ],
+   "z_servo": [
+    260.6,
+    270.9
+   ],
+   "cover_min_t": 3.54,
+   "screws": [
+    {
+     "id": "tail_servo_cover_ER-1",
+     "x": 1368.7,
+     "y": 121.0,
+     "insert_floor": 5.12
+    },
+    {
+     "id": "tail_servo_cover_ER-2",
+     "x": 1382.0,
+     "y": 121.0,
+     "insert_floor": 3.88
+    }
+   ],
+   "iface_x": 1375.35,
+   "moved_x_mm": -0.0
+  },
+  "lap": [
+   {
+    "id": "tail_stab_C-lapR100-1",
+    "x": 1336.28,
+    "y": 105.5,
+    "z_head": 256.71,
+    "insert_in": "tail_stab_R",
+    "insert_floor": 3.9,
+    "reach": 6.65,
+    "pos_insert": [
+     1336.28,
+     105.5,
+     261.2552131463748
+    ]
+   },
+   {
+    "id": "tail_stab_C-lapR100-2",
+    "x": 1379.06,
+    "y": 105.5,
+    "z_head": 256.55,
+    "insert_in": "tail_stab_R",
+    "insert_floor": 4.21,
+    "reach": 6.65,
+    "pos_insert": [
+     1379.06,
+     105.5,
+     261.09815027293484
+    ]
+   },
+   {
+    "id": "tail_stab_C-lapL100-1",
+    "x": 1336.28,
+    "y": -105.5,
+    "z_head": 256.71,
+    "insert_in": "tail_stab_L",
+    "insert_floor": 3.9,
+    "reach": 6.65,
+    "pos_insert": [
+     1336.28,
+     -105.5,
+     261.2552131463748
+    ]
+   },
+   {
+    "id": "tail_stab_C-lapL100-2",
+    "x": 1379.06,
+    "y": -105.5,
+    "z_head": 256.55,
+    "insert_in": "tail_stab_L",
+    "insert_floor": 4.21,
+    "reach": 6.65,
+    "pos_insert": [
+     1379.06,
+     -105.5,
+     261.09815027293484
+    ]
+   },
+   {
+    "id": "tail_stab_R-lapR270-1",
+    "x": 1336.28,
+    "y": 275.5,
+    "z_head": 256.71,
+    "insert_in": "tail_fin_R",
+    "insert_floor": 3.9,
+    "reach": 6.65,
+    "pos_insert": [
+     1336.28,
+     275.5,
+     261.2552131463748
+    ]
+   },
+   {
+    "id": "tail_stab_R-lapR270-2",
+    "x": 1379.06,
+    "y": 275.5,
+    "z_head": 256.55,
+    "insert_in": "tail_fin_R",
+    "insert_floor": 4.21,
+    "reach": 6.65,
+    "pos_insert": [
+     1379.06,
+     275.5,
+     261.09815027293484
+    ]
+   }
+  ],
+  "wire": {
+   "stab": [
+    [
+     1381.5,
+     141.08,
+     265.78
+    ],
+    [
+     1381.5,
+     160.0,
+     265.78
+    ],
+    [
+     1367.3174284009028,
+     178.0,
+     265.78
+    ],
+    [
+     1367.3174284009028,
+     271.0,
+     265.78
+    ]
+   ],
+   "fin": [
+    [
+     1367.3174284009028,
+     269.0,
+     265.78
+    ],
+    [
+     1367.3174284009028,
+     285.7698087724303,
+     265.78
+    ],
+    [
+     1367.150193651043,
+     292.5876566114805,
+     265.0333242242779
+    ],
+    [
+     1366.6564176641039,
+     299.0822840172623,
+     262.82869529165447
+    ],
+    [
+     1365.859509365043,
+     304.945793786205,
+     259.2706302191738
+    ],
+    [
+     1364.7972485711541,
+     309.90020873067806,
+     254.52780970512595
+    ],
+    [
+     1363.5199949270277,
+     313.71065001754425,
+     248.82508131690355
+    ],
+    [
+     1362.0883004552363,
+     316.1964723005359,
+     242.43279992072937
+    ],
+    [
+     1352.2006366500082,
+     327.46228124070524,
+     200.38822856765378
+    ],
+    [
+     1369.0331840191718,
+     338.1802489379501,
+     160.38822856765378
+    ],
+    [
+     1352.1796048537353,
+     357.954899339367,
+     86.58822856765377
+    ],
+    [
+     1374.1,
+     360.8467875173176,
+     70.0
+    ],
+    [
+     1374.1,
+     365.0,
+     60.5
+    ],
+    [
+     1374.1,
+     365.0,
+     54.5
+    ],
+    [
+     1364.1,
+     365.0,
+     54.5
+    ]
+   ]
+  }
+ }
+}

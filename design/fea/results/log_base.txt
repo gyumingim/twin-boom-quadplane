@@ -1,0 +1,16 @@
+  [base] level: 붐 161 MPa, 다리 145, ΣN 6701 N  (4 s)
+  [base] nose_up5_rear2: 붐 160 MPa, 다리 191, ΣN 3575 N  (9 s)
+  [base] nose_down5_front2: 붐 158 MPa, 다리 170, ΣN 4565 N  (14 s)
+  [base] roll5_side2: 붐 177 MPa, 다리 177, ΣN 3350 N  (18 s)
+  [base] level_free: 붐 160 MPa, 다리 68
+  [base] level_side_mu05: 붐 165 MPa, 다리 155
+  [base] level_fwd_mu05: 붐 167 MPa, 다리 267
+  [base] level_kc2e4: 붐 159 MPa, 다리 170
+  [base] level_kc1e5: 붐 159 MPa, 다리 179
+  [base] level_side_mu05_kc2e4: 붐 164 MPa, 다리 174
+  [base] level_stick: 붐 159 MPa, 다리 184
+  [base] v1p0_level_side_mu05: 붐 115 MPa, 다리 111
+  [base] v1p0_level: 붐 110 MPa, 다리 99
+  [base] level_side_mu05_v2: 붐 171 MPa, 다리 170
+  [base] level_side_inward_mu05: 붐 165 MPa, 다리 155
+  [base] roll5_side_mu05: 붐 161 MPa, 다리 147

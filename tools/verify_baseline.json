@@ -1,0 +1,11 @@
+{
+ "_about": "verify.py --new-only 가 '알려진 FAIL' 로 보는 목록. metric 이 커지면 새 FAIL. 리비전 경계에서만 갱신(tools/verify_baseline.py save).",
+ "created": "2026-10-10T12:23:40",
+ "known": {
+  "cad/manifest 설계값 시점 섞임": {
+   "status": "STALE",
+   "metric": 72,
+   "detail": "geom_1800.json(10-09 11:55) 보다 오래된 파트 72/80개 — 해시(geom_sha·src_sha) 도입 전까지 시각으로 판정"
+  }
+ }
+}

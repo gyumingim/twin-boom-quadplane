@@ -1,0 +1,11 @@
+wing_CR R {'y_bb': [104.5, 286.5], 'common_d9.6_mm3': 0.0, 'material_ring_d16_mm3': 22277.8, 's': 0.1}
+wing_NR R {'y_bb': [273.5, 456.5], 'common_d9.6_mm3': 0.0, 'material_ring_d16_mm3': 19092.3, 's': 0.1}
+wing_OR1 R {'y_bb': [443.5, 650.8], 'common_d9.6_mm3': 0.0, 'material_ring_d16_mm3': 23723.6, 's': 0.1}
+wing_OR2 R {'y_bb': [637.3, 844.7], 'common_d9.6_mm3': 0.0, 'material_ring_d16_mm3': 7363.8, 's': 0.2}
+fus_centre R {'y_bb': [-117.7, 117.7], 'common_d9.6_mm3': 0.0, 'material_ring_d16_mm3': 358.5, 's': 4.6}
+wing_CL L {'y_bb': [-286.5, -104.5], 'common_d9.6_mm3': 0.0, 'material_ring_d16_mm3': 22277.8, 's': 0.1}
+wing_NL L {'y_bb': [-456.5, -273.5], 'common_d9.6_mm3': 0.0, 'material_ring_d16_mm3': 19092.3, 's': 0.1}
+wing_OL1 L {'y_bb': [-650.8, -443.5], 'common_d9.6_mm3': 0.0, 'material_ring_d16_mm3': 23723.6, 's': 0.1}
+wing_OL2 L {'y_bb': [-844.7, -637.3], 'common_d9.6_mm3': 0.0, 'material_ring_d16_mm3': 7363.8, 's': 0.2}
+fus_centre L {'y_bb': [-117.7, 117.7], 'common_d9.6_mm3': 0.0, 'material_ring_d16_mm3': 358.5, 's': 1.7}
+OK

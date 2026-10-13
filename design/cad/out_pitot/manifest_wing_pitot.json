@@ -1,0 +1,4840 @@
+{
+ "_about": "출력 파트 목록 (cadlib.export_part). STL = 출력 방향, 베드 원점; STEP = 기체 좌표(조립 확인용).",
+ "parts": {
+  "wing_CR": {
+   "name": "wing_CR",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "gyroid",
+   "construction_note": "rev3.1: 꽉 찬 외형 + 벽 n줄 + 위/아래 층 + 자이로이드 채움 (SLICER_PROFILES) — 질량 = gyroid_mass() (슬라이서 보정 SLICER_CAL) + modifier 100 %",
+   "fill": 0.05,
+   "wall": null,
+   "module": "wing",
+   "slicer_profile": {
+    "walls": 1,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "날개·보조익 (세워 출력). 기본 벽 1줄 0.45 + 자이로이드 5 %. 벽 2줄은 +38 % 무게 (보정 슬라이스 109 → 151 g / 194 mm 조각)"
+   },
+   "mass_breakdown": {
+    "g": 121.08,
+    "shell_g": 61.66,
+    "infill_g": 58.04,
+    "modifier_g": 1.38,
+    "f_eff": 0.0681,
+    "walls": 1,
+    "top": 5,
+    "bottom": 3
+   },
+   "modifier_mm3": 1191.3,
+   "modifier_stl": "stl/wing_CR__mod100.stl",
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(90, 0, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     414.7,
+     104.5,
+     69.0
+    ],
+    "max": [
+     649.45,
+     286.5,
+     101.92
+    ],
+    "size": [
+     234.76,
+     182.0,
+     32.93
+    ]
+   },
+   "bbox_print": [
+    234.76,
+    32.93,
+    182.0
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 737031.5,
+   "area_mm2": 132230.2,
+   "est_mass_g": 121.1,
+   "hardware": {
+    "screw M3x8 SHCS lap joint centre wing C3 -> centre body stub (lower surface, head flush)": 2,
+    "screw M3x8 SHCS lap joint centre wing C3 -> wing_N (node-zone piece) (lower surface, head flush)": 2,
+    "bore centre spar Ø25 (Ø25.2)": 1,
+    "bore rear tube Ø10 (Ø10.2)": 1,
+    "hole pitot sensor cable conduit Ø10 (x 440, z 84) y 104.5–286.5, chamfer 0.8x45 at [104.5, 286.5]": 1,
+    "hole wire pass Ø13 (through)": 1
+   },
+   "hardware_detail": [
+    {
+     "kind": "screw",
+     "pos": [
+      500.74,
+      111.7,
+      69.083
+     ],
+     "dir": [
+      -0.0109,
+      0.0,
+      0.9999
+     ],
+     "id": "stub-C3@R-1",
+     "label": "M3x8 SHCS lap joint centre wing C3 -> centre body stub (lower surface, head flush)",
+     "d": 3.5,
+     "length": 5.2,
+     "screw_len": 8,
+     "head_surface": "lower",
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      536.51,
+      111.7,
+      69.839
+     ],
+     "dir": [
+      -0.0261,
+      0.0,
+      0.9997
+     ],
+     "id": "stub-C3@R-2",
+     "label": "M3x8 SHCS lap joint centre wing C3 -> centre body stub (lower surface, head flush)",
+     "d": 3.5,
+     "length": 5.2,
+     "screw_len": 8,
+     "head_surface": "lower",
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      500.74,
+      279.5,
+      69.083
+     ],
+     "dir": [
+      -0.0109,
+      0.0,
+      0.9999
+     ],
+     "id": "node_R-C3-1",
+     "label": "M3x8 SHCS lap joint centre wing C3 -> wing_N (node-zone piece) (lower surface, head flush)",
+     "d": 3.5,
+     "length": 5.2,
+     "screw_len": 8,
+     "head_surface": "lower",
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      536.51,
+      279.5,
+      69.839
+     ],
+     "dir": [
+      -0.0261,
+      0.0,
+      0.9997
+     ],
+     "id": "node_R-C3-2",
+     "label": "M3x8 SHCS lap joint centre wing C3 -> wing_N (node-zone piece) (lower surface, head flush)",
+     "d": 3.5,
+     "length": 5.2,
+     "screw_len": 8,
+     "head_surface": "lower",
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      473.75,
+      104.5,
+      85.507
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "centre spar Ø25 (Ø25.2)",
+     "d": 25.2
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      556.0,
+      104.5,
+      81.266
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "rear tube Ø10 (Ø10.2)",
+     "d": 10.2
+    },
+    {
+     "kind": "hole",
+     "pos": [
+      440.0,
+      104.5,
+      84.0
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "id": "pitot_R-conduit",
+     "label": "pitot sensor cable conduit Ø10 (x 440, z 84) y 104.5–286.5, chamfer 0.8x45 at [104.5, 286.5]",
+     "d": 10.0
+    },
+    {
+     "kind": "hole",
+     "pos": [
+      514.875,
+      104.5,
+      84.296
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "wire pass Ø13 (through)",
+     "d": 13.0
+    }
+   ],
+   "stl": "stl/wing_CR.stl",
+   "step": "step/wing_CR.step",
+   "time": "2026-10-07T19:02:15",
+   "meta": {
+    "construction_choice": "gyroid (rev3.1): 꽉 찬 외형, 벽 1줄 0.45 + 위 5 / 아래 3 층 + 자이로이드 5 %. 혀·패드·너클·봉 둘레·혼 자리·서보 칸 둘레·인서트 자리 = modifier 채움 100 % (<파트>__mod100.stl)",
+    "print": "날개폭(y)을 위로 세워 출력 (분할면이 베드), 브림 8 mm, 벽 1 · 자이로이드 5 %, modifier STL 을 같은 원점으로 불러와 채움 100 %",
+    "span": [
+     104.5,
+     286.5
+    ],
+    "notes": "안쪽 끝 = 스텁 혀 2개를 덮는 패드 (M3×8 2). 바깥 끝 = wing_N 안쪽 혀 2개 (M3×8 2)",
+    "deviations": [
+     "rev3.1: 날개·보조익 조각 = 꽉 찬 외형 + 벽 1줄 · 자이로이드 5 % (사용자 결정). 리브·경량 구멍·튜브 웨브·칼라 코드는 지움. 강도 국부 보강 = modifier 100 %",
+     "분할·이음 위치는 iface 함수(iface_split.wing_y/aileron_y, iface_wing_node.tongue_x/node_face_y/node_in_y/node_clamps, iface_wing_fus, iface_ctrl) 그대로. 숫자 복사 없음",
+     "보조익 힌지: 카본 봉 Ø3 [확인 필요 R1] 이 고정면 너클 9개/쪽(aileron_knuckles, 폭 6) 과 보조익 앞전 Ø3.2 구멍을 꿰는 방식. 분할선 위 너클(637.3, 831.2)은 두 날개 조각에 반씩 붙음(3 + 3). 너클 아래쪽(출력 때 아래) 45° 받침, 보조익 노치는 앞쪽(x < 힌지축) 전체 + 봉 둘레 r 3.5, 위쪽 45° 모따기 (세워 출력 오버행 ≤ 4)",
+     "보조익 조각끼리 Ø3×30 카본 핀 2개(힌지축 뒤 9 · 20). 봉이 모든 조각을 꿰므로 핀은 비틀림만 전달 (조각 사이 틈 = 너클 6 + 2 × 0.5 = 7)",
+     "보조익 앞: 힌지축 둥근 코(r = 힌지 위치 반두께) + 날개 쪽 둥근 홈(r + 1.2) — rev3 그대로",
+     "노출 혼 (iface_ctrl.horn_sites horn_ail): 아랫면 주머니 22.3 × 8.3, 천장 = 주머니 뒤끝 겉면 z + 3.0 (평평; 리뷰 D4 → 돌출 뒤 5.0 · 앞 약 4.3, iface 자리보다 약 0.35 높음 = 조립 그림의 혼이 0.35 떠 보임). 나사 M3×8 윗면에서: 카운터보어 Ø6 를 두께에 맞게 깊게(머리 밑 바닥 1.6 → 혼 인서트 물림 6.4), 머리는 윗면 아래로 숨음 (돌출 0)",
+     "서보 [확인 필요 B11]: SERVO_CLASS aileron 외곽 상자로 칸만 (꽉 찬 날개에서 칸을 파냄). 서보선 = 서보 칸 → 배선 Ø13 (OR2 뿌리 → OR1 → N → C 연속 구멍)",
+     "노드 구간 wing_N: 클램프 창 2개(외곽 + 0.3, 위아래 관통). 클램프 혀 주머니 + 아랫면 M3×8 은 iface node_clamps skin_tabs/skin_screws 그대로 — 그런데 그 혀가 스파 구멍과 겹침 (보고서 참고)",
+     "힌지봉 Ø3: OR1 뿌리면에서 넣어 OR3 막힌 끝(y2 + 8)까지. 뿌리 입구는 wing_N 이 덮음 (N 을 붙이기 전에 봉을 넣음)",
+     "필렛: iface_fillet 끝 |y| 103 < 스텁 끝면 104.2 → 날개 조각에는 필렛 없음",
+     "리뷰 D2 (임시 보강): wing_N 뒤 튜브 끝 2곳(중앙 y ..yIn+insR, 바깥 yOut−insR..)에 modifier 슬리브 r 6.5 + 위아래 외피까지 세로 웨브 폭 3 (100 %). 근본 해결(튜브 길이·연결 튜브)은 통합·노드 담당",
+     "리뷰 D3: 너클 뿌리 modifier = 칸 앞벽 앞 4 mm (리뷰 최소안, 무게 관문) · 너클 폭 6 · 위아래 외피까지 (너클이 5 % 자이로이드가 아니라 외피 벽에 붙음)",
+     "피토 2개 (CR-P1 제안, rev3.3 대기 — 기본 꺼짐, WING_PITOT=1 + 다른 CAD_OUT 으로만 만듦): iface_pitot 값 + 리뷰 수정. OR2/OL2 에 소켓 Ø10.2 (앞전 → x 434) · 센서 칸 x 434–461 y 698–752 (iface 711 → 698, D2 커넥터·선 자리) · 지붕 = 윗면 − 2 (iface 평평 92 → 최소 92, D1) · 덮개 자리 1.2 + 보스 자리 + 인서트 2 · 배선 통로 Ø10 (x 440, z 84) 를 C·N·O1·O2 에 직선, 모든 이음 면과 칸 입구에 0.8×45° 챔퍼",
+     "리뷰 D1: 연장관 뒤끝 x 446 (iface 452). 튜브 2가닥은 위아래로 겹쳐 수평면에서 R 10 으로 −y 로 돌아 센서 바브(판과 나란한 radial, 추정)로 감 — 받침 속에 고리 부채꼴 통로 (R 10 ± 2.25, z 80 ± 4) 를 모델링. 모든 점이 z 80 높이 (낮은 점 없음)",
+     "리뷰 D6: 관 멈춤 턱 x 446–448 Ø8.4 (받침 위 반원 + 안장 아래 반원). 받침은 칸 뒤벽 461 까지 (세워 출력 때 앞·뒤 벽에 걸친 다리), 관 홈은 434–446 만",
+     "피토 받침·안장 반원 Ø9.8 (연장관 10 − 0.2), 두 반원 면은 축 ± 0.1 (틈 0.2) → 덮개 나사로 관을 0.2 조여 뭄",
+     "리뷰 D5: 코에서 소켓 위·아래 벽 < 1.2 인 앞쪽을 소켓 폭으로 평평하게 잘라 냄. 리뷰 D7: 소켓 물방울 (+y 45° 지붕, 원 + 0.5 에서 평평)",
+     "modifier 100 % (리뷰 D3 줄임): 소켓 둘레 3 mm (x < 425) / 2 mm (x 425 → 칸 + 2), 칸 둘레 0.9 껍질, 받침 관 홈 · 멈춤 턱 둘레 2 mm 띠, 덮개 인서트 둘레 r 5.1"
+    ],
+    "module": "wing"
+   }
+  },
+  "wing_CL": {
+   "name": "wing_CL",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "gyroid",
+   "construction_note": "rev3.1: 꽉 찬 외형 + 벽 n줄 + 위/아래 층 + 자이로이드 채움 (SLICER_PROFILES) — 질량 = gyroid_mass() (슬라이서 보정 SLICER_CAL) + modifier 100 %",
+   "fill": 0.05,
+   "wall": null,
+   "module": "wing",
+   "slicer_profile": {
+    "walls": 1,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "날개·보조익 (세워 출력). 기본 벽 1줄 0.45 + 자이로이드 5 %. 벽 2줄은 +38 % 무게 (보정 슬라이스 109 → 151 g / 194 mm 조각)"
+   },
+   "mass_breakdown": {
+    "g": 121.08,
+    "shell_g": 61.66,
+    "infill_g": 58.04,
+    "modifier_g": 1.38,
+    "f_eff": 0.0681,
+    "walls": 1,
+    "top": 5,
+    "bottom": 3
+   },
+   "modifier_mm3": 1191.3,
+   "modifier_stl": "stl/wing_CL__mod100.stl",
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(-90, 0, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     414.7,
+     -286.5,
+     69.0
+    ],
+    "max": [
+     649.45,
+     -104.5,
+     101.92
+    ],
+    "size": [
+     234.76,
+     182.0,
+     32.93
+    ]
+   },
+   "bbox_print": [
+    234.76,
+    32.93,
+    182.0
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 737031.5,
+   "area_mm2": 132230.2,
+   "est_mass_g": 121.1,
+   "hardware": {
+    "screw M3x8 SHCS lap joint centre wing C3 -> centre body stub (lower surface, head flush)": 2,
+    "screw M3x8 SHCS lap joint centre wing C3 -> wing_N (node-zone piece) (lower surface, head flush)": 2,
+    "bore centre spar Ø25 (Ø25.2)": 1,
+    "bore rear tube Ø10 (Ø10.2)": 1,
+    "hole pitot sensor cable conduit Ø10 (x 440, z 84) y 104.5–286.5, chamfer 0.8x45 at [104.5, 286.5]": 1,
+    "hole wire pass Ø13 (through)": 1
+   },
+   "hardware_detail": [
+    {
+     "kind": "screw",
+     "pos": [
+      500.74,
+      -111.7,
+      69.083
+     ],
+     "dir": [
+      -0.0109,
+      -0.0,
+      0.9999
+     ],
+     "id": "stub-C1@L-1",
+     "label": "M3x8 SHCS lap joint centre wing C3 -> centre body stub (lower surface, head flush)",
+     "d": 3.5,
+     "length": 5.2,
+     "screw_len": 8,
+     "head_surface": "lower",
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      536.51,
+      -111.7,
+      69.839
+     ],
+     "dir": [
+      -0.0261,
+      -0.0,
+      0.9997
+     ],
+     "id": "stub-C1@L-2",
+     "label": "M3x8 SHCS lap joint centre wing C3 -> centre body stub (lower surface, head flush)",
+     "d": 3.5,
+     "length": 5.2,
+     "screw_len": 8,
+     "head_surface": "lower",
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      500.74,
+      -279.5,
+      69.083
+     ],
+     "dir": [
+      -0.0109,
+      -0.0,
+      0.9999
+     ],
+     "id": "node_L-C1-1",
+     "label": "M3x8 SHCS lap joint centre wing C3 -> wing_N (node-zone piece) (lower surface, head flush)",
+     "d": 3.5,
+     "length": 5.2,
+     "screw_len": 8,
+     "head_surface": "lower",
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      536.51,
+      -279.5,
+      69.839
+     ],
+     "dir": [
+      -0.0261,
+      -0.0,
+      0.9997
+     ],
+     "id": "node_L-C1-2",
+     "label": "M3x8 SHCS lap joint centre wing C3 -> wing_N (node-zone piece) (lower surface, head flush)",
+     "d": 3.5,
+     "length": 5.2,
+     "screw_len": 8,
+     "head_surface": "lower",
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      473.75,
+      -104.5,
+      85.507
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "centre spar Ø25 (Ø25.2)",
+     "d": 25.2
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      556.0,
+      -104.5,
+      81.266
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "rear tube Ø10 (Ø10.2)",
+     "d": 10.2
+    },
+    {
+     "kind": "hole",
+     "pos": [
+      440.0,
+      -104.5,
+      84.0
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "id": "pitot_L-conduit",
+     "label": "pitot sensor cable conduit Ø10 (x 440, z 84) y 104.5–286.5, chamfer 0.8x45 at [104.5, 286.5]",
+     "d": 10.0
+    },
+    {
+     "kind": "hole",
+     "pos": [
+      514.875,
+      -104.5,
+      84.296
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "wire pass Ø13 (through)",
+     "d": 13.0
+    }
+   ],
+   "stl": "stl/wing_CL.stl",
+   "step": "step/wing_CL.step",
+   "time": "2026-10-07T19:02:16",
+   "meta": {
+    "construction_choice": "gyroid (rev3.1): 꽉 찬 외형, 벽 1줄 0.45 + 위 5 / 아래 3 층 + 자이로이드 5 %. 혀·패드·너클·봉 둘레·혼 자리·서보 칸 둘레·인서트 자리 = modifier 채움 100 % (<파트>__mod100.stl)",
+    "print": "날개폭(y)을 위로 세워 출력 (분할면이 베드), 브림 8 mm, 벽 1 · 자이로이드 5 %, modifier STL 을 같은 원점으로 불러와 채움 100 %",
+    "span": [
+     -286.5,
+     -104.5
+    ],
+    "notes": "CR 거울",
+    "deviations": [
+     "rev3.1: 날개·보조익 조각 = 꽉 찬 외형 + 벽 1줄 · 자이로이드 5 % (사용자 결정). 리브·경량 구멍·튜브 웨브·칼라 코드는 지움. 강도 국부 보강 = modifier 100 %",
+     "분할·이음 위치는 iface 함수(iface_split.wing_y/aileron_y, iface_wing_node.tongue_x/node_face_y/node_in_y/node_clamps, iface_wing_fus, iface_ctrl) 그대로. 숫자 복사 없음",
+     "보조익 힌지: 카본 봉 Ø3 [확인 필요 R1] 이 고정면 너클 9개/쪽(aileron_knuckles, 폭 6) 과 보조익 앞전 Ø3.2 구멍을 꿰는 방식. 분할선 위 너클(637.3, 831.2)은 두 날개 조각에 반씩 붙음(3 + 3). 너클 아래쪽(출력 때 아래) 45° 받침, 보조익 노치는 앞쪽(x < 힌지축) 전체 + 봉 둘레 r 3.5, 위쪽 45° 모따기 (세워 출력 오버행 ≤ 4)",
+     "보조익 조각끼리 Ø3×30 카본 핀 2개(힌지축 뒤 9 · 20). 봉이 모든 조각을 꿰므로 핀은 비틀림만 전달 (조각 사이 틈 = 너클 6 + 2 × 0.5 = 7)",
+     "보조익 앞: 힌지축 둥근 코(r = 힌지 위치 반두께) + 날개 쪽 둥근 홈(r + 1.2) — rev3 그대로",
+     "노출 혼 (iface_ctrl.horn_sites horn_ail): 아랫면 주머니 22.3 × 8.3, 천장 = 주머니 뒤끝 겉면 z + 3.0 (평평; 리뷰 D4 → 돌출 뒤 5.0 · 앞 약 4.3, iface 자리보다 약 0.35 높음 = 조립 그림의 혼이 0.35 떠 보임). 나사 M3×8 윗면에서: 카운터보어 Ø6 를 두께에 맞게 깊게(머리 밑 바닥 1.6 → 혼 인서트 물림 6.4), 머리는 윗면 아래로 숨음 (돌출 0)",
+     "서보 [확인 필요 B11]: SERVO_CLASS aileron 외곽 상자로 칸만 (꽉 찬 날개에서 칸을 파냄). 서보선 = 서보 칸 → 배선 Ø13 (OR2 뿌리 → OR1 → N → C 연속 구멍)",
+     "노드 구간 wing_N: 클램프 창 2개(외곽 + 0.3, 위아래 관통). 클램프 혀 주머니 + 아랫면 M3×8 은 iface node_clamps skin_tabs/skin_screws 그대로 — 그런데 그 혀가 스파 구멍과 겹침 (보고서 참고)",
+     "힌지봉 Ø3: OR1 뿌리면에서 넣어 OR3 막힌 끝(y2 + 8)까지. 뿌리 입구는 wing_N 이 덮음 (N 을 붙이기 전에 봉을 넣음)",
+     "필렛: iface_fillet 끝 |y| 103 < 스텁 끝면 104.2 → 날개 조각에는 필렛 없음",
+     "리뷰 D2 (임시 보강): wing_N 뒤 튜브 끝 2곳(중앙 y ..yIn+insR, 바깥 yOut−insR..)에 modifier 슬리브 r 6.5 + 위아래 외피까지 세로 웨브 폭 3 (100 %). 근본 해결(튜브 길이·연결 튜브)은 통합·노드 담당",
+     "리뷰 D3: 너클 뿌리 modifier = 칸 앞벽 앞 4 mm (리뷰 최소안, 무게 관문) · 너클 폭 6 · 위아래 외피까지 (너클이 5 % 자이로이드가 아니라 외피 벽에 붙음)",
+     "피토 2개 (CR-P1 제안, rev3.3 대기 — 기본 꺼짐, WING_PITOT=1 + 다른 CAD_OUT 으로만 만듦): iface_pitot 값 + 리뷰 수정. OR2/OL2 에 소켓 Ø10.2 (앞전 → x 434) · 센서 칸 x 434–461 y 698–752 (iface 711 → 698, D2 커넥터·선 자리) · 지붕 = 윗면 − 2 (iface 평평 92 → 최소 92, D1) · 덮개 자리 1.2 + 보스 자리 + 인서트 2 · 배선 통로 Ø10 (x 440, z 84) 를 C·N·O1·O2 에 직선, 모든 이음 면과 칸 입구에 0.8×45° 챔퍼",
+     "리뷰 D1: 연장관 뒤끝 x 446 (iface 452). 튜브 2가닥은 위아래로 겹쳐 수평면에서 R 10 으로 −y 로 돌아 센서 바브(판과 나란한 radial, 추정)로 감 — 받침 속에 고리 부채꼴 통로 (R 10 ± 2.25, z 80 ± 4) 를 모델링. 모든 점이 z 80 높이 (낮은 점 없음)",
+     "리뷰 D6: 관 멈춤 턱 x 446–448 Ø8.4 (받침 위 반원 + 안장 아래 반원). 받침은 칸 뒤벽 461 까지 (세워 출력 때 앞·뒤 벽에 걸친 다리), 관 홈은 434–446 만",
+     "피토 받침·안장 반원 Ø9.8 (연장관 10 − 0.2), 두 반원 면은 축 ± 0.1 (틈 0.2) → 덮개 나사로 관을 0.2 조여 뭄",
+     "리뷰 D5: 코에서 소켓 위·아래 벽 < 1.2 인 앞쪽을 소켓 폭으로 평평하게 잘라 냄. 리뷰 D7: 소켓 물방울 (+y 45° 지붕, 원 + 0.5 에서 평평)",
+     "modifier 100 % (리뷰 D3 줄임): 소켓 둘레 3 mm (x < 425) / 2 mm (x 425 → 칸 + 2), 칸 둘레 0.9 껍질, 받침 관 홈 · 멈춤 턱 둘레 2 mm 띠, 덮개 인서트 둘레 r 5.1"
+    ],
+    "module": "wing"
+   }
+  },
+  "wing_NR": {
+   "name": "wing_NR",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "gyroid",
+   "construction_note": "rev3.1: 꽉 찬 외형 + 벽 n줄 + 위/아래 층 + 자이로이드 채움 (SLICER_PROFILES) — 질량 = gyroid_mass() (슬라이서 보정 SLICER_CAL) + modifier 100 %",
+   "fill": 0.05,
+   "wall": null,
+   "module": "wing",
+   "slicer_profile": {
+    "walls": 1,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "날개·보조익 (세워 출력). 기본 벽 1줄 0.45 + 자이로이드 5 %. 벽 2줄은 +38 % 무게 (보정 슬라이스 109 → 151 g / 194 mm 조각)"
+   },
+   "mass_breakdown": {
+    "g": 115.55,
+    "shell_g": 54.08,
+    "infill_g": 45.5,
+    "modifier_g": 15.97,
+    "f_eff": 0.0681,
+    "walls": 1,
+    "top": 5,
+    "bottom": 3
+   },
+   "modifier_mm3": 13821.9,
+   "modifier_stl": "stl/wing_NR__mod100.stl",
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(90, 0, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     414.7,
+     273.5,
+     69.0
+    ],
+    "max": [
+     649.58,
+     456.5,
+     101.96
+    ],
+    "size": [
+     234.88,
+     183.0,
+     32.96
+    ]
+   },
+   "bbox_print": [
+    234.88,
+    32.96,
+    183.0
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 582435.0,
+   "area_mm2": 109728.0,
+   "est_mass_g": 115.5,
+   "hardware": {
+    "insert M3 insert (lap-joint tongue)": 4,
+    "bore centre spar end Ø25 (Ø25.2), blind end y 362": 1,
+    "bore outer spar (Ø25.2 클램프 소켓은 노드 담당) Ø18 (Ø18.2)": 1,
+    "bore centre rear tube end (through rear clamp) Ø10 (Ø10.2), blind end y 400": 1,
+    "bore outer rear tube end Ø10 (Ø10.2)": 1,
+    "hole pitot sensor cable conduit Ø10 (x 440, z 84) y 287–443, chamfer 0.8x45 at [287.0, 443.0]": 1,
+    "hole wire pass Ø13 (through)": 1
+   },
+   "hardware_detail": [
+    {
+     "kind": "insert",
+     "pos": [
+      500.683,
+      279.5,
+      74.283
+     ],
+     "dir": [
+      -0.0109,
+      0.0,
+      0.9999
+     ],
+     "id": "node_R-C3-1-ins",
+     "label": "M3 insert (lap-joint tongue)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      536.374,
+      279.5,
+      75.037
+     ],
+     "dir": [
+      -0.0261,
+      0.0,
+      0.9997
+     ],
+     "id": "node_R-C3-2-ins",
+     "label": "M3 insert (lap-joint tongue)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      500.637,
+      450.5,
+      74.524
+     ],
+     "dir": [
+      -0.0198,
+      0.0,
+      0.9998
+     ],
+     "id": "node_R-OR1-1-ins",
+     "label": "M3 insert (lap-joint tongue)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      536.327,
+      450.5,
+      75.599
+     ],
+     "dir": [
+      -0.0351,
+      0.0,
+      0.9994
+     ],
+     "id": "node_R-OR1-2-ins",
+     "label": "M3 insert (lap-joint tongue)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      473.75,
+      287.0,
+      85.507
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "centre spar end Ø25 (Ø25.2), blind end y 362",
+     "d": 25.2
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      473.75,
+      362.0,
+      85.507
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "outer spar (Ø25.2 클램프 소켓은 노드 담당) Ø18 (Ø18.2)",
+     "d": 18.2
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      556.0,
+      287.0,
+      81.266
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "centre rear tube end (through rear clamp) Ø10 (Ø10.2), blind end y 400",
+     "d": 10.2
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      556.0,
+      403.0,
+      83.997
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "outer rear tube end Ø10 (Ø10.2)",
+     "d": 10.2
+    },
+    {
+     "kind": "hole",
+     "pos": [
+      440.0,
+      287.0,
+      84.0
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "id": "pitot_R-conduit",
+     "label": "pitot sensor cable conduit Ø10 (x 440, z 84) y 287–443, chamfer 0.8x45 at [287.0, 443.0]",
+     "d": 10.0
+    },
+    {
+     "kind": "hole",
+     "pos": [
+      514.875,
+      287.0,
+      84.296
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "wire pass Ø13 (through)",
+     "d": 13.0
+    }
+   ],
+   "stl": "stl/wing_NR.stl",
+   "step": "step/wing_NR.step",
+   "time": "2026-10-07T19:02:17",
+   "meta": {
+    "construction_choice": "gyroid (rev3.1): 꽉 찬 외형, 벽 1줄 0.45 + 위 5 / 아래 3 층 + 자이로이드 5 %. 혀·패드·너클·봉 둘레·혼 자리·서보 칸 둘레·인서트 자리 = modifier 채움 100 % (<파트>__mod100.stl)",
+    "print": "날개폭(y)을 위로 세워 출력 (분할면이 베드), 브림 8 mm, 벽 1 · 자이로이드 5 %, modifier STL 을 같은 원점으로 불러와 채움 100 %",
+    "span": [
+     287.0,
+     443.0
+    ],
+    "windows": [
+     {
+      "id": "node_clamp_main_R",
+      "x": [
+       451.45,
+       496.05
+      ],
+      "y": [
+       338.7,
+       391.3
+      ]
+     },
+     {
+      "id": "node_clamp_rear_R",
+      "x": [
+       541.7,
+       570.3
+      ],
+      "y": [
+       343.7,
+       386.3
+      ]
+     }
+    ],
+    "clamp_tab_vs_spar": [],
+    "notes": "rev3.1 새 조각: 혀 2 → C, 혀 2 → O1 (인서트), 클램프 창 2개, 클램프 혀 M3×8 2",
+    "deviations": [
+     "rev3.1: 날개·보조익 조각 = 꽉 찬 외형 + 벽 1줄 · 자이로이드 5 % (사용자 결정). 리브·경량 구멍·튜브 웨브·칼라 코드는 지움. 강도 국부 보강 = modifier 100 %",
+     "분할·이음 위치는 iface 함수(iface_split.wing_y/aileron_y, iface_wing_node.tongue_x/node_face_y/node_in_y/node_clamps, iface_wing_fus, iface_ctrl) 그대로. 숫자 복사 없음",
+     "보조익 힌지: 카본 봉 Ø3 [확인 필요 R1] 이 고정면 너클 9개/쪽(aileron_knuckles, 폭 6) 과 보조익 앞전 Ø3.2 구멍을 꿰는 방식. 분할선 위 너클(637.3, 831.2)은 두 날개 조각에 반씩 붙음(3 + 3). 너클 아래쪽(출력 때 아래) 45° 받침, 보조익 노치는 앞쪽(x < 힌지축) 전체 + 봉 둘레 r 3.5, 위쪽 45° 모따기 (세워 출력 오버행 ≤ 4)",
+     "보조익 조각끼리 Ø3×30 카본 핀 2개(힌지축 뒤 9 · 20). 봉이 모든 조각을 꿰므로 핀은 비틀림만 전달 (조각 사이 틈 = 너클 6 + 2 × 0.5 = 7)",
+     "보조익 앞: 힌지축 둥근 코(r = 힌지 위치 반두께) + 날개 쪽 둥근 홈(r + 1.2) — rev3 그대로",
+     "노출 혼 (iface_ctrl.horn_sites horn_ail): 아랫면 주머니 22.3 × 8.3, 천장 = 주머니 뒤끝 겉면 z + 3.0 (평평; 리뷰 D4 → 돌출 뒤 5.0 · 앞 약 4.3, iface 자리보다 약 0.35 높음 = 조립 그림의 혼이 0.35 떠 보임). 나사 M3×8 윗면에서: 카운터보어 Ø6 를 두께에 맞게 깊게(머리 밑 바닥 1.6 → 혼 인서트 물림 6.4), 머리는 윗면 아래로 숨음 (돌출 0)",
+     "서보 [확인 필요 B11]: SERVO_CLASS aileron 외곽 상자로 칸만 (꽉 찬 날개에서 칸을 파냄). 서보선 = 서보 칸 → 배선 Ø13 (OR2 뿌리 → OR1 → N → C 연속 구멍)",
+     "노드 구간 wing_N: 클램프 창 2개(외곽 + 0.3, 위아래 관통). 클램프 혀 주머니 + 아랫면 M3×8 은 iface node_clamps skin_tabs/skin_screws 그대로 — 그런데 그 혀가 스파 구멍과 겹침 (보고서 참고)",
+     "힌지봉 Ø3: OR1 뿌리면에서 넣어 OR3 막힌 끝(y2 + 8)까지. 뿌리 입구는 wing_N 이 덮음 (N 을 붙이기 전에 봉을 넣음)",
+     "필렛: iface_fillet 끝 |y| 103 < 스텁 끝면 104.2 → 날개 조각에는 필렛 없음",
+     "리뷰 D2 (임시 보강): wing_N 뒤 튜브 끝 2곳(중앙 y ..yIn+insR, 바깥 yOut−insR..)에 modifier 슬리브 r 6.5 + 위아래 외피까지 세로 웨브 폭 3 (100 %). 근본 해결(튜브 길이·연결 튜브)은 통합·노드 담당",
+     "리뷰 D3: 너클 뿌리 modifier = 칸 앞벽 앞 4 mm (리뷰 최소안, 무게 관문) · 너클 폭 6 · 위아래 외피까지 (너클이 5 % 자이로이드가 아니라 외피 벽에 붙음)",
+     "피토 2개 (CR-P1 제안, rev3.3 대기 — 기본 꺼짐, WING_PITOT=1 + 다른 CAD_OUT 으로만 만듦): iface_pitot 값 + 리뷰 수정. OR2/OL2 에 소켓 Ø10.2 (앞전 → x 434) · 센서 칸 x 434–461 y 698–752 (iface 711 → 698, D2 커넥터·선 자리) · 지붕 = 윗면 − 2 (iface 평평 92 → 최소 92, D1) · 덮개 자리 1.2 + 보스 자리 + 인서트 2 · 배선 통로 Ø10 (x 440, z 84) 를 C·N·O1·O2 에 직선, 모든 이음 면과 칸 입구에 0.8×45° 챔퍼",
+     "리뷰 D1: 연장관 뒤끝 x 446 (iface 452). 튜브 2가닥은 위아래로 겹쳐 수평면에서 R 10 으로 −y 로 돌아 센서 바브(판과 나란한 radial, 추정)로 감 — 받침 속에 고리 부채꼴 통로 (R 10 ± 2.25, z 80 ± 4) 를 모델링. 모든 점이 z 80 높이 (낮은 점 없음)",
+     "리뷰 D6: 관 멈춤 턱 x 446–448 Ø8.4 (받침 위 반원 + 안장 아래 반원). 받침은 칸 뒤벽 461 까지 (세워 출력 때 앞·뒤 벽에 걸친 다리), 관 홈은 434–446 만",
+     "피토 받침·안장 반원 Ø9.8 (연장관 10 − 0.2), 두 반원 면은 축 ± 0.1 (틈 0.2) → 덮개 나사로 관을 0.2 조여 뭄",
+     "리뷰 D5: 코에서 소켓 위·아래 벽 < 1.2 인 앞쪽을 소켓 폭으로 평평하게 잘라 냄. 리뷰 D7: 소켓 물방울 (+y 45° 지붕, 원 + 0.5 에서 평평)",
+     "modifier 100 % (리뷰 D3 줄임): 소켓 둘레 3 mm (x < 425) / 2 mm (x 425 → 칸 + 2), 칸 둘레 0.9 껍질, 받침 관 홈 · 멈춤 턱 둘레 2 mm 띠, 덮개 인서트 둘레 r 5.1"
+    ],
+    "module": "wing"
+   }
+  },
+  "wing_NL": {
+   "name": "wing_NL",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "gyroid",
+   "construction_note": "rev3.1: 꽉 찬 외형 + 벽 n줄 + 위/아래 층 + 자이로이드 채움 (SLICER_PROFILES) — 질량 = gyroid_mass() (슬라이서 보정 SLICER_CAL) + modifier 100 %",
+   "fill": 0.05,
+   "wall": null,
+   "module": "wing",
+   "slicer_profile": {
+    "walls": 1,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "날개·보조익 (세워 출력). 기본 벽 1줄 0.45 + 자이로이드 5 %. 벽 2줄은 +38 % 무게 (보정 슬라이스 109 → 151 g / 194 mm 조각)"
+   },
+   "mass_breakdown": {
+    "g": 115.55,
+    "shell_g": 54.08,
+    "infill_g": 45.5,
+    "modifier_g": 15.97,
+    "f_eff": 0.0681,
+    "walls": 1,
+    "top": 5,
+    "bottom": 3
+   },
+   "modifier_mm3": 13821.9,
+   "modifier_stl": "stl/wing_NL__mod100.stl",
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(-90, 0, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     414.7,
+     -456.5,
+     69.0
+    ],
+    "max": [
+     649.58,
+     -273.5,
+     101.96
+    ],
+    "size": [
+     234.88,
+     183.0,
+     32.96
+    ]
+   },
+   "bbox_print": [
+    234.88,
+    32.96,
+    183.0
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 582435.0,
+   "area_mm2": 109728.0,
+   "est_mass_g": 115.5,
+   "hardware": {
+    "insert M3 insert (lap-joint tongue)": 4,
+    "bore centre spar end Ø25 (Ø25.2), blind end y 362": 1,
+    "bore outer spar (Ø25.2 클램프 소켓은 노드 담당) Ø18 (Ø18.2)": 1,
+    "bore centre rear tube end (through rear clamp) Ø10 (Ø10.2), blind end y 400": 1,
+    "bore outer rear tube end Ø10 (Ø10.2)": 1,
+    "hole pitot sensor cable conduit Ø10 (x 440, z 84) y 287–443, chamfer 0.8x45 at [287.0, 443.0]": 1,
+    "hole wire pass Ø13 (through)": 1
+   },
+   "hardware_detail": [
+    {
+     "kind": "insert",
+     "pos": [
+      500.683,
+      -279.5,
+      74.283
+     ],
+     "dir": [
+      -0.0109,
+      -0.0,
+      0.9999
+     ],
+     "id": "node_L-C1-1-ins",
+     "label": "M3 insert (lap-joint tongue)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      536.374,
+      -279.5,
+      75.037
+     ],
+     "dir": [
+      -0.0261,
+      -0.0,
+      0.9997
+     ],
+     "id": "node_L-C1-2-ins",
+     "label": "M3 insert (lap-joint tongue)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      500.637,
+      -450.5,
+      74.524
+     ],
+     "dir": [
+      -0.0198,
+      -0.0,
+      0.9998
+     ],
+     "id": "node_L-OR1-1-ins",
+     "label": "M3 insert (lap-joint tongue)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      536.327,
+      -450.5,
+      75.599
+     ],
+     "dir": [
+      -0.0351,
+      -0.0,
+      0.9994
+     ],
+     "id": "node_L-OR1-2-ins",
+     "label": "M3 insert (lap-joint tongue)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      473.75,
+      -287.0,
+      85.507
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "centre spar end Ø25 (Ø25.2), blind end y 362",
+     "d": 25.2
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      473.75,
+      -362.0,
+      85.507
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "outer spar (Ø25.2 클램프 소켓은 노드 담당) Ø18 (Ø18.2)",
+     "d": 18.2
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      556.0,
+      -287.0,
+      81.266
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "centre rear tube end (through rear clamp) Ø10 (Ø10.2), blind end y 400",
+     "d": 10.2
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      556.0,
+      -403.0,
+      83.997
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "outer rear tube end Ø10 (Ø10.2)",
+     "d": 10.2
+    },
+    {
+     "kind": "hole",
+     "pos": [
+      440.0,
+      -287.0,
+      84.0
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "id": "pitot_L-conduit",
+     "label": "pitot sensor cable conduit Ø10 (x 440, z 84) y 287–443, chamfer 0.8x45 at [287.0, 443.0]",
+     "d": 10.0
+    },
+    {
+     "kind": "hole",
+     "pos": [
+      514.875,
+      -287.0,
+      84.296
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "wire pass Ø13 (through)",
+     "d": 13.0
+    }
+   ],
+   "stl": "stl/wing_NL.stl",
+   "step": "step/wing_NL.step",
+   "time": "2026-10-07T19:02:18",
+   "meta": {
+    "construction_choice": "gyroid (rev3.1): 꽉 찬 외형, 벽 1줄 0.45 + 위 5 / 아래 3 층 + 자이로이드 5 %. 혀·패드·너클·봉 둘레·혼 자리·서보 칸 둘레·인서트 자리 = modifier 채움 100 % (<파트>__mod100.stl)",
+    "print": "날개폭(y)을 위로 세워 출력 (분할면이 베드), 브림 8 mm, 벽 1 · 자이로이드 5 %, modifier STL 을 같은 원점으로 불러와 채움 100 %",
+    "span": [
+     -443.0,
+     -287.0
+    ],
+    "notes": "NR 거울",
+    "deviations": [
+     "rev3.1: 날개·보조익 조각 = 꽉 찬 외형 + 벽 1줄 · 자이로이드 5 % (사용자 결정). 리브·경량 구멍·튜브 웨브·칼라 코드는 지움. 강도 국부 보강 = modifier 100 %",
+     "분할·이음 위치는 iface 함수(iface_split.wing_y/aileron_y, iface_wing_node.tongue_x/node_face_y/node_in_y/node_clamps, iface_wing_fus, iface_ctrl) 그대로. 숫자 복사 없음",
+     "보조익 힌지: 카본 봉 Ø3 [확인 필요 R1] 이 고정면 너클 9개/쪽(aileron_knuckles, 폭 6) 과 보조익 앞전 Ø3.2 구멍을 꿰는 방식. 분할선 위 너클(637.3, 831.2)은 두 날개 조각에 반씩 붙음(3 + 3). 너클 아래쪽(출력 때 아래) 45° 받침, 보조익 노치는 앞쪽(x < 힌지축) 전체 + 봉 둘레 r 3.5, 위쪽 45° 모따기 (세워 출력 오버행 ≤ 4)",
+     "보조익 조각끼리 Ø3×30 카본 핀 2개(힌지축 뒤 9 · 20). 봉이 모든 조각을 꿰므로 핀은 비틀림만 전달 (조각 사이 틈 = 너클 6 + 2 × 0.5 = 7)",
+     "보조익 앞: 힌지축 둥근 코(r = 힌지 위치 반두께) + 날개 쪽 둥근 홈(r + 1.2) — rev3 그대로",
+     "노출 혼 (iface_ctrl.horn_sites horn_ail): 아랫면 주머니 22.3 × 8.3, 천장 = 주머니 뒤끝 겉면 z + 3.0 (평평; 리뷰 D4 → 돌출 뒤 5.0 · 앞 약 4.3, iface 자리보다 약 0.35 높음 = 조립 그림의 혼이 0.35 떠 보임). 나사 M3×8 윗면에서: 카운터보어 Ø6 를 두께에 맞게 깊게(머리 밑 바닥 1.6 → 혼 인서트 물림 6.4), 머리는 윗면 아래로 숨음 (돌출 0)",
+     "서보 [확인 필요 B11]: SERVO_CLASS aileron 외곽 상자로 칸만 (꽉 찬 날개에서 칸을 파냄). 서보선 = 서보 칸 → 배선 Ø13 (OR2 뿌리 → OR1 → N → C 연속 구멍)",
+     "노드 구간 wing_N: 클램프 창 2개(외곽 + 0.3, 위아래 관통). 클램프 혀 주머니 + 아랫면 M3×8 은 iface node_clamps skin_tabs/skin_screws 그대로 — 그런데 그 혀가 스파 구멍과 겹침 (보고서 참고)",
+     "힌지봉 Ø3: OR1 뿌리면에서 넣어 OR3 막힌 끝(y2 + 8)까지. 뿌리 입구는 wing_N 이 덮음 (N 을 붙이기 전에 봉을 넣음)",
+     "필렛: iface_fillet 끝 |y| 103 < 스텁 끝면 104.2 → 날개 조각에는 필렛 없음",
+     "리뷰 D2 (임시 보강): wing_N 뒤 튜브 끝 2곳(중앙 y ..yIn+insR, 바깥 yOut−insR..)에 modifier 슬리브 r 6.5 + 위아래 외피까지 세로 웨브 폭 3 (100 %). 근본 해결(튜브 길이·연결 튜브)은 통합·노드 담당",
+     "리뷰 D3: 너클 뿌리 modifier = 칸 앞벽 앞 4 mm (리뷰 최소안, 무게 관문) · 너클 폭 6 · 위아래 외피까지 (너클이 5 % 자이로이드가 아니라 외피 벽에 붙음)",
+     "피토 2개 (CR-P1 제안, rev3.3 대기 — 기본 꺼짐, WING_PITOT=1 + 다른 CAD_OUT 으로만 만듦): iface_pitot 값 + 리뷰 수정. OR2/OL2 에 소켓 Ø10.2 (앞전 → x 434) · 센서 칸 x 434–461 y 698–752 (iface 711 → 698, D2 커넥터·선 자리) · 지붕 = 윗면 − 2 (iface 평평 92 → 최소 92, D1) · 덮개 자리 1.2 + 보스 자리 + 인서트 2 · 배선 통로 Ø10 (x 440, z 84) 를 C·N·O1·O2 에 직선, 모든 이음 면과 칸 입구에 0.8×45° 챔퍼",
+     "리뷰 D1: 연장관 뒤끝 x 446 (iface 452). 튜브 2가닥은 위아래로 겹쳐 수평면에서 R 10 으로 −y 로 돌아 센서 바브(판과 나란한 radial, 추정)로 감 — 받침 속에 고리 부채꼴 통로 (R 10 ± 2.25, z 80 ± 4) 를 모델링. 모든 점이 z 80 높이 (낮은 점 없음)",
+     "리뷰 D6: 관 멈춤 턱 x 446–448 Ø8.4 (받침 위 반원 + 안장 아래 반원). 받침은 칸 뒤벽 461 까지 (세워 출력 때 앞·뒤 벽에 걸친 다리), 관 홈은 434–446 만",
+     "피토 받침·안장 반원 Ø9.8 (연장관 10 − 0.2), 두 반원 면은 축 ± 0.1 (틈 0.2) → 덮개 나사로 관을 0.2 조여 뭄",
+     "리뷰 D5: 코에서 소켓 위·아래 벽 < 1.2 인 앞쪽을 소켓 폭으로 평평하게 잘라 냄. 리뷰 D7: 소켓 물방울 (+y 45° 지붕, 원 + 0.5 에서 평평)",
+     "modifier 100 % (리뷰 D3 줄임): 소켓 둘레 3 mm (x < 425) / 2 mm (x 425 → 칸 + 2), 칸 둘레 0.9 껍질, 받침 관 홈 · 멈춤 턱 둘레 2 mm 띠, 덮개 인서트 둘레 r 5.1"
+    ],
+    "module": "wing"
+   }
+  },
+  "wing_OR1": {
+   "name": "wing_OR1",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "gyroid",
+   "construction_note": "rev3.1: 꽉 찬 외형 + 벽 n줄 + 위/아래 층 + 자이로이드 채움 (SLICER_PROFILES) — 질량 = gyroid_mass() (슬라이서 보정 SLICER_CAL) + modifier 100 %",
+   "fill": 0.05,
+   "wall": null,
+   "module": "wing",
+   "slicer_profile": {
+    "walls": 1,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "날개·보조익 (세워 출력). 기본 벽 1줄 0.45 + 자이로이드 5 %. 벽 2줄은 +38 % 무게 (보정 슬라이스 109 → 151 g / 194 mm 조각)"
+   },
+   "mass_breakdown": {
+    "g": 125.17,
+    "shell_g": 55.68,
+    "infill_g": 60.03,
+    "modifier_g": 9.46,
+    "f_eff": 0.0681,
+    "walls": 1,
+    "top": 5,
+    "bottom": 3
+   },
+   "modifier_mm3": 8189.3,
+   "modifier_stl": "stl/wing_OR1__mod100.stl",
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(90, 0, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     414.75,
+     443.5,
+     69.05
+    ],
+    "max": [
+     649.59,
+     650.8,
+     102.11
+    ],
+    "size": [
+     234.83,
+     207.3,
+     33.06
+    ]
+   },
+   "bbox_print": [
+    234.83,
+    33.06,
+    207.3
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 755830.1,
+   "area_mm2": 116598.6,
+   "est_mass_g": 125.2,
+   "hardware": {
+    "screw M3x8 SHCS lap joint outer panel OR1 -> wing_N (node-zone piece) (lower surface, head flush)": 2,
+    "insert M3 insert (lap-joint tongue)": 2,
+    "bore outer spar Ø18 (Ø18.2)": 1,
+    "bore rear tube Ø10 (Ø10.2)": 1,
+    "hole pitot sensor cable conduit Ø10 (x 440, z 84) y 443.5–637.3, chamfer 0.8x45 at [443.5, 637.3]": 1,
+    "bore aileron hinge rod Ø3 [확인 필요] (Ø3.2) entry (root face, covered by wing_N) knuckles [451.0, 513.1, 575.2, 637.3]": 1
+   },
+   "hardware_detail": [
+    {
+     "kind": "screw",
+     "pos": [
+      500.74,
+      450.5,
+      69.325
+     ],
+     "dir": [
+      -0.0198,
+      0.0,
+      0.9998
+     ],
+     "id": "node_R-OR1-1",
+     "label": "M3x8 SHCS lap joint outer panel OR1 -> wing_N (node-zone piece) (lower surface, head flush)",
+     "d": 3.5,
+     "length": 5.2,
+     "screw_len": 8,
+     "head_surface": "lower",
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      536.51,
+      450.5,
+      70.403
+     ],
+     "dir": [
+      -0.0351,
+      0.0,
+      0.9994
+     ],
+     "id": "node_R-OR1-2",
+     "label": "M3x8 SHCS lap joint outer panel OR1 -> wing_N (node-zone piece) (lower surface, head flush)",
+     "d": 3.5,
+     "length": 5.2,
+     "screw_len": 8,
+     "head_surface": "lower",
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      500.532,
+      644.8,
+      75.067
+     ],
+     "dir": [
+      -0.04,
+      0.0,
+      0.9992
+     ],
+     "id": "wing637.3@R-1-ins",
+     "label": "M3 insert (lap-joint tongue)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      536.221,
+      644.8,
+      76.871
+     ],
+     "dir": [
+      -0.0557,
+      0.0,
+      0.9984
+     ],
+     "id": "wing637.3@R-2-ins",
+     "label": "M3 insert (lap-joint tongue)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      473.75,
+      443.5,
+      85.507
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "outer spar Ø18 (Ø18.2)",
+     "d": 18.2
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      556.0,
+      443.5,
+      83.997
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "rear tube Ø10 (Ø10.2)",
+     "d": 10.2
+    },
+    {
+     "kind": "hole",
+     "pos": [
+      440.0,
+      443.5,
+      84.0
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "id": "pitot_R-conduit",
+     "label": "pitot sensor cable conduit Ø10 (x 440, z 84) y 443.5–637.3, chamfer 0.8x45 at [443.5, 637.3]",
+     "d": 10.0
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      591.25,
+      443.5,
+      78.436
+     ],
+     "dir": [
+      0.0,
+      0.9999,
+      0.0124
+     ],
+     "label": "aileron hinge rod Ø3 [확인 필요] (Ø3.2) entry (root face, covered by wing_N) knuckles [451.0, 513.1, 575.2, 637.3]",
+     "d": 3.2
+    }
+   ],
+   "stl": "stl/wing_OR1.stl",
+   "step": "step/wing_OR1.step",
+   "time": "2026-10-07T19:02:20",
+   "meta": {
+    "construction_choice": "gyroid (rev3.1): 꽉 찬 외형, 벽 1줄 0.45 + 위 5 / 아래 3 층 + 자이로이드 5 %. 혀·패드·너클·봉 둘레·혼 자리·서보 칸 둘레·인서트 자리 = modifier 채움 100 % (<파트>__mod100.stl)",
+    "print": "날개폭(y)을 위로 세워 출력 (분할면이 베드), 브림 8 mm, 벽 1 · 자이로이드 5 %, modifier STL 을 같은 원점으로 불러와 채움 100 %",
+    "span": [
+     443.5,
+     637.3
+    ],
+    "t_build_s": 0.4,
+    "knuckles_y": [
+     451.0,
+     513.1,
+     575.2,
+     637.3
+    ],
+    "deviations": [
+     "rev3.1: 날개·보조익 조각 = 꽉 찬 외형 + 벽 1줄 · 자이로이드 5 % (사용자 결정). 리브·경량 구멍·튜브 웨브·칼라 코드는 지움. 강도 국부 보강 = modifier 100 %",
+     "분할·이음 위치는 iface 함수(iface_split.wing_y/aileron_y, iface_wing_node.tongue_x/node_face_y/node_in_y/node_clamps, iface_wing_fus, iface_ctrl) 그대로. 숫자 복사 없음",
+     "보조익 힌지: 카본 봉 Ø3 [확인 필요 R1] 이 고정면 너클 9개/쪽(aileron_knuckles, 폭 6) 과 보조익 앞전 Ø3.2 구멍을 꿰는 방식. 분할선 위 너클(637.3, 831.2)은 두 날개 조각에 반씩 붙음(3 + 3). 너클 아래쪽(출력 때 아래) 45° 받침, 보조익 노치는 앞쪽(x < 힌지축) 전체 + 봉 둘레 r 3.5, 위쪽 45° 모따기 (세워 출력 오버행 ≤ 4)",
+     "보조익 조각끼리 Ø3×30 카본 핀 2개(힌지축 뒤 9 · 20). 봉이 모든 조각을 꿰므로 핀은 비틀림만 전달 (조각 사이 틈 = 너클 6 + 2 × 0.5 = 7)",
+     "보조익 앞: 힌지축 둥근 코(r = 힌지 위치 반두께) + 날개 쪽 둥근 홈(r + 1.2) — rev3 그대로",
+     "노출 혼 (iface_ctrl.horn_sites horn_ail): 아랫면 주머니 22.3 × 8.3, 천장 = 주머니 뒤끝 겉면 z + 3.0 (평평; 리뷰 D4 → 돌출 뒤 5.0 · 앞 약 4.3, iface 자리보다 약 0.35 높음 = 조립 그림의 혼이 0.35 떠 보임). 나사 M3×8 윗면에서: 카운터보어 Ø6 를 두께에 맞게 깊게(머리 밑 바닥 1.6 → 혼 인서트 물림 6.4), 머리는 윗면 아래로 숨음 (돌출 0)",
+     "서보 [확인 필요 B11]: SERVO_CLASS aileron 외곽 상자로 칸만 (꽉 찬 날개에서 칸을 파냄). 서보선 = 서보 칸 → 배선 Ø13 (OR2 뿌리 → OR1 → N → C 연속 구멍)",
+     "노드 구간 wing_N: 클램프 창 2개(외곽 + 0.3, 위아래 관통). 클램프 혀 주머니 + 아랫면 M3×8 은 iface node_clamps skin_tabs/skin_screws 그대로 — 그런데 그 혀가 스파 구멍과 겹침 (보고서 참고)",
+     "힌지봉 Ø3: OR1 뿌리면에서 넣어 OR3 막힌 끝(y2 + 8)까지. 뿌리 입구는 wing_N 이 덮음 (N 을 붙이기 전에 봉을 넣음)",
+     "필렛: iface_fillet 끝 |y| 103 < 스텁 끝면 104.2 → 날개 조각에는 필렛 없음",
+     "리뷰 D2 (임시 보강): wing_N 뒤 튜브 끝 2곳(중앙 y ..yIn+insR, 바깥 yOut−insR..)에 modifier 슬리브 r 6.5 + 위아래 외피까지 세로 웨브 폭 3 (100 %). 근본 해결(튜브 길이·연결 튜브)은 통합·노드 담당",
+     "리뷰 D3: 너클 뿌리 modifier = 칸 앞벽 앞 4 mm (리뷰 최소안, 무게 관문) · 너클 폭 6 · 위아래 외피까지 (너클이 5 % 자이로이드가 아니라 외피 벽에 붙음)",
+     "피토 2개 (CR-P1 제안, rev3.3 대기 — 기본 꺼짐, WING_PITOT=1 + 다른 CAD_OUT 으로만 만듦): iface_pitot 값 + 리뷰 수정. OR2/OL2 에 소켓 Ø10.2 (앞전 → x 434) · 센서 칸 x 434–461 y 698–752 (iface 711 → 698, D2 커넥터·선 자리) · 지붕 = 윗면 − 2 (iface 평평 92 → 최소 92, D1) · 덮개 자리 1.2 + 보스 자리 + 인서트 2 · 배선 통로 Ø10 (x 440, z 84) 를 C·N·O1·O2 에 직선, 모든 이음 면과 칸 입구에 0.8×45° 챔퍼",
+     "리뷰 D1: 연장관 뒤끝 x 446 (iface 452). 튜브 2가닥은 위아래로 겹쳐 수평면에서 R 10 으로 −y 로 돌아 센서 바브(판과 나란한 radial, 추정)로 감 — 받침 속에 고리 부채꼴 통로 (R 10 ± 2.25, z 80 ± 4) 를 모델링. 모든 점이 z 80 높이 (낮은 점 없음)",
+     "리뷰 D6: 관 멈춤 턱 x 446–448 Ø8.4 (받침 위 반원 + 안장 아래 반원). 받침은 칸 뒤벽 461 까지 (세워 출력 때 앞·뒤 벽에 걸친 다리), 관 홈은 434–446 만",
+     "피토 받침·안장 반원 Ø9.8 (연장관 10 − 0.2), 두 반원 면은 축 ± 0.1 (틈 0.2) → 덮개 나사로 관을 0.2 조여 뭄",
+     "리뷰 D5: 코에서 소켓 위·아래 벽 < 1.2 인 앞쪽을 소켓 폭으로 평평하게 잘라 냄. 리뷰 D7: 소켓 물방울 (+y 45° 지붕, 원 + 0.5 에서 평평)",
+     "modifier 100 % (리뷰 D3 줄임): 소켓 둘레 3 mm (x < 425) / 2 mm (x 425 → 칸 + 2), 칸 둘레 0.9 껍질, 받침 관 홈 · 멈춤 턱 둘레 2 mm 띠, 덮개 인서트 둘레 r 5.1"
+    ],
+    "module": "wing"
+   }
+  },
+  "wing_OR2": {
+   "name": "wing_OR2",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "gyroid",
+   "construction_note": "rev3.1: 꽉 찬 외형 + 벽 n줄 + 위/아래 층 + 자이로이드 채움 (SLICER_PROFILES) — 질량 = gyroid_mass() (슬라이서 보정 SLICER_CAL) + modifier 100 %",
+   "fill": 0.05,
+   "wall": null,
+   "module": "wing",
+   "slicer_profile": {
+    "walls": 1,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "날개·보조익 (세워 출력). 기본 벽 1줄 0.45 + 자이로이드 5 %. 벽 2줄은 +38 % 무게 (보정 슬라이스 109 → 151 g / 194 mm 조각)"
+   },
+   "mass_breakdown": {
+    "g": 132.93,
+    "shell_g": 56.24,
+    "infill_g": 56.96,
+    "modifier_g": 19.74,
+    "f_eff": 0.0681,
+    "walls": 1,
+    "top": 5,
+    "bottom": 3
+   },
+   "modifier_mm3": 17085.1,
+   "modifier_stl": "stl/wing_OR2__mod100.stl",
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(90, 0, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     414.91,
+     637.3,
+     68.78
+    ],
+    "max": [
+     594.25,
+     844.7,
+     102.37
+    ],
+    "size": [
+     179.34,
+     207.4,
+     33.59
+    ]
+   },
+   "bbox_print": [
+    179.34,
+    33.59,
+    207.4
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 719835.3,
+   "area_mm2": 112793.1,
+   "est_mass_g": 132.9,
+   "hardware": {
+    "screw M3x8 SHCS lap joint wing segment joint y 637.3 (lower surface, head flush)": 2,
+    "insert M3 insert (lap-joint tongue)": 2,
+    "bore outer spar Ø18 (Ø18.2)": 1,
+    "bore rear tube Ø10 (Ø10.2)": 1,
+    "hole pitot sensor cable conduit Ø10 (x 440, z 84) y 637.3–698, chamfer 0.8x45 at [637.3, 698.0]": 1,
+    "bore aileron hinge rod Ø3 [확인 필요] (Ø3.2) knuckles [637.3, 701.9, 766.6, 831.2]": 1,
+    "bore pitot extension tube socket Ø10 carbon (Ø10.2, teardrop +y) LE → bay x 434, cradle Ø9.8 x 434–446, stop Ø8.4 x 446–448 [CR-P1 확인 필요]": 1,
+    "hole airspeed sensor bay x 434–461 y 698–752 roof = upper − 2 (≥ z 92) (Matek ASPD-DLVR, CR-P1), tube path R10 x 448–459.75": 1,
+    "insert M3 insert (pitot cover)": 2,
+    "insert M3 insert (servo cover)": 2,
+    "hole servo bay [확인 필요 B11] 슬림 날개 서보 25 g급 (≥ 5 kg·cm) + pushrod channel 5x4.5": 1
+   },
+   "hardware_detail": [
+    {
+     "kind": "screw",
+     "pos": [
+      500.74,
+      644.8,
+      69.871
+     ],
+     "dir": [
+      -0.04,
+      0.0,
+      0.9992
+     ],
+     "id": "wing637.3@R-1",
+     "label": "M3x8 SHCS lap joint wing segment joint y 637.3 (lower surface, head flush)",
+     "d": 3.5,
+     "length": 5.2,
+     "screw_len": 8,
+     "head_surface": "lower",
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      536.51,
+      644.8,
+      71.679
+     ],
+     "dir": [
+      -0.0557,
+      0.0,
+      0.9984
+     ],
+     "id": "wing637.3@R-2",
+     "label": "M3x8 SHCS lap joint wing segment joint y 637.3 (lower surface, head flush)",
+     "d": 3.5,
+     "length": 5.2,
+     "screw_len": 8,
+     "head_surface": "lower",
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      500.428,
+      838.7,
+      75.601
+     ],
+     "dir": [
+      -0.0601,
+      0.0,
+      0.9982
+     ],
+     "id": "wing831.2@R-1-ins",
+     "label": "M3 insert (lap-joint tongue)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      536.114,
+      838.7,
+      78.133
+     ],
+     "dir": [
+      -0.0761,
+      0.0,
+      0.9971
+     ],
+     "id": "wing831.2@R-2-ins",
+     "label": "M3 insert (lap-joint tongue)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      473.75,
+      637.3,
+      85.507
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "outer spar Ø18 (Ø18.2)",
+     "d": 18.2
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      556.0,
+      637.3,
+      83.997
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "rear tube Ø10 (Ø10.2)",
+     "d": 10.2
+    },
+    {
+     "kind": "hole",
+     "pos": [
+      440.0,
+      637.3,
+      84.0
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "id": "pitot_R-conduit",
+     "label": "pitot sensor cable conduit Ø10 (x 440, z 84) y 637.3–698, chamfer 0.8x45 at [637.3, 698.0]",
+     "d": 10.0
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      591.25,
+      637.3,
+      80.835
+     ],
+     "dir": [
+      0.0,
+      0.9999,
+      0.0124
+     ],
+     "label": "aileron hinge rod Ø3 [확인 필요] (Ø3.2) knuckles [637.3, 701.9, 766.6, 831.2]",
+     "d": 3.2
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      412.0,
+      745.0,
+      80.0
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "id": "pitot_R-socket",
+     "label": "pitot extension tube socket Ø10 carbon (Ø10.2, teardrop +y) LE → bay x 434, cradle Ø9.8 x 434–446, stop Ø8.4 x 446–448 [CR-P1 확인 필요]",
+     "d": 10.2,
+     "length": 22.0
+    },
+    {
+     "kind": "hole",
+     "pos": [
+      447.5,
+      725.0,
+      92.0
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "id": "pitot_R-bay",
+     "label": "airspeed sensor bay x 434–461 y 698–752 roof = upper − 2 (≥ z 92) (Matek ASPD-DLVR, CR-P1), tube path R10 x 448–459.75"
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      455.0,
+      693.0,
+      74.28
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "id": "pitot_R-cov-1",
+     "label": "M3 insert (pitot cover)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      455.0,
+      757.0,
+      74.15
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "id": "pitot_R-cov-2",
+     "label": "M3 insert (pitot cover)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      520.468,
+      667.175,
+      76.124
+     ],
+     "dir": [
+      -0.0559,
+      -0.0049,
+      0.9984
+     ],
+     "id": "servo-cover@R-1",
+     "label": "M3 insert (servo cover)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      520.452,
+      727.974,
+      76.42
+     ],
+     "dir": [
+      -0.0559,
+      -0.0049,
+      0.9984
+     ],
+     "id": "servo-cover@R-2",
+     "label": "M3 insert (servo cover)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "hole",
+     "pos": [
+      520.75,
+      699.5,
+      71.089
+     ],
+     "dir": [
+      -0.0559,
+      -0.0049,
+      0.9984
+     ],
+     "label": "servo bay [확인 필요 B11] 슬림 날개 서보 25 g급 (≥ 5 kg·cm) + pushrod channel 5x4.5"
+    }
+   ],
+   "stl": "stl/wing_OR2.stl",
+   "step": "step/wing_OR2.step",
+   "time": "2026-10-07T19:02:23",
+   "meta": {
+    "construction_choice": "gyroid (rev3.1): 꽉 찬 외형, 벽 1줄 0.45 + 위 5 / 아래 3 층 + 자이로이드 5 %. 혀·패드·너클·봉 둘레·혼 자리·서보 칸 둘레·인서트 자리 = modifier 채움 100 % (<파트>__mod100.stl)",
+    "print": "날개폭(y)을 위로 세워 출력 (분할면이 베드), 브림 8 mm, 벽 1 · 자이로이드 5 %, modifier STL 을 같은 원점으로 불러와 채움 100 %",
+    "span": [
+     637.3,
+     831.2
+    ],
+    "t_build_s": 0.9,
+    "knuckles_y": [
+     637.3,
+     701.9,
+     766.6,
+     831.2
+    ],
+    "deviations": [
+     "rev3.1: 날개·보조익 조각 = 꽉 찬 외형 + 벽 1줄 · 자이로이드 5 % (사용자 결정). 리브·경량 구멍·튜브 웨브·칼라 코드는 지움. 강도 국부 보강 = modifier 100 %",
+     "분할·이음 위치는 iface 함수(iface_split.wing_y/aileron_y, iface_wing_node.tongue_x/node_face_y/node_in_y/node_clamps, iface_wing_fus, iface_ctrl) 그대로. 숫자 복사 없음",
+     "보조익 힌지: 카본 봉 Ø3 [확인 필요 R1] 이 고정면 너클 9개/쪽(aileron_knuckles, 폭 6) 과 보조익 앞전 Ø3.2 구멍을 꿰는 방식. 분할선 위 너클(637.3, 831.2)은 두 날개 조각에 반씩 붙음(3 + 3). 너클 아래쪽(출력 때 아래) 45° 받침, 보조익 노치는 앞쪽(x < 힌지축) 전체 + 봉 둘레 r 3.5, 위쪽 45° 모따기 (세워 출력 오버행 ≤ 4)",
+     "보조익 조각끼리 Ø3×30 카본 핀 2개(힌지축 뒤 9 · 20). 봉이 모든 조각을 꿰므로 핀은 비틀림만 전달 (조각 사이 틈 = 너클 6 + 2 × 0.5 = 7)",
+     "보조익 앞: 힌지축 둥근 코(r = 힌지 위치 반두께) + 날개 쪽 둥근 홈(r + 1.2) — rev3 그대로",
+     "노출 혼 (iface_ctrl.horn_sites horn_ail): 아랫면 주머니 22.3 × 8.3, 천장 = 주머니 뒤끝 겉면 z + 3.0 (평평; 리뷰 D4 → 돌출 뒤 5.0 · 앞 약 4.3, iface 자리보다 약 0.35 높음 = 조립 그림의 혼이 0.35 떠 보임). 나사 M3×8 윗면에서: 카운터보어 Ø6 를 두께에 맞게 깊게(머리 밑 바닥 1.6 → 혼 인서트 물림 6.4), 머리는 윗면 아래로 숨음 (돌출 0)",
+     "서보 [확인 필요 B11]: SERVO_CLASS aileron 외곽 상자로 칸만 (꽉 찬 날개에서 칸을 파냄). 서보선 = 서보 칸 → 배선 Ø13 (OR2 뿌리 → OR1 → N → C 연속 구멍)",
+     "노드 구간 wing_N: 클램프 창 2개(외곽 + 0.3, 위아래 관통). 클램프 혀 주머니 + 아랫면 M3×8 은 iface node_clamps skin_tabs/skin_screws 그대로 — 그런데 그 혀가 스파 구멍과 겹침 (보고서 참고)",
+     "힌지봉 Ø3: OR1 뿌리면에서 넣어 OR3 막힌 끝(y2 + 8)까지. 뿌리 입구는 wing_N 이 덮음 (N 을 붙이기 전에 봉을 넣음)",
+     "필렛: iface_fillet 끝 |y| 103 < 스텁 끝면 104.2 → 날개 조각에는 필렛 없음",
+     "리뷰 D2 (임시 보강): wing_N 뒤 튜브 끝 2곳(중앙 y ..yIn+insR, 바깥 yOut−insR..)에 modifier 슬리브 r 6.5 + 위아래 외피까지 세로 웨브 폭 3 (100 %). 근본 해결(튜브 길이·연결 튜브)은 통합·노드 담당",
+     "리뷰 D3: 너클 뿌리 modifier = 칸 앞벽 앞 4 mm (리뷰 최소안, 무게 관문) · 너클 폭 6 · 위아래 외피까지 (너클이 5 % 자이로이드가 아니라 외피 벽에 붙음)",
+     "피토 2개 (CR-P1 제안, rev3.3 대기 — 기본 꺼짐, WING_PITOT=1 + 다른 CAD_OUT 으로만 만듦): iface_pitot 값 + 리뷰 수정. OR2/OL2 에 소켓 Ø10.2 (앞전 → x 434) · 센서 칸 x 434–461 y 698–752 (iface 711 → 698, D2 커넥터·선 자리) · 지붕 = 윗면 − 2 (iface 평평 92 → 최소 92, D1) · 덮개 자리 1.2 + 보스 자리 + 인서트 2 · 배선 통로 Ø10 (x 440, z 84) 를 C·N·O1·O2 에 직선, 모든 이음 면과 칸 입구에 0.8×45° 챔퍼",
+     "리뷰 D1: 연장관 뒤끝 x 446 (iface 452). 튜브 2가닥은 위아래로 겹쳐 수평면에서 R 10 으로 −y 로 돌아 센서 바브(판과 나란한 radial, 추정)로 감 — 받침 속에 고리 부채꼴 통로 (R 10 ± 2.25, z 80 ± 4) 를 모델링. 모든 점이 z 80 높이 (낮은 점 없음)",
+     "리뷰 D6: 관 멈춤 턱 x 446–448 Ø8.4 (받침 위 반원 + 안장 아래 반원). 받침은 칸 뒤벽 461 까지 (세워 출력 때 앞·뒤 벽에 걸친 다리), 관 홈은 434–446 만",
+     "피토 받침·안장 반원 Ø9.8 (연장관 10 − 0.2), 두 반원 면은 축 ± 0.1 (틈 0.2) → 덮개 나사로 관을 0.2 조여 뭄",
+     "리뷰 D5: 코에서 소켓 위·아래 벽 < 1.2 인 앞쪽을 소켓 폭으로 평평하게 잘라 냄. 리뷰 D7: 소켓 물방울 (+y 45° 지붕, 원 + 0.5 에서 평평)",
+     "modifier 100 % (리뷰 D3 줄임): 소켓 둘레 3 mm (x < 425) / 2 mm (x 425 → 칸 + 2), 칸 둘레 0.9 껍질, 받침 관 홈 · 멈춤 턱 둘레 2 mm 띠, 덮개 인서트 둘레 r 5.1"
+    ],
+    "module": "wing"
+   }
+  },
+  "wing_OR3": {
+   "name": "wing_OR3",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "gyroid",
+   "construction_note": "rev3.1: 꽉 찬 외형 + 벽 n줄 + 위/아래 층 + 자이로이드 채움 (SLICER_PROFILES) — 질량 = gyroid_mass() (슬라이서 보정 SLICER_CAL) + modifier 100 %",
+   "fill": 0.05,
+   "wall": null,
+   "module": "wing",
+   "slicer_profile": {
+    "walls": 1,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "날개·보조익 (세워 출력). 기본 벽 1줄 0.45 + 자이로이드 5 %. 벽 2줄은 +38 % 무게 (보정 슬라이스 109 → 151 g / 194 mm 조각)"
+   },
+   "mass_breakdown": {
+    "g": 120.21,
+    "shell_g": 48.03,
+    "infill_g": 68.6,
+    "modifier_g": 3.58,
+    "f_eff": 0.0681,
+    "walls": 1,
+    "top": 5,
+    "bottom": 3
+   },
+   "modifier_mm3": 3098.3,
+   "modifier_stl": "stl/wing_OR3__mod100.stl",
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(90, 0, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     415.08,
+     831.2,
+     68.34
+    ],
+    "max": [
+     650.17,
+     1025.0,
+     102.73
+    ],
+    "size": [
+     235.08,
+     193.8,
+     34.39
+    ]
+   },
+   "bbox_print": [
+    235.08,
+    34.39,
+    193.8
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 851146.0,
+   "area_mm2": 97519.3,
+   "est_mass_g": 120.2,
+   "hardware": {
+    "screw M3x8 SHCS lap joint wing segment joint y 831.2 (lower surface, head flush)": 2,
+    "bore outer spar Ø18 (Ø18.2), blind end y 926": 1,
+    "bore rear tube Ø10 (Ø10.2), blind end y 923": 1,
+    "bore aileron hinge rod Ø3 [확인 필요] (Ø3.2) knuckles [831.2, 889.6, 948.0], blind end y 961": 1
+   },
+   "hardware_detail": [
+    {
+     "kind": "screw",
+     "pos": [
+      500.74,
+      838.7,
+      70.41
+     ],
+     "dir": [
+      -0.0601,
+      0.0,
+      0.9982
+     ],
+     "id": "wing831.2@R-1",
+     "label": "M3x8 SHCS lap joint wing segment joint y 831.2 (lower surface, head flush)",
+     "d": 3.5,
+     "length": 5.2,
+     "screw_len": 8,
+     "head_surface": "lower",
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      536.51,
+      838.7,
+      72.948
+     ],
+     "dir": [
+      -0.0761,
+      0.0,
+      0.9971
+     ],
+     "id": "wing831.2@R-2",
+     "label": "M3x8 SHCS lap joint wing segment joint y 831.2 (lower surface, head flush)",
+     "d": 3.5,
+     "length": 5.2,
+     "screw_len": 8,
+     "head_surface": "lower",
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      473.75,
+      831.2,
+      85.507
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "outer spar Ø18 (Ø18.2), blind end y 926",
+     "d": 18.2
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      556.0,
+      831.2,
+      83.997
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "rear tube Ø10 (Ø10.2), blind end y 923",
+     "d": 10.2
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      591.25,
+      831.2,
+      83.236
+     ],
+     "dir": [
+      0.0,
+      0.9999,
+      0.0124
+     ],
+     "label": "aileron hinge rod Ø3 [확인 필요] (Ø3.2) knuckles [831.2, 889.6, 948.0], blind end y 961",
+     "d": 3.2
+    }
+   ],
+   "stl": "stl/wing_OR3.stl",
+   "step": "step/wing_OR3.step",
+   "time": "2026-10-07T19:02:25",
+   "meta": {
+    "construction_choice": "gyroid (rev3.1): 꽉 찬 외형, 벽 1줄 0.45 + 위 5 / 아래 3 층 + 자이로이드 5 %. 혀·패드·너클·봉 둘레·혼 자리·서보 칸 둘레·인서트 자리 = modifier 채움 100 % (<파트>__mod100.stl)",
+    "print": "날개폭(y)을 위로 세워 출력 (분할면이 베드), 브림 8 mm, 벽 1 · 자이로이드 5 %, modifier STL 을 같은 원점으로 불러와 채움 100 %",
+    "span": [
+     831.2,
+     1025.0
+    ],
+    "t_build_s": 0.2,
+    "knuckles_y": [
+     831.2,
+     889.6,
+     948.0
+    ],
+    "deviations": [
+     "rev3.1: 날개·보조익 조각 = 꽉 찬 외형 + 벽 1줄 · 자이로이드 5 % (사용자 결정). 리브·경량 구멍·튜브 웨브·칼라 코드는 지움. 강도 국부 보강 = modifier 100 %",
+     "분할·이음 위치는 iface 함수(iface_split.wing_y/aileron_y, iface_wing_node.tongue_x/node_face_y/node_in_y/node_clamps, iface_wing_fus, iface_ctrl) 그대로. 숫자 복사 없음",
+     "보조익 힌지: 카본 봉 Ø3 [확인 필요 R1] 이 고정면 너클 9개/쪽(aileron_knuckles, 폭 6) 과 보조익 앞전 Ø3.2 구멍을 꿰는 방식. 분할선 위 너클(637.3, 831.2)은 두 날개 조각에 반씩 붙음(3 + 3). 너클 아래쪽(출력 때 아래) 45° 받침, 보조익 노치는 앞쪽(x < 힌지축) 전체 + 봉 둘레 r 3.5, 위쪽 45° 모따기 (세워 출력 오버행 ≤ 4)",
+     "보조익 조각끼리 Ø3×30 카본 핀 2개(힌지축 뒤 9 · 20). 봉이 모든 조각을 꿰므로 핀은 비틀림만 전달 (조각 사이 틈 = 너클 6 + 2 × 0.5 = 7)",
+     "보조익 앞: 힌지축 둥근 코(r = 힌지 위치 반두께) + 날개 쪽 둥근 홈(r + 1.2) — rev3 그대로",
+     "노출 혼 (iface_ctrl.horn_sites horn_ail): 아랫면 주머니 22.3 × 8.3, 천장 = 주머니 뒤끝 겉면 z + 3.0 (평평; 리뷰 D4 → 돌출 뒤 5.0 · 앞 약 4.3, iface 자리보다 약 0.35 높음 = 조립 그림의 혼이 0.35 떠 보임). 나사 M3×8 윗면에서: 카운터보어 Ø6 를 두께에 맞게 깊게(머리 밑 바닥 1.6 → 혼 인서트 물림 6.4), 머리는 윗면 아래로 숨음 (돌출 0)",
+     "서보 [확인 필요 B11]: SERVO_CLASS aileron 외곽 상자로 칸만 (꽉 찬 날개에서 칸을 파냄). 서보선 = 서보 칸 → 배선 Ø13 (OR2 뿌리 → OR1 → N → C 연속 구멍)",
+     "노드 구간 wing_N: 클램프 창 2개(외곽 + 0.3, 위아래 관통). 클램프 혀 주머니 + 아랫면 M3×8 은 iface node_clamps skin_tabs/skin_screws 그대로 — 그런데 그 혀가 스파 구멍과 겹침 (보고서 참고)",
+     "힌지봉 Ø3: OR1 뿌리면에서 넣어 OR3 막힌 끝(y2 + 8)까지. 뿌리 입구는 wing_N 이 덮음 (N 을 붙이기 전에 봉을 넣음)",
+     "필렛: iface_fillet 끝 |y| 103 < 스텁 끝면 104.2 → 날개 조각에는 필렛 없음",
+     "리뷰 D2 (임시 보강): wing_N 뒤 튜브 끝 2곳(중앙 y ..yIn+insR, 바깥 yOut−insR..)에 modifier 슬리브 r 6.5 + 위아래 외피까지 세로 웨브 폭 3 (100 %). 근본 해결(튜브 길이·연결 튜브)은 통합·노드 담당",
+     "리뷰 D3: 너클 뿌리 modifier = 칸 앞벽 앞 4 mm (리뷰 최소안, 무게 관문) · 너클 폭 6 · 위아래 외피까지 (너클이 5 % 자이로이드가 아니라 외피 벽에 붙음)",
+     "피토 2개 (CR-P1 제안, rev3.3 대기 — 기본 꺼짐, WING_PITOT=1 + 다른 CAD_OUT 으로만 만듦): iface_pitot 값 + 리뷰 수정. OR2/OL2 에 소켓 Ø10.2 (앞전 → x 434) · 센서 칸 x 434–461 y 698–752 (iface 711 → 698, D2 커넥터·선 자리) · 지붕 = 윗면 − 2 (iface 평평 92 → 최소 92, D1) · 덮개 자리 1.2 + 보스 자리 + 인서트 2 · 배선 통로 Ø10 (x 440, z 84) 를 C·N·O1·O2 에 직선, 모든 이음 면과 칸 입구에 0.8×45° 챔퍼",
+     "리뷰 D1: 연장관 뒤끝 x 446 (iface 452). 튜브 2가닥은 위아래로 겹쳐 수평면에서 R 10 으로 −y 로 돌아 센서 바브(판과 나란한 radial, 추정)로 감 — 받침 속에 고리 부채꼴 통로 (R 10 ± 2.25, z 80 ± 4) 를 모델링. 모든 점이 z 80 높이 (낮은 점 없음)",
+     "리뷰 D6: 관 멈춤 턱 x 446–448 Ø8.4 (받침 위 반원 + 안장 아래 반원). 받침은 칸 뒤벽 461 까지 (세워 출력 때 앞·뒤 벽에 걸친 다리), 관 홈은 434–446 만",
+     "피토 받침·안장 반원 Ø9.8 (연장관 10 − 0.2), 두 반원 면은 축 ± 0.1 (틈 0.2) → 덮개 나사로 관을 0.2 조여 뭄",
+     "리뷰 D5: 코에서 소켓 위·아래 벽 < 1.2 인 앞쪽을 소켓 폭으로 평평하게 잘라 냄. 리뷰 D7: 소켓 물방울 (+y 45° 지붕, 원 + 0.5 에서 평평)",
+     "modifier 100 % (리뷰 D3 줄임): 소켓 둘레 3 mm (x < 425) / 2 mm (x 425 → 칸 + 2), 칸 둘레 0.9 껍질, 받침 관 홈 · 멈춤 턱 둘레 2 mm 띠, 덮개 인서트 둘레 r 5.1"
+    ],
+    "module": "wing"
+   }
+  },
+  "ail_R1": {
+   "name": "ail_R1",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "gyroid",
+   "construction_note": "rev3.1: 꽉 찬 외형 + 벽 n줄 + 위/아래 층 + 자이로이드 채움 (SLICER_PROFILES) — 질량 = gyroid_mass() (슬라이서 보정 SLICER_CAL) + modifier 100 %",
+   "fill": 0.05,
+   "wall": null,
+   "module": "wing",
+   "slicer_profile": {
+    "walls": 1,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "날개·보조익 (세워 출력). 기본 벽 1줄 0.45 + 자이로이드 5 %. 벽 2줄은 +38 % 무게 (보정 슬라이스 109 → 151 g / 194 mm 조각)"
+   },
+   "mass_breakdown": {
+    "g": 20.6,
+    "shell_g": 13.2,
+    "infill_g": 5.1,
+    "modifier_g": 2.29,
+    "f_eff": 0.0681,
+    "walls": 1,
+    "top": 5,
+    "bottom": 3
+   },
+   "modifier_mm3": 1981.2,
+   "modifier_stl": "stl/ail_R1__mod100.stl",
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(90, 0, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     584.77,
+     448.0,
+     70.65
+    ],
+    "max": [
+     649.85,
+     633.8,
+     87.29
+    ],
+    "size": [
+     65.08,
+     185.8,
+     16.64
+    ]
+   },
+   "bbox_print": [
+    65.08,
+    16.64,
+    185.8
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 71086.1,
+   "area_mm2": 28237.3,
+   "est_mass_g": 20.6,
+   "hardware": {
+    "bore hinge rod Ø3 [확인 필요] (Ø3.2, free rotation), notches at [451.0, 513.1, 575.2, 637.3]": 1,
+    "dowel coupling pin Ø3x30 carbon, hinge+9 (press fit Ø3.0)": 1,
+    "dowel coupling pin Ø3x30 carbon, hinge+20 (press fit Ø3.0)": 1
+   },
+   "hardware_detail": [
+    {
+     "kind": "bore",
+     "pos": [
+      591.25,
+      448.0,
+      78.491
+     ],
+     "dir": [
+      0.0,
+      0.9999,
+      0.0124
+     ],
+     "label": "hinge rod Ø3 [확인 필요] (Ø3.2, free rotation), notches at [451.0, 513.1, 575.2, 637.3]",
+     "d": 3.2
+    },
+    {
+     "kind": "dowel",
+     "pos": [
+      600.25,
+      633.8,
+      79.939
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "coupling pin Ø3x30 carbon, hinge+9 (press fit Ø3.0)",
+     "d": 3.0,
+     "depth": 12.0
+    },
+    {
+     "kind": "dowel",
+     "pos": [
+      611.25,
+      633.8,
+      78.824
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "coupling pin Ø3x30 carbon, hinge+20 (press fit Ø3.0)",
+     "d": 3.0,
+     "depth": 12.0
+    }
+   ],
+   "stl": "stl/ail_R1.stl",
+   "step": "step/ail_R1.step",
+   "time": "2026-10-07T19:02:26",
+   "meta": {
+    "construction_choice": "gyroid (rev3.1): 꽉 찬 외형, 벽 1줄 0.45 + 위 5 / 아래 3 층 + 자이로이드 5 %. 혀·패드·너클·봉 둘레·혼 자리·서보 칸 둘레·인서트 자리 = modifier 채움 100 % (<파트>__mod100.stl)",
+    "print": "날개폭(y)을 위로 세워 출력 (분할면이 베드), 브림 8 mm, 벽 1 · 자이로이드 5 %, modifier STL 을 같은 원점으로 불러와 채움 100 %",
+    "span": [
+     448.0,
+     633.8
+    ],
+    "t_build_s": 0.2,
+    "horn": null,
+    "deviations": [
+     "rev3.1: 날개·보조익 조각 = 꽉 찬 외형 + 벽 1줄 · 자이로이드 5 % (사용자 결정). 리브·경량 구멍·튜브 웨브·칼라 코드는 지움. 강도 국부 보강 = modifier 100 %",
+     "분할·이음 위치는 iface 함수(iface_split.wing_y/aileron_y, iface_wing_node.tongue_x/node_face_y/node_in_y/node_clamps, iface_wing_fus, iface_ctrl) 그대로. 숫자 복사 없음",
+     "보조익 힌지: 카본 봉 Ø3 [확인 필요 R1] 이 고정면 너클 9개/쪽(aileron_knuckles, 폭 6) 과 보조익 앞전 Ø3.2 구멍을 꿰는 방식. 분할선 위 너클(637.3, 831.2)은 두 날개 조각에 반씩 붙음(3 + 3). 너클 아래쪽(출력 때 아래) 45° 받침, 보조익 노치는 앞쪽(x < 힌지축) 전체 + 봉 둘레 r 3.5, 위쪽 45° 모따기 (세워 출력 오버행 ≤ 4)",
+     "보조익 조각끼리 Ø3×30 카본 핀 2개(힌지축 뒤 9 · 20). 봉이 모든 조각을 꿰므로 핀은 비틀림만 전달 (조각 사이 틈 = 너클 6 + 2 × 0.5 = 7)",
+     "보조익 앞: 힌지축 둥근 코(r = 힌지 위치 반두께) + 날개 쪽 둥근 홈(r + 1.2) — rev3 그대로",
+     "노출 혼 (iface_ctrl.horn_sites horn_ail): 아랫면 주머니 22.3 × 8.3, 천장 = 주머니 뒤끝 겉면 z + 3.0 (평평; 리뷰 D4 → 돌출 뒤 5.0 · 앞 약 4.3, iface 자리보다 약 0.35 높음 = 조립 그림의 혼이 0.35 떠 보임). 나사 M3×8 윗면에서: 카운터보어 Ø6 를 두께에 맞게 깊게(머리 밑 바닥 1.6 → 혼 인서트 물림 6.4), 머리는 윗면 아래로 숨음 (돌출 0)",
+     "서보 [확인 필요 B11]: SERVO_CLASS aileron 외곽 상자로 칸만 (꽉 찬 날개에서 칸을 파냄). 서보선 = 서보 칸 → 배선 Ø13 (OR2 뿌리 → OR1 → N → C 연속 구멍)",
+     "노드 구간 wing_N: 클램프 창 2개(외곽 + 0.3, 위아래 관통). 클램프 혀 주머니 + 아랫면 M3×8 은 iface node_clamps skin_tabs/skin_screws 그대로 — 그런데 그 혀가 스파 구멍과 겹침 (보고서 참고)",
+     "힌지봉 Ø3: OR1 뿌리면에서 넣어 OR3 막힌 끝(y2 + 8)까지. 뿌리 입구는 wing_N 이 덮음 (N 을 붙이기 전에 봉을 넣음)",
+     "필렛: iface_fillet 끝 |y| 103 < 스텁 끝면 104.2 → 날개 조각에는 필렛 없음",
+     "리뷰 D2 (임시 보강): wing_N 뒤 튜브 끝 2곳(중앙 y ..yIn+insR, 바깥 yOut−insR..)에 modifier 슬리브 r 6.5 + 위아래 외피까지 세로 웨브 폭 3 (100 %). 근본 해결(튜브 길이·연결 튜브)은 통합·노드 담당",
+     "리뷰 D3: 너클 뿌리 modifier = 칸 앞벽 앞 4 mm (리뷰 최소안, 무게 관문) · 너클 폭 6 · 위아래 외피까지 (너클이 5 % 자이로이드가 아니라 외피 벽에 붙음)",
+     "피토 2개 (CR-P1 제안, rev3.3 대기 — 기본 꺼짐, WING_PITOT=1 + 다른 CAD_OUT 으로만 만듦): iface_pitot 값 + 리뷰 수정. OR2/OL2 에 소켓 Ø10.2 (앞전 → x 434) · 센서 칸 x 434–461 y 698–752 (iface 711 → 698, D2 커넥터·선 자리) · 지붕 = 윗면 − 2 (iface 평평 92 → 최소 92, D1) · 덮개 자리 1.2 + 보스 자리 + 인서트 2 · 배선 통로 Ø10 (x 440, z 84) 를 C·N·O1·O2 에 직선, 모든 이음 면과 칸 입구에 0.8×45° 챔퍼",
+     "리뷰 D1: 연장관 뒤끝 x 446 (iface 452). 튜브 2가닥은 위아래로 겹쳐 수평면에서 R 10 으로 −y 로 돌아 센서 바브(판과 나란한 radial, 추정)로 감 — 받침 속에 고리 부채꼴 통로 (R 10 ± 2.25, z 80 ± 4) 를 모델링. 모든 점이 z 80 높이 (낮은 점 없음)",
+     "리뷰 D6: 관 멈춤 턱 x 446–448 Ø8.4 (받침 위 반원 + 안장 아래 반원). 받침은 칸 뒤벽 461 까지 (세워 출력 때 앞·뒤 벽에 걸친 다리), 관 홈은 434–446 만",
+     "피토 받침·안장 반원 Ø9.8 (연장관 10 − 0.2), 두 반원 면은 축 ± 0.1 (틈 0.2) → 덮개 나사로 관을 0.2 조여 뭄",
+     "리뷰 D5: 코에서 소켓 위·아래 벽 < 1.2 인 앞쪽을 소켓 폭으로 평평하게 잘라 냄. 리뷰 D7: 소켓 물방울 (+y 45° 지붕, 원 + 0.5 에서 평평)",
+     "modifier 100 % (리뷰 D3 줄임): 소켓 둘레 3 mm (x < 425) / 2 mm (x 425 → 칸 + 2), 칸 둘레 0.9 껍질, 받침 관 홈 · 멈춤 턱 둘레 2 mm 띠, 덮개 인서트 둘레 r 5.1"
+    ],
+    "module": "wing"
+   }
+  },
+  "ail_R2": {
+   "name": "ail_R2",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "gyroid",
+   "construction_note": "rev3.1: 꽉 찬 외형 + 벽 n줄 + 위/아래 층 + 자이로이드 채움 (SLICER_PROFILES) — 질량 = gyroid_mass() (슬라이서 보정 SLICER_CAL) + modifier 100 %",
+   "fill": 0.05,
+   "wall": null,
+   "module": "wing",
+   "slicer_profile": {
+    "walls": 1,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "날개·보조익 (세워 출력). 기본 벽 1줄 0.45 + 자이로이드 5 %. 벽 2줄은 +38 % 무게 (보정 슬라이스 109 → 151 g / 194 mm 조각)"
+   },
+   "mass_breakdown": {
+    "g": 23.43,
+    "shell_g": 13.76,
+    "infill_g": 5.07,
+    "modifier_g": 4.6,
+    "f_eff": 0.0681,
+    "walls": 1,
+    "top": 5,
+    "bottom": 3
+   },
+   "modifier_mm3": 3980.4,
+   "modifier_stl": "stl/ail_R2__mod100.stl",
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(90, 0, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     584.77,
+     640.8,
+     74.24
+    ],
+    "max": [
+     650.04,
+     827.7,
+     89.69
+    ],
+    "size": [
+     65.27,
+     186.9,
+     15.45
+    ]
+   },
+   "bbox_print": [
+    65.27,
+    15.45,
+    186.9
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 71083.9,
+   "area_mm2": 29120.7,
+   "est_mass_g": 23.4,
+   "hardware": {
+    "bore hinge rod Ø3 [확인 필요] (Ø3.2, free rotation), notches at [637.3, 701.9, 766.6, 831.2]": 1,
+    "dowel coupling pin Ø3x30 carbon, hinge+9 (slip fit Ø3.2)": 1,
+    "dowel coupling pin Ø3x30 carbon, hinge+20 (slip fit Ø3.2)": 1,
+    "dowel coupling pin Ø3x30 carbon, hinge+9 (press fit Ø3.0)": 1,
+    "dowel coupling pin Ø3x30 carbon, hinge+20 (press fit Ø3.0)": 1,
+    "screw M3x8 SHCS exposed horn (upper surface, head recessed) -> insert in PLA horn (parts_small horn_ail)": 1
+   },
+   "hardware_detail": [
+    {
+     "kind": "bore",
+     "pos": [
+      591.25,
+      640.8,
+      80.878
+     ],
+     "dir": [
+      0.0,
+      0.9999,
+      0.0124
+     ],
+     "label": "hinge rod Ø3 [확인 필요] (Ø3.2, free rotation), notches at [637.3, 701.9, 766.6, 831.2]",
+     "d": 3.2
+    },
+    {
+     "kind": "dowel",
+     "pos": [
+      600.25,
+      640.8,
+      80.033
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "coupling pin Ø3x30 carbon, hinge+9 (slip fit Ø3.2)",
+     "d": 3.2,
+     "depth": 12.0
+    },
+    {
+     "kind": "dowel",
+     "pos": [
+      611.25,
+      640.8,
+      78.926
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "coupling pin Ø3x30 carbon, hinge+20 (slip fit Ø3.2)",
+     "d": 3.2,
+     "depth": 12.0
+    },
+    {
+     "kind": "dowel",
+     "pos": [
+      600.25,
+      827.7,
+      82.527
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "coupling pin Ø3x30 carbon, hinge+9 (press fit Ø3.0)",
+     "d": 3.0,
+     "depth": 12.0
+    },
+    {
+     "kind": "dowel",
+     "pos": [
+      611.25,
+      827.7,
+      81.645
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "coupling pin Ø3x30 carbon, hinge+20 (press fit Ø3.0)",
+     "d": 3.0,
+     "depth": 12.0
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      600.85,
+      719.5,
+      86.292
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "id": "horn-ail@R",
+     "label": "M3x8 SHCS exposed horn (upper surface, head recessed) -> insert in PLA horn (parts_small horn_ail)",
+     "d": 3.5,
+     "length": 7.04,
+     "screw_len": 8,
+     "head_surface": "upper",
+     "counterbore": [
+      6.0,
+      5.44
+     ]
+    }
+   ],
+   "stl": "stl/ail_R2.stl",
+   "step": "step/ail_R2.step",
+   "time": "2026-10-07T19:02:26",
+   "meta": {
+    "construction_choice": "gyroid (rev3.1): 꽉 찬 외형, 벽 1줄 0.45 + 위 5 / 아래 3 층 + 자이로이드 5 %. 혀·패드·너클·봉 둘레·혼 자리·서보 칸 둘레·인서트 자리 = modifier 채움 100 % (<파트>__mod100.stl)",
+    "print": "날개폭(y)을 위로 세워 출력 (분할면이 베드), 브림 8 mm, 벽 1 · 자이로이드 5 %, modifier STL 을 같은 원점으로 불러와 채움 100 %",
+    "span": [
+     640.8,
+     827.7
+    ],
+    "t_build_s": 0.3,
+    "horn": {
+     "site": "horn_ail_R",
+     "pocket_x": [
+      595.7,
+      618.0
+     ],
+     "pocket_y": [
+      715.35,
+      723.65
+     ],
+     "pocket_ceiling_z": 79.25,
+     "pocket_depth_fore_aft": [
+      3.69,
+      3.0
+     ],
+     "protrude_fore_aft": [
+      4.31,
+      5.0
+     ],
+     "ceiling_above_iface_site": 0.28,
+     "screw_x": 600.85,
+     "counterbore_depth": 5.44,
+     "floor_under_head": 1.6,
+     "engagement_in_horn": 6.4,
+     "thick_at_screw": 10.52,
+     "protrude_nominal": 5.0,
+     "thick_ok": true,
+     "thin_at_aft_end": 6.31
+    },
+    "deviations": [
+     "rev3.1: 날개·보조익 조각 = 꽉 찬 외형 + 벽 1줄 · 자이로이드 5 % (사용자 결정). 리브·경량 구멍·튜브 웨브·칼라 코드는 지움. 강도 국부 보강 = modifier 100 %",
+     "분할·이음 위치는 iface 함수(iface_split.wing_y/aileron_y, iface_wing_node.tongue_x/node_face_y/node_in_y/node_clamps, iface_wing_fus, iface_ctrl) 그대로. 숫자 복사 없음",
+     "보조익 힌지: 카본 봉 Ø3 [확인 필요 R1] 이 고정면 너클 9개/쪽(aileron_knuckles, 폭 6) 과 보조익 앞전 Ø3.2 구멍을 꿰는 방식. 분할선 위 너클(637.3, 831.2)은 두 날개 조각에 반씩 붙음(3 + 3). 너클 아래쪽(출력 때 아래) 45° 받침, 보조익 노치는 앞쪽(x < 힌지축) 전체 + 봉 둘레 r 3.5, 위쪽 45° 모따기 (세워 출력 오버행 ≤ 4)",
+     "보조익 조각끼리 Ø3×30 카본 핀 2개(힌지축 뒤 9 · 20). 봉이 모든 조각을 꿰므로 핀은 비틀림만 전달 (조각 사이 틈 = 너클 6 + 2 × 0.5 = 7)",
+     "보조익 앞: 힌지축 둥근 코(r = 힌지 위치 반두께) + 날개 쪽 둥근 홈(r + 1.2) — rev3 그대로",
+     "노출 혼 (iface_ctrl.horn_sites horn_ail): 아랫면 주머니 22.3 × 8.3, 천장 = 주머니 뒤끝 겉면 z + 3.0 (평평; 리뷰 D4 → 돌출 뒤 5.0 · 앞 약 4.3, iface 자리보다 약 0.35 높음 = 조립 그림의 혼이 0.35 떠 보임). 나사 M3×8 윗면에서: 카운터보어 Ø6 를 두께에 맞게 깊게(머리 밑 바닥 1.6 → 혼 인서트 물림 6.4), 머리는 윗면 아래로 숨음 (돌출 0)",
+     "서보 [확인 필요 B11]: SERVO_CLASS aileron 외곽 상자로 칸만 (꽉 찬 날개에서 칸을 파냄). 서보선 = 서보 칸 → 배선 Ø13 (OR2 뿌리 → OR1 → N → C 연속 구멍)",
+     "노드 구간 wing_N: 클램프 창 2개(외곽 + 0.3, 위아래 관통). 클램프 혀 주머니 + 아랫면 M3×8 은 iface node_clamps skin_tabs/skin_screws 그대로 — 그런데 그 혀가 스파 구멍과 겹침 (보고서 참고)",
+     "힌지봉 Ø3: OR1 뿌리면에서 넣어 OR3 막힌 끝(y2 + 8)까지. 뿌리 입구는 wing_N 이 덮음 (N 을 붙이기 전에 봉을 넣음)",
+     "필렛: iface_fillet 끝 |y| 103 < 스텁 끝면 104.2 → 날개 조각에는 필렛 없음",
+     "리뷰 D2 (임시 보강): wing_N 뒤 튜브 끝 2곳(중앙 y ..yIn+insR, 바깥 yOut−insR..)에 modifier 슬리브 r 6.5 + 위아래 외피까지 세로 웨브 폭 3 (100 %). 근본 해결(튜브 길이·연결 튜브)은 통합·노드 담당",
+     "리뷰 D3: 너클 뿌리 modifier = 칸 앞벽 앞 4 mm (리뷰 최소안, 무게 관문) · 너클 폭 6 · 위아래 외피까지 (너클이 5 % 자이로이드가 아니라 외피 벽에 붙음)",
+     "피토 2개 (CR-P1 제안, rev3.3 대기 — 기본 꺼짐, WING_PITOT=1 + 다른 CAD_OUT 으로만 만듦): iface_pitot 값 + 리뷰 수정. OR2/OL2 에 소켓 Ø10.2 (앞전 → x 434) · 센서 칸 x 434–461 y 698–752 (iface 711 → 698, D2 커넥터·선 자리) · 지붕 = 윗면 − 2 (iface 평평 92 → 최소 92, D1) · 덮개 자리 1.2 + 보스 자리 + 인서트 2 · 배선 통로 Ø10 (x 440, z 84) 를 C·N·O1·O2 에 직선, 모든 이음 면과 칸 입구에 0.8×45° 챔퍼",
+     "리뷰 D1: 연장관 뒤끝 x 446 (iface 452). 튜브 2가닥은 위아래로 겹쳐 수평면에서 R 10 으로 −y 로 돌아 센서 바브(판과 나란한 radial, 추정)로 감 — 받침 속에 고리 부채꼴 통로 (R 10 ± 2.25, z 80 ± 4) 를 모델링. 모든 점이 z 80 높이 (낮은 점 없음)",
+     "리뷰 D6: 관 멈춤 턱 x 446–448 Ø8.4 (받침 위 반원 + 안장 아래 반원). 받침은 칸 뒤벽 461 까지 (세워 출력 때 앞·뒤 벽에 걸친 다리), 관 홈은 434–446 만",
+     "피토 받침·안장 반원 Ø9.8 (연장관 10 − 0.2), 두 반원 면은 축 ± 0.1 (틈 0.2) → 덮개 나사로 관을 0.2 조여 뭄",
+     "리뷰 D5: 코에서 소켓 위·아래 벽 < 1.2 인 앞쪽을 소켓 폭으로 평평하게 잘라 냄. 리뷰 D7: 소켓 물방울 (+y 45° 지붕, 원 + 0.5 에서 평평)",
+     "modifier 100 % (리뷰 D3 줄임): 소켓 둘레 3 mm (x < 425) / 2 mm (x 425 → 칸 + 2), 칸 둘레 0.9 껍질, 받침 관 홈 · 멈춤 턱 둘레 2 mm 띠, 덮개 인서트 둘레 r 5.1"
+    ],
+    "module": "wing"
+   }
+  },
+  "ail_R3": {
+   "name": "ail_R3",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "gyroid",
+   "construction_note": "rev3.1: 꽉 찬 외형 + 벽 n줄 + 위/아래 층 + 자이로이드 채움 (SLICER_PROFILES) — 질량 = gyroid_mass() (슬라이서 보정 SLICER_CAL) + modifier 100 %",
+   "fill": 0.05,
+   "wall": null,
+   "module": "wing",
+   "slicer_profile": {
+    "walls": 1,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "날개·보조익 (세워 출력). 기본 벽 1줄 0.45 + 자이로이드 5 %. 벽 2줄은 +38 % 무게 (보정 슬라이스 109 → 151 g / 194 mm 조각)"
+   },
+   "mass_breakdown": {
+    "g": 15.76,
+    "shell_g": 10.25,
+    "infill_g": 3.57,
+    "modifier_g": 1.93,
+    "f_eff": 0.0681,
+    "walls": 1,
+    "top": 5,
+    "bottom": 3
+   },
+   "modifier_mm3": 1673.7,
+   "modifier_stl": "stl/ail_R3__mod100.stl",
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(90, 0, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     584.77,
+     834.7,
+     76.8
+    ],
+    "max": [
+     650.16,
+     1009.08,
+     91.19
+    ],
+    "size": [
+     65.39,
+     174.38,
+     14.39
+    ]
+   },
+   "bbox_print": [
+    65.39,
+    14.39,
+    174.38
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 50570.0,
+   "area_mm2": 21603.0,
+   "est_mass_g": 15.8,
+   "hardware": {
+    "bore hinge rod Ø3 [확인 필요] (Ø3.2, free rotation), notches at [831.2, 889.6, 948.0]": 1,
+    "dowel coupling pin Ø3x30 carbon, hinge+9 (slip fit Ø3.2)": 1,
+    "dowel coupling pin Ø3x30 carbon, hinge+20 (slip fit Ø3.2)": 1
+   },
+   "hardware_detail": [
+    {
+     "kind": "bore",
+     "pos": [
+      591.25,
+      834.7,
+      83.279
+     ],
+     "dir": [
+      0.0,
+      0.9999,
+      0.0124
+     ],
+     "label": "hinge rod Ø3 [확인 필요] (Ø3.2, free rotation), notches at [831.2, 889.6, 948.0]",
+     "d": 3.2
+    },
+    {
+     "kind": "dowel",
+     "pos": [
+      600.25,
+      834.7,
+      82.62
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "coupling pin Ø3x30 carbon, hinge+9 (slip fit Ø3.2)",
+     "d": 3.2,
+     "depth": 12.0
+    },
+    {
+     "kind": "dowel",
+     "pos": [
+      611.25,
+      834.7,
+      81.746
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "coupling pin Ø3x30 carbon, hinge+20 (slip fit Ø3.2)",
+     "d": 3.2,
+     "depth": 12.0
+    }
+   ],
+   "stl": "stl/ail_R3.stl",
+   "step": "step/ail_R3.step",
+   "time": "2026-10-07T19:02:27",
+   "meta": {
+    "construction_choice": "gyroid (rev3.1): 꽉 찬 외형, 벽 1줄 0.45 + 위 5 / 아래 3 층 + 자이로이드 5 %. 혀·패드·너클·봉 둘레·혼 자리·서보 칸 둘레·인서트 자리 = modifier 채움 100 % (<파트>__mod100.stl)",
+    "print": "날개폭(y)을 위로 세워 출력 (분할면이 베드), 브림 8 mm, 벽 1 · 자이로이드 5 %, modifier STL 을 같은 원점으로 불러와 채움 100 %",
+    "span": [
+     834.7,
+     951.0
+    ],
+    "t_build_s": 0.2,
+    "horn": null,
+    "deviations": [
+     "rev3.1: 날개·보조익 조각 = 꽉 찬 외형 + 벽 1줄 · 자이로이드 5 % (사용자 결정). 리브·경량 구멍·튜브 웨브·칼라 코드는 지움. 강도 국부 보강 = modifier 100 %",
+     "분할·이음 위치는 iface 함수(iface_split.wing_y/aileron_y, iface_wing_node.tongue_x/node_face_y/node_in_y/node_clamps, iface_wing_fus, iface_ctrl) 그대로. 숫자 복사 없음",
+     "보조익 힌지: 카본 봉 Ø3 [확인 필요 R1] 이 고정면 너클 9개/쪽(aileron_knuckles, 폭 6) 과 보조익 앞전 Ø3.2 구멍을 꿰는 방식. 분할선 위 너클(637.3, 831.2)은 두 날개 조각에 반씩 붙음(3 + 3). 너클 아래쪽(출력 때 아래) 45° 받침, 보조익 노치는 앞쪽(x < 힌지축) 전체 + 봉 둘레 r 3.5, 위쪽 45° 모따기 (세워 출력 오버행 ≤ 4)",
+     "보조익 조각끼리 Ø3×30 카본 핀 2개(힌지축 뒤 9 · 20). 봉이 모든 조각을 꿰므로 핀은 비틀림만 전달 (조각 사이 틈 = 너클 6 + 2 × 0.5 = 7)",
+     "보조익 앞: 힌지축 둥근 코(r = 힌지 위치 반두께) + 날개 쪽 둥근 홈(r + 1.2) — rev3 그대로",
+     "노출 혼 (iface_ctrl.horn_sites horn_ail): 아랫면 주머니 22.3 × 8.3, 천장 = 주머니 뒤끝 겉면 z + 3.0 (평평; 리뷰 D4 → 돌출 뒤 5.0 · 앞 약 4.3, iface 자리보다 약 0.35 높음 = 조립 그림의 혼이 0.35 떠 보임). 나사 M3×8 윗면에서: 카운터보어 Ø6 를 두께에 맞게 깊게(머리 밑 바닥 1.6 → 혼 인서트 물림 6.4), 머리는 윗면 아래로 숨음 (돌출 0)",
+     "서보 [확인 필요 B11]: SERVO_CLASS aileron 외곽 상자로 칸만 (꽉 찬 날개에서 칸을 파냄). 서보선 = 서보 칸 → 배선 Ø13 (OR2 뿌리 → OR1 → N → C 연속 구멍)",
+     "노드 구간 wing_N: 클램프 창 2개(외곽 + 0.3, 위아래 관통). 클램프 혀 주머니 + 아랫면 M3×8 은 iface node_clamps skin_tabs/skin_screws 그대로 — 그런데 그 혀가 스파 구멍과 겹침 (보고서 참고)",
+     "힌지봉 Ø3: OR1 뿌리면에서 넣어 OR3 막힌 끝(y2 + 8)까지. 뿌리 입구는 wing_N 이 덮음 (N 을 붙이기 전에 봉을 넣음)",
+     "필렛: iface_fillet 끝 |y| 103 < 스텁 끝면 104.2 → 날개 조각에는 필렛 없음",
+     "리뷰 D2 (임시 보강): wing_N 뒤 튜브 끝 2곳(중앙 y ..yIn+insR, 바깥 yOut−insR..)에 modifier 슬리브 r 6.5 + 위아래 외피까지 세로 웨브 폭 3 (100 %). 근본 해결(튜브 길이·연결 튜브)은 통합·노드 담당",
+     "리뷰 D3: 너클 뿌리 modifier = 칸 앞벽 앞 4 mm (리뷰 최소안, 무게 관문) · 너클 폭 6 · 위아래 외피까지 (너클이 5 % 자이로이드가 아니라 외피 벽에 붙음)",
+     "피토 2개 (CR-P1 제안, rev3.3 대기 — 기본 꺼짐, WING_PITOT=1 + 다른 CAD_OUT 으로만 만듦): iface_pitot 값 + 리뷰 수정. OR2/OL2 에 소켓 Ø10.2 (앞전 → x 434) · 센서 칸 x 434–461 y 698–752 (iface 711 → 698, D2 커넥터·선 자리) · 지붕 = 윗면 − 2 (iface 평평 92 → 최소 92, D1) · 덮개 자리 1.2 + 보스 자리 + 인서트 2 · 배선 통로 Ø10 (x 440, z 84) 를 C·N·O1·O2 에 직선, 모든 이음 면과 칸 입구에 0.8×45° 챔퍼",
+     "리뷰 D1: 연장관 뒤끝 x 446 (iface 452). 튜브 2가닥은 위아래로 겹쳐 수평면에서 R 10 으로 −y 로 돌아 센서 바브(판과 나란한 radial, 추정)로 감 — 받침 속에 고리 부채꼴 통로 (R 10 ± 2.25, z 80 ± 4) 를 모델링. 모든 점이 z 80 높이 (낮은 점 없음)",
+     "리뷰 D6: 관 멈춤 턱 x 446–448 Ø8.4 (받침 위 반원 + 안장 아래 반원). 받침은 칸 뒤벽 461 까지 (세워 출력 때 앞·뒤 벽에 걸친 다리), 관 홈은 434–446 만",
+     "피토 받침·안장 반원 Ø9.8 (연장관 10 − 0.2), 두 반원 면은 축 ± 0.1 (틈 0.2) → 덮개 나사로 관을 0.2 조여 뭄",
+     "리뷰 D5: 코에서 소켓 위·아래 벽 < 1.2 인 앞쪽을 소켓 폭으로 평평하게 잘라 냄. 리뷰 D7: 소켓 물방울 (+y 45° 지붕, 원 + 0.5 에서 평평)",
+     "modifier 100 % (리뷰 D3 줄임): 소켓 둘레 3 mm (x < 425) / 2 mm (x 425 → 칸 + 2), 칸 둘레 0.9 껍질, 받침 관 홈 · 멈춤 턱 둘레 2 mm 띠, 덮개 인서트 둘레 r 5.1"
+    ],
+    "module": "wing"
+   }
+  },
+  "servo_cover_R": {
+   "name": "servo_cover_R",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "gyroid",
+   "construction_note": "rev3.1: 꽉 찬 외형 + 벽 n줄 + 위/아래 층 + 자이로이드 채움 (SLICER_PROFILES) — 질량 = gyroid_mass() (슬라이서 보정 SLICER_CAL) + modifier 100 %",
+   "fill": 0.05,
+   "wall": null,
+   "module": "wing",
+   "slicer_profile": {
+    "walls": 3,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "노드 클램프·꼬리 이음(포드·플러그)·방화벽·FC 판·혼. 벽 3~5줄, 인서트·클램프 자리는 modifier 100 %"
+   },
+   "mass_breakdown": {
+    "g": 5.27,
+    "shell_g": 5.27,
+    "infill_g": 0.0,
+    "modifier_g": 0.0,
+    "f_eff": 0.0681,
+    "walls": 3,
+    "top": 5,
+    "bottom": 3
+   },
+   "modifier_mm3": 0.0,
+   "modifier_stl": null,
+   "orientation": "Location: (position=(-523.908, -699.696, -38.4755), orientation=(-0.27931, 3.20258, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     497.31,
+     661.19,
+     69.77
+    ],
+    "max": [
+     544.12,
+     734.0,
+     76.69
+    ],
+    "size": [
+     46.81,
+     72.81,
+     6.92
+    ]
+   },
+   "bbox_print": [
+    46.8,
+    72.8,
+    5.25
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 4253.1,
+   "area_mm2": 7309.9,
+   "est_mass_g": 5.3,
+   "hardware": {
+    "screw M3x8 SHCS servo cover (lower surface, head flush)": 2
+   },
+   "hardware_detail": [
+    {
+     "kind": "screw",
+     "pos": [
+      520.759,
+      667.2,
+      70.932
+     ],
+     "dir": [
+      -0.0559,
+      -0.0049,
+      0.9984
+     ],
+     "id": "servo-cover@R-1",
+     "label": "M3x8 SHCS servo cover (lower surface, head flush)",
+     "d": 3.5,
+     "length": 5.2,
+     "screw_len": 8,
+     "head_surface": "lower",
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      520.742,
+      728.0,
+      71.228
+     ],
+     "dir": [
+      -0.0559,
+      -0.0049,
+      0.9984
+     ],
+     "id": "servo-cover@R-2",
+     "label": "M3x8 SHCS servo cover (lower surface, head flush)",
+     "d": 3.5,
+     "length": 5.2,
+     "screw_len": 8,
+     "head_surface": "lower",
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    }
+   ],
+   "stl": "stl/servo_cover_R.stl",
+   "step": "step/servo_cover_R.step",
+   "time": "2026-10-07T19:02:27",
+   "meta": {
+    "notes": "M3×8 2개 (카운터보어 Ø6×3.2, 머리 플러시), 푸시로드 슬롯. 바깥면 = 날개 아랫면 (OML)",
+    "print": "바깥면을 베드에, 블록 프로필 (벽 3 · 자이로이드 5 %) — 판 1.2 라 사실상 꽉 참",
+    "deviations": [
+     "rev3.1: 날개·보조익 조각 = 꽉 찬 외형 + 벽 1줄 · 자이로이드 5 % (사용자 결정). 리브·경량 구멍·튜브 웨브·칼라 코드는 지움. 강도 국부 보강 = modifier 100 %",
+     "분할·이음 위치는 iface 함수(iface_split.wing_y/aileron_y, iface_wing_node.tongue_x/node_face_y/node_in_y/node_clamps, iface_wing_fus, iface_ctrl) 그대로. 숫자 복사 없음",
+     "보조익 힌지: 카본 봉 Ø3 [확인 필요 R1] 이 고정면 너클 9개/쪽(aileron_knuckles, 폭 6) 과 보조익 앞전 Ø3.2 구멍을 꿰는 방식. 분할선 위 너클(637.3, 831.2)은 두 날개 조각에 반씩 붙음(3 + 3). 너클 아래쪽(출력 때 아래) 45° 받침, 보조익 노치는 앞쪽(x < 힌지축) 전체 + 봉 둘레 r 3.5, 위쪽 45° 모따기 (세워 출력 오버행 ≤ 4)",
+     "보조익 조각끼리 Ø3×30 카본 핀 2개(힌지축 뒤 9 · 20). 봉이 모든 조각을 꿰므로 핀은 비틀림만 전달 (조각 사이 틈 = 너클 6 + 2 × 0.5 = 7)",
+     "보조익 앞: 힌지축 둥근 코(r = 힌지 위치 반두께) + 날개 쪽 둥근 홈(r + 1.2) — rev3 그대로",
+     "노출 혼 (iface_ctrl.horn_sites horn_ail): 아랫면 주머니 22.3 × 8.3, 천장 = 주머니 뒤끝 겉면 z + 3.0 (평평; 리뷰 D4 → 돌출 뒤 5.0 · 앞 약 4.3, iface 자리보다 약 0.35 높음 = 조립 그림의 혼이 0.35 떠 보임). 나사 M3×8 윗면에서: 카운터보어 Ø6 를 두께에 맞게 깊게(머리 밑 바닥 1.6 → 혼 인서트 물림 6.4), 머리는 윗면 아래로 숨음 (돌출 0)",
+     "서보 [확인 필요 B11]: SERVO_CLASS aileron 외곽 상자로 칸만 (꽉 찬 날개에서 칸을 파냄). 서보선 = 서보 칸 → 배선 Ø13 (OR2 뿌리 → OR1 → N → C 연속 구멍)",
+     "노드 구간 wing_N: 클램프 창 2개(외곽 + 0.3, 위아래 관통). 클램프 혀 주머니 + 아랫면 M3×8 은 iface node_clamps skin_tabs/skin_screws 그대로 — 그런데 그 혀가 스파 구멍과 겹침 (보고서 참고)",
+     "힌지봉 Ø3: OR1 뿌리면에서 넣어 OR3 막힌 끝(y2 + 8)까지. 뿌리 입구는 wing_N 이 덮음 (N 을 붙이기 전에 봉을 넣음)",
+     "필렛: iface_fillet 끝 |y| 103 < 스텁 끝면 104.2 → 날개 조각에는 필렛 없음",
+     "리뷰 D2 (임시 보강): wing_N 뒤 튜브 끝 2곳(중앙 y ..yIn+insR, 바깥 yOut−insR..)에 modifier 슬리브 r 6.5 + 위아래 외피까지 세로 웨브 폭 3 (100 %). 근본 해결(튜브 길이·연결 튜브)은 통합·노드 담당",
+     "리뷰 D3: 너클 뿌리 modifier = 칸 앞벽 앞 4 mm (리뷰 최소안, 무게 관문) · 너클 폭 6 · 위아래 외피까지 (너클이 5 % 자이로이드가 아니라 외피 벽에 붙음)",
+     "피토 2개 (CR-P1 제안, rev3.3 대기 — 기본 꺼짐, WING_PITOT=1 + 다른 CAD_OUT 으로만 만듦): iface_pitot 값 + 리뷰 수정. OR2/OL2 에 소켓 Ø10.2 (앞전 → x 434) · 센서 칸 x 434–461 y 698–752 (iface 711 → 698, D2 커넥터·선 자리) · 지붕 = 윗면 − 2 (iface 평평 92 → 최소 92, D1) · 덮개 자리 1.2 + 보스 자리 + 인서트 2 · 배선 통로 Ø10 (x 440, z 84) 를 C·N·O1·O2 에 직선, 모든 이음 면과 칸 입구에 0.8×45° 챔퍼",
+     "리뷰 D1: 연장관 뒤끝 x 446 (iface 452). 튜브 2가닥은 위아래로 겹쳐 수평면에서 R 10 으로 −y 로 돌아 센서 바브(판과 나란한 radial, 추정)로 감 — 받침 속에 고리 부채꼴 통로 (R 10 ± 2.25, z 80 ± 4) 를 모델링. 모든 점이 z 80 높이 (낮은 점 없음)",
+     "리뷰 D6: 관 멈춤 턱 x 446–448 Ø8.4 (받침 위 반원 + 안장 아래 반원). 받침은 칸 뒤벽 461 까지 (세워 출력 때 앞·뒤 벽에 걸친 다리), 관 홈은 434–446 만",
+     "피토 받침·안장 반원 Ø9.8 (연장관 10 − 0.2), 두 반원 면은 축 ± 0.1 (틈 0.2) → 덮개 나사로 관을 0.2 조여 뭄",
+     "리뷰 D5: 코에서 소켓 위·아래 벽 < 1.2 인 앞쪽을 소켓 폭으로 평평하게 잘라 냄. 리뷰 D7: 소켓 물방울 (+y 45° 지붕, 원 + 0.5 에서 평평)",
+     "modifier 100 % (리뷰 D3 줄임): 소켓 둘레 3 mm (x < 425) / 2 mm (x 425 → 칸 + 2), 칸 둘레 0.9 껍질, 받침 관 홈 · 멈춤 턱 둘레 2 mm 띠, 덮개 인서트 둘레 r 5.1"
+    ],
+    "module": "wing"
+   }
+  },
+  "pitot_cover_R": {
+   "name": "pitot_cover_R",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "gyroid",
+   "construction_note": "rev3.1: 꽉 찬 외형 + 벽 n줄 + 위/아래 층 + 자이로이드 채움 (SLICER_PROFILES) — 질량 = gyroid_mass() (슬라이서 보정 SLICER_CAL) + modifier 100 %",
+   "fill": 0.05,
+   "wall": null,
+   "module": null,
+   "slicer_profile": {
+    "walls": 3,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "노드 클램프·꼬리 이음(포드·플러그)·방화벽·FC 판·혼. 벽 3~5줄, 인서트·클램프 자리는 modifier 100 %"
+   },
+   "mass_breakdown": {
+    "g": 5.46,
+    "shell_g": 5.46,
+    "infill_g": 0.0,
+    "modifier_g": 0.0,
+    "f_eff": 0.0681,
+    "walls": 3,
+    "top": 5,
+    "bottom": 3
+   },
+   "modifier_mm3": 0.0,
+   "modifier_stl": null,
+   "orientation": "Z",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     431.0,
+     687.0,
+     68.9
+    ],
+    "max": [
+     464.0,
+     763.0,
+     79.9
+    ],
+    "size": [
+     33.0,
+     76.0,
+     11.0
+    ]
+   },
+   "bbox_print": [
+    33.0,
+    76.0,
+    11.0
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 4404.9,
+   "area_mm2": 6124.1,
+   "est_mass_g": 5.5,
+   "hardware": {
+    "screw M3x8 SHCS pitot cover (lower surface, head flush)": 2,
+    "hole drain Ø1.5": 1
+   },
+   "hardware_detail": [
+    {
+     "kind": "screw",
+     "pos": [
+      455.0,
+      693.0,
+      69.08
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "id": "pitot_R-cov-1",
+     "label": "M3x8 SHCS pitot cover (lower surface, head flush)",
+     "d": 3.5,
+     "length": 5.2,
+     "screw_len": 8,
+     "head_surface": "lower",
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      455.0,
+      757.0,
+      68.95
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "id": "pitot_R-cov-2",
+     "label": "M3x8 SHCS pitot cover (lower surface, head flush)",
+     "d": 3.5,
+     "length": 5.2,
+     "screw_len": 8,
+     "head_surface": "lower",
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "hole",
+     "pos": [
+      456.0,
+      745.0,
+      68.958
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "id": "pitot_R-drain",
+     "label": "drain Ø1.5",
+     "d": 1.5
+    }
+   ],
+   "stl": "stl/pitot_cover_R.stl",
+   "step": "step/pitot_cover_R.step",
+   "time": "2026-10-07T19:02:27",
+   "meta": {
+    "notes": "피토 센서 칸 덮개 (CR-P1, iface_pitot): M3×8 2개 (카운터보어 Ø6×3.2, 머리 플러시) → 날개 쪽 인서트, 안장 = 연장관 아랫반원 Ø9.8 (날개 받침과 함께 관을 0.2 조여 뭄), 배수 Ø1.5. 센서 Matek ASPD-DLVR 를 안쪽 면 센서 구역에 폼 테이프. 바깥면 = 날개 아랫면 (OML)",
+    "print": "바깥면을 베드에 (Z 그대로), 블록 프로필 (벽 3 · 자이로이드 5 %) — 판 1.2 · 보스 · 안장이라 사실상 꽉 참",
+    "deviations": [
+     "rev3.1: 날개·보조익 조각 = 꽉 찬 외형 + 벽 1줄 · 자이로이드 5 % (사용자 결정). 리브·경량 구멍·튜브 웨브·칼라 코드는 지움. 강도 국부 보강 = modifier 100 %",
+     "분할·이음 위치는 iface 함수(iface_split.wing_y/aileron_y, iface_wing_node.tongue_x/node_face_y/node_in_y/node_clamps, iface_wing_fus, iface_ctrl) 그대로. 숫자 복사 없음",
+     "보조익 힌지: 카본 봉 Ø3 [확인 필요 R1] 이 고정면 너클 9개/쪽(aileron_knuckles, 폭 6) 과 보조익 앞전 Ø3.2 구멍을 꿰는 방식. 분할선 위 너클(637.3, 831.2)은 두 날개 조각에 반씩 붙음(3 + 3). 너클 아래쪽(출력 때 아래) 45° 받침, 보조익 노치는 앞쪽(x < 힌지축) 전체 + 봉 둘레 r 3.5, 위쪽 45° 모따기 (세워 출력 오버행 ≤ 4)",
+     "보조익 조각끼리 Ø3×30 카본 핀 2개(힌지축 뒤 9 · 20). 봉이 모든 조각을 꿰므로 핀은 비틀림만 전달 (조각 사이 틈 = 너클 6 + 2 × 0.5 = 7)",
+     "보조익 앞: 힌지축 둥근 코(r = 힌지 위치 반두께) + 날개 쪽 둥근 홈(r + 1.2) — rev3 그대로",
+     "노출 혼 (iface_ctrl.horn_sites horn_ail): 아랫면 주머니 22.3 × 8.3, 천장 = 주머니 뒤끝 겉면 z + 3.0 (평평; 리뷰 D4 → 돌출 뒤 5.0 · 앞 약 4.3, iface 자리보다 약 0.35 높음 = 조립 그림의 혼이 0.35 떠 보임). 나사 M3×8 윗면에서: 카운터보어 Ø6 를 두께에 맞게 깊게(머리 밑 바닥 1.6 → 혼 인서트 물림 6.4), 머리는 윗면 아래로 숨음 (돌출 0)",
+     "서보 [확인 필요 B11]: SERVO_CLASS aileron 외곽 상자로 칸만 (꽉 찬 날개에서 칸을 파냄). 서보선 = 서보 칸 → 배선 Ø13 (OR2 뿌리 → OR1 → N → C 연속 구멍)",
+     "노드 구간 wing_N: 클램프 창 2개(외곽 + 0.3, 위아래 관통). 클램프 혀 주머니 + 아랫면 M3×8 은 iface node_clamps skin_tabs/skin_screws 그대로 — 그런데 그 혀가 스파 구멍과 겹침 (보고서 참고)",
+     "힌지봉 Ø3: OR1 뿌리면에서 넣어 OR3 막힌 끝(y2 + 8)까지. 뿌리 입구는 wing_N 이 덮음 (N 을 붙이기 전에 봉을 넣음)",
+     "필렛: iface_fillet 끝 |y| 103 < 스텁 끝면 104.2 → 날개 조각에는 필렛 없음",
+     "리뷰 D2 (임시 보강): wing_N 뒤 튜브 끝 2곳(중앙 y ..yIn+insR, 바깥 yOut−insR..)에 modifier 슬리브 r 6.5 + 위아래 외피까지 세로 웨브 폭 3 (100 %). 근본 해결(튜브 길이·연결 튜브)은 통합·노드 담당",
+     "리뷰 D3: 너클 뿌리 modifier = 칸 앞벽 앞 4 mm (리뷰 최소안, 무게 관문) · 너클 폭 6 · 위아래 외피까지 (너클이 5 % 자이로이드가 아니라 외피 벽에 붙음)",
+     "피토 2개 (CR-P1 제안, rev3.3 대기 — 기본 꺼짐, WING_PITOT=1 + 다른 CAD_OUT 으로만 만듦): iface_pitot 값 + 리뷰 수정. OR2/OL2 에 소켓 Ø10.2 (앞전 → x 434) · 센서 칸 x 434–461 y 698–752 (iface 711 → 698, D2 커넥터·선 자리) · 지붕 = 윗면 − 2 (iface 평평 92 → 최소 92, D1) · 덮개 자리 1.2 + 보스 자리 + 인서트 2 · 배선 통로 Ø10 (x 440, z 84) 를 C·N·O1·O2 에 직선, 모든 이음 면과 칸 입구에 0.8×45° 챔퍼",
+     "리뷰 D1: 연장관 뒤끝 x 446 (iface 452). 튜브 2가닥은 위아래로 겹쳐 수평면에서 R 10 으로 −y 로 돌아 센서 바브(판과 나란한 radial, 추정)로 감 — 받침 속에 고리 부채꼴 통로 (R 10 ± 2.25, z 80 ± 4) 를 모델링. 모든 점이 z 80 높이 (낮은 점 없음)",
+     "리뷰 D6: 관 멈춤 턱 x 446–448 Ø8.4 (받침 위 반원 + 안장 아래 반원). 받침은 칸 뒤벽 461 까지 (세워 출력 때 앞·뒤 벽에 걸친 다리), 관 홈은 434–446 만",
+     "피토 받침·안장 반원 Ø9.8 (연장관 10 − 0.2), 두 반원 면은 축 ± 0.1 (틈 0.2) → 덮개 나사로 관을 0.2 조여 뭄",
+     "리뷰 D5: 코에서 소켓 위·아래 벽 < 1.2 인 앞쪽을 소켓 폭으로 평평하게 잘라 냄. 리뷰 D7: 소켓 물방울 (+y 45° 지붕, 원 + 0.5 에서 평평)",
+     "modifier 100 % (리뷰 D3 줄임): 소켓 둘레 3 mm (x < 425) / 2 mm (x 425 → 칸 + 2), 칸 둘레 0.9 껍질, 받침 관 홈 · 멈춤 턱 둘레 2 mm 띠, 덮개 인서트 둘레 r 5.1"
+    ],
+    "module": "wing"
+   }
+  },
+  "wing_OL1": {
+   "name": "wing_OL1",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "gyroid",
+   "construction_note": "rev3.1: 꽉 찬 외형 + 벽 n줄 + 위/아래 층 + 자이로이드 채움 (SLICER_PROFILES) — 질량 = gyroid_mass() (슬라이서 보정 SLICER_CAL) + modifier 100 %",
+   "fill": 0.05,
+   "wall": null,
+   "module": "wing",
+   "slicer_profile": {
+    "walls": 1,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "날개·보조익 (세워 출력). 기본 벽 1줄 0.45 + 자이로이드 5 %. 벽 2줄은 +38 % 무게 (보정 슬라이스 109 → 151 g / 194 mm 조각)"
+   },
+   "mass_breakdown": {
+    "g": 125.17,
+    "shell_g": 55.68,
+    "infill_g": 60.03,
+    "modifier_g": 9.46,
+    "f_eff": 0.0681,
+    "walls": 1,
+    "top": 5,
+    "bottom": 3
+   },
+   "modifier_mm3": 8189.3,
+   "modifier_stl": "stl/wing_OL1__mod100.stl",
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(-90, 0, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     414.75,
+     -650.8,
+     69.05
+    ],
+    "max": [
+     649.59,
+     -443.5,
+     102.11
+    ],
+    "size": [
+     234.83,
+     207.3,
+     33.06
+    ]
+   },
+   "bbox_print": [
+    234.83,
+    33.06,
+    207.3
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 755830.1,
+   "area_mm2": 116598.6,
+   "est_mass_g": 125.2,
+   "hardware": {
+    "screw M3x8 SHCS lap joint outer panel OR1 -> wing_N (node-zone piece) (lower surface, head flush)": 2,
+    "insert M3 insert (lap-joint tongue)": 2,
+    "bore outer spar Ø18 (Ø18.2)": 1,
+    "bore rear tube Ø10 (Ø10.2)": 1,
+    "hole pitot sensor cable conduit Ø10 (x 440, z 84) y 443.5–637.3, chamfer 0.8x45 at [443.5, 637.3]": 1,
+    "bore aileron hinge rod Ø3 [확인 필요] (Ø3.2) entry (root face, covered by wing_N) knuckles [451.0, 513.1, 575.2, 637.3]": 1
+   },
+   "hardware_detail": [
+    {
+     "kind": "screw",
+     "pos": [
+      500.74,
+      -450.5,
+      69.325
+     ],
+     "dir": [
+      -0.0198,
+      -0.0,
+      0.9998
+     ],
+     "id": "node_L-OR1-1",
+     "label": "M3x8 SHCS lap joint outer panel OR1 -> wing_N (node-zone piece) (lower surface, head flush)",
+     "d": 3.5,
+     "length": 5.2,
+     "screw_len": 8,
+     "head_surface": "lower",
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      536.51,
+      -450.5,
+      70.403
+     ],
+     "dir": [
+      -0.0351,
+      -0.0,
+      0.9994
+     ],
+     "id": "node_L-OR1-2",
+     "label": "M3x8 SHCS lap joint outer panel OR1 -> wing_N (node-zone piece) (lower surface, head flush)",
+     "d": 3.5,
+     "length": 5.2,
+     "screw_len": 8,
+     "head_surface": "lower",
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      500.532,
+      -644.8,
+      75.067
+     ],
+     "dir": [
+      -0.04,
+      -0.0,
+      0.9992
+     ],
+     "id": "wing637.3@L-1-ins",
+     "label": "M3 insert (lap-joint tongue)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      536.221,
+      -644.8,
+      76.871
+     ],
+     "dir": [
+      -0.0557,
+      -0.0,
+      0.9984
+     ],
+     "id": "wing637.3@L-2-ins",
+     "label": "M3 insert (lap-joint tongue)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      473.75,
+      -443.5,
+      85.507
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "outer spar Ø18 (Ø18.2)",
+     "d": 18.2
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      556.0,
+      -443.5,
+      83.997
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "rear tube Ø10 (Ø10.2)",
+     "d": 10.2
+    },
+    {
+     "kind": "hole",
+     "pos": [
+      440.0,
+      -443.5,
+      84.0
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "id": "pitot_L-conduit",
+     "label": "pitot sensor cable conduit Ø10 (x 440, z 84) y 443.5–637.3, chamfer 0.8x45 at [443.5, 637.3]",
+     "d": 10.0
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      591.25,
+      -443.5,
+      78.436
+     ],
+     "dir": [
+      0.0,
+      -0.9999,
+      0.0124
+     ],
+     "label": "aileron hinge rod Ø3 [확인 필요] (Ø3.2) entry (root face, covered by wing_N) knuckles [451.0, 513.1, 575.2, 637.3]",
+     "d": 3.2
+    }
+   ],
+   "stl": "stl/wing_OL1.stl",
+   "step": "step/wing_OL1.step",
+   "time": "2026-10-07T19:02:28",
+   "meta": {
+    "construction_choice": "gyroid (rev3.1): 꽉 찬 외형, 벽 1줄 0.45 + 위 5 / 아래 3 층 + 자이로이드 5 %. 혀·패드·너클·봉 둘레·혼 자리·서보 칸 둘레·인서트 자리 = modifier 채움 100 % (<파트>__mod100.stl)",
+    "print": "날개폭(y)을 위로 세워 출력 (분할면이 베드), 브림 8 mm, 벽 1 · 자이로이드 5 %, modifier STL 을 같은 원점으로 불러와 채움 100 %",
+    "span": [
+     -443.5,
+     -637.3
+    ],
+    "t_build_s": 0.4,
+    "knuckles_y": [
+     -451.0,
+     -513.1,
+     -575.2,
+     -637.3
+    ],
+    "deviations": [
+     "rev3.1: 날개·보조익 조각 = 꽉 찬 외형 + 벽 1줄 · 자이로이드 5 % (사용자 결정). 리브·경량 구멍·튜브 웨브·칼라 코드는 지움. 강도 국부 보강 = modifier 100 %",
+     "분할·이음 위치는 iface 함수(iface_split.wing_y/aileron_y, iface_wing_node.tongue_x/node_face_y/node_in_y/node_clamps, iface_wing_fus, iface_ctrl) 그대로. 숫자 복사 없음",
+     "보조익 힌지: 카본 봉 Ø3 [확인 필요 R1] 이 고정면 너클 9개/쪽(aileron_knuckles, 폭 6) 과 보조익 앞전 Ø3.2 구멍을 꿰는 방식. 분할선 위 너클(637.3, 831.2)은 두 날개 조각에 반씩 붙음(3 + 3). 너클 아래쪽(출력 때 아래) 45° 받침, 보조익 노치는 앞쪽(x < 힌지축) 전체 + 봉 둘레 r 3.5, 위쪽 45° 모따기 (세워 출력 오버행 ≤ 4)",
+     "보조익 조각끼리 Ø3×30 카본 핀 2개(힌지축 뒤 9 · 20). 봉이 모든 조각을 꿰므로 핀은 비틀림만 전달 (조각 사이 틈 = 너클 6 + 2 × 0.5 = 7)",
+     "보조익 앞: 힌지축 둥근 코(r = 힌지 위치 반두께) + 날개 쪽 둥근 홈(r + 1.2) — rev3 그대로",
+     "노출 혼 (iface_ctrl.horn_sites horn_ail): 아랫면 주머니 22.3 × 8.3, 천장 = 주머니 뒤끝 겉면 z + 3.0 (평평; 리뷰 D4 → 돌출 뒤 5.0 · 앞 약 4.3, iface 자리보다 약 0.35 높음 = 조립 그림의 혼이 0.35 떠 보임). 나사 M3×8 윗면에서: 카운터보어 Ø6 를 두께에 맞게 깊게(머리 밑 바닥 1.6 → 혼 인서트 물림 6.4), 머리는 윗면 아래로 숨음 (돌출 0)",
+     "서보 [확인 필요 B11]: SERVO_CLASS aileron 외곽 상자로 칸만 (꽉 찬 날개에서 칸을 파냄). 서보선 = 서보 칸 → 배선 Ø13 (OR2 뿌리 → OR1 → N → C 연속 구멍)",
+     "노드 구간 wing_N: 클램프 창 2개(외곽 + 0.3, 위아래 관통). 클램프 혀 주머니 + 아랫면 M3×8 은 iface node_clamps skin_tabs/skin_screws 그대로 — 그런데 그 혀가 스파 구멍과 겹침 (보고서 참고)",
+     "힌지봉 Ø3: OR1 뿌리면에서 넣어 OR3 막힌 끝(y2 + 8)까지. 뿌리 입구는 wing_N 이 덮음 (N 을 붙이기 전에 봉을 넣음)",
+     "필렛: iface_fillet 끝 |y| 103 < 스텁 끝면 104.2 → 날개 조각에는 필렛 없음",
+     "리뷰 D2 (임시 보강): wing_N 뒤 튜브 끝 2곳(중앙 y ..yIn+insR, 바깥 yOut−insR..)에 modifier 슬리브 r 6.5 + 위아래 외피까지 세로 웨브 폭 3 (100 %). 근본 해결(튜브 길이·연결 튜브)은 통합·노드 담당",
+     "리뷰 D3: 너클 뿌리 modifier = 칸 앞벽 앞 4 mm (리뷰 최소안, 무게 관문) · 너클 폭 6 · 위아래 외피까지 (너클이 5 % 자이로이드가 아니라 외피 벽에 붙음)",
+     "피토 2개 (CR-P1 제안, rev3.3 대기 — 기본 꺼짐, WING_PITOT=1 + 다른 CAD_OUT 으로만 만듦): iface_pitot 값 + 리뷰 수정. OR2/OL2 에 소켓 Ø10.2 (앞전 → x 434) · 센서 칸 x 434–461 y 698–752 (iface 711 → 698, D2 커넥터·선 자리) · 지붕 = 윗면 − 2 (iface 평평 92 → 최소 92, D1) · 덮개 자리 1.2 + 보스 자리 + 인서트 2 · 배선 통로 Ø10 (x 440, z 84) 를 C·N·O1·O2 에 직선, 모든 이음 면과 칸 입구에 0.8×45° 챔퍼",
+     "리뷰 D1: 연장관 뒤끝 x 446 (iface 452). 튜브 2가닥은 위아래로 겹쳐 수평면에서 R 10 으로 −y 로 돌아 센서 바브(판과 나란한 radial, 추정)로 감 — 받침 속에 고리 부채꼴 통로 (R 10 ± 2.25, z 80 ± 4) 를 모델링. 모든 점이 z 80 높이 (낮은 점 없음)",
+     "리뷰 D6: 관 멈춤 턱 x 446–448 Ø8.4 (받침 위 반원 + 안장 아래 반원). 받침은 칸 뒤벽 461 까지 (세워 출력 때 앞·뒤 벽에 걸친 다리), 관 홈은 434–446 만",
+     "피토 받침·안장 반원 Ø9.8 (연장관 10 − 0.2), 두 반원 면은 축 ± 0.1 (틈 0.2) → 덮개 나사로 관을 0.2 조여 뭄",
+     "리뷰 D5: 코에서 소켓 위·아래 벽 < 1.2 인 앞쪽을 소켓 폭으로 평평하게 잘라 냄. 리뷰 D7: 소켓 물방울 (+y 45° 지붕, 원 + 0.5 에서 평평)",
+     "modifier 100 % (리뷰 D3 줄임): 소켓 둘레 3 mm (x < 425) / 2 mm (x 425 → 칸 + 2), 칸 둘레 0.9 껍질, 받침 관 홈 · 멈춤 턱 둘레 2 mm 띠, 덮개 인서트 둘레 r 5.1"
+    ],
+    "module": "wing"
+   }
+  },
+  "wing_OL2": {
+   "name": "wing_OL2",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "gyroid",
+   "construction_note": "rev3.1: 꽉 찬 외형 + 벽 n줄 + 위/아래 층 + 자이로이드 채움 (SLICER_PROFILES) — 질량 = gyroid_mass() (슬라이서 보정 SLICER_CAL) + modifier 100 %",
+   "fill": 0.05,
+   "wall": null,
+   "module": "wing",
+   "slicer_profile": {
+    "walls": 1,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "날개·보조익 (세워 출력). 기본 벽 1줄 0.45 + 자이로이드 5 %. 벽 2줄은 +38 % 무게 (보정 슬라이스 109 → 151 g / 194 mm 조각)"
+   },
+   "mass_breakdown": {
+    "g": 132.93,
+    "shell_g": 56.24,
+    "infill_g": 56.96,
+    "modifier_g": 19.74,
+    "f_eff": 0.0681,
+    "walls": 1,
+    "top": 5,
+    "bottom": 3
+   },
+   "modifier_mm3": 17085.1,
+   "modifier_stl": "stl/wing_OL2__mod100.stl",
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(-90, 0, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     414.91,
+     -844.7,
+     68.78
+    ],
+    "max": [
+     594.25,
+     -637.3,
+     102.37
+    ],
+    "size": [
+     179.34,
+     207.4,
+     33.59
+    ]
+   },
+   "bbox_print": [
+    179.34,
+    33.59,
+    207.4
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 719835.3,
+   "area_mm2": 112793.1,
+   "est_mass_g": 132.9,
+   "hardware": {
+    "screw M3x8 SHCS lap joint wing segment joint y 637.3 (lower surface, head flush)": 2,
+    "insert M3 insert (lap-joint tongue)": 2,
+    "bore outer spar Ø18 (Ø18.2)": 1,
+    "bore rear tube Ø10 (Ø10.2)": 1,
+    "hole pitot sensor cable conduit Ø10 (x 440, z 84) y 637.3–698, chamfer 0.8x45 at [637.3, 698.0]": 1,
+    "bore aileron hinge rod Ø3 [확인 필요] (Ø3.2) knuckles [637.3, 701.9, 766.6, 831.2]": 1,
+    "bore pitot extension tube socket Ø10 carbon (Ø10.2, teardrop +y) LE → bay x 434, cradle Ø9.8 x 434–446, stop Ø8.4 x 446–448 [CR-P1 확인 필요]": 1,
+    "hole airspeed sensor bay x 434–461 y 698–752 roof = upper − 2 (≥ z 92) (Matek ASPD-DLVR, CR-P1), tube path R10 x 448–459.75": 1,
+    "insert M3 insert (pitot cover)": 2,
+    "insert M3 insert (servo cover)": 2,
+    "hole servo bay [확인 필요 B11] 슬림 날개 서보 25 g급 (≥ 5 kg·cm) + pushrod channel 5x4.5": 1
+   },
+   "hardware_detail": [
+    {
+     "kind": "screw",
+     "pos": [
+      500.74,
+      -644.8,
+      69.871
+     ],
+     "dir": [
+      -0.04,
+      -0.0,
+      0.9992
+     ],
+     "id": "wing637.3@L-1",
+     "label": "M3x8 SHCS lap joint wing segment joint y 637.3 (lower surface, head flush)",
+     "d": 3.5,
+     "length": 5.2,
+     "screw_len": 8,
+     "head_surface": "lower",
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      536.51,
+      -644.8,
+      71.679
+     ],
+     "dir": [
+      -0.0557,
+      -0.0,
+      0.9984
+     ],
+     "id": "wing637.3@L-2",
+     "label": "M3x8 SHCS lap joint wing segment joint y 637.3 (lower surface, head flush)",
+     "d": 3.5,
+     "length": 5.2,
+     "screw_len": 8,
+     "head_surface": "lower",
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      500.428,
+      -838.7,
+      75.601
+     ],
+     "dir": [
+      -0.0601,
+      -0.0,
+      0.9982
+     ],
+     "id": "wing831.2@L-1-ins",
+     "label": "M3 insert (lap-joint tongue)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      536.114,
+      -838.7,
+      78.133
+     ],
+     "dir": [
+      -0.0761,
+      -0.0,
+      0.9971
+     ],
+     "id": "wing831.2@L-2-ins",
+     "label": "M3 insert (lap-joint tongue)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      473.75,
+      -637.3,
+      85.507
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "outer spar Ø18 (Ø18.2)",
+     "d": 18.2
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      556.0,
+      -637.3,
+      83.997
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "rear tube Ø10 (Ø10.2)",
+     "d": 10.2
+    },
+    {
+     "kind": "hole",
+     "pos": [
+      440.0,
+      -637.3,
+      84.0
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "id": "pitot_L-conduit",
+     "label": "pitot sensor cable conduit Ø10 (x 440, z 84) y 637.3–698, chamfer 0.8x45 at [637.3, 698.0]",
+     "d": 10.0
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      591.25,
+      -637.3,
+      80.835
+     ],
+     "dir": [
+      0.0,
+      -0.9999,
+      0.0124
+     ],
+     "label": "aileron hinge rod Ø3 [확인 필요] (Ø3.2) knuckles [637.3, 701.9, 766.6, 831.2]",
+     "d": 3.2
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      412.0,
+      -745.0,
+      80.0
+     ],
+     "dir": [
+      1.0,
+      -0.0,
+      0.0
+     ],
+     "id": "pitot_L-socket",
+     "label": "pitot extension tube socket Ø10 carbon (Ø10.2, teardrop +y) LE → bay x 434, cradle Ø9.8 x 434–446, stop Ø8.4 x 446–448 [CR-P1 확인 필요]",
+     "d": 10.2,
+     "length": 22.0
+    },
+    {
+     "kind": "hole",
+     "pos": [
+      447.5,
+      -725.0,
+      92.0
+     ],
+     "dir": [
+      0.0,
+      -0.0,
+      -1.0
+     ],
+     "id": "pitot_L-bay",
+     "label": "airspeed sensor bay x 434–461 y 698–752 roof = upper − 2 (≥ z 92) (Matek ASPD-DLVR, CR-P1), tube path R10 x 448–459.75"
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      455.0,
+      -693.0,
+      74.28
+     ],
+     "dir": [
+      0.0,
+      -0.0,
+      1.0
+     ],
+     "id": "pitot_L-cov-1",
+     "label": "M3 insert (pitot cover)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      455.0,
+      -757.0,
+      74.15
+     ],
+     "dir": [
+      0.0,
+      -0.0,
+      1.0
+     ],
+     "id": "pitot_L-cov-2",
+     "label": "M3 insert (pitot cover)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      520.468,
+      -667.175,
+      76.124
+     ],
+     "dir": [
+      -0.0559,
+      0.0049,
+      0.9984
+     ],
+     "id": "servo-cover@L-1",
+     "label": "M3 insert (servo cover)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      520.452,
+      -727.974,
+      76.42
+     ],
+     "dir": [
+      -0.0559,
+      0.0049,
+      0.9984
+     ],
+     "id": "servo-cover@L-2",
+     "label": "M3 insert (servo cover)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "hole",
+     "pos": [
+      520.75,
+      -699.5,
+      71.089
+     ],
+     "dir": [
+      -0.0559,
+      0.0049,
+      0.9984
+     ],
+     "label": "servo bay [확인 필요 B11] 슬림 날개 서보 25 g급 (≥ 5 kg·cm) + pushrod channel 5x4.5"
+    }
+   ],
+   "stl": "stl/wing_OL2.stl",
+   "step": "step/wing_OL2.step",
+   "time": "2026-10-07T19:02:30",
+   "meta": {
+    "construction_choice": "gyroid (rev3.1): 꽉 찬 외형, 벽 1줄 0.45 + 위 5 / 아래 3 층 + 자이로이드 5 %. 혀·패드·너클·봉 둘레·혼 자리·서보 칸 둘레·인서트 자리 = modifier 채움 100 % (<파트>__mod100.stl)",
+    "print": "날개폭(y)을 위로 세워 출력 (분할면이 베드), 브림 8 mm, 벽 1 · 자이로이드 5 %, modifier STL 을 같은 원점으로 불러와 채움 100 %",
+    "span": [
+     -637.3,
+     -831.2
+    ],
+    "t_build_s": 0.9,
+    "knuckles_y": [
+     -637.3,
+     -701.9,
+     -766.6,
+     -831.2
+    ],
+    "deviations": [
+     "rev3.1: 날개·보조익 조각 = 꽉 찬 외형 + 벽 1줄 · 자이로이드 5 % (사용자 결정). 리브·경량 구멍·튜브 웨브·칼라 코드는 지움. 강도 국부 보강 = modifier 100 %",
+     "분할·이음 위치는 iface 함수(iface_split.wing_y/aileron_y, iface_wing_node.tongue_x/node_face_y/node_in_y/node_clamps, iface_wing_fus, iface_ctrl) 그대로. 숫자 복사 없음",
+     "보조익 힌지: 카본 봉 Ø3 [확인 필요 R1] 이 고정면 너클 9개/쪽(aileron_knuckles, 폭 6) 과 보조익 앞전 Ø3.2 구멍을 꿰는 방식. 분할선 위 너클(637.3, 831.2)은 두 날개 조각에 반씩 붙음(3 + 3). 너클 아래쪽(출력 때 아래) 45° 받침, 보조익 노치는 앞쪽(x < 힌지축) 전체 + 봉 둘레 r 3.5, 위쪽 45° 모따기 (세워 출력 오버행 ≤ 4)",
+     "보조익 조각끼리 Ø3×30 카본 핀 2개(힌지축 뒤 9 · 20). 봉이 모든 조각을 꿰므로 핀은 비틀림만 전달 (조각 사이 틈 = 너클 6 + 2 × 0.5 = 7)",
+     "보조익 앞: 힌지축 둥근 코(r = 힌지 위치 반두께) + 날개 쪽 둥근 홈(r + 1.2) — rev3 그대로",
+     "노출 혼 (iface_ctrl.horn_sites horn_ail): 아랫면 주머니 22.3 × 8.3, 천장 = 주머니 뒤끝 겉면 z + 3.0 (평평; 리뷰 D4 → 돌출 뒤 5.0 · 앞 약 4.3, iface 자리보다 약 0.35 높음 = 조립 그림의 혼이 0.35 떠 보임). 나사 M3×8 윗면에서: 카운터보어 Ø6 를 두께에 맞게 깊게(머리 밑 바닥 1.6 → 혼 인서트 물림 6.4), 머리는 윗면 아래로 숨음 (돌출 0)",
+     "서보 [확인 필요 B11]: SERVO_CLASS aileron 외곽 상자로 칸만 (꽉 찬 날개에서 칸을 파냄). 서보선 = 서보 칸 → 배선 Ø13 (OR2 뿌리 → OR1 → N → C 연속 구멍)",
+     "노드 구간 wing_N: 클램프 창 2개(외곽 + 0.3, 위아래 관통). 클램프 혀 주머니 + 아랫면 M3×8 은 iface node_clamps skin_tabs/skin_screws 그대로 — 그런데 그 혀가 스파 구멍과 겹침 (보고서 참고)",
+     "힌지봉 Ø3: OR1 뿌리면에서 넣어 OR3 막힌 끝(y2 + 8)까지. 뿌리 입구는 wing_N 이 덮음 (N 을 붙이기 전에 봉을 넣음)",
+     "필렛: iface_fillet 끝 |y| 103 < 스텁 끝면 104.2 → 날개 조각에는 필렛 없음",
+     "리뷰 D2 (임시 보강): wing_N 뒤 튜브 끝 2곳(중앙 y ..yIn+insR, 바깥 yOut−insR..)에 modifier 슬리브 r 6.5 + 위아래 외피까지 세로 웨브 폭 3 (100 %). 근본 해결(튜브 길이·연결 튜브)은 통합·노드 담당",
+     "리뷰 D3: 너클 뿌리 modifier = 칸 앞벽 앞 4 mm (리뷰 최소안, 무게 관문) · 너클 폭 6 · 위아래 외피까지 (너클이 5 % 자이로이드가 아니라 외피 벽에 붙음)",
+     "피토 2개 (CR-P1 제안, rev3.3 대기 — 기본 꺼짐, WING_PITOT=1 + 다른 CAD_OUT 으로만 만듦): iface_pitot 값 + 리뷰 수정. OR2/OL2 에 소켓 Ø10.2 (앞전 → x 434) · 센서 칸 x 434–461 y 698–752 (iface 711 → 698, D2 커넥터·선 자리) · 지붕 = 윗면 − 2 (iface 평평 92 → 최소 92, D1) · 덮개 자리 1.2 + 보스 자리 + 인서트 2 · 배선 통로 Ø10 (x 440, z 84) 를 C·N·O1·O2 에 직선, 모든 이음 면과 칸 입구에 0.8×45° 챔퍼",
+     "리뷰 D1: 연장관 뒤끝 x 446 (iface 452). 튜브 2가닥은 위아래로 겹쳐 수평면에서 R 10 으로 −y 로 돌아 센서 바브(판과 나란한 radial, 추정)로 감 — 받침 속에 고리 부채꼴 통로 (R 10 ± 2.25, z 80 ± 4) 를 모델링. 모든 점이 z 80 높이 (낮은 점 없음)",
+     "리뷰 D6: 관 멈춤 턱 x 446–448 Ø8.4 (받침 위 반원 + 안장 아래 반원). 받침은 칸 뒤벽 461 까지 (세워 출력 때 앞·뒤 벽에 걸친 다리), 관 홈은 434–446 만",
+     "피토 받침·안장 반원 Ø9.8 (연장관 10 − 0.2), 두 반원 면은 축 ± 0.1 (틈 0.2) → 덮개 나사로 관을 0.2 조여 뭄",
+     "리뷰 D5: 코에서 소켓 위·아래 벽 < 1.2 인 앞쪽을 소켓 폭으로 평평하게 잘라 냄. 리뷰 D7: 소켓 물방울 (+y 45° 지붕, 원 + 0.5 에서 평평)",
+     "modifier 100 % (리뷰 D3 줄임): 소켓 둘레 3 mm (x < 425) / 2 mm (x 425 → 칸 + 2), 칸 둘레 0.9 껍질, 받침 관 홈 · 멈춤 턱 둘레 2 mm 띠, 덮개 인서트 둘레 r 5.1"
+    ],
+    "module": "wing"
+   }
+  },
+  "wing_OL3": {
+   "name": "wing_OL3",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "gyroid",
+   "construction_note": "rev3.1: 꽉 찬 외형 + 벽 n줄 + 위/아래 층 + 자이로이드 채움 (SLICER_PROFILES) — 질량 = gyroid_mass() (슬라이서 보정 SLICER_CAL) + modifier 100 %",
+   "fill": 0.05,
+   "wall": null,
+   "module": "wing",
+   "slicer_profile": {
+    "walls": 1,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "날개·보조익 (세워 출력). 기본 벽 1줄 0.45 + 자이로이드 5 %. 벽 2줄은 +38 % 무게 (보정 슬라이스 109 → 151 g / 194 mm 조각)"
+   },
+   "mass_breakdown": {
+    "g": 120.21,
+    "shell_g": 48.03,
+    "infill_g": 68.6,
+    "modifier_g": 3.58,
+    "f_eff": 0.0681,
+    "walls": 1,
+    "top": 5,
+    "bottom": 3
+   },
+   "modifier_mm3": 3098.3,
+   "modifier_stl": "stl/wing_OL3__mod100.stl",
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(-90, 0, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     415.08,
+     -1025.0,
+     68.34
+    ],
+    "max": [
+     650.17,
+     -831.2,
+     102.73
+    ],
+    "size": [
+     235.08,
+     193.8,
+     34.39
+    ]
+   },
+   "bbox_print": [
+    235.08,
+    34.39,
+    193.8
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 851146.0,
+   "area_mm2": 97519.3,
+   "est_mass_g": 120.2,
+   "hardware": {
+    "screw M3x8 SHCS lap joint wing segment joint y 831.2 (lower surface, head flush)": 2,
+    "bore outer spar Ø18 (Ø18.2), blind end y 926": 1,
+    "bore rear tube Ø10 (Ø10.2), blind end y 923": 1,
+    "bore aileron hinge rod Ø3 [확인 필요] (Ø3.2) knuckles [831.2, 889.6, 948.0], blind end y 961": 1
+   },
+   "hardware_detail": [
+    {
+     "kind": "screw",
+     "pos": [
+      500.74,
+      -838.7,
+      70.41
+     ],
+     "dir": [
+      -0.0601,
+      -0.0,
+      0.9982
+     ],
+     "id": "wing831.2@L-1",
+     "label": "M3x8 SHCS lap joint wing segment joint y 831.2 (lower surface, head flush)",
+     "d": 3.5,
+     "length": 5.2,
+     "screw_len": 8,
+     "head_surface": "lower",
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      536.51,
+      -838.7,
+      72.948
+     ],
+     "dir": [
+      -0.0761,
+      -0.0,
+      0.9971
+     ],
+     "id": "wing831.2@L-2",
+     "label": "M3x8 SHCS lap joint wing segment joint y 831.2 (lower surface, head flush)",
+     "d": 3.5,
+     "length": 5.2,
+     "screw_len": 8,
+     "head_surface": "lower",
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      473.75,
+      -831.2,
+      85.507
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "outer spar Ø18 (Ø18.2), blind end y 926",
+     "d": 18.2
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      556.0,
+      -831.2,
+      83.997
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "rear tube Ø10 (Ø10.2), blind end y 923",
+     "d": 10.2
+    },
+    {
+     "kind": "bore",
+     "pos": [
+      591.25,
+      -831.2,
+      83.236
+     ],
+     "dir": [
+      0.0,
+      -0.9999,
+      0.0124
+     ],
+     "label": "aileron hinge rod Ø3 [확인 필요] (Ø3.2) knuckles [831.2, 889.6, 948.0], blind end y 961",
+     "d": 3.2
+    }
+   ],
+   "stl": "stl/wing_OL3.stl",
+   "step": "step/wing_OL3.step",
+   "time": "2026-10-07T19:02:33",
+   "meta": {
+    "construction_choice": "gyroid (rev3.1): 꽉 찬 외형, 벽 1줄 0.45 + 위 5 / 아래 3 층 + 자이로이드 5 %. 혀·패드·너클·봉 둘레·혼 자리·서보 칸 둘레·인서트 자리 = modifier 채움 100 % (<파트>__mod100.stl)",
+    "print": "날개폭(y)을 위로 세워 출력 (분할면이 베드), 브림 8 mm, 벽 1 · 자이로이드 5 %, modifier STL 을 같은 원점으로 불러와 채움 100 %",
+    "span": [
+     -831.2,
+     -1025.0
+    ],
+    "t_build_s": 0.2,
+    "knuckles_y": [
+     -831.2,
+     -889.6,
+     -948.0
+    ],
+    "deviations": [
+     "rev3.1: 날개·보조익 조각 = 꽉 찬 외형 + 벽 1줄 · 자이로이드 5 % (사용자 결정). 리브·경량 구멍·튜브 웨브·칼라 코드는 지움. 강도 국부 보강 = modifier 100 %",
+     "분할·이음 위치는 iface 함수(iface_split.wing_y/aileron_y, iface_wing_node.tongue_x/node_face_y/node_in_y/node_clamps, iface_wing_fus, iface_ctrl) 그대로. 숫자 복사 없음",
+     "보조익 힌지: 카본 봉 Ø3 [확인 필요 R1] 이 고정면 너클 9개/쪽(aileron_knuckles, 폭 6) 과 보조익 앞전 Ø3.2 구멍을 꿰는 방식. 분할선 위 너클(637.3, 831.2)은 두 날개 조각에 반씩 붙음(3 + 3). 너클 아래쪽(출력 때 아래) 45° 받침, 보조익 노치는 앞쪽(x < 힌지축) 전체 + 봉 둘레 r 3.5, 위쪽 45° 모따기 (세워 출력 오버행 ≤ 4)",
+     "보조익 조각끼리 Ø3×30 카본 핀 2개(힌지축 뒤 9 · 20). 봉이 모든 조각을 꿰므로 핀은 비틀림만 전달 (조각 사이 틈 = 너클 6 + 2 × 0.5 = 7)",
+     "보조익 앞: 힌지축 둥근 코(r = 힌지 위치 반두께) + 날개 쪽 둥근 홈(r + 1.2) — rev3 그대로",
+     "노출 혼 (iface_ctrl.horn_sites horn_ail): 아랫면 주머니 22.3 × 8.3, 천장 = 주머니 뒤끝 겉면 z + 3.0 (평평; 리뷰 D4 → 돌출 뒤 5.0 · 앞 약 4.3, iface 자리보다 약 0.35 높음 = 조립 그림의 혼이 0.35 떠 보임). 나사 M3×8 윗면에서: 카운터보어 Ø6 를 두께에 맞게 깊게(머리 밑 바닥 1.6 → 혼 인서트 물림 6.4), 머리는 윗면 아래로 숨음 (돌출 0)",
+     "서보 [확인 필요 B11]: SERVO_CLASS aileron 외곽 상자로 칸만 (꽉 찬 날개에서 칸을 파냄). 서보선 = 서보 칸 → 배선 Ø13 (OR2 뿌리 → OR1 → N → C 연속 구멍)",
+     "노드 구간 wing_N: 클램프 창 2개(외곽 + 0.3, 위아래 관통). 클램프 혀 주머니 + 아랫면 M3×8 은 iface node_clamps skin_tabs/skin_screws 그대로 — 그런데 그 혀가 스파 구멍과 겹침 (보고서 참고)",
+     "힌지봉 Ø3: OR1 뿌리면에서 넣어 OR3 막힌 끝(y2 + 8)까지. 뿌리 입구는 wing_N 이 덮음 (N 을 붙이기 전에 봉을 넣음)",
+     "필렛: iface_fillet 끝 |y| 103 < 스텁 끝면 104.2 → 날개 조각에는 필렛 없음",
+     "리뷰 D2 (임시 보강): wing_N 뒤 튜브 끝 2곳(중앙 y ..yIn+insR, 바깥 yOut−insR..)에 modifier 슬리브 r 6.5 + 위아래 외피까지 세로 웨브 폭 3 (100 %). 근본 해결(튜브 길이·연결 튜브)은 통합·노드 담당",
+     "리뷰 D3: 너클 뿌리 modifier = 칸 앞벽 앞 4 mm (리뷰 최소안, 무게 관문) · 너클 폭 6 · 위아래 외피까지 (너클이 5 % 자이로이드가 아니라 외피 벽에 붙음)",
+     "피토 2개 (CR-P1 제안, rev3.3 대기 — 기본 꺼짐, WING_PITOT=1 + 다른 CAD_OUT 으로만 만듦): iface_pitot 값 + 리뷰 수정. OR2/OL2 에 소켓 Ø10.2 (앞전 → x 434) · 센서 칸 x 434–461 y 698–752 (iface 711 → 698, D2 커넥터·선 자리) · 지붕 = 윗면 − 2 (iface 평평 92 → 최소 92, D1) · 덮개 자리 1.2 + 보스 자리 + 인서트 2 · 배선 통로 Ø10 (x 440, z 84) 를 C·N·O1·O2 에 직선, 모든 이음 면과 칸 입구에 0.8×45° 챔퍼",
+     "리뷰 D1: 연장관 뒤끝 x 446 (iface 452). 튜브 2가닥은 위아래로 겹쳐 수평면에서 R 10 으로 −y 로 돌아 센서 바브(판과 나란한 radial, 추정)로 감 — 받침 속에 고리 부채꼴 통로 (R 10 ± 2.25, z 80 ± 4) 를 모델링. 모든 점이 z 80 높이 (낮은 점 없음)",
+     "리뷰 D6: 관 멈춤 턱 x 446–448 Ø8.4 (받침 위 반원 + 안장 아래 반원). 받침은 칸 뒤벽 461 까지 (세워 출력 때 앞·뒤 벽에 걸친 다리), 관 홈은 434–446 만",
+     "피토 받침·안장 반원 Ø9.8 (연장관 10 − 0.2), 두 반원 면은 축 ± 0.1 (틈 0.2) → 덮개 나사로 관을 0.2 조여 뭄",
+     "리뷰 D5: 코에서 소켓 위·아래 벽 < 1.2 인 앞쪽을 소켓 폭으로 평평하게 잘라 냄. 리뷰 D7: 소켓 물방울 (+y 45° 지붕, 원 + 0.5 에서 평평)",
+     "modifier 100 % (리뷰 D3 줄임): 소켓 둘레 3 mm (x < 425) / 2 mm (x 425 → 칸 + 2), 칸 둘레 0.9 껍질, 받침 관 홈 · 멈춤 턱 둘레 2 mm 띠, 덮개 인서트 둘레 r 5.1"
+    ],
+    "module": "wing"
+   }
+  },
+  "ail_L1": {
+   "name": "ail_L1",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "gyroid",
+   "construction_note": "rev3.1: 꽉 찬 외형 + 벽 n줄 + 위/아래 층 + 자이로이드 채움 (SLICER_PROFILES) — 질량 = gyroid_mass() (슬라이서 보정 SLICER_CAL) + modifier 100 %",
+   "fill": 0.05,
+   "wall": null,
+   "module": "wing",
+   "slicer_profile": {
+    "walls": 1,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "날개·보조익 (세워 출력). 기본 벽 1줄 0.45 + 자이로이드 5 %. 벽 2줄은 +38 % 무게 (보정 슬라이스 109 → 151 g / 194 mm 조각)"
+   },
+   "mass_breakdown": {
+    "g": 20.6,
+    "shell_g": 13.2,
+    "infill_g": 5.1,
+    "modifier_g": 2.29,
+    "f_eff": 0.0681,
+    "walls": 1,
+    "top": 5,
+    "bottom": 3
+   },
+   "modifier_mm3": 1981.2,
+   "modifier_stl": "stl/ail_L1__mod100.stl",
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(-90, 0, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     584.77,
+     -633.8,
+     70.65
+    ],
+    "max": [
+     649.85,
+     -448.0,
+     87.29
+    ],
+    "size": [
+     65.08,
+     185.8,
+     16.64
+    ]
+   },
+   "bbox_print": [
+    65.08,
+    16.64,
+    185.8
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 71086.1,
+   "area_mm2": 28237.3,
+   "est_mass_g": 20.6,
+   "hardware": {
+    "bore hinge rod Ø3 [확인 필요] (Ø3.2, free rotation), notches at [451.0, 513.1, 575.2, 637.3]": 1,
+    "dowel coupling pin Ø3x30 carbon, hinge+9 (press fit Ø3.0)": 1,
+    "dowel coupling pin Ø3x30 carbon, hinge+20 (press fit Ø3.0)": 1
+   },
+   "hardware_detail": [
+    {
+     "kind": "bore",
+     "pos": [
+      591.25,
+      -448.0,
+      78.491
+     ],
+     "dir": [
+      0.0,
+      -0.9999,
+      0.0124
+     ],
+     "label": "hinge rod Ø3 [확인 필요] (Ø3.2, free rotation), notches at [451.0, 513.1, 575.2, 637.3]",
+     "d": 3.2
+    },
+    {
+     "kind": "dowel",
+     "pos": [
+      600.25,
+      -633.8,
+      79.939
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "coupling pin Ø3x30 carbon, hinge+9 (press fit Ø3.0)",
+     "d": 3.0,
+     "depth": 12.0
+    },
+    {
+     "kind": "dowel",
+     "pos": [
+      611.25,
+      -633.8,
+      78.824
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "coupling pin Ø3x30 carbon, hinge+20 (press fit Ø3.0)",
+     "d": 3.0,
+     "depth": 12.0
+    }
+   ],
+   "stl": "stl/ail_L1.stl",
+   "step": "step/ail_L1.step",
+   "time": "2026-10-07T19:02:34",
+   "meta": {
+    "construction_choice": "gyroid (rev3.1): 꽉 찬 외형, 벽 1줄 0.45 + 위 5 / 아래 3 층 + 자이로이드 5 %. 혀·패드·너클·봉 둘레·혼 자리·서보 칸 둘레·인서트 자리 = modifier 채움 100 % (<파트>__mod100.stl)",
+    "print": "날개폭(y)을 위로 세워 출력 (분할면이 베드), 브림 8 mm, 벽 1 · 자이로이드 5 %, modifier STL 을 같은 원점으로 불러와 채움 100 %",
+    "span": [
+     -448.0,
+     -633.8
+    ],
+    "t_build_s": 0.2,
+    "horn": null,
+    "deviations": [
+     "rev3.1: 날개·보조익 조각 = 꽉 찬 외형 + 벽 1줄 · 자이로이드 5 % (사용자 결정). 리브·경량 구멍·튜브 웨브·칼라 코드는 지움. 강도 국부 보강 = modifier 100 %",
+     "분할·이음 위치는 iface 함수(iface_split.wing_y/aileron_y, iface_wing_node.tongue_x/node_face_y/node_in_y/node_clamps, iface_wing_fus, iface_ctrl) 그대로. 숫자 복사 없음",
+     "보조익 힌지: 카본 봉 Ø3 [확인 필요 R1] 이 고정면 너클 9개/쪽(aileron_knuckles, 폭 6) 과 보조익 앞전 Ø3.2 구멍을 꿰는 방식. 분할선 위 너클(637.3, 831.2)은 두 날개 조각에 반씩 붙음(3 + 3). 너클 아래쪽(출력 때 아래) 45° 받침, 보조익 노치는 앞쪽(x < 힌지축) 전체 + 봉 둘레 r 3.5, 위쪽 45° 모따기 (세워 출력 오버행 ≤ 4)",
+     "보조익 조각끼리 Ø3×30 카본 핀 2개(힌지축 뒤 9 · 20). 봉이 모든 조각을 꿰므로 핀은 비틀림만 전달 (조각 사이 틈 = 너클 6 + 2 × 0.5 = 7)",
+     "보조익 앞: 힌지축 둥근 코(r = 힌지 위치 반두께) + 날개 쪽 둥근 홈(r + 1.2) — rev3 그대로",
+     "노출 혼 (iface_ctrl.horn_sites horn_ail): 아랫면 주머니 22.3 × 8.3, 천장 = 주머니 뒤끝 겉면 z + 3.0 (평평; 리뷰 D4 → 돌출 뒤 5.0 · 앞 약 4.3, iface 자리보다 약 0.35 높음 = 조립 그림의 혼이 0.35 떠 보임). 나사 M3×8 윗면에서: 카운터보어 Ø6 를 두께에 맞게 깊게(머리 밑 바닥 1.6 → 혼 인서트 물림 6.4), 머리는 윗면 아래로 숨음 (돌출 0)",
+     "서보 [확인 필요 B11]: SERVO_CLASS aileron 외곽 상자로 칸만 (꽉 찬 날개에서 칸을 파냄). 서보선 = 서보 칸 → 배선 Ø13 (OR2 뿌리 → OR1 → N → C 연속 구멍)",
+     "노드 구간 wing_N: 클램프 창 2개(외곽 + 0.3, 위아래 관통). 클램프 혀 주머니 + 아랫면 M3×8 은 iface node_clamps skin_tabs/skin_screws 그대로 — 그런데 그 혀가 스파 구멍과 겹침 (보고서 참고)",
+     "힌지봉 Ø3: OR1 뿌리면에서 넣어 OR3 막힌 끝(y2 + 8)까지. 뿌리 입구는 wing_N 이 덮음 (N 을 붙이기 전에 봉을 넣음)",
+     "필렛: iface_fillet 끝 |y| 103 < 스텁 끝면 104.2 → 날개 조각에는 필렛 없음",
+     "리뷰 D2 (임시 보강): wing_N 뒤 튜브 끝 2곳(중앙 y ..yIn+insR, 바깥 yOut−insR..)에 modifier 슬리브 r 6.5 + 위아래 외피까지 세로 웨브 폭 3 (100 %). 근본 해결(튜브 길이·연결 튜브)은 통합·노드 담당",
+     "리뷰 D3: 너클 뿌리 modifier = 칸 앞벽 앞 4 mm (리뷰 최소안, 무게 관문) · 너클 폭 6 · 위아래 외피까지 (너클이 5 % 자이로이드가 아니라 외피 벽에 붙음)",
+     "피토 2개 (CR-P1 제안, rev3.3 대기 — 기본 꺼짐, WING_PITOT=1 + 다른 CAD_OUT 으로만 만듦): iface_pitot 값 + 리뷰 수정. OR2/OL2 에 소켓 Ø10.2 (앞전 → x 434) · 센서 칸 x 434–461 y 698–752 (iface 711 → 698, D2 커넥터·선 자리) · 지붕 = 윗면 − 2 (iface 평평 92 → 최소 92, D1) · 덮개 자리 1.2 + 보스 자리 + 인서트 2 · 배선 통로 Ø10 (x 440, z 84) 를 C·N·O1·O2 에 직선, 모든 이음 면과 칸 입구에 0.8×45° 챔퍼",
+     "리뷰 D1: 연장관 뒤끝 x 446 (iface 452). 튜브 2가닥은 위아래로 겹쳐 수평면에서 R 10 으로 −y 로 돌아 센서 바브(판과 나란한 radial, 추정)로 감 — 받침 속에 고리 부채꼴 통로 (R 10 ± 2.25, z 80 ± 4) 를 모델링. 모든 점이 z 80 높이 (낮은 점 없음)",
+     "리뷰 D6: 관 멈춤 턱 x 446–448 Ø8.4 (받침 위 반원 + 안장 아래 반원). 받침은 칸 뒤벽 461 까지 (세워 출력 때 앞·뒤 벽에 걸친 다리), 관 홈은 434–446 만",
+     "피토 받침·안장 반원 Ø9.8 (연장관 10 − 0.2), 두 반원 면은 축 ± 0.1 (틈 0.2) → 덮개 나사로 관을 0.2 조여 뭄",
+     "리뷰 D5: 코에서 소켓 위·아래 벽 < 1.2 인 앞쪽을 소켓 폭으로 평평하게 잘라 냄. 리뷰 D7: 소켓 물방울 (+y 45° 지붕, 원 + 0.5 에서 평평)",
+     "modifier 100 % (리뷰 D3 줄임): 소켓 둘레 3 mm (x < 425) / 2 mm (x 425 → 칸 + 2), 칸 둘레 0.9 껍질, 받침 관 홈 · 멈춤 턱 둘레 2 mm 띠, 덮개 인서트 둘레 r 5.1"
+    ],
+    "module": "wing"
+   }
+  },
+  "ail_L2": {
+   "name": "ail_L2",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "gyroid",
+   "construction_note": "rev3.1: 꽉 찬 외형 + 벽 n줄 + 위/아래 층 + 자이로이드 채움 (SLICER_PROFILES) — 질량 = gyroid_mass() (슬라이서 보정 SLICER_CAL) + modifier 100 %",
+   "fill": 0.05,
+   "wall": null,
+   "module": "wing",
+   "slicer_profile": {
+    "walls": 1,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "날개·보조익 (세워 출력). 기본 벽 1줄 0.45 + 자이로이드 5 %. 벽 2줄은 +38 % 무게 (보정 슬라이스 109 → 151 g / 194 mm 조각)"
+   },
+   "mass_breakdown": {
+    "g": 23.43,
+    "shell_g": 13.76,
+    "infill_g": 5.07,
+    "modifier_g": 4.6,
+    "f_eff": 0.0681,
+    "walls": 1,
+    "top": 5,
+    "bottom": 3
+   },
+   "modifier_mm3": 3980.4,
+   "modifier_stl": "stl/ail_L2__mod100.stl",
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(-90, 0, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     584.77,
+     -827.7,
+     74.24
+    ],
+    "max": [
+     650.04,
+     -640.8,
+     89.69
+    ],
+    "size": [
+     65.27,
+     186.9,
+     15.45
+    ]
+   },
+   "bbox_print": [
+    65.27,
+    15.45,
+    186.9
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 71083.9,
+   "area_mm2": 29120.7,
+   "est_mass_g": 23.4,
+   "hardware": {
+    "bore hinge rod Ø3 [확인 필요] (Ø3.2, free rotation), notches at [637.3, 701.9, 766.6, 831.2]": 1,
+    "dowel coupling pin Ø3x30 carbon, hinge+9 (slip fit Ø3.2)": 1,
+    "dowel coupling pin Ø3x30 carbon, hinge+20 (slip fit Ø3.2)": 1,
+    "dowel coupling pin Ø3x30 carbon, hinge+9 (press fit Ø3.0)": 1,
+    "dowel coupling pin Ø3x30 carbon, hinge+20 (press fit Ø3.0)": 1,
+    "screw M3x8 SHCS exposed horn (upper surface, head recessed) -> insert in PLA horn (parts_small horn_ail)": 1
+   },
+   "hardware_detail": [
+    {
+     "kind": "bore",
+     "pos": [
+      591.25,
+      -640.8,
+      80.878
+     ],
+     "dir": [
+      0.0,
+      -0.9999,
+      0.0124
+     ],
+     "label": "hinge rod Ø3 [확인 필요] (Ø3.2, free rotation), notches at [637.3, 701.9, 766.6, 831.2]",
+     "d": 3.2
+    },
+    {
+     "kind": "dowel",
+     "pos": [
+      600.25,
+      -640.8,
+      80.033
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "coupling pin Ø3x30 carbon, hinge+9 (slip fit Ø3.2)",
+     "d": 3.2,
+     "depth": 12.0
+    },
+    {
+     "kind": "dowel",
+     "pos": [
+      611.25,
+      -640.8,
+      78.926
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "coupling pin Ø3x30 carbon, hinge+20 (slip fit Ø3.2)",
+     "d": 3.2,
+     "depth": 12.0
+    },
+    {
+     "kind": "dowel",
+     "pos": [
+      600.25,
+      -827.7,
+      82.527
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "coupling pin Ø3x30 carbon, hinge+9 (press fit Ø3.0)",
+     "d": 3.0,
+     "depth": 12.0
+    },
+    {
+     "kind": "dowel",
+     "pos": [
+      611.25,
+      -827.7,
+      81.645
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "label": "coupling pin Ø3x30 carbon, hinge+20 (press fit Ø3.0)",
+     "d": 3.0,
+     "depth": 12.0
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      600.85,
+      -719.5,
+      86.292
+     ],
+     "dir": [
+      0.0,
+      -0.0,
+      -1.0
+     ],
+     "id": "horn-ail@L",
+     "label": "M3x8 SHCS exposed horn (upper surface, head recessed) -> insert in PLA horn (parts_small horn_ail)",
+     "d": 3.5,
+     "length": 7.04,
+     "screw_len": 8,
+     "head_surface": "upper",
+     "counterbore": [
+      6.0,
+      5.44
+     ]
+    }
+   ],
+   "stl": "stl/ail_L2.stl",
+   "step": "step/ail_L2.step",
+   "time": "2026-10-07T19:02:34",
+   "meta": {
+    "construction_choice": "gyroid (rev3.1): 꽉 찬 외형, 벽 1줄 0.45 + 위 5 / 아래 3 층 + 자이로이드 5 %. 혀·패드·너클·봉 둘레·혼 자리·서보 칸 둘레·인서트 자리 = modifier 채움 100 % (<파트>__mod100.stl)",
+    "print": "날개폭(y)을 위로 세워 출력 (분할면이 베드), 브림 8 mm, 벽 1 · 자이로이드 5 %, modifier STL 을 같은 원점으로 불러와 채움 100 %",
+    "span": [
+     -640.8,
+     -827.7
+    ],
+    "t_build_s": 0.3,
+    "horn": {
+     "site": "horn_ail_R",
+     "pocket_x": [
+      595.7,
+      618.0
+     ],
+     "pocket_y": [
+      715.35,
+      723.65
+     ],
+     "pocket_ceiling_z": 79.25,
+     "pocket_depth_fore_aft": [
+      3.69,
+      3.0
+     ],
+     "protrude_fore_aft": [
+      4.31,
+      5.0
+     ],
+     "ceiling_above_iface_site": 0.28,
+     "screw_x": 600.85,
+     "counterbore_depth": 5.44,
+     "floor_under_head": 1.6,
+     "engagement_in_horn": 6.4,
+     "thick_at_screw": 10.52,
+     "protrude_nominal": 5.0,
+     "thick_ok": true,
+     "thin_at_aft_end": 6.31
+    },
+    "deviations": [
+     "rev3.1: 날개·보조익 조각 = 꽉 찬 외형 + 벽 1줄 · 자이로이드 5 % (사용자 결정). 리브·경량 구멍·튜브 웨브·칼라 코드는 지움. 강도 국부 보강 = modifier 100 %",
+     "분할·이음 위치는 iface 함수(iface_split.wing_y/aileron_y, iface_wing_node.tongue_x/node_face_y/node_in_y/node_clamps, iface_wing_fus, iface_ctrl) 그대로. 숫자 복사 없음",
+     "보조익 힌지: 카본 봉 Ø3 [확인 필요 R1] 이 고정면 너클 9개/쪽(aileron_knuckles, 폭 6) 과 보조익 앞전 Ø3.2 구멍을 꿰는 방식. 분할선 위 너클(637.3, 831.2)은 두 날개 조각에 반씩 붙음(3 + 3). 너클 아래쪽(출력 때 아래) 45° 받침, 보조익 노치는 앞쪽(x < 힌지축) 전체 + 봉 둘레 r 3.5, 위쪽 45° 모따기 (세워 출력 오버행 ≤ 4)",
+     "보조익 조각끼리 Ø3×30 카본 핀 2개(힌지축 뒤 9 · 20). 봉이 모든 조각을 꿰므로 핀은 비틀림만 전달 (조각 사이 틈 = 너클 6 + 2 × 0.5 = 7)",
+     "보조익 앞: 힌지축 둥근 코(r = 힌지 위치 반두께) + 날개 쪽 둥근 홈(r + 1.2) — rev3 그대로",
+     "노출 혼 (iface_ctrl.horn_sites horn_ail): 아랫면 주머니 22.3 × 8.3, 천장 = 주머니 뒤끝 겉면 z + 3.0 (평평; 리뷰 D4 → 돌출 뒤 5.0 · 앞 약 4.3, iface 자리보다 약 0.35 높음 = 조립 그림의 혼이 0.35 떠 보임). 나사 M3×8 윗면에서: 카운터보어 Ø6 를 두께에 맞게 깊게(머리 밑 바닥 1.6 → 혼 인서트 물림 6.4), 머리는 윗면 아래로 숨음 (돌출 0)",
+     "서보 [확인 필요 B11]: SERVO_CLASS aileron 외곽 상자로 칸만 (꽉 찬 날개에서 칸을 파냄). 서보선 = 서보 칸 → 배선 Ø13 (OR2 뿌리 → OR1 → N → C 연속 구멍)",
+     "노드 구간 wing_N: 클램프 창 2개(외곽 + 0.3, 위아래 관통). 클램프 혀 주머니 + 아랫면 M3×8 은 iface node_clamps skin_tabs/skin_screws 그대로 — 그런데 그 혀가 스파 구멍과 겹침 (보고서 참고)",
+     "힌지봉 Ø3: OR1 뿌리면에서 넣어 OR3 막힌 끝(y2 + 8)까지. 뿌리 입구는 wing_N 이 덮음 (N 을 붙이기 전에 봉을 넣음)",
+     "필렛: iface_fillet 끝 |y| 103 < 스텁 끝면 104.2 → 날개 조각에는 필렛 없음",
+     "리뷰 D2 (임시 보강): wing_N 뒤 튜브 끝 2곳(중앙 y ..yIn+insR, 바깥 yOut−insR..)에 modifier 슬리브 r 6.5 + 위아래 외피까지 세로 웨브 폭 3 (100 %). 근본 해결(튜브 길이·연결 튜브)은 통합·노드 담당",
+     "리뷰 D3: 너클 뿌리 modifier = 칸 앞벽 앞 4 mm (리뷰 최소안, 무게 관문) · 너클 폭 6 · 위아래 외피까지 (너클이 5 % 자이로이드가 아니라 외피 벽에 붙음)",
+     "피토 2개 (CR-P1 제안, rev3.3 대기 — 기본 꺼짐, WING_PITOT=1 + 다른 CAD_OUT 으로만 만듦): iface_pitot 값 + 리뷰 수정. OR2/OL2 에 소켓 Ø10.2 (앞전 → x 434) · 센서 칸 x 434–461 y 698–752 (iface 711 → 698, D2 커넥터·선 자리) · 지붕 = 윗면 − 2 (iface 평평 92 → 최소 92, D1) · 덮개 자리 1.2 + 보스 자리 + 인서트 2 · 배선 통로 Ø10 (x 440, z 84) 를 C·N·O1·O2 에 직선, 모든 이음 면과 칸 입구에 0.8×45° 챔퍼",
+     "리뷰 D1: 연장관 뒤끝 x 446 (iface 452). 튜브 2가닥은 위아래로 겹쳐 수평면에서 R 10 으로 −y 로 돌아 센서 바브(판과 나란한 radial, 추정)로 감 — 받침 속에 고리 부채꼴 통로 (R 10 ± 2.25, z 80 ± 4) 를 모델링. 모든 점이 z 80 높이 (낮은 점 없음)",
+     "리뷰 D6: 관 멈춤 턱 x 446–448 Ø8.4 (받침 위 반원 + 안장 아래 반원). 받침은 칸 뒤벽 461 까지 (세워 출력 때 앞·뒤 벽에 걸친 다리), 관 홈은 434–446 만",
+     "피토 받침·안장 반원 Ø9.8 (연장관 10 − 0.2), 두 반원 면은 축 ± 0.1 (틈 0.2) → 덮개 나사로 관을 0.2 조여 뭄",
+     "리뷰 D5: 코에서 소켓 위·아래 벽 < 1.2 인 앞쪽을 소켓 폭으로 평평하게 잘라 냄. 리뷰 D7: 소켓 물방울 (+y 45° 지붕, 원 + 0.5 에서 평평)",
+     "modifier 100 % (리뷰 D3 줄임): 소켓 둘레 3 mm (x < 425) / 2 mm (x 425 → 칸 + 2), 칸 둘레 0.9 껍질, 받침 관 홈 · 멈춤 턱 둘레 2 mm 띠, 덮개 인서트 둘레 r 5.1"
+    ],
+    "module": "wing"
+   }
+  },
+  "ail_L3": {
+   "name": "ail_L3",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "gyroid",
+   "construction_note": "rev3.1: 꽉 찬 외형 + 벽 n줄 + 위/아래 층 + 자이로이드 채움 (SLICER_PROFILES) — 질량 = gyroid_mass() (슬라이서 보정 SLICER_CAL) + modifier 100 %",
+   "fill": 0.05,
+   "wall": null,
+   "module": "wing",
+   "slicer_profile": {
+    "walls": 1,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "날개·보조익 (세워 출력). 기본 벽 1줄 0.45 + 자이로이드 5 %. 벽 2줄은 +38 % 무게 (보정 슬라이스 109 → 151 g / 194 mm 조각)"
+   },
+   "mass_breakdown": {
+    "g": 15.76,
+    "shell_g": 10.25,
+    "infill_g": 3.57,
+    "modifier_g": 1.93,
+    "f_eff": 0.0681,
+    "walls": 1,
+    "top": 5,
+    "bottom": 3
+   },
+   "modifier_mm3": 1673.7,
+   "modifier_stl": "stl/ail_L3__mod100.stl",
+   "orientation": "Rotation: (position=(0, 0, 0), orientation=(-90, 0, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     584.77,
+     -1009.08,
+     76.8
+    ],
+    "max": [
+     650.16,
+     -834.7,
+     91.19
+    ],
+    "size": [
+     65.39,
+     174.38,
+     14.39
+    ]
+   },
+   "bbox_print": [
+    65.39,
+    14.39,
+    174.38
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 50570.0,
+   "area_mm2": 21603.0,
+   "est_mass_g": 15.8,
+   "hardware": {
+    "bore hinge rod Ø3 [확인 필요] (Ø3.2, free rotation), notches at [831.2, 889.6, 948.0]": 1,
+    "dowel coupling pin Ø3x30 carbon, hinge+9 (slip fit Ø3.2)": 1,
+    "dowel coupling pin Ø3x30 carbon, hinge+20 (slip fit Ø3.2)": 1
+   },
+   "hardware_detail": [
+    {
+     "kind": "bore",
+     "pos": [
+      591.25,
+      -834.7,
+      83.279
+     ],
+     "dir": [
+      0.0,
+      -0.9999,
+      0.0124
+     ],
+     "label": "hinge rod Ø3 [확인 필요] (Ø3.2, free rotation), notches at [831.2, 889.6, 948.0]",
+     "d": 3.2
+    },
+    {
+     "kind": "dowel",
+     "pos": [
+      600.25,
+      -834.7,
+      82.62
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "coupling pin Ø3x30 carbon, hinge+9 (slip fit Ø3.2)",
+     "d": 3.2,
+     "depth": 12.0
+    },
+    {
+     "kind": "dowel",
+     "pos": [
+      611.25,
+      -834.7,
+      81.746
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "label": "coupling pin Ø3x30 carbon, hinge+20 (slip fit Ø3.2)",
+     "d": 3.2,
+     "depth": 12.0
+    }
+   ],
+   "stl": "stl/ail_L3.stl",
+   "step": "step/ail_L3.step",
+   "time": "2026-10-07T19:02:34",
+   "meta": {
+    "construction_choice": "gyroid (rev3.1): 꽉 찬 외형, 벽 1줄 0.45 + 위 5 / 아래 3 층 + 자이로이드 5 %. 혀·패드·너클·봉 둘레·혼 자리·서보 칸 둘레·인서트 자리 = modifier 채움 100 % (<파트>__mod100.stl)",
+    "print": "날개폭(y)을 위로 세워 출력 (분할면이 베드), 브림 8 mm, 벽 1 · 자이로이드 5 %, modifier STL 을 같은 원점으로 불러와 채움 100 %",
+    "span": [
+     -834.7,
+     -951.0
+    ],
+    "t_build_s": 0.2,
+    "horn": null,
+    "deviations": [
+     "rev3.1: 날개·보조익 조각 = 꽉 찬 외형 + 벽 1줄 · 자이로이드 5 % (사용자 결정). 리브·경량 구멍·튜브 웨브·칼라 코드는 지움. 강도 국부 보강 = modifier 100 %",
+     "분할·이음 위치는 iface 함수(iface_split.wing_y/aileron_y, iface_wing_node.tongue_x/node_face_y/node_in_y/node_clamps, iface_wing_fus, iface_ctrl) 그대로. 숫자 복사 없음",
+     "보조익 힌지: 카본 봉 Ø3 [확인 필요 R1] 이 고정면 너클 9개/쪽(aileron_knuckles, 폭 6) 과 보조익 앞전 Ø3.2 구멍을 꿰는 방식. 분할선 위 너클(637.3, 831.2)은 두 날개 조각에 반씩 붙음(3 + 3). 너클 아래쪽(출력 때 아래) 45° 받침, 보조익 노치는 앞쪽(x < 힌지축) 전체 + 봉 둘레 r 3.5, 위쪽 45° 모따기 (세워 출력 오버행 ≤ 4)",
+     "보조익 조각끼리 Ø3×30 카본 핀 2개(힌지축 뒤 9 · 20). 봉이 모든 조각을 꿰므로 핀은 비틀림만 전달 (조각 사이 틈 = 너클 6 + 2 × 0.5 = 7)",
+     "보조익 앞: 힌지축 둥근 코(r = 힌지 위치 반두께) + 날개 쪽 둥근 홈(r + 1.2) — rev3 그대로",
+     "노출 혼 (iface_ctrl.horn_sites horn_ail): 아랫면 주머니 22.3 × 8.3, 천장 = 주머니 뒤끝 겉면 z + 3.0 (평평; 리뷰 D4 → 돌출 뒤 5.0 · 앞 약 4.3, iface 자리보다 약 0.35 높음 = 조립 그림의 혼이 0.35 떠 보임). 나사 M3×8 윗면에서: 카운터보어 Ø6 를 두께에 맞게 깊게(머리 밑 바닥 1.6 → 혼 인서트 물림 6.4), 머리는 윗면 아래로 숨음 (돌출 0)",
+     "서보 [확인 필요 B11]: SERVO_CLASS aileron 외곽 상자로 칸만 (꽉 찬 날개에서 칸을 파냄). 서보선 = 서보 칸 → 배선 Ø13 (OR2 뿌리 → OR1 → N → C 연속 구멍)",
+     "노드 구간 wing_N: 클램프 창 2개(외곽 + 0.3, 위아래 관통). 클램프 혀 주머니 + 아랫면 M3×8 은 iface node_clamps skin_tabs/skin_screws 그대로 — 그런데 그 혀가 스파 구멍과 겹침 (보고서 참고)",
+     "힌지봉 Ø3: OR1 뿌리면에서 넣어 OR3 막힌 끝(y2 + 8)까지. 뿌리 입구는 wing_N 이 덮음 (N 을 붙이기 전에 봉을 넣음)",
+     "필렛: iface_fillet 끝 |y| 103 < 스텁 끝면 104.2 → 날개 조각에는 필렛 없음",
+     "리뷰 D2 (임시 보강): wing_N 뒤 튜브 끝 2곳(중앙 y ..yIn+insR, 바깥 yOut−insR..)에 modifier 슬리브 r 6.5 + 위아래 외피까지 세로 웨브 폭 3 (100 %). 근본 해결(튜브 길이·연결 튜브)은 통합·노드 담당",
+     "리뷰 D3: 너클 뿌리 modifier = 칸 앞벽 앞 4 mm (리뷰 최소안, 무게 관문) · 너클 폭 6 · 위아래 외피까지 (너클이 5 % 자이로이드가 아니라 외피 벽에 붙음)",
+     "피토 2개 (CR-P1 제안, rev3.3 대기 — 기본 꺼짐, WING_PITOT=1 + 다른 CAD_OUT 으로만 만듦): iface_pitot 값 + 리뷰 수정. OR2/OL2 에 소켓 Ø10.2 (앞전 → x 434) · 센서 칸 x 434–461 y 698–752 (iface 711 → 698, D2 커넥터·선 자리) · 지붕 = 윗면 − 2 (iface 평평 92 → 최소 92, D1) · 덮개 자리 1.2 + 보스 자리 + 인서트 2 · 배선 통로 Ø10 (x 440, z 84) 를 C·N·O1·O2 에 직선, 모든 이음 면과 칸 입구에 0.8×45° 챔퍼",
+     "리뷰 D1: 연장관 뒤끝 x 446 (iface 452). 튜브 2가닥은 위아래로 겹쳐 수평면에서 R 10 으로 −y 로 돌아 센서 바브(판과 나란한 radial, 추정)로 감 — 받침 속에 고리 부채꼴 통로 (R 10 ± 2.25, z 80 ± 4) 를 모델링. 모든 점이 z 80 높이 (낮은 점 없음)",
+     "리뷰 D6: 관 멈춤 턱 x 446–448 Ø8.4 (받침 위 반원 + 안장 아래 반원). 받침은 칸 뒤벽 461 까지 (세워 출력 때 앞·뒤 벽에 걸친 다리), 관 홈은 434–446 만",
+     "피토 받침·안장 반원 Ø9.8 (연장관 10 − 0.2), 두 반원 면은 축 ± 0.1 (틈 0.2) → 덮개 나사로 관을 0.2 조여 뭄",
+     "리뷰 D5: 코에서 소켓 위·아래 벽 < 1.2 인 앞쪽을 소켓 폭으로 평평하게 잘라 냄. 리뷰 D7: 소켓 물방울 (+y 45° 지붕, 원 + 0.5 에서 평평)",
+     "modifier 100 % (리뷰 D3 줄임): 소켓 둘레 3 mm (x < 425) / 2 mm (x 425 → 칸 + 2), 칸 둘레 0.9 껍질, 받침 관 홈 · 멈춤 턱 둘레 2 mm 띠, 덮개 인서트 둘레 r 5.1"
+    ],
+    "module": "wing"
+   }
+  },
+  "servo_cover_L": {
+   "name": "servo_cover_L",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "gyroid",
+   "construction_note": "rev3.1: 꽉 찬 외형 + 벽 n줄 + 위/아래 층 + 자이로이드 채움 (SLICER_PROFILES) — 질량 = gyroid_mass() (슬라이서 보정 SLICER_CAL) + modifier 100 %",
+   "fill": 0.05,
+   "wall": null,
+   "module": "wing",
+   "slicer_profile": {
+    "walls": 3,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "노드 클램프·꼬리 이음(포드·플러그)·방화벽·FC 판·혼. 벽 3~5줄, 인서트·클램프 자리는 modifier 100 %"
+   },
+   "mass_breakdown": {
+    "g": 5.27,
+    "shell_g": 5.27,
+    "infill_g": 0.0,
+    "modifier_g": 0.0,
+    "f_eff": 0.0681,
+    "walls": 3,
+    "top": 5,
+    "bottom": 3
+   },
+   "modifier_mm3": 0.0,
+   "modifier_stl": null,
+   "orientation": "Location: (position=(-523.908, 699.696, -38.4755), orientation=(0.27931, 3.20258, 0))",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     497.31,
+     -734.0,
+     69.77
+    ],
+    "max": [
+     544.12,
+     -661.19,
+     76.69
+    ],
+    "size": [
+     46.81,
+     72.81,
+     6.92
+    ]
+   },
+   "bbox_print": [
+    46.8,
+    72.8,
+    5.25
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 4253.1,
+   "area_mm2": 7309.9,
+   "est_mass_g": 5.3,
+   "hardware": {
+    "screw M3x8 SHCS servo cover (lower surface, head flush)": 2
+   },
+   "hardware_detail": [
+    {
+     "kind": "screw",
+     "pos": [
+      520.759,
+      -667.2,
+      70.932
+     ],
+     "dir": [
+      -0.0559,
+      0.0049,
+      0.9984
+     ],
+     "id": "servo-cover@L-1",
+     "label": "M3x8 SHCS servo cover (lower surface, head flush)",
+     "d": 3.5,
+     "length": 5.2,
+     "screw_len": 8,
+     "head_surface": "lower",
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      520.742,
+      -728.0,
+      71.228
+     ],
+     "dir": [
+      -0.0559,
+      0.0049,
+      0.9984
+     ],
+     "id": "servo-cover@L-2",
+     "label": "M3x8 SHCS servo cover (lower surface, head flush)",
+     "d": 3.5,
+     "length": 5.2,
+     "screw_len": 8,
+     "head_surface": "lower",
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    }
+   ],
+   "stl": "stl/servo_cover_L.stl",
+   "step": "step/servo_cover_L.step",
+   "time": "2026-10-07T19:02:35",
+   "meta": {
+    "notes": "M3×8 2개 (카운터보어 Ø6×3.2, 머리 플러시), 푸시로드 슬롯. 바깥면 = 날개 아랫면 (OML)",
+    "print": "바깥면을 베드에, 블록 프로필 (벽 3 · 자이로이드 5 %) — 판 1.2 라 사실상 꽉 참",
+    "deviations": [
+     "rev3.1: 날개·보조익 조각 = 꽉 찬 외형 + 벽 1줄 · 자이로이드 5 % (사용자 결정). 리브·경량 구멍·튜브 웨브·칼라 코드는 지움. 강도 국부 보강 = modifier 100 %",
+     "분할·이음 위치는 iface 함수(iface_split.wing_y/aileron_y, iface_wing_node.tongue_x/node_face_y/node_in_y/node_clamps, iface_wing_fus, iface_ctrl) 그대로. 숫자 복사 없음",
+     "보조익 힌지: 카본 봉 Ø3 [확인 필요 R1] 이 고정면 너클 9개/쪽(aileron_knuckles, 폭 6) 과 보조익 앞전 Ø3.2 구멍을 꿰는 방식. 분할선 위 너클(637.3, 831.2)은 두 날개 조각에 반씩 붙음(3 + 3). 너클 아래쪽(출력 때 아래) 45° 받침, 보조익 노치는 앞쪽(x < 힌지축) 전체 + 봉 둘레 r 3.5, 위쪽 45° 모따기 (세워 출력 오버행 ≤ 4)",
+     "보조익 조각끼리 Ø3×30 카본 핀 2개(힌지축 뒤 9 · 20). 봉이 모든 조각을 꿰므로 핀은 비틀림만 전달 (조각 사이 틈 = 너클 6 + 2 × 0.5 = 7)",
+     "보조익 앞: 힌지축 둥근 코(r = 힌지 위치 반두께) + 날개 쪽 둥근 홈(r + 1.2) — rev3 그대로",
+     "노출 혼 (iface_ctrl.horn_sites horn_ail): 아랫면 주머니 22.3 × 8.3, 천장 = 주머니 뒤끝 겉면 z + 3.0 (평평; 리뷰 D4 → 돌출 뒤 5.0 · 앞 약 4.3, iface 자리보다 약 0.35 높음 = 조립 그림의 혼이 0.35 떠 보임). 나사 M3×8 윗면에서: 카운터보어 Ø6 를 두께에 맞게 깊게(머리 밑 바닥 1.6 → 혼 인서트 물림 6.4), 머리는 윗면 아래로 숨음 (돌출 0)",
+     "서보 [확인 필요 B11]: SERVO_CLASS aileron 외곽 상자로 칸만 (꽉 찬 날개에서 칸을 파냄). 서보선 = 서보 칸 → 배선 Ø13 (OR2 뿌리 → OR1 → N → C 연속 구멍)",
+     "노드 구간 wing_N: 클램프 창 2개(외곽 + 0.3, 위아래 관통). 클램프 혀 주머니 + 아랫면 M3×8 은 iface node_clamps skin_tabs/skin_screws 그대로 — 그런데 그 혀가 스파 구멍과 겹침 (보고서 참고)",
+     "힌지봉 Ø3: OR1 뿌리면에서 넣어 OR3 막힌 끝(y2 + 8)까지. 뿌리 입구는 wing_N 이 덮음 (N 을 붙이기 전에 봉을 넣음)",
+     "필렛: iface_fillet 끝 |y| 103 < 스텁 끝면 104.2 → 날개 조각에는 필렛 없음",
+     "리뷰 D2 (임시 보강): wing_N 뒤 튜브 끝 2곳(중앙 y ..yIn+insR, 바깥 yOut−insR..)에 modifier 슬리브 r 6.5 + 위아래 외피까지 세로 웨브 폭 3 (100 %). 근본 해결(튜브 길이·연결 튜브)은 통합·노드 담당",
+     "리뷰 D3: 너클 뿌리 modifier = 칸 앞벽 앞 4 mm (리뷰 최소안, 무게 관문) · 너클 폭 6 · 위아래 외피까지 (너클이 5 % 자이로이드가 아니라 외피 벽에 붙음)",
+     "피토 2개 (CR-P1 제안, rev3.3 대기 — 기본 꺼짐, WING_PITOT=1 + 다른 CAD_OUT 으로만 만듦): iface_pitot 값 + 리뷰 수정. OR2/OL2 에 소켓 Ø10.2 (앞전 → x 434) · 센서 칸 x 434–461 y 698–752 (iface 711 → 698, D2 커넥터·선 자리) · 지붕 = 윗면 − 2 (iface 평평 92 → 최소 92, D1) · 덮개 자리 1.2 + 보스 자리 + 인서트 2 · 배선 통로 Ø10 (x 440, z 84) 를 C·N·O1·O2 에 직선, 모든 이음 면과 칸 입구에 0.8×45° 챔퍼",
+     "리뷰 D1: 연장관 뒤끝 x 446 (iface 452). 튜브 2가닥은 위아래로 겹쳐 수평면에서 R 10 으로 −y 로 돌아 센서 바브(판과 나란한 radial, 추정)로 감 — 받침 속에 고리 부채꼴 통로 (R 10 ± 2.25, z 80 ± 4) 를 모델링. 모든 점이 z 80 높이 (낮은 점 없음)",
+     "리뷰 D6: 관 멈춤 턱 x 446–448 Ø8.4 (받침 위 반원 + 안장 아래 반원). 받침은 칸 뒤벽 461 까지 (세워 출력 때 앞·뒤 벽에 걸친 다리), 관 홈은 434–446 만",
+     "피토 받침·안장 반원 Ø9.8 (연장관 10 − 0.2), 두 반원 면은 축 ± 0.1 (틈 0.2) → 덮개 나사로 관을 0.2 조여 뭄",
+     "리뷰 D5: 코에서 소켓 위·아래 벽 < 1.2 인 앞쪽을 소켓 폭으로 평평하게 잘라 냄. 리뷰 D7: 소켓 물방울 (+y 45° 지붕, 원 + 0.5 에서 평평)",
+     "modifier 100 % (리뷰 D3 줄임): 소켓 둘레 3 mm (x < 425) / 2 mm (x 425 → 칸 + 2), 칸 둘레 0.9 껍질, 받침 관 홈 · 멈춤 턱 둘레 2 mm 띠, 덮개 인서트 둘레 r 5.1"
+    ],
+    "module": "wing"
+   }
+  },
+  "pitot_cover_L": {
+   "name": "pitot_cover_L",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "gyroid",
+   "construction_note": "rev3.1: 꽉 찬 외형 + 벽 n줄 + 위/아래 층 + 자이로이드 채움 (SLICER_PROFILES) — 질량 = gyroid_mass() (슬라이서 보정 SLICER_CAL) + modifier 100 %",
+   "fill": 0.05,
+   "wall": null,
+   "module": null,
+   "slicer_profile": {
+    "walls": 3,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "노드 클램프·꼬리 이음(포드·플러그)·방화벽·FC 판·혼. 벽 3~5줄, 인서트·클램프 자리는 modifier 100 %"
+   },
+   "mass_breakdown": {
+    "g": 5.46,
+    "shell_g": 5.46,
+    "infill_g": 0.0,
+    "modifier_g": 0.0,
+    "f_eff": 0.0681,
+    "walls": 3,
+    "top": 5,
+    "bottom": 3
+   },
+   "modifier_mm3": 0.0,
+   "modifier_stl": null,
+   "orientation": "Z",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     431.0,
+     -763.0,
+     68.9
+    ],
+    "max": [
+     464.0,
+     -687.0,
+     79.9
+    ],
+    "size": [
+     33.0,
+     76.0,
+     11.0
+    ]
+   },
+   "bbox_print": [
+    33.0,
+    76.0,
+    11.0
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 4404.9,
+   "area_mm2": 6124.1,
+   "est_mass_g": 5.5,
+   "hardware": {
+    "screw M3x8 SHCS pitot cover (lower surface, head flush)": 2,
+    "hole drain Ø1.5": 1
+   },
+   "hardware_detail": [
+    {
+     "kind": "screw",
+     "pos": [
+      455.0,
+      -693.0,
+      69.08
+     ],
+     "dir": [
+      0.0,
+      -0.0,
+      1.0
+     ],
+     "id": "pitot_L-cov-1",
+     "label": "M3x8 SHCS pitot cover (lower surface, head flush)",
+     "d": 3.5,
+     "length": 5.2,
+     "screw_len": 8,
+     "head_surface": "lower",
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      455.0,
+      -757.0,
+      68.95
+     ],
+     "dir": [
+      0.0,
+      -0.0,
+      1.0
+     ],
+     "id": "pitot_L-cov-2",
+     "label": "M3x8 SHCS pitot cover (lower surface, head flush)",
+     "d": 3.5,
+     "length": 5.2,
+     "screw_len": 8,
+     "head_surface": "lower",
+     "counterbore": [
+      6.0,
+      3.2
+     ]
+    },
+    {
+     "kind": "hole",
+     "pos": [
+      456.0,
+      -745.0,
+      68.958
+     ],
+     "dir": [
+      0.0,
+      -0.0,
+      1.0
+     ],
+     "id": "pitot_L-drain",
+     "label": "drain Ø1.5",
+     "d": 1.5
+    }
+   ],
+   "stl": "stl/pitot_cover_L.stl",
+   "step": "step/pitot_cover_L.step",
+   "time": "2026-10-07T19:02:35",
+   "meta": {
+    "notes": "피토 센서 칸 덮개 (CR-P1, iface_pitot): M3×8 2개 (카운터보어 Ø6×3.2, 머리 플러시) → 날개 쪽 인서트, 안장 = 연장관 아랫반원 Ø9.8 (날개 받침과 함께 관을 0.2 조여 뭄), 배수 Ø1.5. 센서 Matek ASPD-DLVR 를 안쪽 면 센서 구역에 폼 테이프. 바깥면 = 날개 아랫면 (OML)",
+    "print": "바깥면을 베드에 (Z 그대로), 블록 프로필 (벽 3 · 자이로이드 5 %) — 판 1.2 · 보스 · 안장이라 사실상 꽉 참",
+    "deviations": [
+     "rev3.1: 날개·보조익 조각 = 꽉 찬 외형 + 벽 1줄 · 자이로이드 5 % (사용자 결정). 리브·경량 구멍·튜브 웨브·칼라 코드는 지움. 강도 국부 보강 = modifier 100 %",
+     "분할·이음 위치는 iface 함수(iface_split.wing_y/aileron_y, iface_wing_node.tongue_x/node_face_y/node_in_y/node_clamps, iface_wing_fus, iface_ctrl) 그대로. 숫자 복사 없음",
+     "보조익 힌지: 카본 봉 Ø3 [확인 필요 R1] 이 고정면 너클 9개/쪽(aileron_knuckles, 폭 6) 과 보조익 앞전 Ø3.2 구멍을 꿰는 방식. 분할선 위 너클(637.3, 831.2)은 두 날개 조각에 반씩 붙음(3 + 3). 너클 아래쪽(출력 때 아래) 45° 받침, 보조익 노치는 앞쪽(x < 힌지축) 전체 + 봉 둘레 r 3.5, 위쪽 45° 모따기 (세워 출력 오버행 ≤ 4)",
+     "보조익 조각끼리 Ø3×30 카본 핀 2개(힌지축 뒤 9 · 20). 봉이 모든 조각을 꿰므로 핀은 비틀림만 전달 (조각 사이 틈 = 너클 6 + 2 × 0.5 = 7)",
+     "보조익 앞: 힌지축 둥근 코(r = 힌지 위치 반두께) + 날개 쪽 둥근 홈(r + 1.2) — rev3 그대로",
+     "노출 혼 (iface_ctrl.horn_sites horn_ail): 아랫면 주머니 22.3 × 8.3, 천장 = 주머니 뒤끝 겉면 z + 3.0 (평평; 리뷰 D4 → 돌출 뒤 5.0 · 앞 약 4.3, iface 자리보다 약 0.35 높음 = 조립 그림의 혼이 0.35 떠 보임). 나사 M3×8 윗면에서: 카운터보어 Ø6 를 두께에 맞게 깊게(머리 밑 바닥 1.6 → 혼 인서트 물림 6.4), 머리는 윗면 아래로 숨음 (돌출 0)",
+     "서보 [확인 필요 B11]: SERVO_CLASS aileron 외곽 상자로 칸만 (꽉 찬 날개에서 칸을 파냄). 서보선 = 서보 칸 → 배선 Ø13 (OR2 뿌리 → OR1 → N → C 연속 구멍)",
+     "노드 구간 wing_N: 클램프 창 2개(외곽 + 0.3, 위아래 관통). 클램프 혀 주머니 + 아랫면 M3×8 은 iface node_clamps skin_tabs/skin_screws 그대로 — 그런데 그 혀가 스파 구멍과 겹침 (보고서 참고)",
+     "힌지봉 Ø3: OR1 뿌리면에서 넣어 OR3 막힌 끝(y2 + 8)까지. 뿌리 입구는 wing_N 이 덮음 (N 을 붙이기 전에 봉을 넣음)",
+     "필렛: iface_fillet 끝 |y| 103 < 스텁 끝면 104.2 → 날개 조각에는 필렛 없음",
+     "리뷰 D2 (임시 보강): wing_N 뒤 튜브 끝 2곳(중앙 y ..yIn+insR, 바깥 yOut−insR..)에 modifier 슬리브 r 6.5 + 위아래 외피까지 세로 웨브 폭 3 (100 %). 근본 해결(튜브 길이·연결 튜브)은 통합·노드 담당",
+     "리뷰 D3: 너클 뿌리 modifier = 칸 앞벽 앞 4 mm (리뷰 최소안, 무게 관문) · 너클 폭 6 · 위아래 외피까지 (너클이 5 % 자이로이드가 아니라 외피 벽에 붙음)",
+     "피토 2개 (CR-P1 제안, rev3.3 대기 — 기본 꺼짐, WING_PITOT=1 + 다른 CAD_OUT 으로만 만듦): iface_pitot 값 + 리뷰 수정. OR2/OL2 에 소켓 Ø10.2 (앞전 → x 434) · 센서 칸 x 434–461 y 698–752 (iface 711 → 698, D2 커넥터·선 자리) · 지붕 = 윗면 − 2 (iface 평평 92 → 최소 92, D1) · 덮개 자리 1.2 + 보스 자리 + 인서트 2 · 배선 통로 Ø10 (x 440, z 84) 를 C·N·O1·O2 에 직선, 모든 이음 면과 칸 입구에 0.8×45° 챔퍼",
+     "리뷰 D1: 연장관 뒤끝 x 446 (iface 452). 튜브 2가닥은 위아래로 겹쳐 수평면에서 R 10 으로 −y 로 돌아 센서 바브(판과 나란한 radial, 추정)로 감 — 받침 속에 고리 부채꼴 통로 (R 10 ± 2.25, z 80 ± 4) 를 모델링. 모든 점이 z 80 높이 (낮은 점 없음)",
+     "리뷰 D6: 관 멈춤 턱 x 446–448 Ø8.4 (받침 위 반원 + 안장 아래 반원). 받침은 칸 뒤벽 461 까지 (세워 출력 때 앞·뒤 벽에 걸친 다리), 관 홈은 434–446 만",
+     "피토 받침·안장 반원 Ø9.8 (연장관 10 − 0.2), 두 반원 면은 축 ± 0.1 (틈 0.2) → 덮개 나사로 관을 0.2 조여 뭄",
+     "리뷰 D5: 코에서 소켓 위·아래 벽 < 1.2 인 앞쪽을 소켓 폭으로 평평하게 잘라 냄. 리뷰 D7: 소켓 물방울 (+y 45° 지붕, 원 + 0.5 에서 평평)",
+     "modifier 100 % (리뷰 D3 줄임): 소켓 둘레 3 mm (x < 425) / 2 mm (x 425 → 칸 + 2), 칸 둘레 0.9 껍질, 받침 관 홈 · 멈춤 턱 둘레 2 mm 띠, 덮개 인서트 둘레 r 5.1"
+    ],
+    "module": "wing"
+   }
+  }
+ },
+ "refs": {
+  "wing_ref_centre_spar": {
+   "name": "wing_ref_centre_spar",
+   "what": "중앙 주스파 Ø25×23 L724",
+   "ref": true,
+   "bbox_datum": {
+    "min": [
+     461.25,
+     -362.0,
+     73.01
+    ],
+    "max": [
+     486.25,
+     362.0,
+     98.01
+    ],
+    "size": [
+     25.0,
+     724.0,
+     25.0
+    ]
+   },
+   "step": "step/ref/wing_ref_centre_spar.step",
+   "meta": {}
+  },
+  "wing_ref_rear_rod_C": {
+   "name": "wing_ref_rear_rod_C",
+   "what": "중앙 뒤 튜브 Ø10×8 L800",
+   "ref": true,
+   "bbox_datum": {
+    "min": [
+     551.0,
+     -400.0,
+     76.27
+    ],
+    "max": [
+     561.0,
+     400.0,
+     86.27
+    ],
+    "size": [
+     10.0,
+     800.0,
+     10.0
+    ]
+   },
+   "step": "step/ref/wing_ref_rear_rod_C.step",
+   "meta": {}
+  },
+  "wing_ref_outer_spar_R": {
+   "name": "wing_ref_outer_spar_R",
+   "what": "바깥 주스파 Ø18×16 L558 (rev3 끝맞댐 길이; 겹침 이음 [확인 필요 R2] 이면 +75)",
+   "ref": true,
+   "bbox_datum": {
+    "min": [
+     464.75,
+     368.0,
+     76.51
+    ],
+    "max": [
+     482.75,
+     926.0,
+     94.51
+    ],
+    "size": [
+     18.0,
+     558.0,
+     18.0
+    ]
+   },
+   "step": "step/ref/wing_ref_outer_spar_R.step",
+   "meta": {}
+  },
+  "wing_ref_rear_rod_R": {
+   "name": "wing_ref_rear_rod_R",
+   "what": "바깥 뒤 튜브 Ø10×8 L520",
+   "ref": true,
+   "bbox_datum": {
+    "min": [
+     551.0,
+     403.0,
+     79.0
+    ],
+    "max": [
+     561.0,
+     923.0,
+     89.0
+    ],
+    "size": [
+     10.0,
+     520.0,
+     10.0
+    ]
+   },
+   "step": "step/ref/wing_ref_rear_rod_R.step",
+   "meta": {}
+  },
+  "wing_ref_hinge_rod_R": {
+   "name": "wing_ref_hinge_rod_R",
+   "what": "보조익 힌지봉 Ø3 카본 [확인 필요] L516",
+   "ref": true,
+   "bbox_datum": {
+    "min": [
+     589.75,
+     443.98,
+     76.94
+    ],
+    "max": [
+     592.75,
+     960.52,
+     86.34
+    ],
+    "size": [
+     3.0,
+     516.54,
+     9.39
+    ]
+   },
+   "step": "step/ref/wing_ref_hinge_rod_R.step",
+   "meta": {}
+  },
+  "wing_ref_ail_pin_R637": {
+   "name": "wing_ref_ail_pin_R637",
+   "what": "보조익 연결 핀 Ø3×30 카본 (힌지 뒤 9)",
+   "ref": true,
+   "bbox_datum": {
+    "min": [
+     598.75,
+     622.3,
+     78.49
+    ],
+    "max": [
+     601.75,
+     652.3,
+     81.49
+    ],
+    "size": [
+     3.0,
+     30.0,
+     3.0
+    ]
+   },
+   "step": "step/ref/wing_ref_ail_pin_R637.step",
+   "meta": {}
+  },
+  "wing_ref_ail_pin_R831": {
+   "name": "wing_ref_ail_pin_R831",
+   "what": "보조익 연결 핀 Ø3×30 카본 (힌지 뒤 9)",
+   "ref": true,
+   "bbox_datum": {
+    "min": [
+     598.75,
+     816.2,
+     81.07
+    ],
+    "max": [
+     601.75,
+     846.2,
+     84.07
+    ],
+    "size": [
+     3.0,
+     30.0,
+     3.0
+    ]
+   },
+   "step": "step/ref/wing_ref_ail_pin_R831.step",
+   "meta": {}
+  },
+  "wing_ref_ail_pin_R637_2": {
+   "name": "wing_ref_ail_pin_R637_2",
+   "what": "보조익 연결 핀 Ø3×30 카본 (힌지 뒤 20)",
+   "ref": true,
+   "bbox_datum": {
+    "min": [
+     609.75,
+     622.3,
+     77.38
+    ],
+    "max": [
+     612.75,
+     652.3,
+     80.38
+    ],
+    "size": [
+     3.0,
+     30.0,
+     3.0
+    ]
+   },
+   "step": "step/ref/wing_ref_ail_pin_R637_2.step",
+   "meta": {}
+  },
+  "wing_ref_ail_pin_R831_2": {
+   "name": "wing_ref_ail_pin_R831_2",
+   "what": "보조익 연결 핀 Ø3×30 카본 (힌지 뒤 20)",
+   "ref": true,
+   "bbox_datum": {
+    "min": [
+     609.75,
+     816.2,
+     80.2
+    ],
+    "max": [
+     612.75,
+     846.2,
+     83.2
+    ],
+    "size": [
+     3.0,
+     30.0,
+     3.0
+    ]
+   },
+   "step": "step/ref/wing_ref_ail_pin_R831_2.step",
+   "meta": {}
+  },
+  "wing_ref_outer_spar_L": {
+   "name": "wing_ref_outer_spar_L",
+   "what": "바깥 주스파 Ø18×16 L558 (rev3 끝맞댐 길이; 겹침 이음 [확인 필요 R2] 이면 +75)",
+   "ref": true,
+   "bbox_datum": {
+    "min": [
+     464.75,
+     -926.0,
+     76.51
+    ],
+    "max": [
+     482.75,
+     -368.0,
+     94.51
+    ],
+    "size": [
+     18.0,
+     558.0,
+     18.0
+    ]
+   },
+   "step": "step/ref/wing_ref_outer_spar_L.step",
+   "meta": {}
+  },
+  "wing_ref_rear_rod_L": {
+   "name": "wing_ref_rear_rod_L",
+   "what": "바깥 뒤 튜브 Ø10×8 L520",
+   "ref": true,
+   "bbox_datum": {
+    "min": [
+     551.0,
+     -923.0,
+     79.0
+    ],
+    "max": [
+     561.0,
+     -403.0,
+     89.0
+    ],
+    "size": [
+     10.0,
+     520.0,
+     10.0
+    ]
+   },
+   "step": "step/ref/wing_ref_rear_rod_L.step",
+   "meta": {}
+  },
+  "wing_ref_hinge_rod_L": {
+   "name": "wing_ref_hinge_rod_L",
+   "what": "보조익 힌지봉 Ø3 카본 [확인 필요] L516",
+   "ref": true,
+   "bbox_datum": {
+    "min": [
+     589.75,
+     -960.52,
+     76.94
+    ],
+    "max": [
+     592.75,
+     -443.98,
+     86.34
+    ],
+    "size": [
+     3.0,
+     516.54,
+     9.39
+    ]
+   },
+   "step": "step/ref/wing_ref_hinge_rod_L.step",
+   "meta": {}
+  },
+  "wing_ref_ail_pin_L637": {
+   "name": "wing_ref_ail_pin_L637",
+   "what": "보조익 연결 핀 Ø3×30 카본 (힌지 뒤 9)",
+   "ref": true,
+   "bbox_datum": {
+    "min": [
+     598.75,
+     -652.3,
+     78.49
+    ],
+    "max": [
+     601.75,
+     -622.3,
+     81.49
+    ],
+    "size": [
+     3.0,
+     30.0,
+     3.0
+    ]
+   },
+   "step": "step/ref/wing_ref_ail_pin_L637.step",
+   "meta": {}
+  },
+  "wing_ref_ail_pin_L831": {
+   "name": "wing_ref_ail_pin_L831",
+   "what": "보조익 연결 핀 Ø3×30 카본 (힌지 뒤 9)",
+   "ref": true,
+   "bbox_datum": {
+    "min": [
+     598.75,
+     -846.2,
+     81.07
+    ],
+    "max": [
+     601.75,
+     -816.2,
+     84.07
+    ],
+    "size": [
+     3.0,
+     30.0,
+     3.0
+    ]
+   },
+   "step": "step/ref/wing_ref_ail_pin_L831.step",
+   "meta": {}
+  },
+  "wing_ref_ail_pin_L637_2": {
+   "name": "wing_ref_ail_pin_L637_2",
+   "what": "보조익 연결 핀 Ø3×30 카본 (힌지 뒤 20)",
+   "ref": true,
+   "bbox_datum": {
+    "min": [
+     609.75,
+     -652.3,
+     77.38
+    ],
+    "max": [
+     612.75,
+     -622.3,
+     80.38
+    ],
+    "size": [
+     3.0,
+     30.0,
+     3.0
+    ]
+   },
+   "step": "step/ref/wing_ref_ail_pin_L637_2.step",
+   "meta": {}
+  },
+  "wing_ref_ail_pin_L831_2": {
+   "name": "wing_ref_ail_pin_L831_2",
+   "what": "보조익 연결 핀 Ø3×30 카본 (힌지 뒤 20)",
+   "ref": true,
+   "bbox_datum": {
+    "min": [
+     609.75,
+     -846.2,
+     80.2
+    ],
+    "max": [
+     612.75,
+     -816.2,
+     83.2
+    ],
+    "size": [
+     3.0,
+     30.0,
+     3.0
+    ]
+   },
+   "step": "step/ref/wing_ref_ail_pin_L831_2.step",
+   "meta": {}
+  }
+ }
+}

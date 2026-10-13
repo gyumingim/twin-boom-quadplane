@@ -16,6 +16,11 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const STD = [4, 5, 6, 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 90, 100, 110, 120];
 const bLen = need => STD.find(L => L >= need - 0.01) || Math.ceil(need / 10) * 10;          // 필요 길이 이상 가장 짧은 규격
 const bFloor = need => STD.slice().reverse().find(L => L <= need + 0.01) || STD[0];        // 필요 길이 이하 가장 긴 규격
+/* 고정 요구사항 (REQUIREMENTS.md rev 2026-10-04): M3 나사는 ×8 · ×12 · ×20 세 가지만, 전부 열압입 인서트에 겉면에서 일직선으로 */
+const M3L = [8, 12, 20];
+const m3Len = need => M3L.find(L => L >= need - 0.01) || 20;                                 // 필요 길이 이상 가장 짧은 허용 길이
+const m3Floor = need => M3L.slice().reverse().find(L => L <= need + 0.01) || 8;
+const INS = 'M3 열압입 인서트 (구멍 Ø4.2 + 입구 챔퍼 1, 막힌 깊이 6.7, 보스 Ø8 이상)';
 const c = (v, d) => `<code>${typeof v === 'number' ? fm(v, d == null ? (Number.isInteger(v) ? 0 : 1) : d) : v}</code>`;
 const tubeTxt = p => p.rod ? 'Ø' + p.D + ' 카본 솔리드봉' : 'Ø' + p.D + '×' + p.d + ' 카본튜브';
 const ip = (a, x) => { if (x <= a[0][0]) return a[0][1]; for (let i = 1; i < a.length; i++) if (x <= a[i][0]) { const t = (x - a[i - 1][0]) / ((a[i][0] - a[i - 1][0]) || 1e-9); return a[i - 1][1] + t * (a[i][1] - a[i - 1][1]); } return a[a.length - 1][1]; };
@@ -121,8 +126,10 @@ function partsDerive(G) {
   const W = G.wing, F = G.fus, T = G.tail, B = G.boom, L = G.lift, P = G.push, S = G.spar, X = G.struct, A = G.aero, R = G.print, Q = G.parts, PR = G.PR || {};
   const K = { hw: [] };
   const hw = (n, q, where) => K.hw.push({ n, q, where });
-  K.mat = { hi: PR.enc ? 'ASA' : 'PETG', cf: PR.hard ? (PR.enc ? 'PA-CF' : 'PETG-CF') : 'PETG', gen: 'PETG', tpu: 'TPU 95A' };
-  K.rho = { 'ASA': 1.07, 'PETG': 1.27, 'PA-CF': 1.20, 'PETG-CF': 1.30, 'TPU 95A': 1.21 };
+  /* 요구사항: 출력물은 전부 일반 PLA (LW-PLA·PETG·ASA·PA-CF·TPU 없음) */
+  K.mat = { hi: 'PLA', cf: 'PLA', gen: 'PLA', tpu: 'PLA' };
+  K.rho = { 'PLA': 1.24 };
+  void PR;
   const g = (vol, m) => Math.round(vol / 1000 * K.rho[m]);
   const tF = R.tF, tW = R.tW, ring = (Do, Di, len) => Math.PI / 4 * (Do * Do - Di * Di) * len;
   K.tF = tF; K.tW = tW;
@@ -142,7 +149,7 @@ function partsDerive(G) {
   nd.nb2 = Math.ceil(X.nBoltClamp / 2); nd.cL = Math.max(25, nd.nb2 * 12 + 4); nd.cw = 4; nd.rb = B.OD / 2 + 0.1; nd.Ro = nd.rb + nd.cw; nd.eOff = nd.rb + 3.6; nd.eW = 4.5; nd.eT = 6;
   nd.clampX = [nd.xT, nd.xR];
   nd.boltX = xc => { const a = []; for (let i = 0; i < nd.nb2; i++) a.push(nd.nb2 === 1 ? xc : xc - (nd.cL / 2 - 6) + i * (nd.cL - 12) / (nd.nb2 - 1)); return a; };
-  nd.Lclamp = bLen(nd.eT + 5.5);
+  nd.Lclamp = m3Len(nd.eT + 5.5);
   nd.awg = awgOf(2 * Q.Ilift);
   const Atot = 2 * Math.PI / 4 * nd.awg.d ** 2 + 3 * Math.PI / 4 * 2.6 * 2.6; nd.dPass = Math.max(8, Math.ceil(Math.sqrt(Atot / 0.45 * 4 / Math.PI)));
   nd.xW = (nd.xT + nd.xR) / 2; nd.zW = ws.mid(nd.xW);
@@ -151,14 +158,15 @@ function partsDerive(G) {
   nd.bh = { w: Math.min(Math.round(0.45 * B.OD), 10), l: 0 }; nd.bh.l = Math.min(2 * nd.bh.w + 4, Math.max(nd.bh.w, (nd.xR - nd.xT - nd.cL) - 8));
   nd.yRet = nd.yOut - 0.875 * S.insO; nd.zOutRet = nd.zT + (nd.yRet - W.yb) * nd.tanD;
   nd.engAvail = (nd.zOutRet - nd.bO / 2) - (nd.zBot + nd.tSk); nd.eng = clamp(nd.engAvail - 1, 4, 8);
-  nd.Lret = bFloor((nd.zTop - 3.2) - (nd.zOutRet - nd.bO / 2 - nd.eng));
+  nd.Lret = m3Floor((nd.zTop - 3.2) - (nd.zOutRet - nd.bO / 2 - nd.eng));
   const Ap = polyArea(nd.prof), per = polyLen(pu) + polyLen(pl);
   nd.vol = 2 * Ap * nd.tPl + 0.6 * Ap * 6 + per * (S.wBlk - 2 * nd.tPl) * nd.tSk + ring(nd.dC + 6, nd.bC, nd.insC) + ring(nd.dO + 6, nd.bO, nd.insO) + 2 * ring(nd.dR + 6, nd.bR, nd.insR)
     + 2 * (ring(2 * nd.Ro, 2 * nd.rb, nd.cL) * 0.55 + 2 * (2 * nd.eW) * (2 * nd.eT) * nd.cL + (2 * (nd.eOff + nd.eW)) * Math.max(0, nd.zBot - B.z) * nd.cL * 0.6) + 100 * nd.hT;
   nd.mat = K.mat.cf; nd.g = g(nd.vol, nd.mat);
-  hw('M3 볼트 (소켓헤드) ' + nd.Lclamp + ' mm', 2 * 2 * X.nBoltClamp, '붐 리브 클램프');
-  hw('M3 열압입 인서트 (Ø4.0 구멍, 길이 5.7)', 2 * 2 * X.nBoltClamp, '붐 리브 클램프');
-  hw('M3 볼트 (소켓헤드) ' + nd.Lret + ' mm', 2, '외측 날개 고정');
+  hw('M3×' + nd.Lclamp + ' 소켓헤드', 2 * 2 * X.nBoltClamp, '붐 리브 클램프');
+  hw(INS, 2 * 2 * X.nBoltClamp, '붐 리브 클램프');
+  hw('M3×' + nd.Lret + ' 소켓헤드', 2, '외측 날개 고정');
+  hw(INS, 2, '외측 날개 고정');
 
   /* ---------- P2 날개 접합 · 스파 ---------- */
   const jn = {}; K.join = jn;
@@ -182,8 +190,7 @@ function partsDerive(G) {
   sd.outline = []; for (let i = 0; i <= 20; i++) { const x = sd.x0 + (sd.x1 - sd.x0) * i / 20; sd.outline.push([x, Math.max(5, hwAt(fusAt(G, x), sd.zPl - sd.tPlate, tF) - 0.5)]); }
   sd.slot = { x0: Math.round(W.xTube + S.centre.D / 2 + 6), x1: Math.round(W.xRear - S.rearRod / 2 - 6), w: 16 };
   sd.slotOK = sd.bolts.every(b => b.x + 9 < sd.slot.x0 || b.x - 9 > sd.slot.x1) && sd.slot.x1 - sd.slot.x0 >= 20;
-  hw('M4 나일론 볼트 ' + sd.L + ' mm + 나일론 와셔', F.bolts.length * 2, '날개 고정');
-  hw('M4 열압입 인서트 (Ø5.6 구멍, 길이 8)', F.bolts.length * 2, '날개 볼트 너트블록');
+  /* 요구사항 F: 날개 뿌리 + 동체 중앙부 = 한 출력물(중앙 몸체) → 새들 볼트·M4 너트블록 없음 */
 
   /* ---------- P4 해치 ---------- */
   const ht = {}; K.hatch = ht; ht.x1 = F.hatch.x1; ht.x2 = F.hatch.x2; ht.len = ht.x2 - ht.x1;
@@ -193,7 +200,14 @@ function partsDerive(G) {
   ht.tongW = 15; ht.tongL = 10; ht.tongY = 0.45 * ht.hw(ht.x1 + 10);
   ht.lipW = 8; ht.lipT = 1.6; ht.nLip = Math.ceil((ht.len + 10) / G.segMax);
   ht.notch = 18;
-  hw('네오디뮴 자석 Ø6×3 (N52)', 8, '해치 4쌍');
+  /* rev3.8 넓은 해치 (CR-H1·H2): computeDesign fus.hatch 의 panels·cut·latch 가 있으면 새 해치 (A·B + 걸쇠 2), 없으면 옛 해치 (자석) */
+  ht.wide = !!(F.hatch.latch && F.hatch.cut);
+  if (ht.wide) {
+    const Lh = F.hatch.latch;
+    Object.assign(ht, { cut: F.hatch.cut, seamZ: F.hatch.seamZ, open: [F.hatch.open.x1, F.hatch.open.x2], lx: Lh.x, zBody: Lh.zBody, zKeeper: Lh.zKeeper, prot: Lh.protrude || 6.5,
+      product: (Lh.product || 'Savigny 40018 IB').split(' — ')[0], abL: 12, nose: [7, 24], noseY: 8, ledgeW: (F.hatch.ledge || {}).w || 3.5, ledgeT: (F.hatch.ledge || {}).t || 1.6 });   // abL·nose = fus_common HATCH_AB_TONGUE · HATCH_NOSE_TONGUE (CAD 값이 기준)
+    hw('토글 걸쇠 Savigny 40018 IB (걸이판 포함)', 2, '해치 B 앞 좌우 (CR-H2)');
+  } else hw('네오디뮴 자석 Ø6×3 (N52)', 8, '해치 4쌍');
 
   /* ---------- P5 리프트 모터 마운트 ---------- */
   const mm = {}; K.mot = mm;
@@ -206,10 +220,9 @@ function partsDerive(G) {
   mm.pos = [{ n: 'M1', s: '오른쪽 앞', x: L.xf, y: W.yb, r: 'CCW (반시계)' }, { n: 'M2', s: '왼쪽 뒤', x: L.xr, y: -W.yb, r: 'CCW (반시계)' }, { n: 'M3', s: '왼쪽 앞', x: L.xf, y: -W.yb, r: 'CW (시계)' }, { n: 'M4', s: '오른쪽 뒤', x: L.xr, y: W.yb, r: 'CW (시계)' }];
   mm.vol = ring(2 * mm.Ro, 2 * mm.rb, mm.cL) + 2 * (2 * mm.eW) * (2 * mm.eT) * mm.cL * 0.8 + mm.mpl * mm.mpl * mm.tP * 0.75 + 4 * 3 * 8 * (mm.mpl - mm.cL) / 2;
   mm.mat = K.mat.hi; mm.g = g(mm.vol, mm.mat);
-  hw('M3 볼트 (소켓헤드) ' + mm.Lear + ' mm', 16, '리프트 마운트 캡');
-  hw('M3 열압입 인서트 (Ø4.0 구멍, 길이 5.7)', 16, '리프트 마운트');
-  hw('M3 볼트 ' + mm.Lx + ' mm + 나일록 너트', 4, '리프트 마운트 회전방지 관통');
-  hw('M' + mm.pat.m + ' 볼트 ' + mm.Lmot + ' mm (모터 고정)', 16, '리프트 모터');
+  /* 요구사항: 리프트 모터 마운트는 구매품 (출력하지 않음). 모터는 사용자 보유 T-MOTOR MN501-S KV360 ×4 (바닥 M3 ×4, PCD [확인 필요]) */
+  hw('리프트 모터 마운트 (구매품, Ø' + B.OD + ' 붐 클램프형)', 4, 'T-MOTOR MN501-S ×4');
+  hw('모터 고정 나사 (모터·마운트 동봉품)', 16, '리프트 모터');
 
   /* ---------- P6 푸셔 방화벽 ---------- */
   const fw = {}; K.fw = fw; const s11 = F.st[F.st.length - 1];
@@ -219,13 +232,13 @@ function partsDerive(G) {
   fw.scr = [[1, 0.4], [1, -0.4], [-1, 0.4], [-1, -0.4]].map(([sy, k]) => [sy * fw.w, fw.zc + k * fw.hh]);
   { const dy = fw.w - 6 - fw.pat.pr, need = fw.pat.m / 2 + 0.2 + 2.1 + 1.2; const hz = dy >= need ? 0 : Math.sqrt(Math.max(0, need * need - dy * dy)) + 0.5; fw.rodDz = hz; fw.rods = [[fw.w - 6, fw.zc + hz], [-(fw.w - 6), fw.zc + hz]]; fw.rodClear = Math.hypot(dy, hz) - (fw.pat.m / 2 + 0.2 + 2.1); fw.rodFit = fw.zc + hz + 2.1 + 1.5 <= fw.zt - 3; }
   fw.wireZ = fw.zc - (fw.pat.pr + 8); fw.wireOK = fw.wireZ - 4 >= fw.zb + 2;
-  fw.standoff = F.mount.standoff; fw.lMotEst = Math.round(0.62 * P.motorD); fw.spacer = Math.max(0, Math.round(fw.standoff - fw.lMotEst - 8));
-  fw.Lmot = bLen(fw.t + 4); fw.Lrad = bLen(tF + 5);
+  fw.standoff = F.mount.standoff; fw.lMotEst = P.motorL ? Math.round(P.motorL) : Math.round(0.62 * P.motorD);   // 모터 길이: 설계 본문 공식값(AT3520 65) 우선, 없으면 0.62·외경 추정
+  fw.spacer = Math.max(0, Math.round(fw.standoff - fw.lMotEst - 8));
+  fw.Lmot = bLen(fw.t + 4); fw.Lrad = m3Len(tF + 5);
   fw.mat = K.mat.cf; fw.g = g(polyArea(rrectPts(0, fw.w, fw.zt, fw.zb, fw.rc)) * fw.t * 0.9 + polyLen(rrectPts(0, fw.w, fw.zt, fw.zb, fw.rc)) * fw.lip * fw.lipT, fw.mat);
-  hw('M3 볼트 (접시/버튼) ' + fw.Lrad + ' mm', 4, '방화벽 반경방향 고정');
-  hw('M3 열압입 인서트 (Ø4.0 구멍, 길이 5.7)', 4, '방화벽 턱');
-  hw('M' + fw.pat.m + ' 볼트 ' + fw.Lmot + ' mm (푸셔 모터)', 4, '푸셔 모터');
-  hw('카본봉 Ø4 (롱저론)', 2, '방화벽 → 날개 뒤 볼트');
+  hw('M3×' + fw.Lrad + ' 소켓헤드', 4, '방화벽 고정 (겉면에서 일직선)');
+  hw(INS, 4, '방화벽 턱');
+  hw('푸셔 알루미늄 모터 마운트 (구매품) + 동봉 나사', 1, '푸셔 모터 → PLA 방화벽');
 
   /* ---------- P7 서보 베이 ---------- */
   const sv = {}; K.servo = sv; const sG = Q.servoG;
@@ -260,7 +273,7 @@ function partsDerive(G) {
   sv.ail = mkSurf({ k: 'ail', name: '보조익 (좌우 각 1)', where: '주익 y = ±' + f0(W.ail.ym), xLE: W.xLE, ch: cA, hinge: xHa, xSpar: W.xTube, rSpar: S.outer.D / 2, xRod: (W.ail.ym <= jn.yRodEnd ? W.xRear : null), rRod: S.rearRod / 2, xMassC: W.xLE + 0.45 * cA, thick: x => wa.t(x), need: 2 * Q.tqAil, delta: 25, side: '아랫면', span: 'y', vMid: x => wa.mid(x), outline: wa.pts.map(p => [p[0], p[1] - wa.mid(W.xLE + 0.45 * cA)]), surfC: 0.25 * cA });
   // 승강타: 수평판 중앙 y = 0
   const tS = T.tcS, xHe = T.xs + T.ch - T.elevC;
-  sv.ele = mkSurf({ k: 'ele', name: '승강타 (1개)', where: '수평꼬리 중앙 y = 0', xLE: T.xs, ch: T.ch, hinge: xHe, xSpar: T.xStabRod, rSpar: T.stabRod / 2, xRod: null, xMassC: T.xStabRod + 0.18 * T.ch + 12, thick: x => 2 * nacaY(tS, (x - T.xs) / T.ch) * T.ch, need: 2 * Q.tqEle, delta: 20, side: '아랫면', span: 'y', outline: nacaPts(tS, T.ch, T.xs, 0), surfC: T.elevC });
+  sv.ele = mkSurf({ k: 'ele', name: (T.nElevServo || 1) > 1 ? '승강타 (반쪽 2장 · 서보 2)' : '승강타 (1개)', where: (T.nElevServo || 1) > 1 ? '수평판 R/L 조각 y ±' + (T.ySvE || 154) + ' (rev3.8)' : '수평꼬리 중앙 y = 0', xLE: T.xs, ch: T.ch, hinge: xHe, xSpar: T.xStabRod, rSpar: T.stabRod / 2, xRod: null, xMassC: T.xStabRod + 0.18 * T.ch + 12, thick: x => 2 * nacaY(tS, (x - T.xs) / T.ch) * T.ch, need: 2 * Q.tqEle, delta: 20, side: '아랫면', span: 'y', outline: nacaPts(tS, T.ch, T.xs, 0), surfC: T.elevC });
   // 방향타: 핀 아래쪽
   const zr = B.z + B.r + 2, finLEz = z => T.xFinLE + (T.cfr - T.cft) * (z - B.z) / T.hf * 0 + (T.xs - (T.xFinLE + (T.cfr - T.cft) * (zr - B.z) / T.hf)) * (z - zr) / (T.zFinTop - zr) + (T.xFinLE + (T.cfr - T.cft) * (zr - B.z) / T.hf) - T.xFinLE;
   const fj = {}; K.fin = fj;
@@ -274,14 +287,14 @@ function partsDerive(G) {
   fj.zSv = Math.min(zSvR0 + tmpR.H / 2, zr + 0.45 * (T.zFinTop - zr));
   const xHr = T.xFinTE - T.rudC;
   sv.rud = mkSurf({ k: 'rud', name: '방향타 (좌우 핀 각 1)', where: '수직꼬리 z = ' + f0(fj.zSv), xLE: fj.xLE(fj.zSv), ch: fj.ch(fj.zSv), hinge: xHr, xSpar: T.xStabRod, rSpar: T.finRod / 2, xRod: null, xMassC: T.xStabRod + 0.2 * fj.ch(fj.zSv) + 10, thick: x => fj.thick(x, fj.zSv), need: 2 * Q.tqRud, delta: 25, side: '안쪽 면 (동체 쪽)', span: 'z', outline: nacaPts(T.tcF, fj.ch(fj.zSv), fj.xLE(fj.zSv), 0), surfC: T.rudC });
-  ['ail', 'ele', 'rud'].forEach(k => { const q = sv[k], nS = k === 'ele' ? 1 : 2; hw('서보 ' + q.sp.n, nS, q.name); hw('M2 태핑 나사 8 mm', 2 * nS, '서보 탭'); hw('M2 태핑 나사 6 mm', 4 * nS, '서보 덮개'); hw('푸시로드 Ø' + q.rod + ' 강선 ' + Math.ceil(q.Lp + 30) + ' mm + M2 클레비스', nS, q.name); hw('조종 혼 (구멍 높이 ' + fm(q.hHorn, 1) + ' mm)', nS, q.name); });
+  ['ail', 'ele', 'rud'].forEach(k => { const q = sv[k], nS = k === 'ele' ? 1 : 2; hw('서보 ' + q.sp.n, nS, q.name); hw('서보 동봉 나사 (서보 탭)', 2 * nS, '서보 탭'); hw('M3×8 소켓헤드', 4 * nS, '서보 덮개'); hw(INS, 4 * nS, '서보 덮개'); hw('푸시로드 Ø' + q.rod + ' 강선 ' + Math.ceil(q.Lp + 30) + ' mm + M2 클레비스', nS, q.name); hw('조종 혼 (구멍 높이 ' + fm(q.hHorn, 1) + ' mm)', nS, q.name); });
 
   /* ---------- P8 붐-핀 조인트 · 수평꼬리 코너블록 ---------- */
   Object.assign(fj, { jointL: T.jointL, rb: B.OD / 2 + 0.1, xS0: T.xFinTE - T.jointL, xS1: T.xFinTE, cap: 2, xSp: T.xStabRod, dF: T.finRod, bF: T.finRod + 0.2, sockF, sockS: X.sockS });
   fj.Ro = fj.rb + 3; fj.tLocR = fj.thick(fj.xSp, zr + 5);
   fj.wb = clamp((fj.tLocR - 2 * tW - 0.4 - fj.bF) / 2, 1.0, 2.5); fj.bossOD = fj.bF + 2 * fj.wb; fj.bossFit = fj.tLocR - 2 * tW - 0.4 >= fj.bossOD;
   fj.shoe0 = fj.xSp - fj.bossOD / 2 - 4; fj.shoe1 = fj.xS0;
-  fj.xCross = fj.xS0 + T.jointL / 2; fj.Lcross = bLen(2 * fj.Ro + 3);
+  fj.xCross = fj.xS0 + T.jointL / 2; fj.Lcross = 8;
   fj.zSpTop = T.type === 'pi' ? T.zStabCL - T.stabRod / 2 - 0.1 - 2 : T.zFinTop - 8; /* U: 핀 끝 8 mm 아래까지 */ fj.zElb0 = fj.zSpTop - sockF;
   fj.LfS = Math.round(fj.zSpTop - zr); fj.LsS = Math.round(T.type === 'pi' ? 2 * W.yb : 2 * (W.yb - fj.rb - 2));   // ∩: 두 핀 중심 사이 · U: 두 붐 슬리브 안쪽 면(벽 2) 사이
   fj.elbFitS = T.tS - 2 * 1.0 >= T.stabRod + 0.2;
@@ -289,7 +302,8 @@ function partsDerive(G) {
   fj.matJ = K.mat.hi; fj.gJ = g(fj.vJ, fj.matJ);
   fj.vE = (2 * T.ch * 0.8) * (fj.sockS + T.tFt / 2) * 1.2 + (2 * T.cft * 0.8) * (sockF + 3) * 1.2 + ring(T.stabRod + 2.2, T.stabRod + 0.2, fj.sockS) + ring(fj.bossOD, fj.bF, sockF);
   fj.matE = K.mat.gen; fj.gE = g(fj.vE, fj.matE);
-  hw('M3 볼트 ' + fj.Lcross + ' mm + 나일록 너트', 2, '붐-핀 조인트 관통');
+  hw('M3×8 소켓헤드', 2 * 2, '붐-핀 조인트 (겉면 → 붐 플러그 인서트)');
+  hw(INS, 2 * 2, '붐-핀 조인트');
 
   /* ---------- P9 랜딩기어 ---------- */
   const gr = {}; K.gear = gr; const Fg = F.gear; gr.type = Fg.type;
@@ -298,14 +312,20 @@ function partsDerive(G) {
     gr.arch = [Fg.x1, Fg.x2].map(x => { const zb = F.zbAt(x), sl = Math.atan((F.zbAt(x + 5) - F.zbAt(x - 5)) / 10) / D2R; return { x, zb, h: zb - Fg.zG, slope: sl, wedge: Math.abs(sl) > 0.7 ? Math.ceil(30 * Math.tan(Math.abs(sl) * D2R) * 2) / 2 + 1 : 0 }; });
     gr.Rb = clamp(Math.round(0.2 * gr.arch[0].h), 8, 30);
     gr.boltY = []; const nb = X.nBoltGear; for (let i = 0; i < nb; i++) gr.boltY.push(nb === 1 ? 0 : -(gr.wTop / 2 - 8) + i * (gr.wTop - 16) / (nb - 1));
-    gr.arch.forEach(a => { a.L = Math.round(gr.wTop + 2 * Math.hypot(gr.track / 2 - gr.wTop / 2, a.h) + 20); a.Lb = bLen(gr.tG + a.wedge + 0 + 6 + 1); });
-    gr.arch.forEach((a, i) => hw('M3 볼트 ' + a.Lb + ' mm', nb, '랜딩기어 ' + (i ? '뒤' : '앞') + ' 아치'));
-    hw('M3 열압입 인서트 (Ø4.0 구멍, 길이 5.7)', 2 * nb, '기어 하드포인트');
+    gr.arch.forEach(a => { a.L = Math.round(gr.wTop + 2 * Math.hypot(gr.track / 2 - gr.wTop / 2, a.h) + 20); a.Lb = m3Len(gr.tG + a.wedge + 0 + 6 + 1); });
+    gr.arch.forEach((a, i) => hw('M3×' + a.Lb + ' 소켓헤드', nb, '랜딩기어 ' + (i ? '뒤' : '앞') + ' 아치'));
+    hw(INS, 2 * nb, '기어 하드포인트');
   } else {
-    Object.assign(gr, { tube: Fg.legs.tube, h: Fg.legs.h, sock: 25, foot: 30 });
-    hw('카본튜브 ' + tubeTxt(Fg.legs.tube) + ' × ' + Fg.legs.h + ' mm', 4, '착륙 다리');
+    /* rev3.4 붐 다리 (REQUIREMENTS 2026-10-08): computeDesign F.gear.legs (x · 관 · 길이 · 땅 z) 그대로. CAD 치수는 design/cad/iface_legs.py */
+    Object.assign(gr, { tube: Fg.legs.tube, h: Fg.legs.h, x: Fg.legs.x, y: Fg.legs.y, zG: Fg.zG, sock: Fg.legs.sock, foot: 36, footT: Fg.legs.footT,
+      footSock: Fg.legs.footSock, clampL: Fg.legs.clampL, zSockTop: Fg.legs.zSockTop, fair: Fg.legs.fair !== false, fairT: Fg.legs.fairT || 20, fairC: Fg.legs.fairC || 60 });
+    hw('카본튜브 ' + tubeTxt(Fg.legs.tube) + ' 롤랩 × ' + Fg.legs.h + ' mm', 4, '착륙 다리');
+    hw('M3×20 소켓헤드', 16, '붐 다리 안장 엘보 (아래 반쪽 → 위 반쪽 인서트, 4개 × 4)');
+    hw('M3×12 소켓헤드', 8, '다리 소켓 조임 (엘보 4 + 발 4)');
+    hw(INS, 24, '붐 다리 엘보 · 발');
+    if (gr.fair) hw('PLA 다리 유선형 덮개 gear_fair_{front,rear}_{R,L} (출력, 벽 1줄 · 위/아래 0 · 채움 0, 하나 약 17 g, 나사 없음)', 4, '붐 다리 (rev3.6, 필수 — 3-8c)');
   }
-  hw('TPU 발 (출력)', gr.type === 'arch' ? 4 : 4, '랜딩기어');
+  hw('PLA 발 (출력, 나사 고정)', 4, '랜딩기어');
 
   /* ---------- P10 배터리 트레이 ---------- */
   const bt = {}; K.bat = bt; const cb = F.comp.bat;
@@ -331,8 +351,7 @@ function partsDerive(G) {
   fc.gx = cg.x; fc.zWing = w0.up(cg.x); fc.zGps = F.zSad + cg.h; fc.base = 3; fc.plate = 2;
   fc.mast = Math.round(fc.zGps - fc.plate - (fc.zWing + fc.base)); fc.mastOK = fc.mast >= 10;
   fc.gpsPlate = 40;
-  hw('고무 방진 그로밋 M3 + 나일론 스탠드오프 M3×8', 4, 'FC');
-  hw('카본튜브 Ø6×4 × ' + Math.max(10, fc.mast + 8) + ' mm', 1, 'GPS 마스트');
+  hw('고무 방진 그로밋 M3 + 나일론 스탠드오프', 4, 'FC');
   return K;
 }
 
@@ -391,7 +410,7 @@ function drawNode(G, K) {
     V.dimH(n.yRet, n.yOut, B.z - n.Ro, 46, f1(n.yOut - n.yRet));
     V.dimV(n.zT - n.bC / 2, n.zT + n.bC / 2, n.yIn, -18, 'Ø' + f1(n.bC));
     V.note(n.yOut - 6, zw(n.yOut - 6) - n.bO / 2, 26, 30, 'Ø' + f1(n.bO) + ' (착탈)', 'pd-ts');
-    V.ang(n.yOut, zw(n.yOut), 36, 0, W.dih * 4, '상반각 ' + W.dih + '°');
+    if (W.dih) V.ang(n.yOut, zw(n.yOut), 36, 0, W.dih * 4, '상반각 ' + W.dih + '°');
     V.note(n.yRet, zt - 1.6, 36, -14, '고정 M3×' + n.Lret, 'pd-ts');
     V.note(yb - n.eOff, B.z - n.eT - 2, -30, 14, 'M3×' + n.Lclamp, 'pd-ts');
     V.txt(n.yIn - 4, zb - 4, '← 동체 쪽', { a: 'end', c: 'pd-ts' });
@@ -421,14 +440,14 @@ function partNode(G, K) {
     ['위치', 'x ' + f0(n.xB0) + ' ~ ' + f0(n.xB1) + ', y ' + f1(n.yIn) + ' ~ ' + f1(n.yOut) + ' (중심 y = ±' + W.yb + ')'],
     ['바깥 모양', '날개 접합 단면(y = ' + W.yb + ')을 x ' + f0(n.xB0) + '~' + f0(n.xB1) + ' 로 자른 모양 × 폭 ' + S.wBlk + ' (날개 외피와 같은 높이)'],
     ['벽 두께', '윗/아랫면 외피 ' + n.tSk + ' · 양 옆판 ' + n.tPl + ' · 가운데 벽 6 · 소켓관 벽 ' + n.tube],
-    ['중앙 주스파 소켓', 'Ø' + f1(n.bC) + ' (접착 +0.2), 안쪽 면에서 깊이 ' + n.insC + ', 중심 (x ' + f1(n.xT) + ', z ' + f1(n.zT) + '), 수평'],
-    ['외측 주스파 소켓', 'Ø' + f1(n.bO) + ' (착탈 +0.3), 바깥 면에서 깊이 ' + n.insO + ', 바깥 면 중심 z ' + f1(n.zOut) + ', 위로 ' + W.dih + '°'],
+    ['중앙 주스파 소켓', 'Ø' + f1(n.bC) + ' (끼움 +0.2, 접착 없음), 안쪽 면에서 깊이 ' + n.insC + ', 중심 (x ' + f1(n.xT) + ', z ' + f1(n.zT) + '), 수평'],
+    ['외측 주스파 소켓', 'Ø' + f1(n.bO) + ' (착탈 +0.3), 바깥 면에서 깊이 ' + n.insO + ', 바깥 면 중심 z ' + f1(n.zOut) + (W.dih ? ', 위로 ' + W.dih + '°' : ', 수평 (평평한 날개, 상반각 0°)')],
     ['뒤스파 소켓 (양쪽)', 'Ø' + f1(n.bR) + ' 안쪽 / Ø' + f1(n.bRo) + ' 바깥, 각 깊이 ' + n.insR + ', 중심 (x ' + f1(n.xR) + ', z ' + f1(n.zR) + ')'],
     ['붐 클램프 ×2', 'x ' + f1(n.xT) + ' / ' + f1(n.xR) + ', 길이 ' + n.cL + ', 구멍 Ø' + f1(2 * n.rb) + ', 벽 ' + n.cw + ', z = ' + f1(B.z) + ' 에서 위/아래 분할, 귀 볼트 y = ±' + f1(n.eOff) + ' (붐 중심 기준)'],
-    ['클램프 볼트', 'M3×' + n.Lclamp + ' ×' + X.nBoltClamp + '/클램프 (아래 캡 Ø3.4 관통 + 카운터보어 Ø6 깊이 2, 위쪽 인서트 Ø4.0 깊이 6) · 극한 반력 ' + f0(X.R2) + ' / ' + f0(X.R3) + ' N'],
-    ['외측 날개 고정볼트', 'M3×' + n.Lret + ' 소켓헤드, (x ' + f1(n.xT) + ', y ' + f1(n.yRet) + '), 윗면 카운터보어 Ø6.5 깊이 3.2, 스파 아래 Ø2.6 파일럿 구멍 깊이 ' + f1(n.eng) + ' 에 직접 탭, 주변 Ø10 기둥'],
+    ['클램프 볼트', 'M3×' + n.Lclamp + ' ×' + X.nBoltClamp + '/클램프 (아래 캡 나사 관통 Ø3.5 + 머리 자리 Ø6.0×3.2, 위쪽 인서트 Ø4.2 + 챔퍼 1, 깊이 6.7) · 극한 반력 ' + f0(X.R2) + ' / ' + f0(X.R3) + ' N'],
+    ['외측 날개 고정볼트', 'M3×' + n.Lret + ' 소켓헤드, (x ' + f1(n.xT) + ', y ' + f1(n.yRet) + '), 윗면 머리 자리 Ø6.0 × 3.2, 나사 관통 Ø3.5, 아래쪽 인서트 (Ø4.2 + 챔퍼 1, 깊이 6.7) — 나사가 겉면에서 일직선으로 들어감 (PLA 에 직접 탭 금지), 주변 Ø10 기둥'],
     ['배선 통로', 'y 방향 관통 Ø' + n.dPass + ' at (x ' + f1(n.xW) + ', z ' + f1(n.zW) + ') + 아래에서 올라오는 Ø' + n.dWv + ' at y ' + f1(n.yWv) + ' · 붐 안쪽 옆면 타원 구멍 ' + n.bh.w + '×' + n.bh.l + ' (중립축) · 전원선 ' + n.awg.g + ' AWG ×2 + 신호선' + (n.passOK ? '' : ' <b>⚠ 소켓 사이 공간 ' + f1(n.passRoom) + ' mm 부족 → 통로를 타원으로</b>')],
-    ['재료 · 출력', n.mat + ' · 앞면(x = ' + f0(n.xB0) + ' 평면)을 베드에 세워서, y 방향 구멍은 위쪽 45° 티어드롭 · 벽 4줄 · 채움 40 % 자이로이드 · 추정 ' + n.g + ' g/개']
+    ['재료 · 출력', n.mat + ' · 앞면(x = ' + f0(n.xB0) + ' 평면)을 베드에 세워서, y 방향 카본 구멍은 위쪽 45° 티어드롭 (인서트 구멍은 티어드롭 금지) · 벽 3줄 · 자이로이드 5 % (block 프로필, CAD 노드 클램프) · 인서트 보스는 modifier 로 100 % · 추정 ' + n.g + ' g/개']
   ];
   return { rows, recipe: [
     `새 컴포넌트 <b>NodeBlock_R</b>. <b>구성 → 평면 간격띄우기</b>: XZ 평면에서 y = ${c(n.yIn, 1)} 평면.`,
@@ -442,9 +461,9 @@ function partNode(G, K) {
     `클램프: YZ 평면을 x = ${c(n.xT - n.cL / 2, 1)} 로 간격띄우기 → 스케치: 원 Ø${c(2 * n.Ro, 1)} (y ${c(W.yb)}, z ${c(B.z, 1)}) + 직사각형 y ${c(W.yb - n.eOff - n.eW, 1)}~${c(W.yb + n.eOff + n.eW, 1)}, z ${c(B.z - n.eT, 1)}~${c(n.zBot + 1, 1)} → +x ${c(n.cL)} <b>결합</b>. x = ${c(n.xR - n.cL / 2, 1)} 에서 반복.`,
     `구멍 (모든 결합 다음): 중앙 소켓 Ø${c(n.bC, 1)} 깊이 ${c(n.insC)} · 외측 Ø${c(n.bO, 1)} (같은 기울어진 선으로 <b>스윕 잘라내기</b>) · 뒤스파 Ø${c(n.bR, 1)} / Ø${c(n.bRo, 1)} 깊이 ${c(n.insR)} · 붐 Ø${c(2 * n.rb, 1)} 두 클램프 관통 (x 방향).`,
     `배선: x = ${c(n.xW, 1)} 평면에 원 Ø${c(n.dPass)} (z ${c(n.zW, 1)}) → y 전체 <b>관통 잘라내기</b>. 아래면에서 원 Ø${c(n.dWv)} (y ${c(n.yWv, 1)}) 을 통로까지 잘라내기.`,
-    `고정볼트: 윗면 점 (x ${c(n.xT, 1)}, y ${c(n.yRet, 1)}) → <b>구멍</b> 카운터보어 Ø6.5×3.2, Ø3.4 를 외측 소켓 아래면까지, 그 아래 Ø2.6 깊이 ${c(n.eng, 1)}.`,
-    `XY 평면을 z = ${c(B.z, 1)} 로 간격띄우기 → <b>바디 분할</b>: 아래 두 조각 = 클램프 캡 (따로 출력). 분할면 위 점 (x 각 클램프 볼트, y ${c(W.yb)}±${c(n.eOff, 1)}) → 블록 쪽 Ø4.0 깊이 6 (인서트), 캡 쪽 Ø3.4 관통 + 카운터보어 Ø6×2.`,
-    `조립 메모: 중앙 스파는 블록에 에폭시로 영구 접착, 외측 스파는 외측 패널에 접착하고 블록에는 끼우기만 (고정볼트 1개). 스파의 Ø3.2 구멍은 끼운 상태에서 블록 구멍을 가이드로 뚫습니다. 붐 클램프 안쪽에 0.3 mm 고무 테이프 (미끄럼 방지). 왼쪽 블록은 XZ 평면 대칭.`
+    `고정볼트: 윗면 점 (x ${c(n.xT, 1)}, y ${c(n.yRet, 1)}) → <b>구멍</b> 머리 자리 Ø6.0×3.2, 나사 관통 Ø3.5 를 외측 소켓 아래면까지, 그 아래 인서트 Ø4.2 + 챔퍼 1, 깊이 6.7 (나사 길이는 8/12/20 중 하나로 맞춤).`,
+    `XY 평면을 z = ${c(B.z, 1)} 로 간격띄우기 → <b>바디 분할</b>: 아래 두 조각 = 클램프 캡 (따로 출력). 분할면 위 점 (x 각 클램프 볼트, y ${c(W.yb)}±${c(n.eOff, 1)}) → 블록 쪽 인서트 Ø4.2 + 챔퍼 1, 깊이 6.7 (막힌 구멍), 캡 쪽 나사 관통 Ø3.5 + 머리 자리 Ø6.0×3.2.`,
+    `조립 메모: 접착 없음. 중앙 스파·외측 스파는 소켓에 끼우기만 하고, 빠짐은 그 위를 덮는 부품의 M3 나사(인서트)가 막습니다. 붐 클램프 안쪽에 0.3 mm 고무 테이프 (미끄럼 방지). 왼쪽 블록은 XZ 평면 대칭.`
   ] };
 }
 
@@ -482,98 +501,88 @@ function drawJoin(G, K) {
     V.dimH(n.web1, n.yRet, n.zBot, 22, f1(n.yRet - n.web1));
     V.dimH(n.web1, n.yOut, n.zBot, 44, '삽입 ' + n.insO);
     V.note(n.yRet, n.zTop, -20, -24, 'M3×' + n.Lret + ' (스파 Ø3.2 관통)', 'pd-ts');
-    V.note(n.yOut + 30, zw(n.yOut + 30) + n.dO / 2, 10, 24, '외측 패널 (스파 접착)', 'pd-ts');
-    V.note(n.yIn - 15, zT + n.dC / 2, -8, -26, '중앙날개 (스파 접착)', 'pd-ts');
+    V.note(n.yOut + 30, zw(n.yOut + 30) + n.dO / 2, 10, 24, '외측 패널 (스파 끼움)', 'pd-ts');
+    V.note(n.yIn - 15, zT + n.dC / 2, -8, -26, '중앙 몸체 (스파 끼움)', 'pd-ts');
   } };
   return sheet('부품 2 · 날개 중앙↔외측 접합 · 스파 길이', [[all], [det]], { hMax: 300 });
 }
 function partJoin(G, K) {
   const W = G.wing, S = G.spar, n = K.node, j = K.join;
   const rows = [
-    ['중앙 주스파', tubeTxt(S.centre) + ' × ' + S.LenC + ' mm 1개 — 두 붐 리브 안쪽 소켓에 각 ' + n.insC + ' 접착 (에폭시)'],
-    ['외측 주스파', tubeTxt(S.outer) + ' × ' + S.LenO + ' mm 2개 — 외측 패널에 ' + (S.LenO - n.insO) + ' 접착, 블록에 ' + n.insO + ' 끼움 (착탈)'],
+    ['중앙 주스파', tubeTxt(S.centre) + ' × ' + S.LenC + ' mm 1개 — 두 붐 리브 안쪽 소켓에 각 ' + n.insC + ' 끼움 (접착 없음, 덮는 부품 나사로 빠짐 방지)'],
+    ['외측 주스파', tubeTxt(S.outer) + ' × ' + S.LenO + ' mm 2개 — 외측 패널에 ' + (S.LenO - n.insO) + ' 끼움, 블록에 ' + n.insO + ' 끼움 (착탈, 접착 없음)'],
     ['중앙 뒤스파', '카본봉 Ø' + S.rearRod + ' × ' + j.LrC + ' mm 1개 (블록 소켓 각 ' + n.insR + ')'],
     ['외측 뒤스파', '카본봉 Ø' + S.rearRod + ' × ' + j.LrO + ' mm 2개 (y ' + f0(n.yOut - n.insR) + ' → ' + j.yRodEnd + ')' + (j.rodClash ? ' <b>— 본문의 “전폭 90 %” 대신 여기서 끊음: 그 바깥은 뒤스파 x ' + f0(W.xRear) + ' 가 보조익 힌지선(75 % 시위) 뒤로 넘어가 보조익을 관통</b>' : '')],
-    ['외측 스파 끝', 'y = ' + f0(S.yEnd) + ', 튜브 끝 두께 여유 ' + f1(S.fitEnd - S.outer.D) + ' mm, 끝을 사포로 둥글게 + 끝막이 (에폭시+면봉)'],
-    ['상반각', '외측 ' + W.dih + '° — 스파 끝 높이 상승 ' + f1(j.rise) + ' mm (y ' + W.yb + ' → ' + f0(S.yEnd) + ')'],
-    ['접합면', '블록 바깥 면 ↔ 외측 패널 뿌리면 틈 ' + j.gap + ' (조립 시 0, 페인트·테이프 두께용). 외측 패널 뿌리 리브 2 mm 를 LW-PLA 대신 PETG 로 따로 출력해 붙이면 마모가 줄어듦'],
+    ['외측 스파 끝', 'y = ' + f0(S.yEnd) + ', 튜브 끝 두께 여유 ' + f1(S.fitEnd - S.outer.D) + ' mm, 끝을 사포로 둥글게, 날개 끝 조각의 막힌 소켓이 끝막이 역할'],
+    ['상반각', W.dih ? '외측 ' + W.dih + '° — 스파 끝 높이 상승 ' + f1(j.rise) + ' mm (y ' + W.yb + ' → ' + f0(S.yEnd) + ')' : '0° (평평한 날개, 요구사항) — 스파는 일직선'],
+    ['접합면', '블록 바깥 면 ↔ 외측 패널 뿌리면 틈 ' + j.gap + ' (조립 시 0, 페인트·테이프 두께용). 뿌리 리브는 패널과 한 몸으로 PLA 출력 (따로 붙이지 않음)'],
     ['고정', 'M3×' + n.Lret + ' 1개/쪽 (부품 1). 비행 하중은 스파 굽힘으로 전달, 볼트는 빠짐 방지용']
   ];
   return { rows, recipe: [
     `Wing 컴포넌트의 중앙 스파 구멍과 외측 스파 구멍(본문 D단계)을 그대로 쓰되, 외측 패널 뿌리 쪽 구멍만 블록 바깥 면(y = ${c(n.yOut, 1)})에서 시작하게 맞춥니다.`,
-    `외측 패널 뿌리 리브: 평면 y = ${c(n.yOut + j.gap, 1)} 에 외측 패널 단면 투영 → 두께 2 <b>돌출</b> (PETG), 스파 Ø${c(n.dO + 0.2, 1)} · 뒤스파 Ø${c(n.dR + 0.2, 1)} 구멍.`,
+    `외측 패널 뿌리 리브: 평면 y = ${c(n.yOut + j.gap, 1)} 에 외측 패널 단면 투영 → 두께 2 <b>돌출</b> (패널과 한 몸, PLA), 스파 Ø${c(n.dO + 0.2, 1)} · 뒤스파 Ø${c(n.dR + 0.2, 1)} 구멍.`,
     `카본 자르기: 중앙 ${c(S.LenC)}, 외측 ${c(S.LenO)} ×2, 뒤스파 ${c(j.LrC)} + ${c(j.LrO)} ×2. 다이아몬드 휠, 끝 모따기 0.5.`,
-    `시험 끼움: 외측 스파를 블록에 끝까지 → 패널을 밀어 틈 0 확인 → 블록 윗면 구멍으로 Ø3.2 드릴 → M3×${n.Lret} 체결.`,
+    `시험 끼움: 외측 스파를 블록에 끝까지 → 패널을 밀어 틈 0 확인 → 블록 윗면 머리 자리로 M3×${n.Lret} 를 일직선으로 꽂아 인서트에 체결 (드릴 가공 없음).`,
   ] };
 }
 
-/* ---- P3 새들 · 날개 볼트 ---- */
-function drawSaddle(G, K) {
-  const F = G.fus, W = G.wing, sd = K.sad, tF = K.tF, w0 = wingSec(G, 0);
-  const u0 = Math.min(sd.x0, W.xLE) - 30, u1 = Math.max(sd.x1, W.xLE + W.cr) + 30;
-  const side = { title: 'A. 측면 (y = 0 단면)', u0, u1, v0: F.zSad - 30, v1: w0.up(W.xLE + 0.3 * W.cr) + 14, pad: { t: 70, b: 76 }, draw: V => {
-    const xs = []; for (let x = u0; x <= u1; x += 3) xs.push(x);
-    V.poly(xs.map(x => [x, Math.min(F.ztAt(x), F.zSad)]), 'pd-o'); V.poly(xs.map(x => [x, Math.min(F.ztAt(x), F.zSad) - tF]), 'pd-hid');
-    V.poly(w0.pts, 'pd-lw', true); V.rect(W.xLE, F.zSad, W.xLE + W.cr, F.zSad + 0.6, 'pd-lw');
-    V.rect(sd.x0, sd.zPl - sd.tPlate, sd.x1, sd.zPl, 'pd-p');
-    for (const b of sd.bolts) { V.rect(b.x - 8, sd.zPl - sd.tPlate - sd.blk.h, b.x + 8, sd.zPl - sd.tPlate, 'pd-p2'); V.rect(b.x - 5, F.zSad + sd.hBoss, b.x + 5, F.zSad + b.tw, 'pd-hole'); V.rect(b.x - 2, F.zSad + sd.hBoss - sd.L, b.x + 2, F.zSad + sd.hBoss, 'pd-bolt'); V.rect(b.x - 3.5, F.zSad + sd.hBoss, b.x + 3.5, F.zSad + sd.hBoss + 3, 'pd-bolt'); }
-    V.rect(sd.slot.x0, F.zSad - tF - 3, sd.slot.x1, F.zSad + 4, 'pd-wireh');
-    V.circ(W.xTube, W.zTube0, G.spar.centre.D / 2, 'pd-cf');
-    V.dimH(W.xLE, sd.bolts[0].x, F.zSad + sd.bolts[0].tw, -24, f0(sd.bolts[0].x - W.xLE));
-    V.dimH(sd.bolts[0].x, sd.bolts[1].x, F.zSad + sd.bolts[0].tw, -24, '볼트 간격 ' + f0(sd.bolts[1].x - sd.bolts[0].x));
-    V.dimH(sd.x0, sd.x1, sd.zPl - sd.tPlate - sd.blk.h, 22, '보강판 ' + f0(sd.x1 - sd.x0));
-    V.dimH(sd.slot.x0, sd.slot.x1, sd.zPl - sd.tPlate - sd.blk.h, 48, '배선 슬롯 ' + (sd.slot.x1 - sd.slot.x0));
-    V.dimV(F.zSad, F.zSad + sd.bolts[0].tw, sd.bolts[0].x, -16, f1(sd.bolts[0].tw));
-    V.note(sd.bolts[1].x, F.zSad + sd.bolts[1].tw - 3, 20, -18, '카운터보어 Ø10', 'pd-ts');
-    V.note(sd.bolts[1].x + 8, sd.zPl - sd.tPlate - 6, 18, 16, '너트블록 16×16×12 + M4 인서트', 'pd-ts');
-    V.txt(u0 + 4, F.zSad, '새들 z ' + F.zSad, { a: 'start', dy: -8, c: 'pd-ts' });
-  } };
-  const plan = { title: 'B. 평면 (위에서) — 보강판 · 볼트 · 슬롯', u0, u1, v0: -F.W / 2 - 14, v1: F.W / 2 + 14, pad: { t: 46, b: 64 }, draw: V => {
-    const xs = []; for (let x = u0; x <= u1; x += 3) xs.push(x);
+/* ---- P4 해치 (rev3.8: 넓은 해치 A·B + 구입 토글 걸쇠 2, CR-H1·H2) — 값은 computeDesign fus.hatch (= fus_common hatch_*, LATCH). CAD 가 기준, 이 그림은 개략 ---- */
+function drawHatch(G, K) {
+  const F = G.fus, h = K.hatch, tF = K.tF;
+  if (!h.wide) return drawHatchOld(G, K);
+  const plan = { title: 'A. 평면 (위에서) — 해치 A · B · 앞 혀 · 걸쇠', u0: -10, u1: h.x2 + 30, v0: -F.W / 2 - 20, v1: F.W / 2 + 20, pad: { t: 46, b: 70 }, draw: V => {
+    const xs = []; for (let x = V.u0; x <= V.u1; x += 3) xs.push(x);
     V.poly(xs.map(x => [x, F.wAt(x)]).concat(xs.slice().reverse().map(x => [x, -F.wAt(x)])), 'pd-lw', true);
-    V.rect(W.xLE, -F.W / 2 - 10, W.xLE + W.cr, F.W / 2 + 10, 'pd-hid');
-    V.poly(sd.outline.concat(sd.outline.slice().reverse().map(p => [p[0], -p[1]])), 'pd-p', true);
-    for (const b of sd.bolts) for (const sg of [-1, 1]) { V.rect(b.x - 8, sg * b.y - 8, b.x + 8, sg * b.y + 8, 'pd-hid'); V.circ(b.x, sg * b.y, 2.25, 'pd-hole'); V.cm(b.x, sg * b.y, 3); }
-    V.rect(sd.slot.x0, -sd.slot.w / 2, sd.slot.x1, sd.slot.w / 2, 'pd-wireh');
-    V.line(u0 + 2, 0, u1 - 2, 0, 'pd-cl');
-    V.dimV(-sd.bolts[0].y, sd.bolts[0].y, sd.bolts[0].x, -26, '' + 2 * sd.bolts[0].y);
-    V.dimV(-sd.slot.w / 2, sd.slot.w / 2, sd.slot.x1, 18, '' + sd.slot.w);
-    V.txt(W.xLE, F.W / 2 + 10, '주익 LE ' + W.xLE, { dy: -8, c: 'pd-ts' });
+    const pan = (a, b) => { const hx = []; for (let x = a; x <= b; x += 3) hx.push(x); hx.push(b); V.poly(hx.map(x => [x, F.wAt(x)]).concat(hx.slice().reverse().map(x => [x, -F.wAt(x)])), 'pd-hatch', true); };
+    pan(h.x1, h.cut); pan(h.cut, h.x2);
+    V.rect(h.cut, -F.wAt(h.cut) + 4, h.cut + h.abL, F.wAt(h.cut) - 4, 'pd-hid');                       // A 뒤 혀 (B 밑)
+    V.rect(h.nose[0], -h.noseY, h.nose[1], h.noseY, 'pd-p2');                                          // A 앞 혀 (기수 지붕 밑)
+    V.rect(h.open[0], -F.wAt(h.open[0] + 40) + 6, h.open[1], F.wAt(h.open[1]) - 6, 'pd-hid');           // 열리는 구간
+    for (const sg of [-1, 1]) { const w = F.wAt(h.lx); V.rect(h.lx - 9.75, sg > 0 ? w : -w - h.prot, h.lx + 9.75, sg > 0 ? w + h.prot : -w, 'pd-p2'); }
+    V.line(V.u0 + 2, 0, V.u1 - 2, 0, 'pd-cl');
+    V.dimH(h.x1, h.cut, -F.W / 2, 24, 'A ' + f1(h.cut - h.x1)); V.dimH(h.cut, h.x2, -F.W / 2, 24, 'B ' + f1(h.x2 - h.cut));
+    V.dimH(h.x1, h.x2, -F.W / 2, 48, '해치 ' + f1(h.x2 - h.x1));
+    V.note(h.nose[1], 0, 20, -24, 'A 앞 혀 → 기수 지붕 밑', 'pd-ts');
+    V.note(h.cut + h.abL / 2, F.wAt(h.cut) - 8, 10, -26, 'A 뒤 혀 ' + h.abL + ' → B 밑', 'pd-ts');
+    V.note(h.lx, F.wAt(h.lx) + h.prot, 16, 18, '토글 걸쇠 ×2 (x ' + f1(h.lx) + ')', 'pd-ts');
   } };
-  const s0 = fusAt(G, sd.bolts[0].x), hb = s0.w;
-  const sec = { title: 'C. 단면 B-B — 앞 볼트 x = ' + sd.bolts[0].x, u0: -hb - 22, u1: hb + 22, v0: s0.zb - 6, v1: F.zSad + sd.bolts[0].tw + 10, pad: { t: 50, b: 50 }, draw: V => {
-    V.poly(rrectPts(0, s0.w, s0.zt, s0.zb, s0.rc), 'pd-lw', true); V.poly(rrectPts(0, s0.w - tF, s0.zt - tF, s0.zb + tF, Math.max(0, s0.rc - tF)), 'pd-hid', true);
-    V.rect(-hb + 4, F.zSad, hb - 4, F.zSad + sd.bolts[0].tw, 'pd-lw');
-    const hp = hwAt(s0, sd.zPl - sd.tPlate, tF) - 0.5; V.secR(-hp, sd.zPl - sd.tPlate, hp, sd.zPl);
-    for (const sg of [-1, 1]) { const y = sg * sd.bolts[0].y; V.secR(y - 8, sd.zPl - sd.tPlate - sd.blk.h, y + 8, sd.zPl - sd.tPlate); V.rect(y - 2.8, sd.zPl - sd.tPlate - 8.5, y + 2.8, sd.zPl - sd.tPlate, 'pd-ins'); V.rect(y - 2, F.zSad + sd.hBoss - sd.L, y + 2, F.zSad + sd.hBoss, 'pd-bolt'); V.rect(y - 5, F.zSad + sd.hBoss, y + 5, F.zSad + sd.bolts[0].tw, 'pd-hole'); V.rect(y - 3.5, F.zSad + sd.hBoss, y + 3.5, F.zSad + sd.hBoss + 3, 'pd-bolt'); }
-    V.dimV(F.zSad, F.zSad + sd.hBoss, sd.bolts[0].y + 6, 14, '' + sd.hBoss);
-    V.dimV(F.zSad + sd.hBoss - sd.L, F.zSad + sd.hBoss, -sd.bolts[0].y - 3, -18, 'M4×' + sd.L);
-    V.note(-hp + 6, sd.zPl - 1, -20, -30, '보강판 ' + sd.tPlate, 'pd-ts');
+  const s = fusAt(G, h.lx);
+  const sec = { title: 'B. 단면 — x = ' + f1(h.lx) + ' (걸쇠 자리, 개략)', u0: -s.w - 22, u1: s.w + 22, v0: s.zb - 6, v1: s.zt + 10, pad: { t: 46, b: 50 }, draw: V => {
+    const pts = rrectPts(0, s.w, s.zt, s.zb, s.rc, 16);
+    V.poly(pts, 'pd-lw', true);
+    V.poly(pts.filter(p => p[1] >= h.seamZ - 0.01), 'pd-hatch');
+    for (const sg of [-1, 1]) {
+      V.line(sg * (s.w - 3), h.seamZ, sg * (s.w + 3), h.seamZ, 'pd-cut');
+      V.rect(sg > 0 ? s.w : -s.w - h.prot, h.zBody - 8, sg > 0 ? s.w + h.prot : -s.w, h.zBody + 18, 'pd-p2');   // 걸쇠 본체 (동체 쪽)
+      V.rect(sg > 0 ? s.w : -s.w - 1.5, h.zKeeper - 4.25, sg > 0 ? s.w + 1.5 : -s.w, h.zKeeper + 4.25, 'pd-p2');  // 걸이판 (해치 B 쪽)
+      V.secR(sg * (s.w - h.ledgeW), h.seamZ - h.ledgeT, sg * s.w, h.seamZ);                                   // 둘레 턱
+    }
+    V.dimV(h.zBody, h.zKeeper, s.w + h.prot + 4, 10, '구멍줄 ' + f1(h.zKeeper - h.zBody));
+    V.note(s.w, h.seamZ, 14, -20, '옆 이음선 z ' + h.seamZ, 'pd-ts');
+    V.note(-s.w, h.seamZ - h.ledgeT, -14, 20, '둘레 턱 ' + h.ledgeW + '×' + h.ledgeT, 'pd-ts');
   } };
-  return sheet('부품 3 · 동체 날개 새들 + 날개 고정 볼트', [[side], [plan, sec]], { hMax: 300 });
+  return sheet('부품 4 · 넓은 해치 A·B + 토글 걸쇠 2 (rev3.8)', [[plan], [sec]], { hMax: 260, sMax: 3.4 });
 }
-function partSaddle(G, K) {
-  const F = G.fus, W = G.wing, sd = K.sad, X = G.struct;
+function partHatch(G, K) {
+  const F = G.fus, h = K.hatch;
+  if (!h.wide) return partHatchOld(G, K);
   const rows = [
-    ['새들 면', 'x ' + F.xSad0 + ' ~ ' + F.L + ' 평평, z = ' + F.zSad + ' (동체 외피 일체). 중앙날개 아래 쐐기 패드: 앞 ' + f1(W.padLE) + ' → 뒤 0'],
-    ['날개 볼트', sd.bolts.map(b => 'x ' + b.x + ' (날개 두께 ' + f1(b.tw) + ')').join(' · ') + ', y = ±' + sd.bolts[0].y + ' → 4개'],
-    ['볼트', 'M4 나일론 ×' + sd.L + ' + 나일론 와셔 (극한 인장 ' + f0(X.FboltWing) + ' N/개, ≤ 250 N). 추락 때 끊어지는 퓨즈 역할 — 금속 볼트 금지'],
-    ['날개 쪽 구멍', 'Ø4.5 관통 + 윗면 카운터보어 Ø10, 새들 위 ' + sd.hBoss + ' mm 남김 (깊이 ' + sd.bolts.map(b => f1(b.cb)).join(' / ') + '). 구멍 둘레 Ø10 원통은 출력 슬라이서에서 벽 4줄'],
-    ['새들 보강판', K.mat.gen + ' ' + sd.tPlate + ' mm, x ' + f0(sd.x0) + ' ~ ' + f0(sd.x1) + ', 동체 윗면 안쪽에 접착, 볼트 자리 Ø4.5'],
-    ['너트블록', K.mat.gen + ' 16×16×12 ×4, M4 인서트 (Ø5.6 구멍 깊이 8.5) 아래에서 압입 후 보강판 아래 접착'],
-    ['배선 슬롯', 'x ' + sd.slot.x0 + ' ~ ' + sd.slot.x1 + ' × 폭 ' + sd.slot.w + ' (새들·보강판·중앙날개 아랫면 공통). GPS·보조익 서보·리프트 전원선이 지나감' + (sd.slotOK ? '' : ' <b>⚠ 볼트와 겹침 → 슬롯 길이 조정</b>')]
+    ['해치 범위', 'x ' + h.x1 + ' ~ ' + h.x2 + ' (기수 끝 ~ 날개 앞전 − 25), 옆 이음선 z ' + h.seamZ + ' — 동체 폭 전체를 덮음. 열리는 구간 x ' + h.open[0] + ' ~ ' + h.open[1]],
+    ['두 장', 'A x ' + h.x1 + ' ~ ' + h.cut + ' (+ 뒤 혀 ' + h.abL + '), B x ' + h.cut + ' ~ ' + h.x2 + ' — 경계 = 코 분할선 (출력 240 이내). CAD fus_hatch_A / fus_hatch_B, 따로 출력 (칼로 잘라내지 않음)'],
+    ['둘레 턱 (동체 쪽)', '턱 ' + h.ledgeW + ' × ' + h.ledgeT + ' + 세움턱 토막 4개/쪽 — 해치가 앉아 <b>겉면과 같은 높이</b>'],
+    ['A 앞 혀', '기수 지붕 덧판 밑으로 들어가는 혀 (x ' + h.nose[0] + ' ~ ' + h.nose[1] + ', y ±' + h.noseY + ') — 시편 T10'],
+    ['A·B 물림', 'A 뒤끝 혀 ' + h.abL + ' mm 가 B 앞 가장자리 밑으로 → B 가 A 뒤를 누름 (DECISIONS 2026-10-11, 조사 의견 (b))'],
+    ['걸쇠', h.product + ' ×2, B 앞쪽 좌우 x ' + f1(h.lx) + '. 본체(동체 옆, 구멍줄 z ' + h.zBody + ') + 걸이판(해치 B 옆, z ' + h.zKeeper + '), 구멍 Ø3.2 → M3×8 + 인서트 4개씩, 겉면 법선으로 곧게. 겉면 돌출 ' + h.prot + ' mm (REQUIREMENTS 13행 예외, CR-H2)'],
+    ['열기 · 닫기', '열기: 걸쇠 2 풀기 → B 들기 → A 뒤를 8° 이하로 들어 뒤로 약 6 mm 밀어 앞 혀 빼기. 닫기: A 먼저 → B → 걸쇠 (3단계 3-12)']
   ];
   return { rows, recipe: [
-    `Fuselage 컴포넌트: XY 평면을 z = ${c(sd.zPl)} 로 간격띄우기 → 스케치 x ${c(sd.x0)}~${c(sd.x1)} 동체 안쪽 윤곽(오프셋 −0.5) → 아래로 ${c(sd.tPlate)} 돌출 (새 바디 “SaddlePlate”).`,
-    `볼트 점 (${sd.bolts.map(b => b.x).join(', ')}, ±${sd.bolts[0].y}) → 보강판·동체 윗면 <b>구멍</b> Ø4.5 관통.`,
-    `너트블록: 보강판 아래면 스케치 16×16 사각형 4개 (볼트 중심) → 아래로 ${c(sd.blk.h)} 돌출 새 바디 → 구멍 Ø5.6 깊이 8.5 (아래에서).`,
-    `Wing 컴포넌트: 같은 점에 Ø4.5 관통 + 카운터보어 Ø10, 깊이 = 각 위치 날개 두께 − ${sd.hBoss} (${sd.bolts.map(b => f1(b.cb)).join(' / ')}).`,
-    `배선 슬롯: XY 평면 스케치 직사각형 x ${c(sd.slot.x0)}~${c(sd.slot.x1)}, y ±${c(sd.slot.w / 2)} → 동체 윗면·보강판·중앙날개 아랫면 패드를 <b>잘라내기</b> (날개는 패드 높이까지만).`
+    `해치 형상·턱·혀·걸쇠 보스는 build123d CAD (<code>parts_fus_hatch.py</code>, <code>fus_common.hatch_panels · latch_sites</code>) 가 만듭니다. 이 표는 확인용입니다.`,
+    `걸쇠 실물이 오면 구멍 피치(8.5 / 10.5)·잠금 거리 31.1·레버 공간을 재서 다르면 통합 담당에게 알립니다 (시편 T11).`
   ] };
 }
 
-/* ---- P4 해치 ---- */
-function drawHatch(G, K) {
+/* ---- P4 옛 해치 (rev3.7 이전, 자석) ---- */
+function drawHatchOld(G, K) {
   const F = G.fus, h = K.hatch, tF = K.tF;
   const plan = { title: 'A. 평면 (위에서) — 해치 · 자석 · 걸쇠 혀', u0: h.x1 - 30, u1: h.x2 + 30, v0: -F.W / 2 - 12, v1: F.W / 2 + 12, pad: { t: 46, b: 70 }, draw: V => {
     const xs = []; for (let x = V.u0; x <= V.u1; x += 3) xs.push(x);
@@ -609,95 +618,39 @@ function drawHatch(G, K) {
   } };
   return sheet('부품 4 · 윗 해치 + 잠금 (앞 혀 2 + 자석 4쌍)', [[plan], [sec]], { hMax: 260, sMax: 3.4 });
 }
-function partHatch(G, K) {
+function partHatchOld(G, K) {
   const F = G.fus, h = K.hatch;
   const rows = [
     ['해치 범위', 'x ' + h.x1 + ' ~ ' + h.x2 + ' (길이 ' + h.len + '), 동체 테두리에서 6 mm 안쪽, 외피 두께 ' + K.tF],
-    ['칼선', '폭 0.6, 깊이 외피의 ½ — 동체 조각을 모두 붙인 뒤 칼로 끝까지 자름'],
-    ['테두리 립 (동체 쪽)', K.mat.gen + ' 띠 ' + h.lipW + '×' + h.lipT + ', 칼선 아래에 4 mm 걸치게 접착, 길이방향 ' + h.nLip + '조각 (프린터 Z ' + G.segMax + ' 이하)'],
-    ['앞 걸쇠 혀', K.mat.gen + ' ' + h.tongW + '×(' + h.tongL + '+8)×1.6 ×2, y = ±' + f0(h.tongY) + ' — 해치 앞끝 안쪽에 접착, 10 mm 가 동체 앞 립 아래로 들어감'],
-    ['자석', 'Ø6×3 N52 4쌍: (x ' + h.xm + ', y ±' + f0(Math.abs(h.mag[0][1])) + '), (x ' + h.xr + ', y ±' + f0(Math.abs(h.mag[2][1])) + '). 해치 쪽은 12×12×4 패드, 동체 쪽은 립 아래 패드. 극성 표시 후 에폭시'],
+    ['해치 출력', '해치는 따로 출력 (CAD fus_hatch_*), 칼로 잘라내지 않음. 프린터 Z ' + G.segMax + ' 를 넘으면 2조각'],
+    ['테두리 턱 (동체 쪽)', '동체 개구부 <b>안쪽</b> 턱 ' + h.lipW + ' 폭 — 셸과 한 몸으로 출력. 해치가 턱에 앉아 <b>겉면과 같은 높이</b> (요구사항: 돌출·단차 없음)'],
+    ['앞 걸쇠 혀', h.tongW + '×(' + h.tongL + '+8)×1.6 ×2, y = ±' + f0(h.tongY) + ' — 해치와 한 몸으로 출력, 10 mm 가 동체 앞 턱 아래로 들어감'],
+    ['자석', 'Ø6×3 N52 4쌍: (x ' + h.xm + ', y ±' + f0(Math.abs(h.mag[0][1])) + '), (x ' + h.xr + ', y ±' + f0(Math.abs(h.mag[2][1])) + '). 출력 구멍에 압입 (구멍 지름은 시편으로, 보통 Ø6.0~6.1) — 접착 없음. 극성 표시 후 넣기'],
     ['보강', '해치 안쪽 x ' + h.xm + ' 에 가로 리브 4×4 (해치 비틀림 방지)'],
     ['열기', '뒤 손가락 홈 Ø' + h.notch + ' 를 들어 올림 → 뒤로 당겨 혀 빼기']
   ];
   return { rows, recipe: [
     `Fuselage: XY 평면 스케치 — x ${c(h.x1)}~${c(h.x2)} 에서 동체 평면 윤곽을 ${c(6)} 안쪽으로 <b>간격띄우기</b> (뒤 가운데 Ø${c(h.notch)} 반원 홈 추가).`,
-    `<b>돌출 잘라내기</b> — 아래 방향, “객체까지(외피)”, 폭 0.6 홈만 (스케치를 0.6 간격 이중 윤곽으로). 바디는 나누지 않음.`,
-    `립·혀·자석 패드는 별도 바디로 작은 판 돌출 (치수 표 참조) → 평평하게 눕혀 출력.`,
-    `자석 구멍 Ø6.2 깊이 3.2 (패드 위면).`
+    `개구부로 잘라 해치를 별도 바디로 분리 → 동체 쪽에 안쪽 턱, 해치 쪽에 혀를 한 몸으로 붙임.`,
+    `자석 구멍은 압입 지름 (시편 결과) 깊이 3.2.`
   ] };
 }
 
-/* ---- P5 리프트 모터 마운트 ---- */
-function drawMot(G, K) {
-  const B = G.boom, L = G.lift, m = K.mot, W = G.wing;
-  const yb = W.yb, zP = L.zProp, mp = m.mpl / 2, tl = -m.tilt * D2R;
-  const plateR = (yc, zc, hw, t) => { const ca = Math.cos(tl), sa = Math.sin(tl); const r = (dy, dz) => [yc + dy * ca - dz * sa, zc + dy * sa + dz * ca]; return [r(-hw, -t), r(hw, -t), r(hw, 0), r(-hw, 0)]; };
-  const fr = { title: 'A. 정면 단면 — M1 (오른쪽 붐, 뒤에서 본 방향)', u0: yb - mp - 26, u1: yb + mp + 30, v0: B.z - m.Ro - (m.legs ? 34 : 14), v1: zP + 10, pad: { t: 50, b: 64 }, draw: V => {
-    const pl = plateR(yb, m.zTop, mp, m.tP);
-    V.sec(pl);
-    const ca = Math.cos(tl), sa = Math.sin(tl);
-    const motorPts = [[-L.motorD / 2, 0], [L.motorD / 2, 0], [L.motorD / 2, zP - 6 - m.zTop], [-L.motorD / 2, zP - 6 - m.zTop]].map(([dy, dz]) => [yb + dy * ca - dz * sa, m.zTop + dy * sa + dz * ca]);
-    V.poly(motorPts, 'pd-mot', true);
-    V.line(yb - L.R * 0.35, zP, yb + L.R * 0.35, zP, 'pd-prop');
-    V.sec([[yb - m.eOff - m.eW, B.z], [yb + m.eOff + m.eW, B.z], [yb + m.eOff + m.eW, B.z + m.eT], [yb + m.Ro * 0.7, m.zTop - m.tP], [yb - m.Ro * 0.7, m.zTop - m.tP], [yb - m.eOff - m.eW, B.z + m.eT]]);
-    V.sec(arcPts(yb, B.z, m.Ro, 180, 360, 20).concat([[yb + m.eOff + m.eW, B.z], [yb + m.eOff + m.eW, B.z - m.eT], [yb - m.eOff - m.eW, B.z - m.eT], [yb - m.eOff - m.eW, B.z]]));
-    V.circ(yb, B.z, m.rb, 'pd-hole'); V.circ(yb, B.z, B.r, 'pd-cf'); V.circ(yb, B.z, B.tube.d / 2, 'pd-void');
-    V.line(yb - m.eOff - m.eW - 5, B.z, yb + m.eOff + m.eW + 5, B.z, 'pd-cut');
-    for (const sg of [-1, 1]) { V.rect(yb + sg * m.eOff - 1.5, B.z - m.eT - 2, yb + sg * m.eOff + 1.5, B.z + 5.7, 'pd-bolt'); V.rect(yb + sg * m.eOff - 2, B.z, yb + sg * m.eOff + 2, B.z + 5.7, 'pd-ins'); }
-    V.line(yb - m.eOff - m.eW - 3, B.z, yb + m.eOff + m.eW + 3, B.z, 'pd-boltl');
-    if (m.legs) { V.secR(yb - m.legD / 2 - 3, B.z - m.Ro - 25, yb + m.legD / 2 + 3, B.z - m.Ro + 1); V.rect(yb - m.legD / 2, B.z - m.Ro - 32, yb + m.legD / 2, B.z - m.Ro - 1, 'pd-cf'); }
-    V.line(yb, B.z - m.Ro - 6, yb, zP + 6, 'pd-cl');
-    V.line(yb, m.zTop, yb + (zP - m.zTop) * Math.tan(m.tilt * D2R) * 4, zP, 'pd-dl');
-    V.ang(yb, m.zTop, 70, 90 - m.tilt * 4, 90, ''); V.txt(yb - mp, zP, m.tilt + '° 바깥쪽 기울임 (선은 4배 과장)', { a: 'start', c: 'pd-dt', dy: 14 });
-    V.dimH(yb - mp, yb + mp, B.z - m.Ro, 46, '모터판 ' + m.mpl);
-    V.dimH(yb - m.eOff, yb + m.eOff, B.z - m.Ro, 20, '귀 볼트 ' + f1(2 * m.eOff));
-    V.dimV(B.z, zP, yb + mp, 58, '붐 중심→프롭면 ' + f1(zP - B.z));
-    V.dimV(m.zTop - m.tP, m.zTop, yb - mp, -16, '판 ' + m.tP);
-    V.dimV(B.z - m.rb, B.z + m.rb, yb - m.Ro, -40, 'Ø' + f1(2 * m.rb));
-    V.note(yb + m.eOff + m.eW, B.z, 16, 16, '회전방지 M3×' + m.Lx + ' (y 관통)', 'pd-ts');
-    V.txt(yb + mp, zP + 4, '바깥 (날개끝) →', { a: 'end', c: 'pd-ax', dy: -6 });
-  } };
-  const top = { title: 'B. 평면 (위에서) — 모터판 구멍', u0: L.xf - mp - 26, u1: L.xf + mp + 50, v0: yb - mp - 16, v1: yb + mp + 16, pad: { t: 46, b: 64 }, draw: V => {
-    const x0 = L.xf;
-    V.rect(x0 - 70, yb - B.r, x0 + mp + 48, yb + B.r, 'pd-cfh');
-    V.rect(x0 - m.cL / 2, yb - m.eOff - m.eW, x0 + m.cL / 2, yb + m.eOff + m.eW, 'pd-hid');
-    V.rect(x0 - mp, yb - mp, x0 + mp, yb + mp, 'pd-p');
-    for (const sg of [-1, 1]) V.line(x0 - mp + 2, yb + sg * 0, x0 + mp - 2, yb + sg * 0, 'pd-hid');
-    V.circ(x0, yb, L.motorD / 2, 'pd-hid'); V.circ(x0, yb, m.dCtr / 2, 'pd-hole'); V.cm(x0, yb, m.dCtr / 2);
-    for (const p of m.pat.pts) { const u = x0 + (p[0] + p[1]) * Math.SQRT1_2, v = yb + (p[1] - p[0]) * Math.SQRT1_2; V.circ(u, v, m.pat.m / 2 + 0.2, 'pd-hole'); }
-    for (const a of [0, 90, 180, 270]) { const u = x0 + 0.36 * m.mpl * Math.cos(a * D2R), v = yb + 0.36 * m.mpl * Math.sin(a * D2R); V.circ(u, v, Math.min(4, 0.06 * m.mpl), 'pd-hole'); }
-    for (const sx of [-1, 1]) for (const sg of [-1, 1]) V.circ(x0 + sx * (m.cL / 2 - 6), yb + sg * m.eOff, 1.7, 'pd-hid');
-    V.circ(x0 + m.cL / 2 + 10, yb, 4, 'pd-wireh');
-    V.dimH(x0 - mp, x0 + mp, yb - mp, 22, '' + m.mpl);
-    V.dimH(x0 - m.cL / 2, x0 + m.cL / 2, yb - mp, 46, '클램프 ' + m.cL);
-    V.dimV(yb - mp, yb + mp, x0 + mp, 18, '' + m.mpl);
-    V.note(x0 + m.pat.pts[0][0] * Math.SQRT1_2, yb - m.pat.pts[0][0] * Math.SQRT1_2, -30, mp * V.s * 0.75, m.pat.t + ' (45° 회전 배치)', 'pd-ts');
-    V.note(x0 + m.cL / 2 + 10, yb, 18, -mp * V.s / 1.4, '붐 아래 배선 구멍 Ø8 (CG 쪽)', 'pd-ts');
-    V.arrow(x0 - mp - 6, yb + mp + 8, -30, 0, '앞');
-  } };
-  return sheet('부품 5 · 리프트 모터 마운트 ×4 (윗판 + 아래 캡)', [[fr, top]], { hMax: 340 });
-}
-function partMot(G, K) {
+/* ---- P5' 구매품 리프트 모터 마운트 (요구사항: 리프트 모터 마운트는 구매품) ---- */
+function partMotBought(G, K) {
   const B = G.boom, L = G.lift, m = K.mot, Q = G.parts;
   const pos = m.pos.map(p => `<tr><td>${p.n}</td><td class="l">${p.s}</td><td>${f0(p.x)}</td><td>${f0(p.y)}</td><td class="l">${p.r}</td><td class="l">${p.y > 0 ? '+y (오른쪽)' : '−y (왼쪽)'} 으로 ${m.tilt}°</td></tr>`).join('');
   const rows = [
-    ['붐 클램프', '길이 ' + m.cL + ', 구멍 Ø' + f1(2 * m.rb) + ', 벽 ' + m.cw + ', z = ' + f1(B.z) + ' 에서 위(본체)/아래(캡) 분할, 귀 볼트 M3×' + m.Lear + ' 4개 (x ±' + f1(m.cL / 2 - 6) + ', y ±' + f1(m.eOff) + ')'],
-    ['회전방지', 'M3×' + m.Lx + ' 를 클램프 중앙에서 분할면 높이로 y 방향 관통 (붐에 Ø3.2 — 모터 위치는 굽힘모멘트 ≈ 0 이라 안전) + 나일록'],
-    ['모터판', m.mpl + '×' + m.mpl + '×' + m.tP + ', 중심 윗면 z = ' + f1(m.zTop) + ', 붐 축(x) 기준 바깥쪽 ' + m.tilt + '° (판 끝 높이차 ±' + f1(m.dz) + '), 아래 십자 보강 리브 두께 3'],
-    ['모터 구멍', m.pat.t + ' — 구멍은 반지름 방향 장공 3 mm (실물 패턴 오차 흡수), 중앙 Ø' + m.dCtr + ', 냉각 구멍 4개 · 모터 볼트 M' + m.pat.m + '×' + m.Lmot + ' (모터 나사 깊이 넘지 않게 확인)'],
-    ['프롭면', 'z = ' + f1(L.zProp) + ' (붐 윗면 + ' + L.hMot + '). 모터+프롭 어댑터 높이가 다르면 판 아래 스페이서'],
-    ['ESC', Q.escLift + ' A (약 ' + m.escL + '×' + m.escW + '), 붐 아래 마운트 옆 (CG 쪽)에 케이블타이 2개 · 배선은 붐 아래 Ø8 구멍으로 붐 안'],
-    m.legs ? ['착륙 다리 소켓', '캡 아래 Ø' + f1(m.legD + 0.2) + ' 깊이 25, 보스 Ø' + (m.legD + 6)] : ['착륙 다리', '배 아래 아치 사용 중 (부품 9) — 다리 소켓 없음'],
-    ['재료 · 출력', m.mat + ' (LW-PLA 금지: 모터 열) · 본체는 모터판 윗면을 베드에 (뒤집어서), 캡은 귀 면을 베드에 · 벽 4 · 채움 40 % · 추정 ' + m.g + ' g/개']
+    ['모터', '사용자 보유 <b>T-MOTOR MN501-S KV360</b> ×4 (6S, 175 g, Ø55.6 × 33.9 mm — <a href="https://store.tmotor.com/product/mn501-s-kv360-motor-navigator-type.html">공식 사양</a>). ' + G.lift.inch + '" 프롭 최대추력 모터당 약 ' + (G.lift.Tmax / 9.81).toFixed(2) + ' kgf (6S 22.2 V, 추정)'],
+    ['마운트 고르는 기준', 'Ø' + B.OD + ' 카본 붐용 클램프형 (안지름 ' + B.OD + ' mm), 알루미늄. 모터 바닥 고정 M3 ×4 (동봉 M3×8, 나사 물림 ≤ 5 mm — <a href="https://www.electricwingman.com/t-motor-mn501-s">판매처 표기</a>). <b>바닥 구멍 PCD [확인 필요]</b>: 모터 실측 또는 T-MOTOR 도면으로 확정한 뒤 마운트 구멍 패턴이 맞는 것을 고름'],
+    ['위치', '앞 x ' + f0(L.xf) + ' · 뒤 x ' + f0(L.xr) + ' (붐에 마커로 N1·N4 표시), 프롭면 z ' + f1(L.zProp)],
+    ['3° 바깥 기울임', '평평한 구매 마운트는 붐 둘레로 ' + m.tilt + '° 돌려서 조이면 모터 축이 바깥쪽으로 기울어짐 (붐이 둥글어서 쐐기 불필요). 각도계 0.1° 로 맞춘 뒤 클램프 조임'],
+    ['회전 방지', '구매 마운트의 클램프 나사로 고정. 미끄러지면 클램프 안에 0.3 mm 고무 테이프. 붐에 구멍 뚫기는 구조 담당 결정(감사 6번) 전까지 하지 않음'],
+    ['ESC', Q.escLift + ' A (약 ' + m.escL + '×' + m.escW + '), 붐 아래 마운트 옆 (CG 쪽)에 케이블타이 2개 · 배선은 붐 안'],
+    ['출력물', '없음 (PLA 모터 마운트는 모터 열·크리프 때문에 쓰지 않음)']
   ];
-  return { rows, extra: `<div class="pd-tw"><table><tr><th>모터</th><th class="l">위치</th><th>x</th><th>y</th><th class="l">회전 (위에서)</th><th class="l">판 기울임</th></tr>${pos}</table></div><p class="pd-note">ArduPilot Quad-X 기본 순서. 기울임은 대각선 모터쌍이 같은 방향 요 모멘트를 내도록 “바깥쪽”입니다. 회전 방향을 반대로 쓰면 안쪽으로 기울입니다.</p>`, recipe: [
-    `새 컴포넌트 <b>LiftMount</b> (M1 위치에서 그림 후 복사). YZ 평면을 x = ${c(L.xf - m.cL / 2)} 로 간격띄우기 → 스케치: 원 Ø${c(2 * m.Ro, 1)} (y ${c(G.wing.yb)}, z ${c(B.z, 1)}) + 귀 직사각형 y ±${c(m.eOff + m.eW, 1)} · z ${c(B.z - m.eT, 1)}~${c(B.z + m.eT, 1)} → +x ${c(m.cL)} 돌출.`,
-    `모터판: 평면 x = ${c(L.xf)} 위 스케치 선 (y ${c(G.wing.yb)}, z ${c(m.zTop, 1)}) 을 지나 수평에서 ${c(m.tilt)}° 기운 선 → <b>구성 → 선을 지나는 각도 평면</b> (x 축 평행). 그 평면에 ${c(m.mpl)} 정사각형 중심 (x ${c(L.xf)}) → 아래로 ${c(m.tP)} 돌출 결합.`,
-    `판 아래 십자 리브: 두께 3, 판 아래면에서 클램프 위까지 <b>돌출 → 다음 객체까지</b>.`,
-    `구멍: 붐 Ø${c(2 * m.rb, 1)} 관통 · 모터 구멍 (판 평면 스케치, 45° 회전, 장공 3) · 중앙 Ø${c(m.dCtr)}.`,
-    `XY 평면 z = ${c(B.z, 1)} 로 <b>바디 분할</b> → 캡. 귀 볼트 Ø3.4 (캡) / Ø4.0 깊이 6 (본체). 회전방지 Ø3.2 를 y 방향, z = ${c(B.z, 1)}, x = ${c(L.xf)} 관통.`,
-    `<b>대칭·복사</b>: M3·M2 는 XZ 평면 대칭 (기울임도 반대가 되어 “바깥쪽” 유지), 뒤 모터는 x 이동 ${c(L.xr - L.xf)}.`
+  return { rows, extra: `<div class="pd-tw"><table><tr><th>모터</th><th class="l">위치</th><th>x</th><th>y</th><th class="l">회전 (위에서)</th><th class="l">기울임</th></tr>${pos}</table></div><p class="pd-note">ArduPilot Quad-X 기본 순서. 기울임은 대각선 모터쌍이 같은 방향 요 모멘트를 내도록 “바깥쪽”입니다.</p>`, recipe: [
+    `구매 마운트를 실물로 받은 뒤 클램프 길이·높이를 캘리퍼로 재서 CAD 의 BOUGHT_MOUNT 값과 비교 (다르면 CHANGE_REQUESTS.md 에 기록).`
   ] };
 }
 
@@ -740,18 +693,18 @@ function partFw(G, K) {
   const F = G.fus, P = G.push, f = K.fw;
   const rows = [
     ['판', 'S11 단면 (반폭 ' + G.fus.st[11].w + ', z ' + G.fus.st[11].zb + '~' + G.fus.st[11].zt + ', R' + G.fus.st[11].rc + ') 을 ' + f1(K.tF + 0.2) + ' 안쪽으로 오프셋 → 반폭 ' + f1(f.w) + ', z ' + f1(f.zb) + '~' + f1(f.zt) + ', R' + f1(f.rc) + ', 두께 ' + f.t + ', x ' + f0(f.x0) + '~' + f0(f.x1)],
-    ['턱', '앞쪽으로 ' + f.lip + ' mm, 벽 ' + f.lipT + ' (꼬리콘 안에 끼움), 옆면 반경방향 M3×' + f.Lrad + ' 4개 (y ±' + f1(f.w) + ', z ' + f.scr.slice(0, 2).map(p => f1(p[1])).join(' / ') + ') — 인서트 보스 Ø8 × 6'],
-    ['모터', '추력선 (y 0, z ' + f1(f.zc) + '), 다운·사이드 스러스트 0°. 패턴 ' + f.pat.t + ', 중앙 Ø' + f.dCtr + ', 볼트 M' + f.pat.m + '×' + f.Lmot],
-    ['스탠드오프', '모터면→프롭면 설계 ' + f1(f.standoff) + ' mm. 모터 길이 (추정 ' + f.lMotEst + ') + 프롭 어댑터 (약 8) ' + (f.spacer > 0 ? '가 모자라므로 스페이서 링 ≈ ' + f.spacer + ' mm (실측 후 출력)' : (f.lMotEst + 8 > f.standoff + 1 ? '가 더 길어 프롭면이 약 ' + f0(f.lMotEst + 8 - f.standoff) + ' mm 뒤로 감 → 뒤 리프트 디스크 여유 (검증표 ' + f0(G.clr.rearDiskPusher) + ' mm) 에서 빼서 확인' : '와 거의 같음 — 스페이서 없음'))],
-    ['롱저론', 'Ø4 카본봉 소켓 2개 (y ±' + f1(f.w - 6) + ', z ' + f1(f.rods[0][1]) + ', 깊이 15) → 앞쪽 날개 뒤 볼트 너트블록까지 (모터 볼트와 벽 ' + f1(f.rodClear) + ' mm)' + (f.rodFit ? '' : ' <b>⚠ 판이 작아 소켓이 모서리에 걸림 → Ø3 봉</b>')],
+    ['턱', '앞쪽으로 ' + f.lip + ' mm, 벽 ' + f.lipT + ' (꼬리콘 안에 끼움), 옆면 반경방향 M3×' + f.Lrad + ' 4개 (y ±' + f1(f.w) + ', z ' + f.scr.slice(0, 2).map(p => f1(p[1])).join(' / ') + ') — 인서트 보스 Ø8, 구멍 Ø4.2 + 챔퍼 1, 깊이 6.7'],
+    ['모터', '추력선 (y 0, z ' + f1(f.zc) + '), 다운·사이드 스러스트 0°. 구매한 알루미늄 마운트(X 마운트 판)를 방화벽에 고정 — 모터·마운트 동봉 나사, 모터 열이 PLA 에 바로 닿지 않게 와셔·간격 확보. 참고 패턴 ' + f.pat.t + ', 중앙 Ø' + f.dCtr],
+    ['스탠드오프', '모터면→프롭면 설계 ' + f1(f.standoff) + ' mm. 모터 길이 (' + (P.motorL ? '공식 ' : '추정 ') + f.lMotEst + ') + 프롭 어댑터 (약 8) ' + (f.spacer > 0 ? '가 모자라므로 스페이서 링 ≈ ' + f.spacer + ' mm (실측 후 출력)' : (f.lMotEst + 8 > f.standoff + 1 ? '가 더 길어 프롭면이 약 ' + f0(f.lMotEst + 8 - f.standoff) + ' mm 뒤로 감 → 뒤 리프트 디스크 여유 (검증표 ' + f0(G.clr.rearDiskPusher) + ' mm) 에서 빼서 확인' : '와 거의 같음 — 스페이서 없음'))],
+    ['롱저론', 'Ø4 카본봉 소켓 2개 (y ±' + f1(f.w - 6) + ', z ' + f1(f.rods[0][1]) + ', 깊이 15) → 앞쪽 날개 뒤 볼트 너트블록까지 (모터 볼트와 벽 ' + f1(f.rodClear) + ' mm)' + (f.rodFit ? '' : ' <b>⚠ 판이 작아 소켓이 모서리에 걸림 → Ø3 봉</b>') + ' — CAD rev2 (단순 동체 셸)에서 롱저론을 쓰지 않으면 생략'],
     ['배선', f.wireOK ? '모터선 장공 18×8, 중심 z ' + f1(f.wireZ) : '<b>판 높이 부족 → 모터선은 중앙 구멍으로</b>'],
-    ['재료 · 출력', f.mat + ' 100 % 채움, 판 면을 베드에 눕혀서 · 추정 ' + f.g + ' g']
+    ['재료 · 출력', f.mat + ' (밝은 색) 벽 3 · 자이로이드 6.8 % (CAD fus_firewall, light), 패드·러그·인서트 보스는 modifier 100 %, 판 면을 베드에 눕혀서 · 추정 ' + f.g + ' g. PLA 는 50~60 °C 부터 물러지므로 첫 지상 시험 뒤 모터 주변 온도 확인']
   ];
   return { rows, recipe: [
     `Fuselage 의 별도 바디: YZ 평면을 x = ${c(F.L)} 로 간격띄우기 → S11 단면 투영 → <b>간격띄우기</b> −${c(K.tF + 0.2, 1)}.`,
     `앞(−x)으로 ${c(f.t)} 돌출 (새 바디 “Firewall”). 같은 윤곽 + 안쪽 ${c(f.lipT)} 이중 윤곽 → 추가로 ${c(f.lip)} 돌출 결합 (턱).`,
     `뒷면 스케치: 모터 패턴 점 (중심 y 0, z ${c(f.zc, 1)}) → <b>구멍</b> Ø${c(f.pat.m + 0.4, 1)}; 중앙 Ø${c(f.dCtr)}; 롱저론 Ø4.2 깊이 15 at y ±${c(f.w - 6, 1)}.`,
-    `턱 안쪽 보스 4개 Ø8 (반경방향 깊이 6) → 인서트 구멍 Ø4.0. 동체 외피에 같은 위치 Ø3.4.`
+    `턱 안쪽 보스 4개 Ø8 (반경방향 깊이 6) → 인서트 구멍 Ø4.2 + 챔퍼 1, 깊이 6.7. 동체 외피에 같은 위치 나사 관통 Ø3.5 + 머리 자리 Ø6.0×3.2 (겉면과 같은 높이).`
   ] };
 }
 
@@ -810,18 +763,18 @@ function partServo(G, K) {
   const s = K.servo, Q = G.parts;
   const tr = q => `<tr><td class="l">${q.name}</td><td class="l">${q.where}</td><td class="l">${q.sp.n}${q.pick.how !== '표준' ? ' <b>(' + q.pick.how + (q.pick.bulge ? ' ' + f1(q.pick.bulge) + ' mm' : '') + ')</b>' : ''}</td><td>${f1(q.tAv)}</td><td>${fm(q.need, 2)}</td><td>±${q.delta}°</td><td>±${fm(q.thS, 0)}°</td><td>${q.rS}</td><td>${fm(q.hHorn, 1)}</td><td>${f1(q.Lp)} / Ø${q.rod}</td><td>${f0(q.xShaft)}</td><td>${q.pocketX}×${q.pocketS}×${f1(q.depth)}</td></tr>`;
   const extra = `<div class="pd-tw"><table><tr><th class="l">조종면</th><th class="l">위치</th><th class="l">서보</th><th>자리 두께</th><th>필요 토크 kg·cm (×2)</th><th>조종면 각</th><th>서보 회전각</th><th>서보 팔</th><th>혼 높이</th><th>푸시로드 길이 / 강선</th><th>축 x</th><th>포켓 x×폭×깊이</th></tr>${['ail', 'ele', 'rud'].map(k => tr(s[k])).join('')}</table></div>
-  <p class="pd-note">링키지: 푸시로드가 시위선과 평행하도록 혼 구멍을 서보 팔 구멍과 같은 높이, 즉 힌지축(시위선) 아래 h 에 둡니다 (보조익 h = ${fm(s.ail.hHorn, 1)}). 그러면 서보 회전각 θ = asin(h · sinδ / r) 가 되고, ArduPilot 의 SERVOn_MIN/MAX 로 이 각도만큼만 움직이게 맞춥니다 (θ 가 작을수록 서보 힘이 남음). 무게예산의 서보는 ${Q.servoG} g급입니다. 꼬리처럼 얇은 곳은 두께가 모자라면 슬림 서보로 바꾸고, 슬림도 안 맞으면 표준 서보 + 돌출 커버를 씁니다. 서보 선은 보조익 → 날개 속 → 붐 리브 배선 통로 → 새들 슬롯 / 꼬리 → 핀 속 → 붐-핀 조인트 → 붐 속 순서로 지나갑니다.</p>`;
+  <p class="pd-note">링키지: 푸시로드가 시위선과 평행하도록 혼 구멍을 서보 팔 구멍과 같은 높이, 즉 힌지축(시위선) 아래 h 에 둡니다 (보조익 h = ${fm(s.ail.hHorn, 1)}). 그러면 서보 회전각 θ = asin(h · sinδ / r) 가 되고, STM32 펌웨어 출력 한계(ArduPilot 이면 SERVOn_MIN/MAX)로 이 각도만큼만 움직이게 맞춥니다 (θ 가 작을수록 서보 힘이 남음). 무게예산의 서보는 ${Q.servoG} g급입니다. 꼬리처럼 얇은 곳은 두께가 모자라면 슬림 서보로 바꾸고, 슬림도 안 맞으면 표준 서보 + 돌출 커버를 씁니다. 서보 선은 보조익 → 날개 속 → 붐 리브 배선 통로 → 중앙 몸체 안 / 꼬리 → 핀 속 → 붐-핀 조인트 → 붐 속 순서로 지나갑니다.</p>`;
   const rows = [
-    ['서보 고정', K.mat.gen + ' 서보 프레임 (탭 나사 M2×8 2개) + 덮개 1.2 mm (M2×6 4개, 외피와 같은 높이)'],
+    ['서보 고정', K.mat.gen + ' 서보 프레임 (서보 동봉 나사) + 덮개 (M3×8 4개 → 인서트, 외피와 같은 높이) — 핫글루·CA 없음'],
     ['팔 자리', '서보는 축이 조종면 길이방향(날개폭/핀 높이)과 평행하게 눕힘, 팔은 덮개의 슬롯으로 나옴'],
-    ['보조익 차동', '위 25° / 아래 18° 는 ArduPilot 에서 설정 (기구는 대칭)'],
-    ['힌지', '1 mm 틈 + 45° 경사, CA 힌지 3~4개 또는 0.1 mm 폴리 테이프'],
-    ['승강타 서보 위치', '무게예산은 핀 안이지만, 링키지가 곧게 가도록 수평꼬리 중앙 (스파 뒤) 에 둡니다. x 차이 거의 없음 → CG 영향 무시']
+    ['보조익 차동', '위 25° / 아래 18° 는 STM32 펌웨어에서 설정 (ArduPilot 이면 FC 설정, 기구는 대칭)'],
+    ['힌지', '1 mm 틈 + 45° 경사, 0.1 mm 폴리 힌지 테이프 (위·아래) 또는 출력 핀 힌지 — 접착 힌지(CA) 금지'],
+    ['승강타 서보 위치', (G.tail.nElevServo || 1) > 1 ? 'rev3.8: 승강타 반쪽마다 서보 1개, 수평판 R/L 조각 아랫면 칸 (y ±' + (G.tail.ySvE || 154) + ', 봉 바로 뒤). 혼 horn_ele_R/L. 두 서보는 STM32 출력 S9 · S10 (4단계 4-6) — 지상에서 같은 방향·같은 각 맞춤' : '무게예산은 핀 안이지만, 링키지가 곧게 가도록 수평꼬리 중앙 (스파 뒤) 에 둡니다. x 차이 거의 없음 → CG 영향 무시']
   ];
   return { rows, extra, recipe: [
     `각 조종면 컴포넌트에서 ${s.ail.side} 면에 스케치: 포켓 직사각형 (치수표) → 깊이만큼 <b>돌출 잘라내기</b>.`,
     `포켓 가장자리 1.5 mm 턱 (덮개 자리): 포켓보다 3 mm 큰 사각형을 1.2 깊이로 잘라내기.`,
-    `덮개는 별도 바디: 턱 윤곽 → 1.2 돌출, 팔 슬롯 (치수표) 잘라내기, 모서리 Ø1.6 나사 구멍 4개.`,
+    `덮개는 별도 바디: 턱 윤곽 → 1.2 돌출, 팔 슬롯 (치수표) 잘라내기, 모서리 나사 관통 Ø3.5 + 머리 자리 Ø6.0×3.2 4개 (포켓 쪽은 인서트 보스 Ø8).`,
     `배선 통로 Ø6: 서보 포켓에서 뿌리 쪽으로 (보조익: 날개폭 방향 시위 ${f0(100 * (s.ail.xc - s.ail.xLE) / s.ail.ch)} % 위치, 승강타: 핀 쪽으로, 방향타: 핀 아래 조인트로).`
   ] };
 }
@@ -868,22 +821,22 @@ function partFin(G, K) {
   const T = G.tail, B = G.boom, j = K.fin, isPi = T.type === 'pi';
   const rows = [
     ['붐 슬리브', 'x ' + f0(j.xS0) + ' ~ ' + f0(j.xS1) + ' (길이 ' + j.jointL + ') + 끝막이 ' + j.cap + ', 안지름 Ø' + f1(2 * j.rb) + ', 벽 3, 붐 끝이 막이에 닿을 때까지'],
-    ['관통 볼트', 'M3×' + j.Lcross + ' + 나일록, x ' + f1(j.xCross) + ', y 방향 (붐 끝 근처라 굽힘 작음). 꼬리 비틀림 ' + fm(G.struct.MtBoomTail / 1000, 2) + ' N·m 을 받음 → 꼬리 전체를 볼트 2개로 분리 가능'],
+    ['고정 나사', 'M3×8 2개/쪽, x ' + f1(j.xCross) + ' 부근, 겉면에서 일직선으로 붐 플러그 인서트에 (너트·관통 볼트 없음). 꼬리 비틀림 ' + fm(G.struct.MtBoomTail / 1000, 2) + ' N·m 을 받음 → 나사를 풀면 꼬리가 분리됨'],
     ['받침 (shoe)', j.shoe1 > j.shoe0 ? 'x ' + f1(j.shoe0) + ' ~ ' + f1(j.shoe1) + ', 붐 위 반원 안장 (벽 2), 윗면 평평 z ' + f1(j.zr) + ' = 핀 뿌리면' : '슬리브 위에 바로 핀 뿌리'],
     ['핀 스파 보스', 'x ' + f1(j.xSp) + ', Ø' + f1(j.bossOD) + ' (벽 ' + f1(j.wb) + '), 소켓 Ø' + f1(j.bF) + ' 깊이 ' + j.sockF + ', 핀 안으로 들어감' + (j.bossFit ? '' : ' <b>⚠ 핀 두께 ' + f1(j.tLocR) + ' 부족 → 핀 뿌리 국부 두껍게</b>')],
     ['핀 스파', tubeTxt(T.finSp) + ' × ' + j.LfS + ' ×2 (z ' + f1(j.zr) + ' → ' + f1(j.zSpTop) + ')'],
     isPi ? ['코너블록', K.mat.gen + ' 셸 1.2: 핀 꼭대기 (z ' + f1(j.zElb0) + '~' + f1(T.zStabUnder) + ', 아래에서 핀 스파 소켓 ' + j.sockF + ') + 수평판 끝 (y ' + f0(G.wing.yb - j.sockS) + '~' + f1(G.wing.yb + T.tFt / 2) + ', 수평판 스파 소켓 Ø' + f1(T.stabRod + 0.2) + ' 깊이 ' + j.sockS + ') — 방향타·승강타 앞까지만' + (j.elbFitS ? '' : ' <b>⚠ 수평판 두께 ' + f1(T.tS) + ' 에 소켓벽 1 mm 이하</b>')] : ['수평판 소켓', 'U 꼬리: 수평판이 붐 높이 — 코너블록 대신 조인트블록 안쪽 면에 소켓관 (y ' + f1(G.wing.yb - j.rb - 2 - j.sockS) + '~' + f1(G.wing.yb - j.rb - 2) + ', Ø' + f1(T.stabRod + 0.2) + ' 깊이 ' + j.sockS + ', x ' + f1(j.xSp) + ')'],
-    ['수평판 스파', tubeTxt(T.stabSp) + ' × ' + j.LsS + (isPi ? ' (두 핀 중심 사이), 양쪽 코너블록에 ' : ' (두 붐 슬리브 안쪽 면 사이), 양쪽 조인트블록 소켓에 ') + j.sockS + ' 접착'],
-    ['설치각', '수평판 0° (기준선과 평행). 코너블록 접착 때 평평한 바닥 위 지그 2개로 시위선 높이를 같게'],
+    ['수평판 스파', tubeTxt(T.stabSp) + ' × ' + j.LsS + (isPi ? ' (두 핀 중심 사이), 양쪽 코너블록에 ' : ' (두 붐 슬리브 안쪽 면 사이), 양쪽 조인트블록 소켓에 ') + j.sockS + ' 끼움 (접착 없음, 코너블록 나사로 빠짐 방지)'],
+    ['설치각', '수평판 0° (기준선과 평행). 코너블록 나사를 조이기 전에 평평한 바닥 위 받침 2개로 시위선 높이를 같게'],
     ['재료 · 출력', '조인트블록 ' + j.matJ + ' (붐 축이 베드와 평행, 티어드롭) ≈ ' + j.gJ + ' g/개 · 코너블록 ' + j.matE + ' ≈ ' + j.gE + ' g/개']
   ];
   return { rows, recipe: [
     `새 컴포넌트 <b>FinJoint_R</b>: YZ 평면 x = ${c(j.xS0)} → 원 Ø${c(2 * j.Ro, 1)} (y ${c(G.wing.yb)}, z ${c(B.z, 1)}) → +x ${c(j.jointL + j.cap)} 돌출. 안쪽 Ø${c(2 * j.rb, 1)} 를 길이 ${c(j.jointL)} 만 잘라내기 (끝막이 남김).`,
     `받침: XZ 평면 (y ${c(G.wing.yb)}) 스케치 x ${c(j.shoe0, 1)}~${c(j.shoe1, 1)}, z ${c(B.z, 1)}~${c(j.zr, 1)} → 대칭 돌출 폭 = 그 위치 핀 두께 → 붐 Ø${c(2 * j.rb, 1)} 로 아래 반원 잘라내기.`,
     `보스: 받침 윗면에 원 Ø${c(j.bossOD, 1)} (x ${c(j.xSp, 1)}) → 위로 ${c(j.sockF)} 결합 → 가운데 Ø${c(j.bF, 1)} 잘라내기 깊이 ${c(j.sockF)}.`,
-    `관통 구멍 Ø3.4: XZ 평면 점 (x ${c(j.xCross, 1)}, z ${c(B.z, 1)}) → y 방향 전체.`,
+    `고정 나사 자리: 슬리브 겉면 (x ${c(j.xCross, 1)}) 에 나사 관통 Ø3.5 + 머리 자리 Ø6.0×3.2, 붐 플러그 쪽 인서트 Ø4.2 + 챔퍼 1, 깊이 6.7.`,
     isPi ? `코너블록: Tail 바디에서 핀 꼭대기 z ${c(j.zElb0, 1)} 위 + 수평판 y ${c(G.wing.yb - j.sockS)} 바깥을 <b>바디 분할</b>로 떼어냄 → 셸 1.2 → 소켓관 (핀 Ø${c(j.bossOD, 1)}, 수평판 Ø${c(T.stabRod + 2.2, 1)}) 결합 → 구멍 잘라내기.` : `U 꼬리는 수평판 소켓을 슬리브 옆에 둡니다.`,
-    `핀 LW-PLA 바디에는 같은 위치에 보스 Ø${c(j.bossOD + 0.4, 1)} 구멍 (깊이 ${c(j.sockF)}) 과 스파 Ø${c(j.dF + 0.3, 1)} 관통.`
+    `핀 (PLA 셸) 바디에는 같은 위치에 보스 Ø${c(j.bossOD + 0.4, 1)} 구멍 (깊이 ${c(j.sockF)}) 과 스파 Ø${c(j.dF + 0.3, 1)} 관통.`
   ] };
 }
 
@@ -891,9 +844,9 @@ function partFin(G, K) {
 function drawGear(G, K) {
   const F = G.fus, g = K.gear, L = G.lift, B = G.boom, tF = K.tF;
   if (g.type !== 'arch') {
-    const v = { title: '붐 착륙 다리 (모터 마운트 캡 아래)', u0: -40, u1: 40, v0: -g.h - 20, v1: 20, pad: { t: 50, b: 60 }, draw: V => {
+    const v = { title: '붐 착륙 다리 (모터 마운트 바로 안쪽 안장 엘보)', u0: -40, u1: 40, v0: -g.h - 20, v1: 20, pad: { t: 50, b: 60 }, draw: V => {
       V.rect(-g.tube.D / 2 - 3, -25, g.tube.D / 2 + 3, 0, 'pd-p'); V.rect(-g.tube.D / 2, -g.h, g.tube.D / 2, -1, 'pd-cf'); V.rect(-15, -g.h - 12, 15, -g.h + 10, 'pd-tpu');
-      V.dimV(-g.h, 0, g.tube.D / 2 + 3, 20, '다리 ' + g.h); V.dimH(-15, 15, -g.h - 12, 18, 'TPU 발 Ø30'); V.dimV(-25, 0, -g.tube.D / 2 - 3, -18, '소켓 25');
+      V.dimV(-g.h, 0, g.tube.D / 2 + 3, 20, '다리 ' + g.h); V.dimH(-15, 15, -g.h - 12, 18, 'PLA 발 Ø' + g.foot); V.dimV(-25, 0, -g.tube.D / 2 - 3, -18, '소켓 ' + g.sock);
     } };
     return sheet('부품 9 · 착륙 다리 ×4', [[v]], { hMax: 380, sMax: 2.2 });
   }
@@ -911,7 +864,7 @@ function drawGear(G, K) {
     V.dimV(g.zG, a.zb, -g.track / 2, -18, '높이 ' + f0(a.h));
     V.dimH(-g.hp.W / 2, g.hp.W / 2, s1.zt, -14, '하드포인트 ' + g.hp.W);
     V.note(g.track / 4, (a.zb + g.zG) / 2, 30, -10, '카본판 ' + g.wG + '×' + g.tG, 'pd-ts');
-    V.note(g.track / 2, g.zG + 12, -40, -16, 'TPU 발 캡', 'pd-ts');
+    V.note(g.track / 2, g.zG + 12, -40, -16, 'PLA 발 캡', 'pd-ts');
   } };
   const x0 = g.x1 - 60, x1 = g.x2 + 60;
   const side = { title: 'B. 측면 — 바닥 기울기와 쐐기', u0: x0, u1: x1, v0: g.zG - 16, v1: F.zbAt(g.x1) + 30, pad: { t: 50, b: 70 }, draw: V => {
@@ -926,19 +879,19 @@ function drawGear(G, K) {
 }
 function partGear(G, K) {
   const g = K.gear, X = G.struct;
-  if (g.type !== 'arch') return { rows: [['다리', tubeTxt(g.tube) + ' × ' + g.h + ' ×4, 모터 마운트 캡 아래 소켓 Ø' + f1(g.tube.D + 0.2) + ' 깊이 25 (부품 5)'], ['발', 'TPU 95A Ø30 × 22, 소켓 Ø' + f1(g.tube.D + 0.2) + ' 깊이 12'], ['지지 사각형', (2 * G.lift.d) + ' × ' + G.wing.bc + ' mm']], recipe: [`부품 5 캡 아래에 보스 Ø${c(g.tube.D + 6)} × 25 결합 → 소켓 Ø${c(g.tube.D + 0.2, 1)}.`, `TPU 발: 원통 Ø30 × 22, 아래 반구 R15, 위 소켓.`] };
+  if (g.type !== 'arch') return { rows: [['다리', tubeTxt(g.tube) + ' 롤랩 × ' + g.h + ' ×4, 붐 x ' + g.x.join(' / ') + ' 의 PLA 안장 엘보 소켓 Ø' + f1(g.tube.D + 0.2) + ' 깊이 ' + g.sock + ' (M3×12 홈 조임)'], ['엘보', '두 반쪽 안장 클램프 길이 ' + g.clampL + ', 아래 반쪽 카운터보어 → 위 반쪽 인서트 M3×20 ×4, 아래 반쪽 PLA 핀 Ø3.2 → 붐 아래 벽 Ø3.5 구멍 (회전 방지)'], ['발', 'PLA Ø' + g.foot + ' × ' + g.footT + ' + 소켓 깊이 ' + g.footSock + ' (M3×12 홈 조임)'], ...(g.fair ? [['덮개', 'gear_fair_* ×4: 눈물방울 두께 ' + g.fairT + ' × 시위 ' + g.fairC + ' (t/c 0.33), 길이 약 155, 관 구멍 Ø' + f1(g.tube.D + 0.4) + ', 나사 없음 — 엘보 ↔ 발 사이에 갇히고 양 끝 뒤쪽 홈 ↔ 엘보 · 발 꼬리 키 (회전 방지), 벽 1줄 약 17 g']] : []), ['지지 사각형', (g.x[1] - g.x[0]) + ' × ' + (2 * g.y) + ' mm, 땅 z ' + g.zG]], recipe: [`붐 x ${g.x.join(' / ')} 에 길이 ${c(g.clampL)} 두 반쪽 안장 클램프 (붐 홈 = 붐 실측 + 0.2, 분할 틈 1.0).`, `아래 반쪽 밑에 소켓 보스 R12.5 → 소켓 Ø${c(g.tube.D + 0.2, 1)} 깊이 ${c(g.sock)}, 바깥쪽 세로 홈 1.2 + 귀 + M3×12.`, `발 (PLA): 원판 Ø${c(g.foot)} × ${c(g.footT)} + 소켓 ${c(g.footSock)}, 같은 홈 조임.`] };
   const rows = [
     ['아치 (카본판)', g.wG + ' × ' + g.tG + ' mm 판, 앞 아치 x ' + g.arch[0].x + ' 높이 ' + f0(g.arch[0].h) + ' / 뒤 x ' + g.arch[1].x + ' 높이 ' + f0(g.arch[1].h) + ', 윗면 평평 ' + g.wTop + ', 발 간격 ' + g.track + ', 굽힘 R ' + g.Rb + ', 펼친 길이 ≈ ' + g.arch.map(a => a.L).join(' / ')],
     ['볼트', 'M3 ×' + X.nBoltGear + '/아치, y = ' + g.boltY.map(f0).join(', ') + ' (길이 ' + g.arch.map(a => a.Lb).join(' / ') + '), 아래에서 체결'],
-    ['하드포인트', K.mat.gen + ' ' + g.hp.L + '×' + g.hp.W + '×' + g.hp.t + ' 동체 바닥 안쪽 접착, 인서트 M3 (위에서 압입) — 극한 발하중 ' + f0(X.FfootU) + ' N'],
+    ['하드포인트', K.mat.gen + ' ' + g.hp.L + '×' + g.hp.W + '×' + g.hp.t + ' 동체 바닥 셸과 한 몸으로 출력, 인서트 M3 (Ø4.2 + 챔퍼 1, 깊이 6.7) — 극한 발하중 ' + f0(X.FfootU) + ' N'],
     ['쐐기', g.arch.map(a => 'x ' + a.x + ': 바닥 기울기 ' + f1(a.slope) + '° → ' + (a.wedge ? '쐐기 최대 ' + a.wedge + ' mm' : '쐐기 없음')).join(' · ') + ' (아치를 수직으로)'],
-    ['발', 'TPU 95A 캡 20×12, 판 끝에 끼워 접착'],
+    ['발', 'PLA 캡 20×12, 판 끝에 끼우고 M3×12 로 고정 (접착 없음)'],
     ['카본판 대안', '없으면 ' + K.mat.hi + ' 출력 판 (두께 ×2.2, 무게 증가)']
   ];
   return { rows, recipe: [
     `YZ 평면 x = ${c(g.x1)} 간격띄우기 → 스케치 선: (±${c(g.wTop / 2)}, ${c(g.arch[0].zb - g.tG, 1)}) 수평 → (±${c(g.track / 2)}, ${c(g.zG)}) 로 내려감, 꺾임 모깎기 R${c(g.Rb)}.`,
     `<b>스윕</b>(또는 두께 ${c(g.tG)} 로 <b>판금 플랜지</b>) 폭 ${c(g.wG)} (x 방향 대칭).`,
-    `하드포인트: 동체 바닥 안쪽 면에 ${c(g.hp.L)}×${c(g.hp.W)} 사각형 → 위로 ${c(g.hp.t)} 돌출 새 바디 → 인서트 구멍 Ø4.0 깊이 6.`,
+    `하드포인트: 동체 바닥 안쪽 면에 ${c(g.hp.L)}×${c(g.hp.W)} 사각형 → 위로 ${c(g.hp.t)} 돌출 (셸과 결합) → 인서트 구멍 Ø4.2 + 챔퍼 1, 깊이 6.7.`,
     `뒤 아치 x = ${c(g.x2)} 반복 (높이 ${c(g.arch[1].h, 0)}).`
   ] };
 }
@@ -977,7 +930,7 @@ function partBat(G, K) {
   const rows = [
     ['배터리 (무게예산)', Q.cells + 'S ' + Q.mAh + ' mAh ≈ ' + f0(Q.mBat) + ' g, 추정 ' + f0(b.len) + ' × ' + b.bw + ' × ' + b.bh + ' (실물로 확인)'],
     ['트레이', K.mat.gen + ' ' + b.t + ' mm, x ' + b.x1 + ' ~ ' + b.x2 + ', 윗면 z ' + f0(b.z1 + b.t) + ', 폭은 동체 안쪽 −1 (최소 ' + f0(2 * b.minHalf) + ' at x ' + f0(b.xNarrow) + '), 경량 구멍 40 %'],
-    ['레일', 'L 앵글 ' + b.rail.a + '×' + b.rail.a + '×' + b.rail.t + ' ×2, 동체 옆벽 안쪽 접착 (트레이 아래)'],
+    ['레일', 'L 앵글 ' + b.rail.a + '×' + b.rail.a + '×' + b.rail.t + ' ×2 — CAD rev2 는 배터리 바닥을 동체 셸 바닥과 한 몸으로 출력 (따로 붙이는 레일 없음)'],
     ['고정', '벨크로 패드 + 스트랩 20×' + b.strapL + ' ×2, 슬롯 22×3 at x ' + b.slots.map(f0).join(', ')],
     ['CG 맞춤', '배터리 중심 x ' + f0(b.xB) + ' 에서 CG ' + G.aero.xCG + ' (30 % MAC). 트레이 눈금 ±' + G.fus.cgRange + ' (10 mm 간격) 으로 밀어 맞춤'],
     ['맞음 검사', (b.fitW ? '폭 OK' : '<b>⚠ 폭 부족 (' + f0(2 * b.atB) + ' < ' + (b.bw + 2) + ')</b>') + ' · ' + (b.fitH ? '높이 OK (여유 ' + f0(b.hAvail - b.bh) + ')' : '<b>⚠ 높이 부족</b>')],
@@ -1025,16 +978,18 @@ function drawFc(G, K) {
     for (const sg of [-1, 1]) V.rect(sg * 15.25 - 2, f.z1 + f.t, sg * 15.25 + 2, f.z1 + f.t + 6, 'pd-tpu');
     V.dimV(f.z1, f.z1 + f.t, f.half, 14, '' + f.t); V.note(15.25, f.z1 + f.t + 3, 18, -16, '방진 그로밋', 'pd-ts');
   } };
-  return sheet('부품 11 · FC 선반 + GPS 마스트', [[plan, sec], [gps]], { hMax: 260 });
+  void gps;   /* 요구사항: 겉면 돌출 없음 → GPS 마스트 그림 생략 (GPS 는 해치 아래 동체 안) */
+  return sheet('부품 11 · FC 선반 (GPS 는 해치 아래 동체 안)', [[plan, sec]], { hMax: 260 });
 }
 function partFc(G, K) {
   const f = K.fc, F = G.fus;
   const rows = [
-    ['FC 선반', K.mat.gen + ' ' + f.t + ' mm, x ' + f.x1 + ' ~ ' + f.x2 + ', 윗면 z ' + f0(f.z1 + f.t) + ', 폭 ' + f0(2 * f.half) + ', 옆 레일 6×6 위에 접착'],
+    ...(G.fus.comp.mcu ? [['rev3.8 (CR-E1)', '<b>FC 선반은 쓰지 않습니다.</b> STM32 보드(' + (G.fus.comp.mcu.name || 'Matek H743-WING V3') + ')는 해치 밑 왼쪽 벽 x ' + G.fus.comp.mcu.x1 + '~' + G.fus.comp.mcu.x2 + ' 받침(fus_mcu_mount), 폰 S24 는 오른쪽 벽 x ' + (G.fus.comp.phone || {}).x1 + '~' + (G.fus.comp.phone || {}).x2 + ' 홀스터(fus_phone_holster) — 둘 다 동체 담당 CAD. 아래 줄은 옛 FC 선반 참고']] : []),
+    ['FC 선반', K.mat.gen + ' ' + f.t + ' mm, x ' + f.x1 + ' ~ ' + f.x2 + ', 윗면 z ' + f0(f.z1 + f.t) + ', 폭 ' + f0(2 * f.half) + ', 셸 안쪽 인서트 보스에 M3×8 로 고정 (접착 없음)'],
     ['FC 구멍', '30.5×30.5 (M3) + 20×20 (M2) 둘 다 — 쓰는 FC 에 맞춰 사용, 고무 그로밋 + 나일론 스탠드오프 6 mm, 화살표 앞으로' + (f.fitB ? '' : ' <b>⚠ 54×36 보드 들어가지 않음</b>')],
     ['배선 구멍', '선반 대각 모서리 6×14 2개 (서보·ESC 신호선)'],
-    ['GPS 마스트', '날개 윗면 x ' + f.gx + ' (y 0): 받침 Ø24×' + f.base + ' (' + K.mat.gen + ', 날개에 에폭시) + 카본튜브 Ø6×4 노출 ' + f.mast + ' mm (받침에 6 mm 삽입) + GPS 판 ' + f.gpsPlate + '×' + f.gpsPlate + '×' + f.plate + ', 꼭대기 z ' + f0(f.zGps) + (f.mastOK ? '' : ' <b>⚠ 마스트가 너무 짧음 → 받침에 바로</b>')],
-    ['GPS 선', '튜브 속 → 날개 속 → 새들 배선 슬롯 (부품 3) → FC. 나침반 화살표 앞으로, 전원선에서 10 cm 이상']
+    ['GPS', '<b>요구사항: 겉면 돌출 없음</b> → 마스트 대신 해치 바로 아래 동체 안 (x ≈ ' + f.gx + ', y 0) 에 GPS 판을 M3×8 로 고정. PLA 해치는 GPS 신호를 막지 않음. 전원선·ESC 에서 10 cm 이상'],
+    ['GPS 선', '동체 안에서 바로 FC 로. 나침반 화살표 앞으로, 전원선에서 10 cm 이상']
   ];
   return { rows, recipe: [
     `XY 평면 z = ${c(f.z1)} 간격띄우기 → 사각형 x ${c(f.x1)}~${c(f.x2)}, y ±${c(f.half, 1)} → ${c(f.t)} 위로 돌출 → 구멍 패턴 (중심 x ${c(f.xm, 0)}).`,
@@ -1119,72 +1074,74 @@ const CSS = `<style>
 .pd .pd-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;margin:6px 0}
 .pd .pd-legend i{display:inline-block;width:22px;height:11px;margin-right:5px;vertical-align:middle;border:1px solid #555}
 .pd .pd-idx{columns:2 300px;font-size:14px}
+.pd .pd-warn{border:1px solid #fcd34d;background:#fffbeb;border-radius:10px;padding:8px 14px;margin:8px 0;font-size:14px}
 </style>`;
 
 function card(id, title, badges, svg, info, checks) {
   const rows = info.rows.map(r => `<tr><td class="k">${r[0]}</td><td class="l">${r[1]}</td></tr>`).join('');
   return `<div class="pd-part" id="${id}"><h3>${title}</h3><div class="pd-badges">${badges.map(b => `<span>${b}</span>`).join('')}</div>${svg}
 <div class="pd-tw"><table>${rows}</table></div>${info.extra || ''}
-<details open><summary>Fusion 360 모델링 순서</summary><ol class="pd-rc">${info.recipe.map(s => `<li>${s}</li>`).join('')}</ol></details>
+<details><summary>모델링 메모 (참고 — 실제 형상은 cad/ build123d 코드가 기준)</summary><ol class="pd-rc">${info.recipe.map(s => `<li>${s}</li>`).join('')}</ol></details>
 <details><summary>출력 후 확인 체크리스트</summary><ul class="pd-ck">${checks.map(s => `<li>${s}</li>`).join('')}</ul></details></div>`;
 }
 
 function render_parts(G, inputs) {
   const K = partsDerive(G);
   const W = G.wing, B = G.boom, T = G.tail, F = G.fus, n = K.node, X = G.struct;
-  const legend = `<div class="pd-legend"><span><i style="background:#fde68a;border-color:#92400e"></i>이 부품 (출력)</span><span><i style="background:#bae6fd"></i>딸린 출력물 (캡·덮개·쐐기)</span><span><i style="background:#f1f5f9"></i>주변 기체 (LW-PLA)</span><span><i style="background:#4b5563"></i>카본 (스파·붐)</span><span><i style="background:repeating-linear-gradient(45deg,#fde68a 0 3px,#b45309 3px 4px)"></i>단면 (잘린 면)</span><span><i style="background:#cbd5e1"></i>볼트</span><span><i style="background:#facc15"></i>열압입 인서트</span><span><i style="background:#ede9fe;border-style:dashed"></i>배선 통로</span><span><i style="background:#fff;border:1px dashed #6b7280"></i>숨은 선</span><span><i style="background:#fff;border:1px dashed #dc2626"></i>분할면</span></div>`;
+  const legend = `<div class="pd-legend"><span><i style="background:#fde68a;border-color:#92400e"></i>이 부품 (출력)</span><span><i style="background:#bae6fd"></i>딸린 출력물 (캡·덮개·쐐기)</span><span><i style="background:#f1f5f9"></i>주변 기체 (PLA 셸)</span><span><i style="background:#4b5563"></i>카본 (스파·붐)</span><span><i style="background:repeating-linear-gradient(45deg,#fde68a 0 3px,#b45309 3px 4px)"></i>단면 (잘린 면)</span><span><i style="background:#cbd5e1"></i>볼트</span><span><i style="background:#facc15"></i>열압입 인서트</span><span><i style="background:#ede9fe;border-style:dashed"></i>배선 통로</span><span><i style="background:#fff;border:1px dashed #6b7280"></i>숨은 선</span><span><i style="background:#fff;border:1px dashed #dc2626"></i>분할면</span></div>`;
   const list = [
-    ['pd-p1', '1. 붐 리브 (노드블록) ×2'], ['pd-p2', '2. 날개 중앙↔외측 접합 · 스파 길이'], ['pd-p3', '3. 동체 새들 + 날개 볼트'], ['pd-p4', '4. 윗 해치 + 잠금'],
-    ['pd-p5', '5. 리프트 모터 마운트 ×4 (3° 기울임)'], ['pd-p6', '6. 푸셔 방화벽'], ['pd-p7', '7. 서보 베이 (보조익 · 승강타 · 방향타) + 링키지'],
-    ['pd-p8', '8. 붐-핀 조인트 + 수평꼬리 코너블록'], ['pd-p9', '9. 랜딩기어 ' + (K.gear.type === 'arch' ? '아치 + 하드포인트' : '다리')], ['pd-p10', '10. 배터리 트레이'], ['pd-p11', '11. FC 선반 · GPS 마스트']
+    ['pd-p1', '1. 붐 리브 (노드블록) ×2'], ['pd-p2', '2. 날개 중앙↔외측 접합 · 스파 길이'], ['pd-p3', '3. (없어짐) 동체 새들 + 날개 볼트 → 중앙 몸체'], ['pd-p4', '4. 윗 해치 + 잠금'],
+    ['pd-p5', '5. 리프트 모터 마운트 ×4 (구매품, 3° 기울임)'], ['pd-p6', '6. 푸셔 방화벽'], ['pd-p7', '7. 서보 베이 (보조익 · 승강타 · 방향타) + 링키지'],
+    ['pd-p8', '8. 붐-핀 조인트 + 수평꼬리 코너블록'], ['pd-p9', '9. 랜딩기어 ' + (K.gear.type === 'arch' ? '아치 + 하드포인트' : '다리')], ['pd-p10', '10. 배터리 트레이'], ['pd-p11', G.fus.comp.mcu ? '11. (rev3.8 비움) FC 선반 · GPS' : '11. FC 선반 · GPS (동체 안)']
   ];
   let h = CSS + `<div class="pd">`;
-  h += `<p class="pd-note">날개폭 b = <b>${W.b}</b> mm, VTOL 무게 ${G.I.mVtol} kg 기준으로 모든 치수가 자동 계산됩니다. 좌표는 본문과 같습니다 (x = 코 끝 0, 뒤쪽 +; y = 오른쪽 +; z = 위 +). 그림 속 “x 590” 같은 값은 기체 전체 기준 위치이고, 나머지 치수는 부품 안 거리입니다. Fusion 에서는 <b>각 부품을 기체 조립 위치에 그대로</b> (새 컴포넌트 → 원점 이동 없이) 그리면 숫자를 그대로 쓸 수 있습니다.</p>`;
+  h += `<p class="pd-note">날개폭 b = <b>${W.b}</b> mm, VTOL 무게 ${G.I.mVtol} kg 기준으로 모든 치수가 자동 계산됩니다. 좌표는 본문과 같습니다 (x = 코 끝 0, 뒤쪽 +; y = 오른쪽 +; z = 위 +). 그림 속 “x 590” 같은 값은 기체 전체 기준 위치이고, 나머지 치수는 부품 안 거리입니다. CAD 에서도 각 부품을 기체 조립 위치에 그대로 둡니다.</p>`;
+  h += `<div class="pd-warn"><b>고정 요구사항 반영 (REQUIREMENTS.md rev 2026-10-04)</b> — 이 도면 묶음은 코드 CAD(<code>design/cad</code>, build123d) 이전에 만든 참고 도면입니다. 치수·형상이 다르면 <b>CAD 가 기준</b>입니다. 재료·체결 문구는 요구사항에 맞게 고쳤습니다: 출력물은 <b>전부 일반 PLA</b>, <b>M3 나사 + 열압입 인서트</b> (rev3.8 예외: 동체 조각 이음 3곳만 에폭시 접착, CR-B1), 나사 길이는 <b>M3×8 · ×12 · ×20</b> 세 가지만, 모든 나사는 <b>겉면에서 일직선</b>으로, 날개는 <b>평평</b>(상반각 0°), 날개 뿌리와 동체 중앙부는 <b>한 출력물(중앙 몸체)</b>. 그래서 부품 3(새들 + 날개 볼트)은 없어졌고, 부품 5(리프트 모터 마운트)는 구매품입니다. <b>rev3.8:</b> 해치는 넓은 해치 A·B + 구입 토글 걸쇠 (부품 4), 비행 제어는 폰 + STM32 보드로 바뀌어 옛 FC 선반(부품 11) 자리는 비고 보드·폰은 해치 밑 옆벽에 붙습니다 (4단계 4-6, CR-E1).</div>`;
   h += legend;
   h += `<h3>공통 규칙</h3><div class="pd-tw"><table><tr><th class="l">항목</th><th class="l">값</th><th class="l">메모</th></tr>
-<tr><td class="l">카본 접착 구멍</td><td class="l">외경 + 0.2</td><td class="l">에폭시 (30분 경화형), 튜브 표면 #240 사포</td></tr>
-<tr><td class="l">카본 착탈 구멍</td><td class="l">외경 + 0.3</td><td class="l">출력 후 드릴로 한 번 훑기</td></tr>
-<tr><td class="l">M3 열압입 인서트</td><td class="l">구멍 Ø4.0 깊이 6</td><td class="l">인서트 길이 5.7, 인두 230 °C (PETG) / 260 °C (PA-CF)</td></tr>
-<tr><td class="l">M4 인서트</td><td class="l">구멍 Ø5.6 깊이 8.5</td><td class="l">날개 볼트 너트블록</td></tr>
-<tr><td class="l">볼트 통과 구멍</td><td class="l">M2 Ø2.4 · M3 Ø3.4 · M4 Ø4.5</td><td class="l">카운터보어 M3 Ø6.5 / M4 Ø10</td></tr>
-<tr><td class="l">수평 구멍 (출력 방향 기준)</td><td class="l">위쪽 45° 티어드롭</td><td class="l">서포트 없이 둥글게 나옴</td></tr>
-<tr><td class="l">구조 부품 재료</td><td class="l">${K.mat.cf} (노드·방화벽) · ${K.mat.hi} (모터 주변) · PETG (그 밖)</td><td class="l">프린터: ${G.PR.name}. LW-PLA 는 55 °C 부근에서 물러져 모터·ESC 주변 금지</td></tr>
-<tr><td class="l">기본 출력 설정</td><td class="l">벽 4 · 위아래 5층 · 채움 40 % 자이로이드</td><td class="l">작은 하중 부품 (해치 혀·덮개) 은 벽 3 · 채움 20 %</td></tr></table></div>`;
+<tr><td class="l">카본 고정 구멍 (빼지 않음)</td><td class="l">외경 + 0.2</td><td class="l">접착 없음 — 끼운 뒤 그 위를 덮는 부품의 M3 나사가 빠짐을 막음. 지름은 시편(링 게이지)으로 확정</td></tr>
+<tr><td class="l">카본 착탈 구멍</td><td class="l">외경 + 0.3</td><td class="l">출력 후 드릴로 손으로 한 번 훑기</td></tr>
+<tr><td class="l">M3 열압입 인서트</td><td class="l">구멍 Ø4.2 + 입구 챔퍼 1 mm, 막힌 깊이 6.7, 보스 외경 ≥ 8</td><td class="l">인서트 M3 × 5.7. 인두 225~240 °C (PLA), 90 % 까지 인두로 → 평평한 금속판으로 표면과 맞춤 (<a href="https://www.cnckitchen.com/blog/tipps-amp-tricks-fr-gewindeeinstze-im-3d-druck-3awey">CNC Kitchen</a>). 가로 구멍은 시편으로 지름 따로 확인</td></tr>
+<tr><td class="l">나사 관통 · 머리 자리</td><td class="l">관통 Ø3.5 · 머리 자리 Ø6.0 × 3.2</td><td class="l">머리가 겉면과 같은 높이 (돌출 없음). 나사는 겉면에 수직, 일직선으로만</td></tr>
+<tr><td class="l">나사 길이</td><td class="l">M3×8 · M3×12 · M3×20 만</td><td class="l">체결판 두께 + 인서트 물림 ≤ 5.7 → 나사 끝이 구멍 바닥에 닿지 않게</td></tr>
+<tr><td class="l">수평 카본 구멍 (출력 방향 기준)</td><td class="l">위쪽 45° 티어드롭</td><td class="l">서포트 없이 둥글게 나옴. 인서트 구멍에는 티어드롭을 쓰지 않음</td></tr>
+<tr><td class="l">재료</td><td class="l">전부 일반 PLA (밝은 색)</td><td class="l">프린터: ${G.PR.name}. PLA 는 50~60 °C 부터 물러짐 → 직사광선·차 안 보관 금지, 모터·ESC 주변 온도 확인</td></tr>
+<tr><td class="l">출력 설정</td><td class="l">날개·꼬리 수평판: 벽 1 · 자이로이드 3 % · 블록류(노드·엘보·혼·덮개): 벽 3 · 자이로이드 5 % · 셸(동체·핀): 벽 2 · 채움 0</td><td class="l">모든 인서트 보스는 모디파이어(Ø12 원기둥: 벽 3+, 채움 100 %)로 꽉 채움 — 자세한 값은 3단계 3-1</td></tr></table></div>`;
   h += `<h3>부품 목록</h3><ol class="pd-idx">${list.map(l => `<li><a href="#${l[0]}">${l[1].replace(/^\d+\.\s/, '')}</a></li>`).join('')}</ol>`;
 
   const P1 = partNode(G, K);
   h += card('pd-p1', '1. 붐 리브 (노드블록) ×2 — 날개 · 붐 · 스파가 만나는 곳', [n.mat, '≈ ' + n.g + ' g/개', '앞면을 베드에 세워서', 'M3 클램프 볼트 ' + 2 * X.nBoltClamp + '/개'], drawNode(G, K), P1, [
     '중앙 스파가 소켓 끝 (' + n.insC + ') 까지 들어가고 흔들림 없음', '외측 스파가 손으로 밀어 들어가고 (Ø' + f1(n.bO) + '), 빠질 때 걸림 없음', '두 블록을 중앙 스파에 끼웠을 때 붐 구멍 중심 간격 = ' + W.bc + ' ± 0.5',
-    '클램프를 조였을 때 붐이 손 힘으로 돌지 않음', '배선 통로로 ' + n.awg.g + ' AWG 두 가닥 + 서보선이 지나감', '상반각: 외측 스파 끝이 블록 윗면 기준 ' + f1(K.join.rise) + ' mm 올라감']);
+    '클램프를 조였을 때 붐이 손 힘으로 돌지 않음', '배선 통로로 ' + n.awg.g + ' AWG 두 가닥 + 서보선이 지나감', W.dih ? '상반각: 외측 스파 끝이 블록 윗면 기준 ' + f1(K.join.rise) + ' mm 올라감' : '평평한 날개: 외측 스파가 블록 윗면과 평행 (끝 높이 차 ≤ 1 mm)', '인서트 보스 단면 (시편) 이 꽉 차 있음']);
   h += card('pd-p2', '2. 날개 중앙↔외측 접합 · 스파 · 고정볼트', ['카본 6개', '착탈식 외측 패널'], drawJoin(G, K), partJoin(G, K), [
     '카본 6개 길이 확인 (' + [G.spar.LenC, G.spar.LenO, K.join.LrC, K.join.LrO].join(' / ') + ')', '외측 패널을 끼웠을 때 블록 면과 틈 0', '양쪽 날개끝 높이 차 ≤ 3 mm (평평한 바닥에서)', '고정볼트 체결 후 패널을 당겨도 빠지지 않음']);
-  h += card('pd-p3', '3. 동체 날개 새들 + 날개 볼트', ['PETG', 'M4 나일론 ×4'], drawSaddle(G, K), partSaddle(G, K), [
-    '날개를 올렸을 때 새들 면에 빈틈 없이 닿음 (쐐기 패드)', '볼트 4개가 손으로 끝까지 들어감', '배선 슬롯이 날개 슬롯과 정렬', '날개 LE 가 x ' + W.xLE + ' 에 옴']);
-  h += card('pd-p4', '4. 윗 해치 + 잠금', ['자석 4쌍', '앞 걸쇠 혀 2'], drawHatch(G, K), partHatch(G, K), [
+  h += `<div class="pd-part" id="pd-p3"><h3>3. (없어짐) 동체 새들 + 날개 볼트</h3><p class="pd-note">요구사항 F: 날개 뿌리와 동체 중앙부를 <b>한 출력물(중앙 몸체)</b>로 만들어 Mugin GV400 처럼 매끄럽게 잇습니다. 그래서 새들 면, 옛 날개 볼트(M4 나일론)·너트블록, 새들 보강판은 모두 없음 (이 기체 나사는 M3×8/12/20 만). 중앙 몸체와 바깥 날개 조각은 겹침 혀 + M3 나사(겉면에서 일직선)로 잇습니다. ${G.fus.bond ? '<b>rev3.8: 중앙 몸체와 앞·뒤 동체 조각은 슬리브 + 2액 에폭시로 접착</b> (CR-B1, 3단계 3-11)' : '중앙 몸체와 앞·뒤 동체 조각도 같은 방식'} — 위치는 CAD (<code>fus_centre</code>, <code>wing_C*</code>) 기준.</p></div>`;
+  h += K.hatch.wide ? card('pd-p4', '4. 넓은 해치 A·B + 토글 걸쇠 (rev3.8)', ['해치 2장', '구입 걸쇠 2', '자석 없음'], drawHatch(G, K), partHatch(G, K), [
+    '해치 A·B 가 둘레 턱에 앉아 겉면과 같은 높이 (단차 ≤ 0.5)', 'A 앞 혀가 기수 지붕 밑으로 들어가고, A 뒤 혀가 B 밑으로 들어감', '걸쇠 2개를 잠그면 뒤집어 흔들어도 안 열림', '걸쇠 레버가 열리는 공간에 걸리는 것 없음'])
+    : card('pd-p4', '4. 윗 해치 + 잠금', ['자석 4쌍', '앞 걸쇠 혀 2'], drawHatch(G, K), partHatch(G, K), [
     '해치가 칼선을 따라 깔끔히 떨어지고 외피 손상 없음', '앞 혀가 립 아래로 들어가고 닫았을 때 단차 ≤ 0.5', '자석 극성이 맞고 거꾸로 들어 흔들어도 떨어지지 않음']);
-  h += card('pd-p5', '5. 리프트 모터 마운트 ×4', [K.mot.mat, '≈ ' + K.mot.g + ' g/개', m3txt(K)], drawMot(G, K), partMot(G, K), [
-    '4개 모두 모터판 기울임 ' + K.mot.tilt + '° 가 “바깥쪽” (오른쪽 붐 +y, 왼쪽 −y)', '모터 볼트가 코일에 닿지 않음 (볼트 끝 ≤ 모터 나사 깊이)', '프롭면 높이 z ' + f1(G.lift.zProp) + ' ± 1, 4개 같은 높이', '회전방지 볼트 체결 후 마운트가 붐에서 돌지 않음']);
+  h += card('pd-p5', '5. 리프트 모터 마운트 ×4 — 구매품 (출력하지 않음)', ['구매품', 'Ø' + B.OD + ' 붐 클램프', 'T-MOTOR MN501-S ×4'], '', partMotBought(G, K), [
+    '4개 모두 모터 축이 “바깥쪽” ' + K.mot.tilt + '° (오른쪽 붐 +y, 왼쪽 −y) — 각도계로 확인', '모터 나사가 코일에 닿지 않음 (나사 끝 ≤ 모터 나사 깊이)', '프롭면 높이 z ' + f1(G.lift.zProp) + ' ± 1, 4개 같은 높이', '클램프를 조인 뒤 마운트가 붐에서 손 힘으로 돌지 않음']);
   h += card('pd-p6', '6. 푸셔 방화벽', [K.fw.mat, '두께 ' + K.fw.t, '≈ ' + K.fw.g + ' g'], drawFw(G, K), partFw(G, K), [
-    '방화벽이 꼬리콘 끝에 턱까지 꽉 끼워짐', '모터 축이 동체 기준선과 평행 (다운·사이드 0°)', '프롭면 x ' + f1(G.push.x) + ' (스탠드오프 ' + f1(K.fw.standoff) + ')', '롱저론 2개 접착 완료']);
-  h += card('pd-p7', '7. 서보 베이 · 링키지 (보조익 2 · 승강타 1 · 방향타 2)', ['PETG 프레임 + 덮개', '서보 ' + G.parts.servoG + ' g급 기준'], drawServo(G, K, K.servo.ail) + drawServo(G, K, K.servo.ele) + drawServo(G, K, K.servo.rud), partServo(G, K), [
+    '방화벽이 꼬리콘 끝에 턱까지 꽉 끼워짐', '모터 축이 동체 기준선과 평행 (다운·사이드 0°)', '프롭면 x ' + f1(G.push.x) + ' (스탠드오프 ' + f1(K.fw.standoff) + ')', '방화벽 M3 나사 4개가 겉면과 같은 높이']);
+  h += card('pd-p7', '7. 서보 베이 · 링키지 (보조익 2 · 승강타 ' + (G.tail.nElevServo || 1) + ' · 방향타 2)', ['PLA 프레임 + 덮개', '서보 ' + G.parts.servoG + ' g급 기준'], drawServo(G, K, K.servo.ail) + drawServo(G, K, K.servo.ele) + drawServo(G, K, K.servo.rud), partServo(G, K), [
     '서보 중립에서 팔이 외피에 수직', '조종면 각도: 보조익 ±25°, 승강타 ±20°, 방향타 ±25° (각도기)', '끝까지 움직였을 때 서보가 끼지 않음 (전류 확인)', '덮개가 외피와 같은 높이']);
-  h += card('pd-p8', '8. 붐-핀 조인트 + 수평꼬리 코너블록', [K.fin.matJ + ' / ' + K.fin.matE, '꼬리 = 볼트 2개로 분리'], drawFin(G, K), partFin(G, K), [
-    '슬리브가 붐 끝까지 들어감 (끝막이 닿음)', '두 핀이 수직이고 평행 (직각자)', '수평판이 기준선과 평행 (설치각 0°), 좌우 높이 같음', '관통 볼트 2개 풀면 꼬리 전체가 빠짐']);
-  h += card('pd-p9', '9. 랜딩기어', [K.gear.type === 'arch' ? '카본판 ' + X.wG + '×' + X.tG : '카본튜브 다리', 'TPU 발'], drawGear(G, K), partGear(G, K), [
+  h += card('pd-p8', '8. 붐-핀 조인트 + 수평꼬리 코너블록', [K.fin.matJ, '꼬리 = M3×8 나사로 분리'], drawFin(G, K), partFin(G, K), [
+    '슬리브가 붐 끝까지 들어감 (끝막이 닿음)', '두 핀이 수직이고 평행 (직각자)', '수평판이 기준선과 평행 (설치각 0°), 좌우 높이 같음', '고정 나사를 풀면 꼬리 전체가 빠짐']);
+  h += card('pd-p9', '9. 랜딩기어', [K.gear.type === 'arch' ? '카본판 ' + X.wG + '×' + X.tG : '카본튜브 다리', 'PLA 발'], drawGear(G, K), partGear(G, K), [
     '지면에서 푸셔 프롭 팁 여유 ≥ 30 mm (검증표 ' + f0(G.clr.pushGround) + ')', '기체를 놓았을 때 좌우로 기울지 않음', '볼트 아래 끝이 동체 안 배선에 닿지 않음']);
-  h += card('pd-p10', '10. 배터리 트레이 · 레일', ['PETG', '≈ ' + K.bat.g + ' g'], drawBat(G, K), partBat(G, K), [
+  h += card('pd-p10', '10. 배터리 트레이 · 레일', ['PLA', '≈ ' + K.bat.g + ' g'], drawBat(G, K), partBat(G, K), [
     '배터리가 해치로 넣고 뺄 수 있음', '스트랩 2개로 묶고 흔들어 움직이지 않음', '실제 CG 측정 후 눈금 위치 기록']);
-  h += card('pd-p11', '11. FC 선반 · GPS 마스트', ['PETG', '방진 그로밋'], drawFc(G, K), partFc(G, K), [
-    'FC 화살표가 앞쪽, 기판이 동체 기준선과 평행', 'GPS 화살표 앞쪽, 마스트 수직', '선이 날개를 뗄 때 커넥터로 분리됨']);
+  h += card('pd-p11', G.fus.comp.mcu ? '11. GPS · (옛) FC 선반 — rev3.8 보드는 해치 밑 옆벽' : '11. FC 선반 · GPS (동체 안)', ['PLA', '방진 그로밋'], drawFc(G, K), partFc(G, K), [
+    'FC 화살표가 앞쪽, 기판이 동체 기준선과 평행', 'GPS 화살표 앞쪽, 해치 아래에서 수평', '선이 날개를 뗄 때 커넥터로 분리됨']);
 
   const bm = bom(K);
   h += `<h3 id="pd-bom">하드웨어 합계 (구매 목록)</h3><div class="pd-tw"><table><tr><th class="l">품목</th><th>수량</th><th class="l">쓰는 곳</th></tr>${bm.map(r => `<tr><td class="l">${esc(r.n)}</td><td>${r.q}</td><td class="l">${esc(r.w.join(', '))}</td></tr>`).join('')}</table></div>
-<p class="pd-note">수량은 정확한 필요 개수입니다. 볼트·인서트는 20 % 여유를 더 사세요. 서보 · 모터 · FC 의 구멍 패턴은 대표값이므로 실물을 받은 뒤 캘리퍼로 확인하고 Fusion 매개변수만 고치면 됩니다.</p>`;
+<p class="pd-note">이 표는 이 참고 도면 기준 개수입니다. 실제 나사·인서트 개수와 길이는 CAD 의 <code>cad/out/screw_audit.json</code> (나사 길이 8/12/20 만 허용, 위반 0 이어야 함) 이 기준입니다. 볼트·인서트는 20 % 여유를 더 사세요. 서보 · 모터 · FC 의 구멍 패턴은 대표값이므로 실물을 받은 뒤 캘리퍼로 확인하세요.</p>`;
   if (K.join.rodClash) h += `<p class="pd-note"><b>본문과 다른 점</b>: 본문 구조표의 뒤스파 “전폭의 90 %” 를 그대로 쓰면 y ≈ ${f0(K.join.yRodEnd + 5)} 바깥에서 뒤스파(x ${f0(W.xRear)})가 보조익 힌지선 뒤로 넘어가 보조익을 관통합니다. 여기서는 외측 뒤스파를 y ${K.join.yRodEnd} 에서 끊었습니다 (보조익 비틀림은 토크봉이 받음).</p>`;
   h += `</div>`;
   return h;
 }
-function m3txt(K) { return K.mot.pat.t.split(' · ')[0]; }
 
 root.render_parts = render_parts;
 root.partsDerive = partsDerive;

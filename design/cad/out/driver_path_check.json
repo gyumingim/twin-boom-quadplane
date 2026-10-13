@@ -1,0 +1,4450 @@
+{
+ "about": "드라이버 경로 Ø6.0 × 80.0 mm (머리 → -axis), 자기 파트 Ø5.6, 교차 > 0.5 mm³ = 막힘",
+ "time": "2026-10-11T23:43:14",
+ "n_screws": 120,
+ "n_ok": 116,
+ "n_blocked": 0,
+ "n_internal": 0,
+ "n_tight": 4,
+ "n_skipped": 0,
+ "n_invalid": 0,
+ "n_exterior": 120,
+ "n_head_protrudes": 10,
+ "n_latch_exception": 8,
+ "skipped_local_parts": [],
+ "screws": [
+  {
+   "id": "tail_pod_R-1",
+   "part": "tail_fin_R",
+   "label": "M3x12",
+   "pos": [
+    1233.23,
+    365.0,
+    39.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "length": 12.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "tail_fin_R",
+   "head_pos": [
+    1233.23,
+    365.0,
+    39.0
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 15,
+   "exterior": true
+  },
+  {
+   "id": "tail_pod_R-2",
+   "part": "tail_fin_R",
+   "label": "M3x12",
+   "pos": [
+    1343.1,
+    365.0,
+    39.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "length": 12.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "tail_fin_R",
+   "head_pos": [
+    1343.1,
+    365.0,
+    39.0
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 15,
+   "exterior": true
+  },
+  {
+   "id": "tail_rudder_R-horn_rud_R",
+   "part": "tail_rudder_R",
+   "label": "M3x8",
+   "pos": [
+    1385.96,
+    356.91,
+    101.315
+   ],
+   "axis": [
+    0.0,
+    -0.9659,
+    -0.2588
+   ],
+   "length": 8.0,
+   "head_surface": "tail_rudder_R outboard 겉면",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "tail_rudder_R",
+   "head_pos": [
+    1385.96,
+    356.91,
+    101.31
+   ],
+   "stack": [],
+   "recess_mm": 0.33,
+   "sky_hit": null,
+   "escape_dirs": 13,
+   "exterior": true
+  },
+  {
+   "id": "tail_pod_L-1",
+   "part": "tail_fin_L",
+   "label": "M3x12",
+   "pos": [
+    1233.23,
+    -365.0,
+    39.0
+   ],
+   "axis": [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   "length": 12.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "tail_fin_L",
+   "head_pos": [
+    1233.23,
+    -365.0,
+    39.0
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 15,
+   "exterior": true
+  },
+  {
+   "id": "tail_pod_L-2",
+   "part": "tail_fin_L",
+   "label": "M3x12",
+   "pos": [
+    1343.1,
+    -365.0,
+    39.0
+   ],
+   "axis": [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   "length": 12.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "tail_fin_L",
+   "head_pos": [
+    1343.1,
+    -365.0,
+    39.0
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 15,
+   "exterior": true
+  },
+  {
+   "id": "tail_rudder_L-horn_rud_L",
+   "part": "tail_rudder_L",
+   "label": "M3x8",
+   "pos": [
+    1385.96,
+    -356.91,
+    101.315
+   ],
+   "axis": [
+    0.0,
+    0.9659,
+    -0.2588
+   ],
+   "length": 8.0,
+   "head_surface": "tail_rudder_R outboard 겉면",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "tail_rudder_L",
+   "head_pos": [
+    1385.96,
+    -356.91,
+    101.31
+   ],
+   "stack": [],
+   "recess_mm": 0.33,
+   "sky_hit": null,
+   "escape_dirs": 12,
+   "exterior": true
+  },
+  {
+   "id": "node_cap_rear_R-1",
+   "part": "node_cap_rear_R",
+   "label": "M3x20 SHCS boom clamp cap -> node_clamp_rear_R split-face insert (from below, vertical)",
+   "pos": [
+    549.0,
+    347.0,
+    34.9
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "length": 20.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    5.3
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "node_cap_rear_R",
+   "head_pos": [
+    549.0,
+    347.0,
+    34.9
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 12,
+   "exterior": true
+  },
+  {
+   "id": "node_cap_rear_R-2",
+   "part": "node_cap_rear_R",
+   "label": "M3x20 SHCS boom clamp cap -> node_clamp_rear_R split-face insert (from below, vertical)",
+   "pos": [
+    549.0,
+    383.0,
+    34.9
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "length": 20.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    5.3
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "node_cap_rear_R",
+   "head_pos": [
+    549.0,
+    383.0,
+    34.9
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 14,
+   "exterior": true
+  },
+  {
+   "id": "node_cap_rear_R-3",
+   "part": "node_cap_rear_R",
+   "label": "M3x20 SHCS boom clamp cap -> node_clamp_rear_R split-face insert (from below, vertical)",
+   "pos": [
+    563.0,
+    347.0,
+    34.9
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "length": 20.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    5.3
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "node_cap_rear_R",
+   "head_pos": [
+    563.0,
+    347.0,
+    34.9
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 13,
+   "exterior": true
+  },
+  {
+   "id": "node_cap_rear_R-4",
+   "part": "node_cap_rear_R",
+   "label": "M3x20 SHCS boom clamp cap -> node_clamp_rear_R split-face insert (from below, vertical)",
+   "pos": [
+    563.0,
+    383.0,
+    34.9
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "length": 20.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    5.3
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "node_cap_rear_R",
+   "head_pos": [
+    563.0,
+    383.0,
+    34.9
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 15,
+   "exterior": true
+  },
+  {
+   "id": "node_cap_rear_L-1",
+   "part": "node_cap_rear_L",
+   "label": "M3x20 SHCS boom clamp cap -> node_clamp_rear_R split-face insert (from below, vertical)",
+   "pos": [
+    549.0,
+    -347.0,
+    34.9
+   ],
+   "axis": [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   "length": 20.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    5.3
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "node_cap_rear_L",
+   "head_pos": [
+    549.0,
+    -347.0,
+    34.9
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 13,
+   "exterior": true
+  },
+  {
+   "id": "node_cap_rear_L-2",
+   "part": "node_cap_rear_L",
+   "label": "M3x20 SHCS boom clamp cap -> node_clamp_rear_R split-face insert (from below, vertical)",
+   "pos": [
+    549.0,
+    -383.0,
+    34.9
+   ],
+   "axis": [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   "length": 20.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    5.3
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "node_cap_rear_L",
+   "head_pos": [
+    549.0,
+    -383.0,
+    34.9
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 12,
+   "exterior": true
+  },
+  {
+   "id": "node_cap_rear_L-3",
+   "part": "node_cap_rear_L",
+   "label": "M3x20 SHCS boom clamp cap -> node_clamp_rear_R split-face insert (from below, vertical)",
+   "pos": [
+    563.0,
+    -347.0,
+    34.9
+   ],
+   "axis": [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   "length": 20.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    5.3
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "node_cap_rear_L",
+   "head_pos": [
+    563.0,
+    -347.0,
+    34.9
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 14,
+   "exterior": true
+  },
+  {
+   "id": "node_cap_rear_L-4",
+   "part": "node_cap_rear_L",
+   "label": "M3x20 SHCS boom clamp cap -> node_clamp_rear_R split-face insert (from below, vertical)",
+   "pos": [
+    563.0,
+    -383.0,
+    34.9
+   ],
+   "axis": [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   "length": 20.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    5.3
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "node_cap_rear_L",
+   "head_pos": [
+    563.0,
+    -383.0,
+    34.9
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 13,
+   "exterior": true
+  },
+  {
+   "id": "node_R-OR1-1",
+   "part": "wing_OR1",
+   "label": "M3x8 SHCS lap joint outer panel OR1 -> wing_N (node-zone piece) (lower surface, head flush)",
+   "pos": [
+    500.74,
+    450.5,
+    69.325
+   ],
+   "axis": [
+    -0.0198,
+    0.0,
+    0.9998
+   ],
+   "length": 8.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "wing_OR1",
+   "head_pos": [
+    500.74,
+    450.5,
+    69.33
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 11,
+   "exterior": true
+  },
+  {
+   "id": "node_R-OR1-2",
+   "part": "wing_OR1",
+   "label": "M3x8 SHCS lap joint outer panel OR1 -> wing_N (node-zone piece) (lower surface, head flush)",
+   "pos": [
+    536.51,
+    450.5,
+    70.403
+   ],
+   "axis": [
+    -0.0351,
+    0.0,
+    0.9994
+   ],
+   "length": 8.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "wing_OR1",
+   "head_pos": [
+    536.51,
+    450.5,
+    70.4
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 11,
+   "exterior": true
+  },
+  {
+   "id": "wing637.3@R-1",
+   "part": "wing_OR2",
+   "label": "M3x8 SHCS lap joint wing segment joint y 637.3 (lower surface, head flush)",
+   "pos": [
+    500.74,
+    644.8,
+    69.871
+   ],
+   "axis": [
+    -0.04,
+    0.0,
+    0.9992
+   ],
+   "length": 8.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "wing_OR2",
+   "head_pos": [
+    500.74,
+    644.8,
+    69.87
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 12,
+   "exterior": true
+  },
+  {
+   "id": "wing637.3@R-2",
+   "part": "wing_OR2",
+   "label": "M3x8 SHCS lap joint wing segment joint y 637.3 (lower surface, head flush)",
+   "pos": [
+    536.51,
+    644.8,
+    71.679
+   ],
+   "axis": [
+    -0.0557,
+    0.0,
+    0.9984
+   ],
+   "length": 8.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "wing_OR2",
+   "head_pos": [
+    536.51,
+    644.8,
+    71.68
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 12,
+   "exterior": true
+  },
+  {
+   "id": "wing831.2@R-1",
+   "part": "wing_OR3",
+   "label": "M3x8 SHCS lap joint wing segment joint y 831.2 (lower surface, head flush)",
+   "pos": [
+    500.74,
+    838.7,
+    70.41
+   ],
+   "axis": [
+    -0.0601,
+    0.0,
+    0.9982
+   ],
+   "length": 8.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "wing_OR3",
+   "head_pos": [
+    500.74,
+    838.7,
+    70.41
+   ],
+   "stack": [],
+   "recess_mm": 0.01,
+   "sky_hit": null,
+   "escape_dirs": 13,
+   "exterior": true
+  },
+  {
+   "id": "wing831.2@R-2",
+   "part": "wing_OR3",
+   "label": "M3x8 SHCS lap joint wing segment joint y 831.2 (lower surface, head flush)",
+   "pos": [
+    536.51,
+    838.7,
+    72.948
+   ],
+   "axis": [
+    -0.0761,
+    0.0,
+    0.9971
+   ],
+   "length": 8.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "wing_OR3",
+   "head_pos": [
+    536.51,
+    838.7,
+    72.95
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 13,
+   "exterior": true
+  },
+  {
+   "id": "horn-ail@R",
+   "part": "ail_R2",
+   "label": "M3x8 SHCS exposed horn (upper surface, head recessed) -> insert in PLA horn (parts_small horn_ail)",
+   "pos": [
+    600.85,
+    719.5,
+    86.292
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "length": 8.0,
+   "head_surface": "upper",
+   "counterbore": [
+    6.0,
+    5.44
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "ail_R2",
+   "head_pos": [
+    600.85,
+    719.5,
+    86.29
+   ],
+   "stack": [],
+   "recess_mm": 0.52,
+   "sky_hit": null,
+   "escape_dirs": 13,
+   "exterior": true
+  },
+  {
+   "id": "servo-cover@R-1",
+   "part": "servo_cover_R",
+   "label": "M3x8 SHCS servo cover (lower surface, head flush)",
+   "pos": [
+    520.759,
+    667.2,
+    70.932
+   ],
+   "axis": [
+    -0.0559,
+    -0.0049,
+    0.9984
+   ],
+   "length": 8.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "servo_cover_R",
+   "head_pos": [
+    520.76,
+    667.2,
+    70.93
+   ],
+   "stack": [],
+   "recess_mm": 0.01,
+   "sky_hit": null,
+   "escape_dirs": 12,
+   "exterior": true
+  },
+  {
+   "id": "servo-cover@R-2",
+   "part": "servo_cover_R",
+   "label": "M3x8 SHCS servo cover (lower surface, head flush)",
+   "pos": [
+    520.742,
+    729.2,
+    71.234
+   ],
+   "axis": [
+    -0.0559,
+    -0.0049,
+    0.9984
+   ],
+   "length": 8.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "servo_cover_R",
+   "head_pos": [
+    520.74,
+    729.2,
+    71.23
+   ],
+   "stack": [],
+   "recess_mm": 0.01,
+   "sky_hit": null,
+   "escape_dirs": 12,
+   "exterior": true
+  },
+  {
+   "id": "node_L-OR1-1",
+   "part": "wing_OL1",
+   "label": "M3x8 SHCS lap joint outer panel OR1 -> wing_N (node-zone piece) (lower surface, head flush)",
+   "pos": [
+    500.74,
+    -450.5,
+    69.325
+   ],
+   "axis": [
+    -0.0198,
+    -0.0,
+    0.9998
+   ],
+   "length": 8.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "wing_OL1",
+   "head_pos": [
+    500.74,
+    -450.5,
+    69.33
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 12,
+   "exterior": true
+  },
+  {
+   "id": "node_L-OR1-2",
+   "part": "wing_OL1",
+   "label": "M3x8 SHCS lap joint outer panel OR1 -> wing_N (node-zone piece) (lower surface, head flush)",
+   "pos": [
+    536.51,
+    -450.5,
+    70.403
+   ],
+   "axis": [
+    -0.0351,
+    -0.0,
+    0.9994
+   ],
+   "length": 8.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "wing_OL1",
+   "head_pos": [
+    536.51,
+    -450.5,
+    70.4
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 12,
+   "exterior": true
+  },
+  {
+   "id": "wing637.3@L-1",
+   "part": "wing_OL2",
+   "label": "M3x8 SHCS lap joint wing segment joint y 637.3 (lower surface, head flush)",
+   "pos": [
+    500.74,
+    -644.8,
+    69.871
+   ],
+   "axis": [
+    -0.04,
+    -0.0,
+    0.9992
+   ],
+   "length": 8.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "wing_OL2",
+   "head_pos": [
+    500.74,
+    -644.8,
+    69.87
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 12,
+   "exterior": true
+  },
+  {
+   "id": "wing637.3@L-2",
+   "part": "wing_OL2",
+   "label": "M3x8 SHCS lap joint wing segment joint y 637.3 (lower surface, head flush)",
+   "pos": [
+    536.51,
+    -644.8,
+    71.679
+   ],
+   "axis": [
+    -0.0557,
+    -0.0,
+    0.9984
+   ],
+   "length": 8.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "wing_OL2",
+   "head_pos": [
+    536.51,
+    -644.8,
+    71.68
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 12,
+   "exterior": true
+  },
+  {
+   "id": "wing831.2@L-1",
+   "part": "wing_OL3",
+   "label": "M3x8 SHCS lap joint wing segment joint y 831.2 (lower surface, head flush)",
+   "pos": [
+    500.74,
+    -838.7,
+    70.41
+   ],
+   "axis": [
+    -0.0601,
+    -0.0,
+    0.9982
+   ],
+   "length": 8.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "wing_OL3",
+   "head_pos": [
+    500.74,
+    -838.7,
+    70.41
+   ],
+   "stack": [],
+   "recess_mm": 0.01,
+   "sky_hit": null,
+   "escape_dirs": 13,
+   "exterior": true
+  },
+  {
+   "id": "wing831.2@L-2",
+   "part": "wing_OL3",
+   "label": "M3x8 SHCS lap joint wing segment joint y 831.2 (lower surface, head flush)",
+   "pos": [
+    536.51,
+    -838.7,
+    72.948
+   ],
+   "axis": [
+    -0.0761,
+    -0.0,
+    0.9971
+   ],
+   "length": 8.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "wing_OL3",
+   "head_pos": [
+    536.51,
+    -838.7,
+    72.95
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 13,
+   "exterior": true
+  },
+  {
+   "id": "horn-ail@L",
+   "part": "ail_L2",
+   "label": "M3x8 SHCS exposed horn (upper surface, head recessed) -> insert in PLA horn (parts_small horn_ail)",
+   "pos": [
+    600.85,
+    -719.5,
+    86.292
+   ],
+   "axis": [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   "length": 8.0,
+   "head_surface": "upper",
+   "counterbore": [
+    6.0,
+    5.44
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "ail_L2",
+   "head_pos": [
+    600.85,
+    -719.5,
+    86.29
+   ],
+   "stack": [],
+   "recess_mm": 0.52,
+   "sky_hit": null,
+   "escape_dirs": 13,
+   "exterior": true
+  },
+  {
+   "id": "servo-cover@L-1",
+   "part": "servo_cover_L",
+   "label": "M3x8 SHCS servo cover (lower surface, head flush)",
+   "pos": [
+    520.759,
+    -667.2,
+    70.932
+   ],
+   "axis": [
+    -0.0559,
+    0.0049,
+    0.9984
+   ],
+   "length": 8.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "servo_cover_L",
+   "head_pos": [
+    520.76,
+    -667.2,
+    70.93
+   ],
+   "stack": [],
+   "recess_mm": 0.01,
+   "sky_hit": null,
+   "escape_dirs": 12,
+   "exterior": true
+  },
+  {
+   "id": "servo-cover@L-2",
+   "part": "servo_cover_L",
+   "label": "M3x8 SHCS servo cover (lower surface, head flush)",
+   "pos": [
+    520.742,
+    -729.2,
+    71.234
+   ],
+   "axis": [
+    -0.0559,
+    0.0049,
+    0.9984
+   ],
+   "length": 8.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "servo_cover_L",
+   "head_pos": [
+    520.74,
+    -729.2,
+    71.23
+   ],
+   "stack": [],
+   "recess_mm": 0.01,
+   "sky_hit": null,
+   "escape_dirs": 11,
+   "exterior": true
+  },
+  {
+   "id": "tail_servo_cover_R-1",
+   "part": "tail_servo_cover_R",
+   "label": "M3x8",
+   "pos": [
+    1334.987,
+    335.954,
+    129.862
+   ],
+   "axis": [
+    0.0,
+    0.9659,
+    0.2588
+   ],
+   "length": 8.0,
+   "head_surface": "side_inboard",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "tail_servo_cover_R",
+   "head_pos": [
+    1334.99,
+    335.95,
+    129.86
+   ],
+   "stack": [],
+   "recess_mm": 0.05,
+   "sky_hit": null,
+   "escape_dirs": 13,
+   "exterior": true
+  },
+  {
+   "id": "tail_servo_cover_R-2",
+   "part": "tail_servo_cover_R",
+   "label": "M3x8",
+   "pos": [
+    1348.287,
+    336.484,
+    130.004
+   ],
+   "axis": [
+    0.0,
+    0.9659,
+    0.2588
+   ],
+   "length": 8.0,
+   "head_surface": "side_inboard",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "tail_servo_cover_R",
+   "head_pos": [
+    1348.29,
+    336.48,
+    130.0
+   ],
+   "stack": [],
+   "recess_mm": 0.11,
+   "sky_hit": null,
+   "escape_dirs": 12,
+   "exterior": true
+  },
+  {
+   "id": "tail_servo_cover_L-1",
+   "part": "tail_servo_cover_L",
+   "label": "M3x8",
+   "pos": [
+    1334.987,
+    -335.954,
+    129.862
+   ],
+   "axis": [
+    0.0,
+    -0.9659,
+    0.2588
+   ],
+   "length": 8.0,
+   "head_surface": "side_inboard",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "tail_servo_cover_L",
+   "head_pos": [
+    1334.99,
+    -335.95,
+    129.86
+   ],
+   "stack": [],
+   "recess_mm": 0.05,
+   "sky_hit": null,
+   "escape_dirs": 13,
+   "exterior": true
+  },
+  {
+   "id": "tail_servo_cover_L-2",
+   "part": "tail_servo_cover_L",
+   "label": "M3x8",
+   "pos": [
+    1348.287,
+    -336.484,
+    130.004
+   ],
+   "axis": [
+    0.0,
+    -0.9659,
+    0.2588
+   ],
+   "length": 8.0,
+   "head_surface": "side_inboard",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "tail_servo_cover_L",
+   "head_pos": [
+    1348.29,
+    -336.48,
+    130.0
+   ],
+   "stack": [],
+   "recess_mm": 0.11,
+   "sky_hit": null,
+   "escape_dirs": 13,
+   "exterior": true
+  },
+  {
+   "id": "stub-C3@R-1",
+   "part": "wing_CR",
+   "label": "M3x8 SHCS lap joint centre wing C3 -> centre body stub (lower surface, head flush)",
+   "pos": [
+    500.74,
+    111.7,
+    69.083
+   ],
+   "axis": [
+    -0.0109,
+    0.0,
+    0.9999
+   ],
+   "length": 8.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "wing_CR",
+   "head_pos": [
+    500.74,
+    111.7,
+    69.08
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 9,
+   "exterior": true
+  },
+  {
+   "id": "stub-C3@R-2",
+   "part": "wing_CR",
+   "label": "M3x8 SHCS lap joint centre wing C3 -> centre body stub (lower surface, head flush)",
+   "pos": [
+    536.51,
+    111.7,
+    69.839
+   ],
+   "axis": [
+    -0.0261,
+    0.0,
+    0.9997
+   ],
+   "length": 8.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "wing_CR",
+   "head_pos": [
+    536.51,
+    111.7,
+    69.84
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 9,
+   "exterior": true
+  },
+  {
+   "id": "node_R-C3-1",
+   "part": "wing_CR",
+   "label": "M3x8 SHCS lap joint centre wing C3 -> wing_N (node-zone piece) (lower surface, head flush)",
+   "pos": [
+    500.74,
+    279.5,
+    69.083
+   ],
+   "axis": [
+    -0.0109,
+    0.0,
+    0.9999
+   ],
+   "length": 8.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "wing_CR",
+   "head_pos": [
+    500.74,
+    279.5,
+    69.08
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 12,
+   "exterior": true
+  },
+  {
+   "id": "node_R-C3-2",
+   "part": "wing_CR",
+   "label": "M3x8 SHCS lap joint centre wing C3 -> wing_N (node-zone piece) (lower surface, head flush)",
+   "pos": [
+    536.51,
+    279.5,
+    69.839
+   ],
+   "axis": [
+    -0.0261,
+    0.0,
+    0.9997
+   ],
+   "length": 8.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "wing_CR",
+   "head_pos": [
+    536.51,
+    279.5,
+    69.84
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 11,
+   "exterior": true
+  },
+  {
+   "id": "stub-C1@L-1",
+   "part": "wing_CL",
+   "label": "M3x8 SHCS lap joint centre wing C3 -> centre body stub (lower surface, head flush)",
+   "pos": [
+    500.74,
+    -111.7,
+    69.083
+   ],
+   "axis": [
+    -0.0109,
+    -0.0,
+    0.9999
+   ],
+   "length": 8.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "wing_CL",
+   "head_pos": [
+    500.74,
+    -111.7,
+    69.08
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 9,
+   "exterior": true
+  },
+  {
+   "id": "stub-C1@L-2",
+   "part": "wing_CL",
+   "label": "M3x8 SHCS lap joint centre wing C3 -> centre body stub (lower surface, head flush)",
+   "pos": [
+    536.51,
+    -111.7,
+    69.839
+   ],
+   "axis": [
+    -0.0261,
+    -0.0,
+    0.9997
+   ],
+   "length": 8.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "wing_CL",
+   "head_pos": [
+    536.51,
+    -111.7,
+    69.84
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 8,
+   "exterior": true
+  },
+  {
+   "id": "node_L-C1-1",
+   "part": "wing_CL",
+   "label": "M3x8 SHCS lap joint centre wing C3 -> wing_N (node-zone piece) (lower surface, head flush)",
+   "pos": [
+    500.74,
+    -279.5,
+    69.083
+   ],
+   "axis": [
+    -0.0109,
+    -0.0,
+    0.9999
+   ],
+   "length": 8.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "wing_CL",
+   "head_pos": [
+    500.74,
+    -279.5,
+    69.08
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 10,
+   "exterior": true
+  },
+  {
+   "id": "node_L-C1-2",
+   "part": "wing_CL",
+   "label": "M3x8 SHCS lap joint centre wing C3 -> wing_N (node-zone piece) (lower surface, head flush)",
+   "pos": [
+    536.51,
+    -279.5,
+    69.839
+   ],
+   "axis": [
+    -0.0261,
+    -0.0,
+    0.9997
+   ],
+   "length": 8.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "wing_CL",
+   "head_pos": [
+    536.51,
+    -279.5,
+    69.84
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 9,
+   "exterior": true
+  },
+  {
+   "id": "node_boom_nose_R",
+   "part": "node_boom_nose_R",
+   "label": "M3x8 SHCS boom nose plug: through Ø3.5 drill in carbon boom bottom (x -58) into plug insert",
+   "pos": [
+    -58.0,
+    365.0,
+    42.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "length": 8.0,
+   "head_surface": "lower",
+   "counterbore": null,
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [
+    "카운터보어 없음 — 머리가 겉면 위로 돌출"
+   ],
+   "head_part": "node_boom_nose_R",
+   "head_pos": [
+    -58.0,
+    365.0,
+    42.0
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 15,
+   "exterior": true
+  },
+  {
+   "id": "node_boom_nose_L",
+   "part": "node_boom_nose_L",
+   "label": "M3x8 SHCS boom nose plug: through Ø3.5 drill in carbon boom bottom (x -58) into plug insert",
+   "pos": [
+    -58.0,
+    -365.0,
+    42.0
+   ],
+   "axis": [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   "length": 8.0,
+   "head_surface": "lower",
+   "counterbore": null,
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [
+    "카운터보어 없음 — 머리가 겉면 위로 돌출"
+   ],
+   "head_part": "node_boom_nose_L",
+   "head_pos": [
+    -58.0,
+    -365.0,
+    42.0
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 15,
+   "exterior": true
+  },
+  {
+   "id": "tail_rod_cap_R-1",
+   "part": "tail_rod_cap_R",
+   "label": "M3x8",
+   "pos": [
+    1345.811,
+    308.45,
+    265.099
+   ],
+   "axis": [
+    -0.0,
+    -0.5927,
+    -0.8054
+   ],
+   "length": 8.0,
+   "head_surface": "bend_top",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "tail_rod_cap_R",
+   "head_pos": [
+    1345.81,
+    308.45,
+    265.1
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 14,
+   "exterior": true
+  },
+  {
+   "id": "tail_rod_cap_L-1",
+   "part": "tail_rod_cap_L",
+   "label": "M3x8",
+   "pos": [
+    1345.811,
+    -308.45,
+    265.099
+   ],
+   "axis": [
+    -0.0,
+    0.5927,
+    -0.8054
+   ],
+   "length": 8.0,
+   "head_surface": "bend_top",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "tail_rod_cap_L",
+   "head_pos": [
+    1345.81,
+    -308.45,
+    265.1
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 16,
+   "exterior": true
+  },
+  {
+   "id": "node_cap_main_R-1",
+   "part": "node_cap_main_R",
+   "label": "M3x20 SHCS boom clamp cap -> node_clamp_main_R split-face insert (from below, vertical)",
+   "pos": [
+    458.75,
+    347.0,
+    34.9
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "length": 20.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    5.3
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "node_cap_main_R",
+   "head_pos": [
+    458.75,
+    347.0,
+    34.9
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 12,
+   "exterior": true
+  },
+  {
+   "id": "node_cap_main_R-2",
+   "part": "node_cap_main_R",
+   "label": "M3x20 SHCS boom clamp cap -> node_clamp_main_R split-face insert (from below, vertical)",
+   "pos": [
+    458.75,
+    383.0,
+    34.9
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "length": 20.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    5.3
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "node_cap_main_R",
+   "head_pos": [
+    458.75,
+    383.0,
+    34.9
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 14,
+   "exterior": true
+  },
+  {
+   "id": "node_cap_main_R-3",
+   "part": "node_cap_main_R",
+   "label": "M3x20 SHCS boom clamp cap -> node_clamp_main_R split-face insert (from below, vertical)",
+   "pos": [
+    488.75,
+    347.0,
+    34.9
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "length": 20.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    5.3
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "node_cap_main_R",
+   "head_pos": [
+    488.75,
+    347.0,
+    34.9
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 12,
+   "exterior": true
+  },
+  {
+   "id": "node_cap_main_R-4",
+   "part": "node_cap_main_R",
+   "label": "M3x20 SHCS boom clamp cap -> node_clamp_main_R split-face insert (from below, vertical)",
+   "pos": [
+    488.75,
+    383.0,
+    34.9
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "length": 20.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    5.3
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "node_cap_main_R",
+   "head_pos": [
+    488.75,
+    383.0,
+    34.9
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 14,
+   "exterior": true
+  },
+  {
+   "id": "node_cap_main_L-1",
+   "part": "node_cap_main_L",
+   "label": "M3x20 SHCS boom clamp cap -> node_clamp_main_R split-face insert (from below, vertical)",
+   "pos": [
+    458.75,
+    -347.0,
+    34.9
+   ],
+   "axis": [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   "length": 20.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    5.3
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "node_cap_main_L",
+   "head_pos": [
+    458.75,
+    -347.0,
+    34.9
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 14,
+   "exterior": true
+  },
+  {
+   "id": "node_cap_main_L-2",
+   "part": "node_cap_main_L",
+   "label": "M3x20 SHCS boom clamp cap -> node_clamp_main_R split-face insert (from below, vertical)",
+   "pos": [
+    458.75,
+    -383.0,
+    34.9
+   ],
+   "axis": [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   "length": 20.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    5.3
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "node_cap_main_L",
+   "head_pos": [
+    458.75,
+    -383.0,
+    34.9
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 12,
+   "exterior": true
+  },
+  {
+   "id": "node_cap_main_L-3",
+   "part": "node_cap_main_L",
+   "label": "M3x20 SHCS boom clamp cap -> node_clamp_main_R split-face insert (from below, vertical)",
+   "pos": [
+    488.75,
+    -347.0,
+    34.9
+   ],
+   "axis": [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   "length": 20.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    5.3
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "node_cap_main_L",
+   "head_pos": [
+    488.75,
+    -347.0,
+    34.9
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 14,
+   "exterior": true
+  },
+  {
+   "id": "node_cap_main_L-4",
+   "part": "node_cap_main_L",
+   "label": "M3x20 SHCS boom clamp cap -> node_clamp_main_R split-face insert (from below, vertical)",
+   "pos": [
+    488.75,
+    -383.0,
+    34.9
+   ],
+   "axis": [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   "length": 20.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    5.3
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "node_cap_main_L",
+   "head_pos": [
+    488.75,
+    -383.0,
+    34.9
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 12,
+   "exterior": true
+  },
+  {
+   "id": "pitot_R-cov-1",
+   "part": "pitot_cover_R",
+   "label": "M3x8 SHCS pitot cover (lower surface, head flush)",
+   "pos": [
+    455.0,
+    691.8,
+    69.08
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "length": 8.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "pitot_cover_R",
+   "head_pos": [
+    455.0,
+    691.8,
+    69.08
+   ],
+   "stack": [],
+   "recess_mm": 0.03,
+   "sky_hit": null,
+   "escape_dirs": 13,
+   "exterior": true
+  },
+  {
+   "id": "pitot_R-cov-2",
+   "part": "pitot_cover_R",
+   "label": "M3x8 SHCS pitot cover (lower surface, head flush)",
+   "pos": [
+    455.0,
+    758.2,
+    68.95
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "length": 8.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "pitot_cover_R",
+   "head_pos": [
+    455.0,
+    758.2,
+    68.95
+   ],
+   "stack": [],
+   "recess_mm": 0.03,
+   "sky_hit": null,
+   "escape_dirs": 14,
+   "exterior": true
+  },
+  {
+   "id": "pitot_L-cov-1",
+   "part": "pitot_cover_L",
+   "label": "M3x8 SHCS pitot cover (lower surface, head flush)",
+   "pos": [
+    455.0,
+    -691.8,
+    69.08
+   ],
+   "axis": [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   "length": 8.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "pitot_cover_L",
+   "head_pos": [
+    455.0,
+    -691.8,
+    69.08
+   ],
+   "stack": [],
+   "recess_mm": 0.03,
+   "sky_hit": null,
+   "escape_dirs": 14,
+   "exterior": true
+  },
+  {
+   "id": "pitot_L-cov-2",
+   "part": "pitot_cover_L",
+   "label": "M3x8 SHCS pitot cover (lower surface, head flush)",
+   "pos": [
+    455.0,
+    -758.2,
+    68.95
+   ],
+   "axis": [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   "length": 8.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "pitot_cover_L",
+   "head_pos": [
+    455.0,
+    -758.2,
+    68.95
+   ],
+   "stack": [],
+   "recess_mm": 0.03,
+   "sky_hit": null,
+   "escape_dirs": 14,
+   "exterior": true
+  },
+  {
+   "id": "gear_elbow_front_low_R-slit",
+   "part": "gear_elbow_front_low_R",
+   "label": "M3x12 leg socket slit clamp (ear rear face -> insert, horizontal)",
+   "pos": [
+    35.5,
+    379.85,
+    11.0
+   ],
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "length": 12.0,
+   "head_surface": "rear",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "tight",
+   "blocked_by": [
+    {
+     "name": "gear_elbow_front_low_R",
+     "kind": "part",
+     "volume_mm3": 2.48,
+     "at_mm": 0.5
+    }
+   ],
+   "notes": [
+    "머리 둘레가 자기 파트에 2.5 mm³ 걸림 (Ø6 머리 자리 가장자리 정리 필요)"
+   ],
+   "head_part": "gear_elbow_front_low_R",
+   "head_pos": [
+    35.5,
+    379.85,
+    11.0
+   ],
+   "stack": [],
+   "recess_mm": -0.0,
+   "sky_hit": [
+    "gear_elbow_rear_low_R",
+    889.4
+   ],
+   "escape_dirs": 9,
+   "exterior": true
+  },
+  {
+   "id": "gear_elbow_front_low_R-pin1",
+   "part": "gear_elbow_front_low_R",
+   "label": "M3x12 steel anti-rotation pin screw (pad face -> insert -> boom wall hole)",
+   "pos": [
+    13.0,
+    383.738,
+    35.762
+   ],
+   "axis": [
+    -0.0,
+    -0.7071,
+    0.7071
+   ],
+   "length": 12.0,
+   "head_surface": "lower45",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "gear_elbow_front_low_R",
+   "head_pos": [
+    13.0,
+    383.74,
+    35.76
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 13,
+   "exterior": true
+  },
+  {
+   "id": "gear_elbow_front_low_R-pin2",
+   "part": "gear_elbow_front_low_R",
+   "label": "M3x12 steel anti-rotation pin screw (pad face -> insert -> boom wall hole)",
+   "pos": [
+    13.0,
+    346.262,
+    35.762
+   ],
+   "axis": [
+    -0.0,
+    0.7071,
+    0.7071
+   ],
+   "length": 12.0,
+   "head_surface": "lower45",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "gear_elbow_front_low_R",
+   "head_pos": [
+    13.0,
+    346.26,
+    35.76
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 14,
+   "exterior": true
+  },
+  {
+   "id": "gear_elbow_front_cap_R-1",
+   "part": "gear_elbow_front_cap_R",
+   "label": "M3x12 leg elbow cap flange -> lower half insert (from top)",
+   "pos": [
+    15.0,
+    347.0,
+    63.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "length": 12.0,
+   "head_surface": "upper",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "gear_elbow_front_cap_R",
+   "head_pos": [
+    15.0,
+    347.0,
+    63.0
+   ],
+   "stack": [],
+   "recess_mm": -0.0,
+   "sky_hit": null,
+   "escape_dirs": 13,
+   "exterior": true
+  },
+  {
+   "id": "gear_elbow_front_cap_R-2",
+   "part": "gear_elbow_front_cap_R",
+   "label": "M3x12 leg elbow cap flange -> lower half insert (from top)",
+   "pos": [
+    15.0,
+    383.0,
+    63.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "length": 12.0,
+   "head_surface": "upper",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "gear_elbow_front_cap_R",
+   "head_pos": [
+    15.0,
+    383.0,
+    63.0
+   ],
+   "stack": [],
+   "recess_mm": -0.0,
+   "sky_hit": null,
+   "escape_dirs": 13,
+   "exterior": true
+  },
+  {
+   "id": "gear_elbow_front_cap_R-3",
+   "part": "gear_elbow_front_cap_R",
+   "label": "M3x12 leg elbow cap flange -> lower half insert (from top)",
+   "pos": [
+    39.0,
+    347.0,
+    63.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "length": 12.0,
+   "head_surface": "upper",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "gear_elbow_front_cap_R",
+   "head_pos": [
+    39.0,
+    347.0,
+    63.0
+   ],
+   "stack": [],
+   "recess_mm": -0.0,
+   "sky_hit": null,
+   "escape_dirs": 14,
+   "exterior": true
+  },
+  {
+   "id": "gear_elbow_front_cap_R-4",
+   "part": "gear_elbow_front_cap_R",
+   "label": "M3x12 leg elbow cap flange -> lower half insert (from top)",
+   "pos": [
+    39.0,
+    383.0,
+    63.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "length": 12.0,
+   "head_surface": "upper",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "gear_elbow_front_cap_R",
+   "head_pos": [
+    39.0,
+    383.0,
+    63.0
+   ],
+   "stack": [],
+   "recess_mm": -0.0,
+   "sky_hit": null,
+   "escape_dirs": 14,
+   "exterior": true
+  },
+  {
+   "id": "gear_foot_front_R-slit",
+   "part": "gear_foot_front_R",
+   "label": "M3x12 leg socket slit clamp (ear rear face -> insert, horizontal)",
+   "pos": [
+    35.5,
+    379.85,
+    -166.0
+   ],
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "length": 12.0,
+   "head_surface": "rear",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [
+    "축선 899.4 mm 에 gear_foot_rear_R (80 mm 밖)"
+   ],
+   "head_part": "gear_foot_front_R",
+   "head_pos": [
+    35.5,
+    379.85,
+    -166.0
+   ],
+   "stack": [],
+   "recess_mm": -0.0,
+   "sky_hit": [
+    "gear_foot_rear_R",
+    899.4
+   ],
+   "escape_dirs": 9,
+   "exterior": true
+  },
+  {
+   "id": "gear_elbow_front_low_L-slit",
+   "part": "gear_elbow_front_low_L",
+   "label": "M3x12 leg socket slit clamp (ear rear face -> insert, horizontal)",
+   "pos": [
+    35.5,
+    -379.85,
+    11.0
+   ],
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "length": 12.0,
+   "head_surface": "rear",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "tight",
+   "blocked_by": [
+    {
+     "name": "gear_elbow_front_low_L",
+     "kind": "part",
+     "volume_mm3": 2.48,
+     "at_mm": 0.5
+    }
+   ],
+   "notes": [
+    "머리 둘레가 자기 파트에 2.5 mm³ 걸림 (Ø6 머리 자리 가장자리 정리 필요)"
+   ],
+   "head_part": "gear_elbow_front_low_L",
+   "head_pos": [
+    35.5,
+    -379.85,
+    11.0
+   ],
+   "stack": [],
+   "recess_mm": -0.0,
+   "sky_hit": [
+    "gear_elbow_rear_low_L",
+    889.4
+   ],
+   "escape_dirs": 9,
+   "exterior": true
+  },
+  {
+   "id": "gear_elbow_front_low_L-pin1",
+   "part": "gear_elbow_front_low_L",
+   "label": "M3x12 steel anti-rotation pin screw (pad face -> insert -> boom wall hole)",
+   "pos": [
+    13.0,
+    -383.738,
+    35.762
+   ],
+   "axis": [
+    -0.0,
+    0.7071,
+    0.7071
+   ],
+   "length": 12.0,
+   "head_surface": "lower45",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "gear_elbow_front_low_L",
+   "head_pos": [
+    13.0,
+    -383.74,
+    35.76
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 13,
+   "exterior": true
+  },
+  {
+   "id": "gear_elbow_front_low_L-pin2",
+   "part": "gear_elbow_front_low_L",
+   "label": "M3x12 steel anti-rotation pin screw (pad face -> insert -> boom wall hole)",
+   "pos": [
+    13.0,
+    -346.262,
+    35.762
+   ],
+   "axis": [
+    -0.0,
+    -0.7071,
+    0.7071
+   ],
+   "length": 12.0,
+   "head_surface": "lower45",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "gear_elbow_front_low_L",
+   "head_pos": [
+    13.0,
+    -346.26,
+    35.76
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 14,
+   "exterior": true
+  },
+  {
+   "id": "gear_elbow_front_cap_L-1",
+   "part": "gear_elbow_front_cap_L",
+   "label": "M3x12 leg elbow cap flange -> lower half insert (from top)",
+   "pos": [
+    15.0,
+    -347.0,
+    63.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "length": 12.0,
+   "head_surface": "upper",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "gear_elbow_front_cap_L",
+   "head_pos": [
+    15.0,
+    -347.0,
+    63.0
+   ],
+   "stack": [],
+   "recess_mm": -0.0,
+   "sky_hit": null,
+   "escape_dirs": 12,
+   "exterior": true
+  },
+  {
+   "id": "gear_elbow_front_cap_L-2",
+   "part": "gear_elbow_front_cap_L",
+   "label": "M3x12 leg elbow cap flange -> lower half insert (from top)",
+   "pos": [
+    15.0,
+    -383.0,
+    63.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "length": 12.0,
+   "head_surface": "upper",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "gear_elbow_front_cap_L",
+   "head_pos": [
+    15.0,
+    -383.0,
+    63.0
+   ],
+   "stack": [],
+   "recess_mm": -0.0,
+   "sky_hit": null,
+   "escape_dirs": 13,
+   "exterior": true
+  },
+  {
+   "id": "gear_elbow_front_cap_L-3",
+   "part": "gear_elbow_front_cap_L",
+   "label": "M3x12 leg elbow cap flange -> lower half insert (from top)",
+   "pos": [
+    39.0,
+    -347.0,
+    63.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "length": 12.0,
+   "head_surface": "upper",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "gear_elbow_front_cap_L",
+   "head_pos": [
+    39.0,
+    -347.0,
+    63.0
+   ],
+   "stack": [],
+   "recess_mm": -0.0,
+   "sky_hit": null,
+   "escape_dirs": 13,
+   "exterior": true
+  },
+  {
+   "id": "gear_elbow_front_cap_L-4",
+   "part": "gear_elbow_front_cap_L",
+   "label": "M3x12 leg elbow cap flange -> lower half insert (from top)",
+   "pos": [
+    39.0,
+    -383.0,
+    63.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "length": 12.0,
+   "head_surface": "upper",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "gear_elbow_front_cap_L",
+   "head_pos": [
+    39.0,
+    -383.0,
+    63.0
+   ],
+   "stack": [],
+   "recess_mm": -0.0,
+   "sky_hit": null,
+   "escape_dirs": 14,
+   "exterior": true
+  },
+  {
+   "id": "gear_foot_front_L-slit",
+   "part": "gear_foot_front_L",
+   "label": "M3x12 leg socket slit clamp (ear rear face -> insert, horizontal)",
+   "pos": [
+    35.5,
+    -379.85,
+    -166.0
+   ],
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "length": 12.0,
+   "head_surface": "rear",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [
+    "축선 899.4 mm 에 gear_foot_rear_L (80 mm 밖)"
+   ],
+   "head_part": "gear_foot_front_L",
+   "head_pos": [
+    35.5,
+    -379.85,
+    -166.0
+   ],
+   "stack": [],
+   "recess_mm": -0.0,
+   "sky_hit": [
+    "gear_foot_rear_L",
+    899.4
+   ],
+   "escape_dirs": 9,
+   "exterior": true
+  },
+  {
+   "id": "gear_elbow_rear_low_R-slit",
+   "part": "gear_elbow_rear_low_R",
+   "label": "M3x12 leg socket slit clamp (ear rear face -> insert, horizontal)",
+   "pos": [
+    953.5,
+    379.85,
+    11.0
+   ],
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "length": 12.0,
+   "head_surface": "rear",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "tight",
+   "blocked_by": [
+    {
+     "name": "gear_elbow_rear_low_R",
+     "kind": "part",
+     "volume_mm3": 2.48,
+     "at_mm": 0.5
+    }
+   ],
+   "notes": [
+    "머리 둘레가 자기 파트에 2.5 mm³ 걸림 (Ø6 머리 자리 가장자리 정리 필요)"
+   ],
+   "head_part": "gear_elbow_rear_low_R",
+   "head_pos": [
+    953.5,
+    379.85,
+    11.0
+   ],
+   "stack": [],
+   "recess_mm": -0.0,
+   "sky_hit": null,
+   "escape_dirs": 9,
+   "exterior": true
+  },
+  {
+   "id": "gear_elbow_rear_low_R-pin1",
+   "part": "gear_elbow_rear_low_R",
+   "label": "M3x12 steel anti-rotation pin screw (pad face -> insert -> boom wall hole)",
+   "pos": [
+    931.0,
+    383.738,
+    35.762
+   ],
+   "axis": [
+    -0.0,
+    -0.7071,
+    0.7071
+   ],
+   "length": 12.0,
+   "head_surface": "lower45",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "gear_elbow_rear_low_R",
+   "head_pos": [
+    931.0,
+    383.74,
+    35.76
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 13,
+   "exterior": true
+  },
+  {
+   "id": "gear_elbow_rear_low_R-pin2",
+   "part": "gear_elbow_rear_low_R",
+   "label": "M3x12 steel anti-rotation pin screw (pad face -> insert -> boom wall hole)",
+   "pos": [
+    931.0,
+    346.262,
+    35.762
+   ],
+   "axis": [
+    -0.0,
+    0.7071,
+    0.7071
+   ],
+   "length": 12.0,
+   "head_surface": "lower45",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "gear_elbow_rear_low_R",
+   "head_pos": [
+    931.0,
+    346.26,
+    35.76
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 13,
+   "exterior": true
+  },
+  {
+   "id": "gear_elbow_rear_cap_R-1",
+   "part": "gear_elbow_rear_cap_R",
+   "label": "M3x12 leg elbow cap flange -> lower half insert (from top)",
+   "pos": [
+    933.0,
+    347.0,
+    63.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "length": 12.0,
+   "head_surface": "upper",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "gear_elbow_rear_cap_R",
+   "head_pos": [
+    933.0,
+    347.0,
+    63.0
+   ],
+   "stack": [],
+   "recess_mm": -0.0,
+   "sky_hit": null,
+   "escape_dirs": 13,
+   "exterior": true
+  },
+  {
+   "id": "gear_elbow_rear_cap_R-2",
+   "part": "gear_elbow_rear_cap_R",
+   "label": "M3x12 leg elbow cap flange -> lower half insert (from top)",
+   "pos": [
+    933.0,
+    383.0,
+    63.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "length": 12.0,
+   "head_surface": "upper",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "gear_elbow_rear_cap_R",
+   "head_pos": [
+    933.0,
+    383.0,
+    63.0
+   ],
+   "stack": [],
+   "recess_mm": -0.0,
+   "sky_hit": null,
+   "escape_dirs": 14,
+   "exterior": true
+  },
+  {
+   "id": "gear_elbow_rear_cap_R-3",
+   "part": "gear_elbow_rear_cap_R",
+   "label": "M3x12 leg elbow cap flange -> lower half insert (from top)",
+   "pos": [
+    957.0,
+    347.0,
+    63.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "length": 12.0,
+   "head_surface": "upper",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "gear_elbow_rear_cap_R",
+   "head_pos": [
+    957.0,
+    347.0,
+    63.0
+   ],
+   "stack": [],
+   "recess_mm": -0.0,
+   "sky_hit": null,
+   "escape_dirs": 11,
+   "exterior": true
+  },
+  {
+   "id": "gear_elbow_rear_cap_R-4",
+   "part": "gear_elbow_rear_cap_R",
+   "label": "M3x12 leg elbow cap flange -> lower half insert (from top)",
+   "pos": [
+    957.0,
+    383.0,
+    63.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "length": 12.0,
+   "head_surface": "upper",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "gear_elbow_rear_cap_R",
+   "head_pos": [
+    957.0,
+    383.0,
+    63.0
+   ],
+   "stack": [],
+   "recess_mm": -0.0,
+   "sky_hit": null,
+   "escape_dirs": 13,
+   "exterior": true
+  },
+  {
+   "id": "gear_foot_rear_R-slit",
+   "part": "gear_foot_rear_R",
+   "label": "M3x12 leg socket slit clamp (ear rear face -> insert, horizontal)",
+   "pos": [
+    953.5,
+    379.85,
+    -166.0
+   ],
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "length": 12.0,
+   "head_surface": "rear",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "gear_foot_rear_R",
+   "head_pos": [
+    953.5,
+    379.85,
+    -166.0
+   ],
+   "stack": [],
+   "recess_mm": -0.0,
+   "sky_hit": null,
+   "escape_dirs": 9,
+   "exterior": true
+  },
+  {
+   "id": "gear_elbow_rear_low_L-slit",
+   "part": "gear_elbow_rear_low_L",
+   "label": "M3x12 leg socket slit clamp (ear rear face -> insert, horizontal)",
+   "pos": [
+    953.5,
+    -379.85,
+    11.0
+   ],
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "length": 12.0,
+   "head_surface": "rear",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "tight",
+   "blocked_by": [
+    {
+     "name": "gear_elbow_rear_low_L",
+     "kind": "part",
+     "volume_mm3": 2.48,
+     "at_mm": 0.5
+    }
+   ],
+   "notes": [
+    "머리 둘레가 자기 파트에 2.5 mm³ 걸림 (Ø6 머리 자리 가장자리 정리 필요)"
+   ],
+   "head_part": "gear_elbow_rear_low_L",
+   "head_pos": [
+    953.5,
+    -379.85,
+    11.0
+   ],
+   "stack": [],
+   "recess_mm": -0.0,
+   "sky_hit": null,
+   "escape_dirs": 9,
+   "exterior": true
+  },
+  {
+   "id": "gear_elbow_rear_low_L-pin1",
+   "part": "gear_elbow_rear_low_L",
+   "label": "M3x12 steel anti-rotation pin screw (pad face -> insert -> boom wall hole)",
+   "pos": [
+    931.0,
+    -383.738,
+    35.762
+   ],
+   "axis": [
+    -0.0,
+    0.7071,
+    0.7071
+   ],
+   "length": 12.0,
+   "head_surface": "lower45",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "gear_elbow_rear_low_L",
+   "head_pos": [
+    931.0,
+    -383.74,
+    35.76
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 13,
+   "exterior": true
+  },
+  {
+   "id": "gear_elbow_rear_low_L-pin2",
+   "part": "gear_elbow_rear_low_L",
+   "label": "M3x12 steel anti-rotation pin screw (pad face -> insert -> boom wall hole)",
+   "pos": [
+    931.0,
+    -346.262,
+    35.762
+   ],
+   "axis": [
+    -0.0,
+    -0.7071,
+    0.7071
+   ],
+   "length": 12.0,
+   "head_surface": "lower45",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "gear_elbow_rear_low_L",
+   "head_pos": [
+    931.0,
+    -346.26,
+    35.76
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 13,
+   "exterior": true
+  },
+  {
+   "id": "gear_elbow_rear_cap_L-1",
+   "part": "gear_elbow_rear_cap_L",
+   "label": "M3x12 leg elbow cap flange -> lower half insert (from top)",
+   "pos": [
+    933.0,
+    -347.0,
+    63.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "length": 12.0,
+   "head_surface": "upper",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "gear_elbow_rear_cap_L",
+   "head_pos": [
+    933.0,
+    -347.0,
+    63.0
+   ],
+   "stack": [],
+   "recess_mm": -0.0,
+   "sky_hit": null,
+   "escape_dirs": 12,
+   "exterior": true
+  },
+  {
+   "id": "gear_elbow_rear_cap_L-2",
+   "part": "gear_elbow_rear_cap_L",
+   "label": "M3x12 leg elbow cap flange -> lower half insert (from top)",
+   "pos": [
+    933.0,
+    -383.0,
+    63.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "length": 12.0,
+   "head_surface": "upper",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "gear_elbow_rear_cap_L",
+   "head_pos": [
+    933.0,
+    -383.0,
+    63.0
+   ],
+   "stack": [],
+   "recess_mm": -0.0,
+   "sky_hit": null,
+   "escape_dirs": 12,
+   "exterior": true
+  },
+  {
+   "id": "gear_elbow_rear_cap_L-3",
+   "part": "gear_elbow_rear_cap_L",
+   "label": "M3x12 leg elbow cap flange -> lower half insert (from top)",
+   "pos": [
+    957.0,
+    -347.0,
+    63.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "length": 12.0,
+   "head_surface": "upper",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "gear_elbow_rear_cap_L",
+   "head_pos": [
+    957.0,
+    -347.0,
+    63.0
+   ],
+   "stack": [],
+   "recess_mm": -0.0,
+   "sky_hit": null,
+   "escape_dirs": 12,
+   "exterior": true
+  },
+  {
+   "id": "gear_elbow_rear_cap_L-4",
+   "part": "gear_elbow_rear_cap_L",
+   "label": "M3x12 leg elbow cap flange -> lower half insert (from top)",
+   "pos": [
+    957.0,
+    -383.0,
+    63.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "length": 12.0,
+   "head_surface": "upper",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "gear_elbow_rear_cap_L",
+   "head_pos": [
+    957.0,
+    -383.0,
+    63.0
+   ],
+   "stack": [],
+   "recess_mm": -0.0,
+   "sky_hit": null,
+   "escape_dirs": 12,
+   "exterior": true
+  },
+  {
+   "id": "gear_foot_rear_L-slit",
+   "part": "gear_foot_rear_L",
+   "label": "M3x12 leg socket slit clamp (ear rear face -> insert, horizontal)",
+   "pos": [
+    953.5,
+    -379.85,
+    -166.0
+   ],
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "length": 12.0,
+   "head_surface": "rear",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "gear_foot_rear_L",
+   "head_pos": [
+    953.5,
+    -379.85,
+    -166.0
+   ],
+   "stack": [],
+   "recess_mm": -0.0,
+   "sky_hit": null,
+   "escape_dirs": 9,
+   "exterior": true
+  },
+  {
+   "id": "tail_stab_C-lapR100-1",
+   "part": "tail_stab_C",
+   "label": "M3x8",
+   "pos": [
+    1336.28,
+    105.5,
+    256.705
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "length": 8.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "tail_stab_C",
+   "head_pos": [
+    1336.28,
+    105.5,
+    256.7
+   ],
+   "stack": [],
+   "recess_mm": 0.22,
+   "sky_hit": null,
+   "escape_dirs": 12,
+   "exterior": true
+  },
+  {
+   "id": "tail_stab_C-lapR100-2",
+   "part": "tail_stab_C",
+   "label": "M3x8",
+   "pos": [
+    1379.06,
+    105.5,
+    256.548
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "length": 8.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "tail_stab_C",
+   "head_pos": [
+    1379.06,
+    105.5,
+    256.55
+   ],
+   "stack": [],
+   "recess_mm": 0.13,
+   "sky_hit": null,
+   "escape_dirs": 10,
+   "exterior": true
+  },
+  {
+   "id": "tail_stab_C-lapL100-1",
+   "part": "tail_stab_C",
+   "label": "M3x8",
+   "pos": [
+    1336.28,
+    -105.5,
+    256.705
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "length": 8.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "tail_stab_C",
+   "head_pos": [
+    1336.28,
+    -105.5,
+    256.7
+   ],
+   "stack": [],
+   "recess_mm": 0.22,
+   "sky_hit": null,
+   "escape_dirs": 12,
+   "exterior": true
+  },
+  {
+   "id": "tail_stab_C-lapL100-2",
+   "part": "tail_stab_C",
+   "label": "M3x8",
+   "pos": [
+    1379.06,
+    -105.5,
+    256.548
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "length": 8.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "tail_stab_C",
+   "head_pos": [
+    1379.06,
+    -105.5,
+    256.55
+   ],
+   "stack": [],
+   "recess_mm": 0.13,
+   "sky_hit": null,
+   "escape_dirs": 12,
+   "exterior": true
+  },
+  {
+   "id": "tail_stab_R-lapR270-1",
+   "part": "tail_stab_R",
+   "label": "M3x8",
+   "pos": [
+    1336.28,
+    275.5,
+    256.705
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "length": 8.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "tail_stab_R",
+   "head_pos": [
+    1336.28,
+    275.5,
+    256.7
+   ],
+   "stack": [],
+   "recess_mm": 0.22,
+   "sky_hit": null,
+   "escape_dirs": 10,
+   "exterior": true
+  },
+  {
+   "id": "tail_stab_R-lapR270-2",
+   "part": "tail_stab_R",
+   "label": "M3x8",
+   "pos": [
+    1379.06,
+    275.5,
+    256.548
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "length": 8.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "tail_stab_R",
+   "head_pos": [
+    1379.06,
+    275.5,
+    256.55
+   ],
+   "stack": [],
+   "recess_mm": 0.13,
+   "sky_hit": null,
+   "escape_dirs": 8,
+   "exterior": true
+  },
+  {
+   "id": "tail_stab_L-lapL270-1",
+   "part": "tail_stab_L",
+   "label": "M3x8",
+   "pos": [
+    1336.28,
+    -275.5,
+    256.705
+   ],
+   "axis": [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   "length": 8.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "tail_stab_L",
+   "head_pos": [
+    1336.28,
+    -275.5,
+    256.7
+   ],
+   "stack": [],
+   "recess_mm": 0.22,
+   "sky_hit": null,
+   "escape_dirs": 10,
+   "exterior": true
+  },
+  {
+   "id": "tail_stab_L-lapL270-2",
+   "part": "tail_stab_L",
+   "label": "M3x8",
+   "pos": [
+    1379.06,
+    -275.5,
+    256.548
+   ],
+   "axis": [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   "length": 8.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "tail_stab_L",
+   "head_pos": [
+    1379.06,
+    -275.5,
+    256.55
+   ],
+   "stack": [],
+   "recess_mm": 0.13,
+   "sky_hit": null,
+   "escape_dirs": 8,
+   "exterior": true
+  },
+  {
+   "id": "tail_elev_in_R-horn_ele_R",
+   "part": "tail_elev_in_R",
+   "label": "M3x8",
+   "pos": [
+    1422.4,
+    154.0,
+    268.388
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "length": 8.0,
+   "head_surface": "tail_elev_in_R upper 겉면",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "tail_elev_in_R",
+   "head_pos": [
+    1422.4,
+    154.0,
+    268.39
+   ],
+   "stack": [],
+   "recess_mm": 0.27,
+   "sky_hit": null,
+   "escape_dirs": 14,
+   "exterior": true
+  },
+  {
+   "id": "tail_elev_in_L-horn_ele_L",
+   "part": "tail_elev_in_L",
+   "label": "M3x8",
+   "pos": [
+    1422.4,
+    -154.0,
+    268.388
+   ],
+   "axis": [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   "length": 8.0,
+   "head_surface": "tail_elev_in_R upper 겉면",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "tail_elev_in_L",
+   "head_pos": [
+    1422.4,
+    -154.0,
+    268.39
+   ],
+   "stack": [],
+   "recess_mm": 0.27,
+   "sky_hit": null,
+   "escape_dirs": 14,
+   "exterior": true
+  },
+  {
+   "id": "tail_servo_cover_ER-1",
+   "part": "tail_servo_cover_ER",
+   "label": "M3x8",
+   "pos": [
+    1368.7,
+    121.0,
+    256.093
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "length": 8.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "tail_servo_cover_ER",
+   "head_pos": [
+    1368.7,
+    121.0,
+    256.09
+   ],
+   "stack": [],
+   "recess_mm": 0.08,
+   "sky_hit": null,
+   "escape_dirs": 12,
+   "exterior": true
+  },
+  {
+   "id": "tail_servo_cover_ER-2",
+   "part": "tail_servo_cover_ER",
+   "label": "M3x8",
+   "pos": [
+    1382.0,
+    121.0,
+    256.714
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "length": 8.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "tail_servo_cover_ER",
+   "head_pos": [
+    1382.0,
+    121.0,
+    256.71
+   ],
+   "stack": [],
+   "recess_mm": 0.14,
+   "sky_hit": null,
+   "escape_dirs": 11,
+   "exterior": true
+  },
+  {
+   "id": "tail_servo_cover_EL-1",
+   "part": "tail_servo_cover_EL",
+   "label": "M3x8",
+   "pos": [
+    1368.7,
+    -121.0,
+    256.093
+   ],
+   "axis": [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   "length": 8.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "tail_servo_cover_EL",
+   "head_pos": [
+    1368.7,
+    -121.0,
+    256.09
+   ],
+   "stack": [],
+   "recess_mm": 0.08,
+   "sky_hit": null,
+   "escape_dirs": 12,
+   "exterior": true
+  },
+  {
+   "id": "tail_servo_cover_EL-2",
+   "part": "tail_servo_cover_EL",
+   "label": "M3x8",
+   "pos": [
+    1382.0,
+    -121.0,
+    256.714
+   ],
+   "axis": [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   "length": 8.0,
+   "head_surface": "lower",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "tail_servo_cover_EL",
+   "head_pos": [
+    1382.0,
+    -121.0,
+    256.71
+   ],
+   "stack": [],
+   "recess_mm": 0.14,
+   "sky_hit": null,
+   "escape_dirs": 11,
+   "exterior": true
+  },
+  {
+   "id": "tail_rod_cap2_R-1",
+   "part": "tail_rod_cap2_R",
+   "label": "M3x8",
+   "pos": [
+    1396.258,
+    311.106,
+    260.461
+   ],
+   "axis": [
+    -0.0,
+    -0.6954,
+    -0.7186
+   ],
+   "length": 8.0,
+   "head_surface": "bend_top",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "tail_rod_cap2_R",
+   "head_pos": [
+    1396.26,
+    311.11,
+    260.46
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 13,
+   "exterior": true
+  },
+  {
+   "id": "tail_rod_cap2_L-1",
+   "part": "tail_rod_cap2_L",
+   "label": "M3x8",
+   "pos": [
+    1396.258,
+    -311.106,
+    260.461
+   ],
+   "axis": [
+    -0.0,
+    0.6954,
+    -0.7186
+   ],
+   "length": 8.0,
+   "head_surface": "bend_top",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "tail_rod_cap2_L",
+   "head_pos": [
+    1396.26,
+    -311.11,
+    260.46
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 17,
+   "exterior": true
+  },
+  {
+   "id": "latch_R-body1",
+   "part": "fus_nose_2",
+   "label": "M3×8 걸쇠 본체 (latch_R, Savigny 40018 IB 스테인리스 소형 토글 걸쇠 (RS 687-231)) — 머리는 걸쇠 판 위 (돌출 예외 CR-H2), 옆 겉면 법선으로 곧게 → 인서트",
+   "pos": [
+    228.85,
+    76.0,
+    -6.1
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "length": 8.0,
+   "head_surface": "latch_body",
+   "counterbore": null,
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [
+    "머리는 구입 걸쇠 판 위 (REQUIREMENTS 14행 걸쇠 돌출 예외) — 레버를 연 상태에서 드라이버"
+   ],
+   "head_part": "fus_nose_2",
+   "head_pos": [
+    228.85,
+    76.0,
+    -6.1
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 12,
+   "exterior": true,
+   "latch_exception": true
+  },
+  {
+   "id": "latch_R-body2",
+   "part": "fus_nose_2",
+   "label": "M3×8 걸쇠 본체 (latch_R, Savigny 40018 IB 스테인리스 소형 토글 걸쇠 (RS 687-231)) — 머리는 걸쇠 판 위 (돌출 예외 CR-H2), 옆 겉면 법선으로 곧게 → 인서트",
+   "pos": [
+    237.35,
+    76.0,
+    -6.1
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "length": 8.0,
+   "head_surface": "latch_body",
+   "counterbore": null,
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [
+    "머리는 구입 걸쇠 판 위 (REQUIREMENTS 14행 걸쇠 돌출 예외) — 레버를 연 상태에서 드라이버"
+   ],
+   "head_part": "fus_nose_2",
+   "head_pos": [
+    237.35,
+    76.0,
+    -6.1
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 12,
+   "exterior": true,
+   "latch_exception": true
+  },
+  {
+   "id": "latch_L-body1",
+   "part": "fus_nose_2",
+   "label": "M3×8 걸쇠 본체 (latch_L, Savigny 40018 IB 스테인리스 소형 토글 걸쇠 (RS 687-231)) — 머리는 걸쇠 판 위 (돌출 예외 CR-H2), 옆 겉면 법선으로 곧게 → 인서트",
+   "pos": [
+    228.85,
+    -76.0,
+    -6.1
+   ],
+   "axis": [
+    -0.0,
+    1.0,
+    -0.0
+   ],
+   "length": 8.0,
+   "head_surface": "latch_body",
+   "counterbore": null,
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [
+    "머리는 구입 걸쇠 판 위 (REQUIREMENTS 14행 걸쇠 돌출 예외) — 레버를 연 상태에서 드라이버"
+   ],
+   "head_part": "fus_nose_2",
+   "head_pos": [
+    228.85,
+    -76.0,
+    -6.1
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 13,
+   "exterior": true,
+   "latch_exception": true
+  },
+  {
+   "id": "latch_L-body2",
+   "part": "fus_nose_2",
+   "label": "M3×8 걸쇠 본체 (latch_L, Savigny 40018 IB 스테인리스 소형 토글 걸쇠 (RS 687-231)) — 머리는 걸쇠 판 위 (돌출 예외 CR-H2), 옆 겉면 법선으로 곧게 → 인서트",
+   "pos": [
+    237.35,
+    -76.0,
+    -6.1
+   ],
+   "axis": [
+    -0.0,
+    1.0,
+    -0.0
+   ],
+   "length": 8.0,
+   "head_surface": "latch_body",
+   "counterbore": null,
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [
+    "머리는 구입 걸쇠 판 위 (REQUIREMENTS 14행 걸쇠 돌출 예외) — 레버를 연 상태에서 드라이버"
+   ],
+   "head_part": "fus_nose_2",
+   "head_pos": [
+    237.35,
+    -76.0,
+    -6.1
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 13,
+   "exterior": true,
+   "latch_exception": true
+  },
+  {
+   "id": "fus-firewall-R1",
+   "part": "fus_tail",
+   "label": "M3×8 방화벽 반경 나사 (꼬리 옆면 바깥에서 곧게, 머리 묻힘)",
+   "pos": [
+    758.0,
+    35.276,
+    45.968
+   ],
+   "axis": [
+    -0.1568,
+    -0.9535,
+    -0.2574
+   ],
+   "length": 8.0,
+   "head_surface": "side",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "fus_tail",
+   "head_pos": [
+    758.0,
+    35.28,
+    45.97
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 15,
+   "exterior": true
+  },
+  {
+   "id": "fus-firewall-R2",
+   "part": "fus_tail",
+   "label": "M3×8 방화벽 반경 나사 (꼬리 옆면 바깥에서 곧게, 머리 묻힘)",
+   "pos": [
+    758.0,
+    35.723,
+    19.032
+   ],
+   "axis": [
+    -0.2129,
+    -0.9588,
+    0.1881
+   ],
+   "length": 8.0,
+   "head_surface": "side",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "fus_tail",
+   "head_pos": [
+    758.0,
+    35.72,
+    19.03
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 12,
+   "exterior": true
+  },
+  {
+   "id": "fus-firewall-L1",
+   "part": "fus_tail",
+   "label": "M3×8 방화벽 반경 나사 (꼬리 옆면 바깥에서 곧게, 머리 묻힘)",
+   "pos": [
+    758.0,
+    -35.276,
+    45.968
+   ],
+   "axis": [
+    -0.1568,
+    0.9535,
+    -0.2574
+   ],
+   "length": 8.0,
+   "head_surface": "side",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "fus_tail",
+   "head_pos": [
+    758.0,
+    -35.28,
+    45.97
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 16,
+   "exterior": true
+  },
+  {
+   "id": "fus-firewall-L2",
+   "part": "fus_tail",
+   "label": "M3×8 방화벽 반경 나사 (꼬리 옆면 바깥에서 곧게, 머리 묻힘)",
+   "pos": [
+    758.0,
+    -35.723,
+    19.032
+   ],
+   "axis": [
+    -0.2129,
+    0.9588,
+    0.1881
+   ],
+   "length": 8.0,
+   "head_surface": "side",
+   "counterbore": [
+    6.0,
+    3.2
+   ],
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [],
+   "head_part": "fus_tail",
+   "head_pos": [
+    758.0,
+    -35.72,
+    19.03
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 14,
+   "exterior": true
+  },
+  {
+   "id": "latch_R-keeper3",
+   "part": "fus_hatch_B",
+   "label": "M3×8 걸쇠 걸이판 (latch_R, Savigny 40018 IB 스테인리스 소형 토글 걸쇠 (RS 687-231)) — 머리는 걸쇠 판 위 (돌출 예외 CR-H2), 옆 겉면 법선으로 곧게 → 인서트",
+   "pos": [
+    227.85,
+    76.0,
+    25.003
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    -0.0028
+   ],
+   "length": 8.0,
+   "head_surface": "latch_keeper",
+   "counterbore": null,
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [
+    "머리는 구입 걸쇠 판 위 (REQUIREMENTS 14행 걸쇠 돌출 예외) — 레버를 연 상태에서 드라이버"
+   ],
+   "head_part": "fus_hatch_B",
+   "head_pos": [
+    227.85,
+    76.0,
+    25.0
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 13,
+   "exterior": true,
+   "latch_exception": true
+  },
+  {
+   "id": "latch_R-keeper4",
+   "part": "fus_hatch_B",
+   "label": "M3×8 걸쇠 걸이판 (latch_R, Savigny 40018 IB 스테인리스 소형 토글 걸쇠 (RS 687-231)) — 머리는 걸쇠 판 위 (돌출 예외 CR-H2), 옆 겉면 법선으로 곧게 → 인서트",
+   "pos": [
+    238.35,
+    76.0,
+    25.0
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "length": 8.0,
+   "head_surface": "latch_keeper",
+   "counterbore": null,
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [
+    "머리는 구입 걸쇠 판 위 (REQUIREMENTS 14행 걸쇠 돌출 예외) — 레버를 연 상태에서 드라이버"
+   ],
+   "head_part": "fus_hatch_B",
+   "head_pos": [
+    238.35,
+    76.0,
+    25.0
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 13,
+   "exterior": true,
+   "latch_exception": true
+  },
+  {
+   "id": "latch_L-keeper3",
+   "part": "fus_hatch_B",
+   "label": "M3×8 걸쇠 걸이판 (latch_L, Savigny 40018 IB 스테인리스 소형 토글 걸쇠 (RS 687-231)) — 머리는 걸쇠 판 위 (돌출 예외 CR-H2), 옆 겉면 법선으로 곧게 → 인서트",
+   "pos": [
+    227.85,
+    -76.0,
+    25.003
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    -0.0028
+   ],
+   "length": 8.0,
+   "head_surface": "latch_keeper",
+   "counterbore": null,
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [
+    "머리는 구입 걸쇠 판 위 (REQUIREMENTS 14행 걸쇠 돌출 예외) — 레버를 연 상태에서 드라이버"
+   ],
+   "head_part": "fus_hatch_B",
+   "head_pos": [
+    227.85,
+    -76.0,
+    25.0
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 13,
+   "exterior": true,
+   "latch_exception": true
+  },
+  {
+   "id": "latch_L-keeper4",
+   "part": "fus_hatch_B",
+   "label": "M3×8 걸쇠 걸이판 (latch_L, Savigny 40018 IB 스테인리스 소형 토글 걸쇠 (RS 687-231)) — 머리는 걸쇠 판 위 (돌출 예외 CR-H2), 옆 겉면 법선으로 곧게 → 인서트",
+   "pos": [
+    238.35,
+    -76.0,
+    25.0
+   ],
+   "axis": [
+    -0.0,
+    1.0,
+    -0.0
+   ],
+   "length": 8.0,
+   "head_surface": "latch_keeper",
+   "counterbore": null,
+   "status": "ok",
+   "blocked_by": [],
+   "notes": [
+    "머리는 구입 걸쇠 판 위 (REQUIREMENTS 14행 걸쇠 돌출 예외) — 레버를 연 상태에서 드라이버"
+   ],
+   "head_part": "fus_hatch_B",
+   "head_pos": [
+    238.35,
+    -76.0,
+    25.0
+   ],
+   "stack": [],
+   "recess_mm": 0.0,
+   "sky_hit": null,
+   "escape_dirs": 13,
+   "exterior": true,
+   "latch_exception": true
+  }
+ ],
+ "rev38": {
+  "state": {
+   "hatch_new": true,
+   "bond_band": true,
+   "tail_new": true,
+   "BOND": true,
+   "errors": [],
+   "bond_active": true
+  },
+  "groups": {
+   "latch": {
+    "active": true,
+    "n_expected": 8,
+    "n_found": 8,
+    "missing": [],
+    "wrong": [],
+    "found": [
+     {
+      "expect": "latch_R-body1",
+      "logged": "latch_R-body1",
+      "part": "fus_nose_2",
+      "issues": []
+     },
+     {
+      "expect": "latch_R-body2",
+      "logged": "latch_R-body2",
+      "part": "fus_nose_2",
+      "issues": []
+     },
+     {
+      "expect": "latch_R-keeper3",
+      "logged": "latch_R-keeper3",
+      "part": "fus_hatch_B",
+      "issues": []
+     },
+     {
+      "expect": "latch_R-keeper4",
+      "logged": "latch_R-keeper4",
+      "part": "fus_hatch_B",
+      "issues": []
+     },
+     {
+      "expect": "latch_L-body1",
+      "logged": "latch_L-body1",
+      "part": "fus_nose_2",
+      "issues": []
+     },
+     {
+      "expect": "latch_L-body2",
+      "logged": "latch_L-body2",
+      "part": "fus_nose_2",
+      "issues": []
+     },
+     {
+      "expect": "latch_L-keeper3",
+      "logged": "latch_L-keeper3",
+      "part": "fus_hatch_B",
+      "issues": []
+     },
+     {
+      "expect": "latch_L-keeper4",
+      "logged": "latch_L-keeper4",
+      "part": "fus_hatch_B",
+      "issues": []
+     }
+    ]
+   },
+   "tail_pod": {
+    "active": true,
+    "n_expected": 4,
+    "n_found": 4,
+    "missing": [],
+    "wrong": [],
+    "found": [
+     {
+      "expect": "tail_pod_R-1",
+      "logged": "tail_pod_R-1",
+      "part": "tail_fin_R",
+      "issues": []
+     },
+     {
+      "expect": "tail_pod_L-1",
+      "logged": "tail_pod_L-1",
+      "part": "tail_fin_L",
+      "issues": []
+     },
+     {
+      "expect": "tail_pod_R-2",
+      "logged": "tail_pod_R-2",
+      "part": "tail_fin_R",
+      "issues": []
+     },
+     {
+      "expect": "tail_pod_L-2",
+      "logged": "tail_pod_L-2",
+      "part": "tail_fin_L",
+      "issues": []
+     }
+    ]
+   },
+   "tail_stab_lap": {
+    "active": true,
+    "n_expected": 8,
+    "n_found": 8,
+    "missing": [],
+    "wrong": [],
+    "found": [
+     {
+      "expect": "lapR100-1",
+      "logged": "tail_stab_C-lapR100-1",
+      "part": "tail_stab_C",
+      "issues": []
+     },
+     {
+      "expect": "lapR100-2",
+      "logged": "tail_stab_C-lapR100-2",
+      "part": "tail_stab_C",
+      "issues": []
+     },
+     {
+      "expect": "lapL100-1",
+      "logged": "tail_stab_C-lapL100-1",
+      "part": "tail_stab_C",
+      "issues": []
+     },
+     {
+      "expect": "lapL100-2",
+      "logged": "tail_stab_C-lapL100-2",
+      "part": "tail_stab_C",
+      "issues": []
+     },
+     {
+      "expect": "lapR270-1",
+      "logged": "tail_stab_R-lapR270-1",
+      "part": "tail_stab_R",
+      "issues": []
+     },
+     {
+      "expect": "lapR270-2",
+      "logged": "tail_stab_R-lapR270-2",
+      "part": "tail_stab_R",
+      "issues": []
+     },
+     {
+      "expect": "lapL270-1",
+      "logged": "tail_stab_L-lapL270-1",
+      "part": "tail_stab_L",
+      "issues": []
+     },
+     {
+      "expect": "lapL270-2",
+      "logged": "tail_stab_L-lapL270-2",
+      "part": "tail_stab_L",
+      "issues": []
+     }
+    ]
+   },
+   "hatch_self": {
+    "active": true,
+    "n_expected": 0,
+    "n_found": 0,
+    "ids": []
+   },
+   "fus_lap": {
+    "active": true,
+    "n_expected": 0,
+    "n_found": 0,
+    "BOND": true,
+    "bond_band_part": true
+   }
+  },
+  "violations": [],
+  "pending": [],
+  "info": [],
+  "n_latch_screws_logged": 8
+ },
+ "n_rev38_violations": 0,
+ "argv": [
+  "--no-png",
+  "--strict"
+ ],
+ "ok": true,
+ "time_s": 219.4
+}

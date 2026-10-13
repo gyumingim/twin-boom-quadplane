@@ -1,0 +1,1597 @@
+{
+ "generated": "2026-10-09T01:32:46.841Z",
+ "variant": {
+  "inputs": {
+   "mVtol": 9.138
+  },
+  "legtrim": true,
+  "legDrag": {
+   "fBare": 0.01898136,
+   "fFaired": 0.008742960000000001,
+   "fTrim": 0.004179744000000001,
+   "At4": 0.011375999999999997,
+   "rest": 0.007605360000000002,
+   "used": "trim"
+  },
+  "dfRemove_m2": 0.0162817776
+ },
+ "source": {
+  "computeDesign": "design/airframe_design.html",
+  "flight": "design/modules/flight.js"
+ },
+ "I": {
+  "b": 2050,
+  "mPlane": 7.45,
+  "mVtol": 9.138,
+  "Vs": 10.1,
+  "CLmax": 1.25,
+  "chord": 235,
+  "taper": 1,
+  "boomRatio": 0,
+  "tail": "pi",
+  "printer": "x1c",
+  "bedX": 256,
+  "bedY": 256,
+  "bedZ": 256,
+  "noseExt": 0,
+  "gear": "legs",
+  "VD": 28,
+  "liftMotor": "mn501s",
+  "liftProp": 18,
+  "cells": 0,
+  "pushMotor": "at3520",
+  "pushProp": 12,
+  "pushSupply": "shared",
+  "pushRule": "3d",
+  "battery": "gtech22000",
+  "batMah": 0,
+  "batC": 30,
+  "Vcr": 0,
+  "printG": 0,
+  "pitot": 1,
+  "sparStepUp": 1,
+  "wingBuild": "gyroid",
+  "wingWalls": 1,
+  "wingInfill": 3,
+  "reserve": 0.2,
+  "tLand": 90
+ },
+ "wing": {
+  "b": 2050,
+  "bc": 730,
+  "yb": 365,
+  "so": 660,
+  "cr": 235,
+  "ct": 235,
+  "lam": 1,
+  "S": 481750,
+  "Sdm2": 48.175,
+  "AR": 8.72340425531915,
+  "MAC": 235,
+  "yMAC": 512.5,
+  "yAC": 512.5,
+  "xLE": 415,
+  "xTE": 650,
+  "xTEtip": 650,
+  "xTube": 473.75,
+  "xRear": 556,
+  "inc0": 2.5,
+  "incTip": -1.5,
+  "dih": 0,
+  "zTube0": 85.50742422716982,
+  "zSad": 69,
+  "padLE": 9.587222353062018,
+  "zWingTop": 101.91694516817,
+  "Sreq": 1147787.015678735,
+  "CLe": 1.25,
+  "wingLimit": "FIXED",
+  "bRec": 2895
+ },
+ "aero": {
+  "Vs_v": 15.589822333597152,
+  "Vs_p": 14.076468907428957,
+  "WL_v": 189.68344577062794,
+  "WL_p": 154.64452516865595,
+  "xCG": 486,
+  "xACw": 473.75,
+  "aw": 4.607161547158278,
+  "at": 4.389091012400718,
+  "deps": 0.3362231130838808,
+  "etaT": 0.9,
+  "dFus": 0.07997239673619008,
+  "NPf": 0.5426929266183056,
+  "xNP": 542.5328377553018,
+  "SM": 0.2426929266183056,
+  "Vh": 0.6548068323598583,
+  "Vv": 0.044896021871479744,
+  "lh": 846.25,
+  "lv": 836.5801886792453,
+  "iEff": 1.2121818181818182,
+  "Vcr": 21.8,
+  "Vtr": 20.266769033676297,
+  "Vrange": 21.82575126703601,
+  "Vend": 21.82575126703601,
+  "VLDmax": 21.82575126703601,
+  "LDmax": 5.9757555449544,
+  "fPar": 0.03800643985930076,
+  "eOsw": 0.8,
+  "P_AV": 10,
+  "Vlo": 21.82575126703601,
+  "CLcr": 0.6392626893599143,
+  "alphaF": 2.73784418494313,
+  "itExact": -0.18968078169495506,
+  "itStab": 0,
+  "Vlevel": 26.923467335482194,
+  "VlevelP": 24.309921095851756,
+  "WCL": 27.328674547163832,
+  "cgFwd": 490.83283775530185,
+  "cgAft": 523.7328377553018,
+  "cgHov": 25.75,
+  "xCGfly": 494
+ },
+ "lift": {
+  "inch": 18,
+  "R": 228.6,
+  "D": 457.2,
+  "reqIn": 21.63393513994118,
+  "geoIn": 18,
+  "geoFail": false,
+  "rho": 0.35609756097560974,
+  "rhoMax": 0.36,
+  "boomRule": true,
+  "ybRule": 365,
+  "dzRule": 104.5,
+  "wakeConflict": false,
+  "d": 515,
+  "d0": 515,
+  "dMinRear": 407.6,
+  "dMinFront": 314.6,
+  "xf": -29,
+  "xr": 1001,
+  "zProp": 117,
+  "hMot": 50,
+  "motorD": 56,
+  "Thov": 22.410945,
+  "Tmax": 38.94570000000002,
+  "Tlow": 35.33666624752276,
+  "Imax": 33.600000000000016,
+  "ImaxFull": 38.063831748360144,
+  "ct": 0.075,
+  "Treq": 44.82189,
+  "Tkv": 38.94570000000002,
+  "Trated": 38.94570000000002,
+  "TW": 1.7377982052965648,
+  "TWlow": 1.5767593132517506,
+  "motorKey": "mn501s",
+  "isLM": true,
+  "cells": 6,
+  "propRef": 16,
+  "propCut": false,
+  "overV": false,
+  "DL": 136.50791864476136
+ },
+ "push": {
+  "inch": 12,
+  "R": 152.39999999999998,
+  "reqIn": 12,
+  "x": 838,
+  "standoff": 73,
+  "motorL": 65,
+  "z": 32.5,
+  "T": 26.449918780308916,
+  "motorD": 43,
+  "RpMax": 188.0664244707972,
+  "Rp2D": 131.4,
+  "Rp3D": 188.0664244707972,
+  "rule": "3d",
+  "wakeGap": 160.45313957663777,
+  "cut": false,
+  "motorKey": "at3520",
+  "isPM": true,
+  "cells": 6,
+  "supply": "shared",
+  "propName": "APC 12×10E"
+ },
+ "parts": {
+  "cells": 6,
+  "Vb": 22.200000000000003,
+  "Thov": 22.410945,
+  "ThovW": 24.369182912621362,
+  "shareMax": 0.27184466019417475,
+  "Tmax": 38.94570000000002,
+  "Treq": 38.0986065,
+  "TWact": 1.7377982052965648,
+  "TWlow": 1.5767593132517506,
+  "PhovE": 355.9247528437454,
+  "PmaxE": 870.9683833176508,
+  "rpmMax": 5909.760595522424,
+  "kvLift": 313.1828614479292,
+  "rpmKV": 6793.200000000001,
+  "Ilift": 33.600000000000016,
+  "IliftFull": 38.063831748360144,
+  "IliftHov": 16.032646524493035,
+  "escLift": 40,
+  "headroomWorst": 1.5981537066566622,
+  "thrHover": 0.5754408060453398,
+  "Ebat": 488.4000000000001,
+  "hoverMin": 16.466401825593042,
+  "mAhPack": 22000,
+  "Tp": 26.449918780308916,
+  "rpmP": 9135.294075800874,
+  "kvPush": 550,
+  "PpE": 769.9434800350801,
+  "Pcr": 672.1678018778341,
+  "Vcr": 21.8,
+  "pitchIn": 10,
+  "Ipush": 40.542691343396754,
+  "escPush": 60,
+  "Ehov": 47.45663371249939,
+  "Ecr": 227.38926729261135,
+  "Ereq": 378.8062609861319,
+  "mAh": 22000,
+  "Ipeak": 146.5628074030191,
+  "Creq": 6.661945791046322,
+  "mBat": 2460,
+  "batLen": 215,
+  "Dcr": 14.97961558559346,
+  "Dtr": 13.803353647172429,
+  "Vtr": 20.266769033676297,
+  "TpCr": 18.368253919878967,
+  "TpTr": 19.123090314678535,
+  "Tp15": 21.56354825602934,
+  "TpTrSag": 18.05309433985424,
+  "TtrReq": 22.941353647172427,
+  "TtrMin": 22.941353647172427,
+  "TtrReq2": 32.079353647172425,
+  "accTr": 0.582155468100909,
+  "accTrSag": 0.46506245269006474,
+  "LDcr": 5.984384544968849,
+  "PcrProp": 672.1678018778341,
+  "PcrTot": 682.1678018778341,
+  "PendTot": 683.8891086254537,
+  "batC": 30,
+  "batAuto": false,
+  "etaPush": 0.4858245498425238,
+  "Vpush": 21.6,
+  "supply": "shared",
+  "etaBoost": 1,
+  "IboostIn": 0,
+  "Ecr6": 227.38926729261135,
+  "E12": 0,
+  "mAh12": 0,
+  "mBat12": 0,
+  "mAhE": 17100,
+  "mAhC": 4900,
+  "pushMom": 94.812,
+  "dxBatPush": -38.541463414634144,
+  "Vmax": 43.65150253407202,
+  "tqAil": 2.398351112877485,
+  "tqEle": 0.8190561375996988,
+  "tqRud": 0.6315409735865603,
+  "servoNeed": 4.79670222575497,
+  "servoG": 40,
+  "servoAilG": 25,
+  "servoTailG": 13,
+  "mVest": 8.199,
+  "mPest": 6.781,
+  "xBat": 267.81951219512194,
+  "xBatMin": 166.5,
+  "xBatMax": 451.5,
+  "zCG": 34.295889742651546,
+  "payMargin": 939
+ },
+ "tail": {
+  "type": "pi",
+  "xs": 1290,
+  "xsShift": 0,
+  "xs0": 1195,
+  "ch": 120,
+  "cv": 120,
+  "Rbend": 30,
+  "podD": 31,
+  "heelR": 37.199999999999996,
+  "finSweepDeg": 7.125016348901798,
+  "bs": 730,
+  "Sht": 87600,
+  "ARt": 6.083333333333333,
+  "Vh": 0.6548068323598583,
+  "lh": 846.25,
+  "hf": 200,
+  "cfr": 145,
+  "cft": 120,
+  "xFinLE": 1265,
+  "xFinTE": 1410,
+  "Sv": 53000,
+  "Vv": 0.044896021871479744,
+  "lv": 836.5801886792453,
+  "tS": 14.399999999999999,
+  "tFr": 17.4,
+  "tFt": 14.399999999999999,
+  "tcS": 0.12,
+  "tcF": 0.12,
+  "afS": "NACA 0012",
+  "afF": "NACA 0012",
+  "zStabUnder": 254.5,
+  "zStabCL": 261.7,
+  "zFinTop": 254.5,
+  "elevC": 36,
+  "rudC": 48,
+  "stabRod": 10,
+  "finRod": 10,
+  "xStabRod": 1326,
+  "jointL": 75
+ },
+ "fus": {
+  "L": 765,
+  "L0": 765,
+  "ext": 0,
+  "W": 150,
+  "H": 140,
+  "zSad": 69,
+  "xSad0": 243,
+  "xBel0": 158,
+  "xBel1": 559,
+  "zbMin": -71,
+  "cgRange": 45
+ },
+ "boom": {
+  "OD": 25,
+  "t": 1,
+  "ID": 23,
+  "r": 12.5,
+  "y": 365,
+  "z": 54.5,
+  "x0": -64,
+  "x1": 1410,
+  "L": 1474,
+  "M": 33889.2517944,
+  "MbF": 29369.92601250002,
+  "MbR": 33889.2517944,
+  "sig": 77.89777499660087,
+  "tilt": 0.7408176635908138,
+  "fn": 25.26084858936485,
+  "fn0": 29.718645399252768,
+  "KNODE": 0.85,
+  "nHov": 74.71692075706994,
+  "nMax": 98.49600992537374,
+  "mTip": 0.24387999999999999,
+  "aF": 502.75,
+  "aR": 445,
+  "aT": 764,
+  "LtLim": 33.652416
+ },
+ "flight": {
+  "isLM": true,
+  "Tlift": 38.94570000000002,
+  "TliftLow": 35.33666624752276,
+  "TliftFull": 48.617514816086825,
+  "kVfull": 1.2483410188053314,
+  "thrLearn": 0.4609644298927544,
+  "Ct": 0.075,
+  "thrStart": 0.25,
+  "rcouFull": 0.6547576232523095,
+  "rcouLow": 0.7425078572794447,
+  "headroomWorst": 1.5981537066566622,
+  "PhovE": 355.9247528437454,
+  "PmaxE": 870.9683833176508,
+  "IliftMax": 39.23281005935363,
+  "rpmMaxEst": 5909.760595522424,
+  "notchF": 60,
+  "accRPdoc": 620,
+  "boomR": 2.957815153863308,
+  "boomOK": true,
+  "boomWarn": true,
+  "windMax": 16,
+  "windWarn": 11,
+  "spinMin": 0.15,
+  "spinMax": 0.95,
+  "m": 9.138,
+  "mg": 89.64378,
+  "cells": 6,
+  "Vb": 22.200000000000003,
+  "mAh": 22000,
+  "Vs": 15.589822333597152,
+  "Vcr": 21.8,
+  "vMin": 21,
+  "vMax": 27,
+  "vTrim": 22,
+  "vAssist": 18,
+  "thrHover": 0.5754408060453398,
+  "expo": 0.73,
+  "Ihov": 64.13058609797214,
+  "Icr": 30.27782891341595,
+  "rpmHov": 4483.015245424196,
+  "fHov": 74.71692075706993,
+  "gyroF": 26,
+  "accRPfull": 62000,
+  "accRP": 310,
+  "accY": 49.5,
+  "rateP": 0.139,
+  "rateD": 0.0022,
+  "Vpitch": 32.87183318275681,
+  "hasModel": true,
+  "tAcc": 14.819999999999773,
+  "dAcc": 203.0733766286257,
+  "tCr": 17.25999999999972,
+  "vReach": 22.001468608506407,
+  "a0": 2.8930710455161046,
+  "transOK": true,
+  "transMs": 5000,
+  "decel": 2,
+  "dRamp": 107.5,
+  "dDec": 121,
+  "tDec": 11,
+  "transFail": 35,
+  "r30": 85.45490222867856,
+  "loiterR": 130,
+  "fieldLen": 560,
+  "mAhPerMinHov": 1068.843101632869,
+  "mAhPerMinCr": 504.6304818902658,
+  "lowMah": 7050,
+  "crtMah": 3300,
+  "batSmall": false,
+  "usable": 14.95,
+  "tHovOnly": 13.987085641625905,
+  "tCrOnly": 29.62563803914434,
+  "tMission": 25.389496387022373,
+  "vLow": 21,
+  "vCrt": 20.1,
+  "vArm": 22.8,
+  "cAil": 58.75,
+  "cgLo": 490.83283775530185,
+  "cgHi": 511.75,
+  "mEst": 8199,
+  "mVonly": 1418,
+  "xNose": 23,
+  "cgPer10Bat": 3.000365898280278,
+  "cgPer10gNose": 0.5640151053721525,
+  "cgPer10gTail": 1.0525033499817273,
+  "pitchTrim": 2.5,
+  "trimThr": 75,
+  "handOK": false,
+  "hovTWgo": 1.7,
+  "hovThrMax": 0.4712136229254016
+ },
+ "pusherCurve": [
+  {
+   "V": 0,
+   "T": 26.449918780308916,
+   "D": 0.010542419187755309,
+   "Tsag": 25.24979464878595
+  },
+  {
+   "V": 1,
+   "T": 26.180940715602127,
+   "D": 0.042169676751021234,
+   "Tsag": 24.989252791602105
+  },
+  {
+   "V": 2,
+   "T": 25.91386000989955,
+   "D": 0.16867870700408494,
+   "Tsag": 24.730564957237114
+  },
+  {
+   "V": 3,
+   "T": 25.64866067487694,
+   "D": 0.37952709075919105,
+   "Tsag": 24.473715335446624
+  },
+  {
+   "V": 4,
+   "T": 25.385326863953807,
+   "D": 0.6747148280163398,
+   "Tsag": 24.218688258441865
+  },
+  {
+   "V": 5,
+   "T": 25.11050560219582,
+   "D": 1.0542419187755305,
+   "Tsag": 23.949131323338946
+  },
+  {
+   "V": 6,
+   "T": 24.81926239884482,
+   "D": 1.5181083630367642,
+   "Tsag": 23.666667088527923
+  },
+  {
+   "V": 7,
+   "T": 24.529845671073954,
+   "D": 2.050660401116707,
+   "Tsag": 23.385989146855806
+  },
+  {
+   "V": 8,
+   "T": 24.242241588464193,
+   "D": 2.6452774069986926,
+   "Tsag": 23.107083814909295
+  },
+  {
+   "V": 9,
+   "T": 23.95643643146199,
+   "D": 3.3059912427827194,
+   "Tsag": 22.81411901149483
+  },
+  {
+   "V": 10,
+   "T": 23.575417843844807,
+   "D": 4.0418916959354565,
+   "Tsag": 22.439541601575446
+  },
+  {
+   "V": 11,
+   "T": 23.19210744444756,
+   "D": 4.862721056196486,
+   "Tsag": 22.06724597463153
+  },
+  {
+   "V": 12,
+   "T": 22.8111102663721,
+   "D": 5.7537558271470575,
+   "Tsag": 21.69721511764521
+  },
+  {
+   "V": 13,
+   "T": 22.432409263159997,
+   "D": 6.7181803261048785,
+   "Tsag": 21.329432153179088
+  },
+  {
+   "V": 14,
+   "T": 22.012332672920124,
+   "D": 7.768847392158495,
+   "Tsag": 20.898638816620316
+  },
+  {
+   "V": 15,
+   "T": 21.56354825602934,
+   "D": 8.892316501401652,
+   "Tsag": 20.461290610217542
+  },
+  {
+   "V": 16,
+   "T": 21.116121855540772,
+   "D": 9.4482759667473,
+   "Tsag": 20.02527692761601
+  },
+  {
+   "V": 17,
+   "T": 20.670048472490013,
+   "D": 9.302570788001002,
+   "Tsag": 19.59059279866203
+  },
+  {
+   "V": 18,
+   "T": 20.215893792528945,
+   "D": 9.296398373608861,
+   "Tsag": 19.131127305563943
+  },
+  {
+   "V": 19,
+   "T": 19.73063058830263,
+   "D": 9.409986986201165,
+   "Tsag": 18.655974083296975
+  },
+  {
+   "V": 20,
+   "T": 19.244683909749238,
+   "D": 9.633125922641609,
+   "Tsag": 18.180145102914498
+  },
+  {
+   "V": 21,
+   "T": 18.758052625280634,
+   "D": 9.938221304813093,
+   "Tsag": 17.703639230744322
+  },
+  {
+   "V": 22,
+   "T": 18.27073560152199,
+   "D": 10.322346651439965,
+   "Tsag": 17.229832903279245
+  },
+  {
+   "V": 23,
+   "T": 17.79491590767981,
+   "D": 10.785365113574839,
+   "Tsag": 16.766457473697677
+  },
+  {
+   "V": 24,
+   "T": 17.321609268885616,
+   "D": 11.319413549180094,
+   "Tsag": 16.30054161185299
+  },
+  {
+   "V": 25,
+   "T": 16.845736388520137,
+   "D": 11.906378952707303,
+   "Tsag": 15.832070115851144
+  },
+  {
+   "V": 26,
+   "T": 16.367282167076205,
+   "D": 12.558170101604754,
+   "Tsag": 15.361027715354709
+  },
+  {
+   "V": 27,
+   "T": 15.886231439386425,
+   "D": 13.27212570354103,
+   "Tsag": 14.878076970351866
+  },
+  {
+   "V": 28,
+   "T": 15.385924638284404,
+   "D": 14.035011562756154,
+   "Tsag": 14.380948215524588
+  },
+  {
+   "V": 29,
+   "T": 14.878922397561151,
+   "D": 14.845868814353594,
+   "Tsag": 13.879854078221058
+  },
+  {
+   "V": 30,
+   "T": 14.367929144994136,
+   "D": 15.699503762776768,
+   "Tsag": 13.374763673235188
+  }
+ ],
+ "params": [
+  {
+   "group": "① 쿼드플레인 켜기·프레임",
+   "name": "Q_ENABLE",
+   "value": 1,
+   "old": "",
+   "why": "먼저 이것만 쓰고 재부팅 → 파라미터 새로고침 (Q_ 파라미터가 나타남)"
+  },
+  {
+   "group": "① 쿼드플레인 켜기·프레임",
+   "name": "Q_FRAME_CLASS",
+   "value": 1,
+   "old": "",
+   "why": "쿼드 (리프트 모터 4개)"
+  },
+  {
+   "group": "① 쿼드플레인 켜기·프레임",
+   "name": "Q_FRAME_TYPE",
+   "value": 1,
+   "old": "",
+   "why": "X 배치 (앞오른쪽 M1 반시계). 붐 간격 730 × 모터 간격 1030 mm 직사각형이어도 X 로 둠 (게인은 튜닝이 맞춤). X 는 모터를 바깥쪽으로 기울임 (5-9)"
+  },
+  {
+   "group": "② 출력 채널 (SERVOx_FUNCTION)",
+   "name": "SERVO1_FUNCTION",
+   "value": 4,
+   "old": "",
+   "why": "왼쪽 보조익 (4 = Aileron)"
+  },
+  {
+   "group": "② 출력 채널 (SERVOx_FUNCTION)",
+   "name": "SERVO2_FUNCTION",
+   "value": 4,
+   "old": "",
+   "why": "오른쪽 보조익 (방향이 반대면 SERVO2_REVERSED = 1)"
+  },
+  {
+   "group": "② 출력 채널 (SERVOx_FUNCTION)",
+   "name": "SERVO3_FUNCTION",
+   "value": 70,
+   "old": "",
+   "why": "푸셔 ESC (70 = Throttle)"
+  },
+  {
+   "group": "② 출력 채널 (SERVOx_FUNCTION)",
+   "name": "SERVO4_FUNCTION",
+   "value": 19,
+   "old": "",
+   "why": "승강타 (19 = Elevator, 왼쪽 핀 안 서보)"
+  },
+  {
+   "group": "② 출력 채널 (SERVOx_FUNCTION)",
+   "name": "SERVO5_FUNCTION",
+   "value": 33,
+   "old": "",
+   "why": "M1 앞오른쪽 리프트 (33 = Motor1)"
+  },
+  {
+   "group": "② 출력 채널 (SERVOx_FUNCTION)",
+   "name": "SERVO6_FUNCTION",
+   "value": 34,
+   "old": "",
+   "why": "M2 뒤왼쪽 리프트 (Motor2)"
+  },
+  {
+   "group": "② 출력 채널 (SERVOx_FUNCTION)",
+   "name": "SERVO7_FUNCTION",
+   "value": 35,
+   "old": "",
+   "why": "M3 앞왼쪽 리프트 (Motor3)"
+  },
+  {
+   "group": "② 출력 채널 (SERVOx_FUNCTION)",
+   "name": "SERVO8_FUNCTION",
+   "value": 36,
+   "old": "",
+   "why": "M4 뒤오른쪽 리프트 (Motor4)"
+  },
+  {
+   "group": "② 출력 채널 (SERVOx_FUNCTION)",
+   "name": "SERVO9_FUNCTION",
+   "value": 21,
+   "old": "",
+   "why": "왼쪽 방향타 (21 = Rudder)"
+  },
+  {
+   "group": "② 출력 채널 (SERVOx_FUNCTION)",
+   "name": "SERVO10_FUNCTION",
+   "value": 21,
+   "old": "",
+   "why": "오른쪽 방향타 (방향이 반대면 SERVO10_REVERSED = 1)"
+  },
+  {
+   "group": "③ 리프트 모터·ESC (MN501-S 6S + 40 A ESC, 양방향 DShot)",
+   "name": "Q_M_PWM_TYPE",
+   "value": 5,
+   "old": "",
+   "why": "DShot300 (4=150, 5=300, 6=600). 양방향 DShot 은 300/600 권장 (AM32/BLHeli32 6S 40 A ESC). 공식 권장 T-MOTOR AIR 40A 의 DShot·텔레메트리 지원 여부 [확인 필요] — PWM 전용이면 0 + Q_ESC_CAL"
+  },
+  {
+   "group": "③ 리프트 모터·ESC (MN501-S 6S + 40 A ESC, 양방향 DShot)",
+   "name": "SERVO_DSHOT_ESC",
+   "value": 1,
+   "old": "",
+   "why": "1 = BLHeli32/AM32 (2 = BLHeli_S/Bluejay). DShot 명령·텔레메트리 형식"
+  },
+  {
+   "group": "③ 리프트 모터·ESC (MN501-S 6S + 40 A ESC, 양방향 DShot)",
+   "name": "SERVO_BLH_BDMASK",
+   "value": 240,
+   "old": "",
+   "why": "양방향 DShot 채널 = SERVO5~8 (비트 4~7 = 16+32+64+128). 재부팅 필요. 보드가 MAIN(IOMCU) 출력 BDShot 을 지원하는지 확인, 아니면 모터를 AUX 로"
+  },
+  {
+   "group": "③ 리프트 모터·ESC (MN501-S 6S + 40 A ESC, 양방향 DShot)",
+   "name": "SERVO_BLH_POLES",
+   "value": 28,
+   "old": "",
+   "why": "모터 자석 극 수 (MN501-S: 28 로 추정 — 공식 표기 확인 못 함). 종 안쪽 자석을 세어 확인 — 틀리면 RPM·노치 주파수가 그 비율로 틀림"
+  },
+  {
+   "group": "③ 리프트 모터·ESC (MN501-S 6S + 40 A ESC, 양방향 DShot)",
+   "name": "Q_M_SPIN_ARM",
+   "value": 0.1,
+   "old": "",
+   "why": "시동 시 공회전 (모터 시험으로 확인)"
+  },
+  {
+   "group": "③ 리프트 모터·ESC (MN501-S 6S + 40 A ESC, 양방향 DShot)",
+   "name": "Q_M_SPIN_MIN",
+   "value": 0.15,
+   "old": "",
+   "why": "비행 중 최저 (모든 모터가 확실히 도는 값 + 0.03). 붐 공진 회전수보다 위로 (5-8)"
+  },
+  {
+   "group": "③ 리프트 모터·ESC (MN501-S 6S + 40 A ESC, 양방향 DShot)",
+   "name": "Q_M_SPIN_MAX",
+   "value": 0.95,
+   "old": "",
+   "why": "튜닝 문서 값"
+  },
+  {
+   "group": "③ 리프트 모터·ESC (MN501-S 6S + 40 A ESC, 양방향 DShot)",
+   "name": "Q_M_THST_EXPO",
+   "value": 0.73,
+   "old": "",
+   "why": "프롭 18\" → 5\"=0.55 · 10\"=0.65 · 20\"=0.75 사이 보간 (튜닝 문서)"
+  },
+  {
+   "group": "③ 리프트 모터·ESC (MN501-S 6S + 40 A ESC, 양방향 DShot)",
+   "name": "Q_M_THST_HOVER",
+   "value": 0.25,
+   "old": "",
+   "why": "시작값 (문서: 0.25 또는 예상보다 낮게) → Q_M_HOVER_LEARN 으로 학습. 예상 학습값 ≈ 0.46 = 호버 22.4 N ÷ MN501-S 18\" 만충 25.2 V 최대 48.6 N — ArduPilot 은 Q_M_BAT_VOLT_MAX(4.2 V/셀) 기준으로 학습 (공칭 22.2 V 기준 비 0.58 와 다름). SITL 4.7.1 학습값 0.454 (추정 모델, SITL_REPORT 3.1)"
+  },
+  {
+   "group": "③ 리프트 모터·ESC (MN501-S 6S + 40 A ESC, 양방향 DShot)",
+   "name": "Q_M_HOVER_LEARN",
+   "value": 2,
+   "old": "",
+   "why": "호버 스로틀 학습 후 저장"
+  },
+  {
+   "group": "③ 리프트 모터·ESC (MN501-S 6S + 40 A ESC, 양방향 DShot)",
+   "name": "Q_M_BAT_VOLT_MAX",
+   "value": 25.2,
+   "old": "",
+   "why": "6S × 4.2 V (전압 보상)"
+  },
+  {
+   "group": "③ 리프트 모터·ESC (MN501-S 6S + 40 A ESC, 양방향 DShot)",
+   "name": "Q_M_BAT_VOLT_MIN",
+   "value": 19.8,
+   "old": "",
+   "why": "6S × 3.3 V"
+  },
+  {
+   "group": "④ 호버 자세 제어 시작값 (QAutotune 전) — 4.7 이름·단위",
+   "name": "INS_GYRO_FILTER",
+   "value": 26,
+   "old": "",
+   "why": "프롭 18\": 289·D^−0.838 (문서 10\"=40, 20\"=20 Hz 사이)"
+  },
+  {
+   "group": "④ 호버 자세 제어 시작값 (QAutotune 전) — 4.7 이름·단위",
+   "name": "Q_A_RAT_RLL_P",
+   "value": 0.139,
+   "old": "",
+   "why": "0.25 × 10\"/18\" (큰 프롭 = 낮게 시작)"
+  },
+  {
+   "group": "④ 호버 자세 제어 시작값 (QAutotune 전) — 4.7 이름·단위",
+   "name": "Q_A_RAT_RLL_I",
+   "value": 0.139,
+   "old": "",
+   "why": "P 와 같게"
+  },
+  {
+   "group": "④ 호버 자세 제어 시작값 (QAutotune 전) — 4.7 이름·단위",
+   "name": "Q_A_RAT_RLL_D",
+   "value": 0.0022,
+   "old": "",
+   "why": "0.004 × 10\"/18\""
+  },
+  {
+   "group": "④ 호버 자세 제어 시작값 (QAutotune 전) — 4.7 이름·단위",
+   "name": "Q_A_RAT_RLL_FLTD",
+   "value": 13,
+   "old": "",
+   "why": "INS_GYRO_FILTER ÷ 2"
+  },
+  {
+   "group": "④ 호버 자세 제어 시작값 (QAutotune 전) — 4.7 이름·단위",
+   "name": "Q_A_RAT_RLL_FLTT",
+   "value": 13,
+   "old": "",
+   "why": "INS_GYRO_FILTER ÷ 2"
+  },
+  {
+   "group": "④ 호버 자세 제어 시작값 (QAutotune 전) — 4.7 이름·단위",
+   "name": "Q_A_RAT_PIT_P",
+   "value": 0.139,
+   "old": "",
+   "why": "0.25 × 10\"/18\" (큰 프롭 = 낮게 시작)"
+  },
+  {
+   "group": "④ 호버 자세 제어 시작값 (QAutotune 전) — 4.7 이름·단위",
+   "name": "Q_A_RAT_PIT_I",
+   "value": 0.139,
+   "old": "",
+   "why": "P 와 같게"
+  },
+  {
+   "group": "④ 호버 자세 제어 시작값 (QAutotune 전) — 4.7 이름·단위",
+   "name": "Q_A_RAT_PIT_D",
+   "value": 0.0022,
+   "old": "",
+   "why": "0.004 × 10\"/18\""
+  },
+  {
+   "group": "④ 호버 자세 제어 시작값 (QAutotune 전) — 4.7 이름·단위",
+   "name": "Q_A_RAT_PIT_FLTD",
+   "value": 13,
+   "old": "",
+   "why": "INS_GYRO_FILTER ÷ 2"
+  },
+  {
+   "group": "④ 호버 자세 제어 시작값 (QAutotune 전) — 4.7 이름·단위",
+   "name": "Q_A_RAT_PIT_FLTT",
+   "value": 13,
+   "old": "",
+   "why": "INS_GYRO_FILTER ÷ 2"
+  },
+  {
+   "group": "④ 호버 자세 제어 시작값 (QAutotune 전) — 4.7 이름·단위",
+   "name": "Q_A_RAT_YAW_P",
+   "value": 0.25,
+   "old": "",
+   "why": "요는 모터 반토크 + 3° 기울임 (5-9)"
+  },
+  {
+   "group": "④ 호버 자세 제어 시작값 (QAutotune 전) — 4.7 이름·단위",
+   "name": "Q_A_RAT_YAW_I",
+   "value": 0.025,
+   "old": "",
+   "why": "P ÷ 10"
+  },
+  {
+   "group": "④ 호버 자세 제어 시작값 (QAutotune 전) — 4.7 이름·단위",
+   "name": "Q_A_RAT_YAW_FLTE",
+   "value": 2.5,
+   "old": "",
+   "why": "문서: 일반 쿼드플레인 2.5"
+  },
+  {
+   "group": "④ 호버 자세 제어 시작값 (QAutotune 전) — 4.7 이름·단위",
+   "name": "Q_A_RAT_YAW_FLTT",
+   "value": 13,
+   "old": "",
+   "why": "INS_GYRO_FILTER ÷ 2"
+  },
+  {
+   "group": "④ 호버 자세 제어 시작값 (QAutotune 전) — 4.7 이름·단위",
+   "name": "Q_A_ACC_R_MAX",
+   "value": 310,
+   "old": "Q_A_ACCEL_R_MAX = 31000",
+   "why": "deg/s². 문서 시작값 620 (10\"=1100, 20\"=500 보간)의 50 %. 4.6 이하 centideg/s² 값(×100)을 넣으면 안 됨"
+  },
+  {
+   "group": "④ 호버 자세 제어 시작값 (QAutotune 전) — 4.7 이름·단위",
+   "name": "Q_A_ACC_P_MAX",
+   "value": 310,
+   "old": "Q_A_ACCEL_P_MAX = 31000",
+   "why": "롤과 같음"
+  },
+  {
+   "group": "④ 호버 자세 제어 시작값 (QAutotune 전) — 4.7 이름·단위",
+   "name": "Q_A_ACC_Y_MAX",
+   "value": 49.5,
+   "old": "Q_A_ACCEL_Y_MAX = 4950",
+   "why": "deg/s². 문서 시작값 표 (10\"=67.5, 20\"=45) 보간"
+  },
+  {
+   "group": "④ 호버 자세 제어 시작값 (QAutotune 전) — 4.7 이름·단위",
+   "name": "Q_A_ANGLE_MAX",
+   "value": 25,
+   "old": "Q_ANGLE_MAX = 2500",
+   "why": "호버 최대 기울기 25° (4.7 부터 단위 도)"
+  },
+  {
+   "group": "④ 호버 자세 제어 시작값 (QAutotune 전) — 4.7 이름·단위",
+   "name": "Q_AUTOTUNE_AXES",
+   "value": 7,
+   "old": "",
+   "why": "롤+피치+요"
+  },
+  {
+   "group": "④ 호버 자세 제어 시작값 (QAutotune 전) — 4.7 이름·단위",
+   "name": "Q_AUTOTUNE_AGGR",
+   "value": 0.1,
+   "old": "",
+   "why": "기본"
+  },
+  {
+   "group": "⑤ 진동 필터 — ESC RPM 하모닉 노치 (양방향 DShot)",
+   "name": "INS_HNTCH_ENABLE",
+   "value": 1,
+   "old": "",
+   "why": "켠 뒤 재부팅 → 나머지 INS_HNTCH_ 가 나타남"
+  },
+  {
+   "group": "⑤ 진동 필터 — ESC RPM 하모닉 노치 (양방향 DShot)",
+   "name": "INS_HNTCH_MODE",
+   "value": 3,
+   "old": "",
+   "why": "3 = ESC 텔레메트리 (모터별 실제 RPM). PWM ESC 라 RPM 이 없으면 1 (스로틀) + INS_HNTCH_REF = 학습된 Q_M_THST_HOVER (예상 약 0.46)"
+  },
+  {
+   "group": "⑤ 진동 필터 — ESC RPM 하모닉 노치 (양방향 DShot)",
+   "name": "INS_HNTCH_REF",
+   "value": 1,
+   "old": "",
+   "why": "RPM·ESC 모드에서는 1 (스케일 없음)"
+  },
+  {
+   "group": "⑤ 진동 필터 — ESC RPM 하모닉 노치 (양방향 DShot)",
+   "name": "INS_HNTCH_FREQ",
+   "value": 60,
+   "old": "",
+   "why": "호버 1P 74.7 Hz (4483 rpm) 보다 낮게 ≈ 0.8 배. 첫 호버 ESC 로그로 확인 후 수정"
+  },
+  {
+   "group": "⑤ 진동 필터 — ESC RPM 하모닉 노치 (양방향 DShot)",
+   "name": "INS_HNTCH_BW",
+   "value": 30,
+   "old": "",
+   "why": "FREQ ÷ 2"
+  },
+  {
+   "group": "⑤ 진동 필터 — ESC RPM 하모닉 노치 (양방향 DShot)",
+   "name": "INS_HNTCH_HMNCS",
+   "value": 3,
+   "old": "",
+   "why": "1·2차 고조파 (FFT 에 3차가 크면 7)"
+  },
+  {
+   "group": "⑤ 진동 필터 — ESC RPM 하모닉 노치 (양방향 DShot)",
+   "name": "INS_HNTCH_ATT",
+   "value": 40,
+   "old": "",
+   "why": "dB"
+  },
+  {
+   "group": "⑤ 진동 필터 — ESC RPM 하모닉 노치 (양방향 DShot)",
+   "name": "INS_HNTCH_OPTS",
+   "value": 2,
+   "old": "",
+   "why": "2 = 다중 소스: 모터 4개 RPM 마다 노치 (H7 보드면 +4 = 6, 루프 속도 갱신)"
+  },
+  {
+   "group": "⑤ 진동 필터 — ESC RPM 하모닉 노치 (양방향 DShot)",
+   "name": "INS_LOG_BAT_MASK",
+   "value": 1,
+   "old": "",
+   "why": "FFT 용 IMU 원자료 기록 (T0~T3 동안, 튜닝 후 0)"
+  },
+  {
+   "group": "⑤ 진동 필터 — ESC RPM 하모닉 노치 (양방향 DShot)",
+   "name": "INS_LOG_BAT_OPT",
+   "value": 0,
+   "old": "",
+   "why": "0 = 필터 전. 노치 확인 땐 4 (필터 전·후 모두)"
+  },
+  {
+   "group": "⑥ 대기속도·천이",
+   "name": "CAN_P1_DRIVER",
+   "value": 1,
+   "old": "",
+   "why": "CAN1 포트 → 드라이버 1 (왼쪽 날개 대기속도계)"
+  },
+  {
+   "group": "⑥ 대기속도·천이",
+   "name": "CAN_P2_DRIVER",
+   "value": 1,
+   "old": "",
+   "why": "CAN2 포트 → 같은 드라이버 1 (오른쪽 날개 대기속도계). 재부팅 필요"
+  },
+  {
+   "group": "⑥ 대기속도·천이",
+   "name": "CAN_D1_PROTOCOL",
+   "value": 1,
+   "old": "",
+   "why": "1 = DroneCAN"
+  },
+  {
+   "group": "⑥ 대기속도·천이",
+   "name": "ARSPD_ENABLE",
+   "value": 1,
+   "old": "",
+   "why": "대기속도계 기능 켬 → 재부팅 후 ARSPD_/ARSPD2_ 가 나타남"
+  },
+  {
+   "group": "⑥ 대기속도·천이",
+   "name": "ARSPD_TYPE",
+   "value": 8,
+   "old": "",
+   "why": "8 = DroneCAN (Matek ASPD-DLVR, 1번 센서). CAN 대신 I2C 로 쓰면 9 (DLVR-10in) + ARSPD_BUS (4-12 예비안)"
+  },
+  {
+   "group": "⑥ 대기속도·천이",
+   "name": "ARSPD2_TYPE",
+   "value": 8,
+   "old": "",
+   "why": "8 = DroneCAN (2번 센서). I2C 예비안이면 9 + ARSPD2_BUS — 같은 주소 0x28 이라 버스를 나눔"
+  },
+  {
+   "group": "⑥ 대기속도·천이",
+   "name": "ARSPD_USE",
+   "value": 1,
+   "old": "",
+   "why": "1번 센서를 비행 제어에 씀"
+  },
+  {
+   "group": "⑥ 대기속도·천이",
+   "name": "ARSPD2_USE",
+   "value": 1,
+   "old": "",
+   "why": "2번도 씀 — 1번이 건강 검사에서 떨어지면 2번으로 넘어감"
+  },
+  {
+   "group": "⑥ 대기속도·천이",
+   "name": "ARSPD_PRIMARY",
+   "value": 0,
+   "old": "",
+   "why": "0 = 1번이 주 센서. DroneCAN 은 발견 순서로 번호가 붙으므로 설치 후 한쪽 피토만 불어 ARSP/ASP2 가 어느 날개인지 기록 (5-2)"
+  },
+  {
+   "group": "⑥ 대기속도·천이",
+   "name": "ARSPD_TUBE_ORDR",
+   "value": 2,
+   "old": "",
+   "why": "2 = 자동 판별 (전압/정압 튜브를 바꿔 꽂아도 됨). 그래도 라벨은 맞춰 꽂음"
+  },
+  {
+   "group": "⑥ 대기속도·천이",
+   "name": "ARSPD2_TUBE_ORDR",
+   "value": 2,
+   "old": "",
+   "why": "2번 센서도 자동"
+  },
+  {
+   "group": "⑥ 대기속도·천이",
+   "name": "ARSPD_AUTOCAL",
+   "value": 0,
+   "old": "",
+   "why": "T6 비행에서만 1 → ARSPD_RATIO 학습 후 0"
+  },
+  {
+   "group": "⑥ 대기속도·천이",
+   "name": "ARSPD2_AUTOCAL",
+   "value": 0,
+   "old": "",
+   "why": "T6 비행에서만 1 → ARSPD2_RATIO 학습 후 0"
+  },
+  {
+   "group": "⑥ 대기속도·천이",
+   "name": "ARSPD_RATIO",
+   "value": 2,
+   "old": "",
+   "why": "시작값 2.0 (기본). 날개 피토는 앞전 150 mm 앞 (0.64c) — 상향류 오차는 T6 보정 비행으로"
+  },
+  {
+   "group": "⑥ 대기속도·천이",
+   "name": "ARSPD2_RATIO",
+   "value": 2,
+   "old": "",
+   "why": "시작값 2.0"
+  },
+  {
+   "group": "⑥ 대기속도·천이",
+   "name": "ARSPD_SKIP_CAL",
+   "value": 0,
+   "old": "",
+   "why": "0 = 켤 때마다 0 점 보정 (피토를 바람에서 가린 채 켬)"
+  },
+  {
+   "group": "⑥ 대기속도·천이",
+   "name": "ARSPD_OPTIONS",
+   "value": 11,
+   "old": "",
+   "why": "비트 0+1+3: 대기속도−지상속도 차이가 크면 끄기, 회복 시 다시 켜기, EKF3 일관성 검사 — 센서 2개면 나쁜 쪽만 끄고 다른 쪽으로"
+  },
+  {
+   "group": "⑥ 대기속도·천이",
+   "name": "ARSPD_WIND_GATE",
+   "value": 5,
+   "old": "",
+   "why": "m/s. 두 센서 중 바람 추정과 더 맞는 쪽을 고를 때의 문턱"
+  },
+  {
+   "group": "⑥ 대기속도·천이",
+   "name": "ARSPD_WIND_MAX",
+   "value": 16,
+   "old": "",
+   "why": "m/s. 이 차이를 넘으면 센서 불량 처리. 비행 허용 풍속(8 m/s)의 약 2배"
+  },
+  {
+   "group": "⑥ 대기속도·천이",
+   "name": "ARSPD_WIND_WARN",
+   "value": 11,
+   "old": "",
+   "why": "m/s. 먼저 경고"
+  },
+  {
+   "group": "⑥ 대기속도·천이",
+   "name": "AIRSPEED_MIN",
+   "value": 21,
+   "old": "ARSPD_FBW_MIN",
+   "why": "1.3 × Vs 15.59 = 20.3 → 올림 (조건 ≥ 1.25·Vs = 19.5)"
+  },
+  {
+   "group": "⑥ 대기속도·천이",
+   "name": "AIRSPEED_MAX",
+   "value": 27,
+   "old": "ARSPD_FBW_MAX",
+   "why": "min(1.45 × 순항 21.8, 0.85 × 설계 급강하 28) m/s"
+  },
+  {
+   "group": "⑥ 대기속도·천이",
+   "name": "AIRSPEED_CRUISE",
+   "value": 22,
+   "old": "TRIM_ARSPD_CM = 2200",
+   "why": "설계 순항속도 (옛 이름은 cm/s). 참고: AIRSPEED_MIN 21 과 여유가 1 m/s 뿐이라 SITL 선회 뒤 스로틀이 100 % 에 붙음 → 붐 다리 항력 갱신 뒤 23 검토 (값은 아직 그대로)"
+  },
+  {
+   "group": "⑥ 대기속도·천이",
+   "name": "AIRSPEED_STALL",
+   "value": 15.6,
+   "old": "",
+   "why": "설계 실속속도 (VTOL 무게)"
+  },
+  {
+   "group": "⑥ 대기속도·천이",
+   "name": "Q_ASSIST_SPEED",
+   "value": 18,
+   "old": "",
+   "why": "AIRSPEED_MIN − 3 (문서), 단 실속 15.6 보다 위. 대기속도계가 꺼지면 MIN − 5 권장. T6 실속 시험 때만 −1"
+  },
+  {
+   "group": "⑥ 대기속도·천이",
+   "name": "Q_ASSIST_ANGLE",
+   "value": 30,
+   "old": "",
+   "why": "자세가 30° 넘게 틀어지면 도움"
+  },
+  {
+   "group": "⑥ 대기속도·천이",
+   "name": "Q_ASSIST_ALT",
+   "value": 25,
+   "old": "",
+   "why": "고도 25 m (= Q_RTL_ALT) 아래면 도움. SITL 에서 15 m 는 큰 하강률(−10 m/s)을 멈추기에 늦었음 (SITL_REPORT 3.4, 추정)"
+  },
+  {
+   "group": "⑥ 대기속도·천이",
+   "name": "Q_TRANSITION_MS",
+   "value": 5000,
+   "old": "",
+   "why": "MIN 속도 도달 후 리프트 모터를 줄이는 시간"
+  },
+  {
+   "group": "⑥ 대기속도·천이",
+   "name": "Q_TRAN_PIT_MAX",
+   "value": 3,
+   "old": "",
+   "why": "천이 중 기수 숙임 제한 (°)"
+  },
+  {
+   "group": "⑥ 대기속도·천이",
+   "name": "Q_TRANS_DECEL",
+   "value": 2,
+   "old": "",
+   "why": "역천이 감속 m/s² → 순항에서 정지까지 121 m"
+  },
+  {
+   "group": "⑥ 대기속도·천이",
+   "name": "Q_TRANS_FAIL",
+   "value": 35,
+   "old": "",
+   "why": "추정 가속시간 14.8 s × 2 + 5 → 넘으면 천이 실패 처리. 참고: SITL 천이 10.2 s 라 20 으로 줄이면 실패를 더 빨리 알아채고 QRTL (선택, 값은 아직 그대로)"
+  },
+  {
+   "group": "⑥ 대기속도·천이",
+   "name": "Q_TRANS_FAIL_ACT",
+   "value": 1,
+   "old": "",
+   "why": "1 = QRTL (문서 권장, 가시권). −1 경고만 / 0 QLAND"
+  },
+  {
+   "group": "⑦ 고정익 비행",
+   "name": "ROLL_LIMIT_DEG",
+   "value": 45,
+   "old": "LIM_ROLL_CD = 4500",
+   "why": ""
+  },
+  {
+   "group": "⑦ 고정익 비행",
+   "name": "PTCH_LIM_MAX_DEG",
+   "value": 20,
+   "old": "LIM_PITCH_MAX = 2000",
+   "why": ""
+  },
+  {
+   "group": "⑦ 고정익 비행",
+   "name": "PTCH_LIM_MIN_DEG",
+   "value": -25,
+   "old": "LIM_PITCH_MIN = −2500",
+   "why": ""
+  },
+  {
+   "group": "⑦ 고정익 비행",
+   "name": "PTCH_TRIM_DEG",
+   "value": 2.5,
+   "old": "TRIM_PITCH_CD = 250",
+   "why": "순항 시 동체 기준선 받음각 2.74° (수평 보정을 동체 기준선으로 했을 때)"
+  },
+  {
+   "group": "⑦ 고정익 비행",
+   "name": "TRIM_THROTTLE",
+   "value": 75,
+   "old": "",
+   "why": "순항 전력 672 W / 푸셔 최대 770 W 로 추정 → 로그 CTUN.ThO 로 수정. 참고: SITL 순항 스로틀 70 % (푸셔 모델 추정) → 붐 다리 항력 갱신 뒤 70 이상 필요할 수 있음 (값은 아직 그대로)"
+  },
+  {
+   "group": "⑦ 고정익 비행",
+   "name": "THR_MAX",
+   "value": 100,
+   "old": "",
+   "why": ""
+  },
+  {
+   "group": "⑦ 고정익 비행",
+   "name": "STALL_PREVENTION",
+   "value": 1,
+   "old": "",
+   "why": ""
+  },
+  {
+   "group": "⑦ 고정익 비행",
+   "name": "WP_LOITER_RAD",
+   "value": 130,
+   "old": "",
+   "why": "30° 경사 선회 반경 85 m × 1.5"
+  },
+  {
+   "group": "⑦ 고정익 비행",
+   "name": "RTL_RADIUS",
+   "value": 0,
+   "old": "",
+   "why": "= WP_LOITER_RAD 사용"
+  },
+  {
+   "group": "⑦ 고정익 비행",
+   "name": "RTL_ALTITUDE",
+   "value": 60,
+   "old": "ALT_HOLD_RTL = 6000",
+   "why": "m (옛 이름은 cm)"
+  },
+  {
+   "group": "⑦ 고정익 비행",
+   "name": "AUTOTUNE_LEVEL",
+   "value": 6,
+   "old": "",
+   "why": "고정익 AUTOTUNE 기본"
+  },
+  {
+   "group": "⑧ 복귀·착륙 (QRTL 중심)·웨더베이닝",
+   "name": "Q_RTL_MODE",
+   "value": 1,
+   "old": "",
+   "why": "RTL 로 집 위(RTL_RADIUS 안)에 오면 QRTL (VTOL 착륙)"
+  },
+  {
+   "group": "⑧ 복귀·착륙 (QRTL 중심)·웨더베이닝",
+   "name": "Q_OPTIONS",
+   "value": 32,
+   "old": "",
+   "why": "비트 5 = VTOL 모드 중 RC 실패를 QLAND 대신 QRTL 로 (문서 권장)"
+  },
+  {
+   "group": "⑧ 복귀·착륙 (QRTL 중심)·웨더베이닝",
+   "name": "Q_RTL_ALT",
+   "value": 25,
+   "old": "",
+   "why": "m"
+  },
+  {
+   "group": "⑧ 복귀·착륙 (QRTL 중심)·웨더베이닝",
+   "name": "Q_LAND_FINAL_SPD",
+   "value": 0.5,
+   "old": "Q_LAND_SPEED = 50",
+   "why": "m/s 마지막 하강 — 붐 다리 단단한 착지 보호: 0.5 이하로 둠 (설계 착지 1.5 m/s 의 1/3, 낙하 높이 약 13 mm 와 같은 충격, 3-8c · 5-5). 4.7 에는 cm/s 이름 없음"
+  },
+  {
+   "group": "⑧ 복귀·착륙 (QRTL 중심)·웨더베이닝",
+   "name": "Q_LAND_FINAL_ALT",
+   "value": 6,
+   "old": "",
+   "why": "m"
+  },
+  {
+   "group": "⑧ 복귀·착륙 (QRTL 중심)·웨더베이닝",
+   "name": "Q_WP_SPD",
+   "value": 5,
+   "old": "Q_WP_SPEED = 500",
+   "why": "m/s VTOL 수평 이동 (4.7: cm/s → m/s)"
+  },
+  {
+   "group": "⑧ 복귀·착륙 (QRTL 중심)·웨더베이닝",
+   "name": "Q_WVANE_ENABLE",
+   "value": 0,
+   "old": "",
+   "why": "웨더베이닝: 처음엔 0. T3(QLOITER 안정) 뒤 1 = 기수를 바람 쪽으로 (VTOL 위치제어 모드: QLOITER·QLAND·QRTL·AUTO VTOL)"
+  },
+  {
+   "group": "⑧ 복귀·착륙 (QRTL 중심)·웨더베이닝",
+   "name": "Q_WVANE_GAIN",
+   "value": 1,
+   "old": "",
+   "why": "문서 시작값 (범위 0.5~4). 요가 출렁이면 낮춤"
+  },
+  {
+   "group": "⑧ 복귀·착륙 (QRTL 중심)·웨더베이닝",
+   "name": "Q_WVANE_HGT_MIN",
+   "value": 3,
+   "old": "",
+   "why": "m. 이 높이 아래에서는 돌지 않음 (이착륙 직전 요 회전 방지)"
+  },
+  {
+   "group": "⑨ 배터리·안전장치",
+   "name": "BATT_MONITOR",
+   "value": 4,
+   "old": "",
+   "why": "전압+전류 (전원모듈 — 6S 지원, 연속 100 A 이상 제품. SITL 천이 중 최대 95 A, SITL_REPORT 3.2)"
+  },
+  {
+   "group": "⑨ 배터리·안전장치",
+   "name": "BATT_CAPACITY",
+   "value": 22000,
+   "old": "",
+   "why": "6S 22000 mAh (설계 배터리)"
+  },
+  {
+   "group": "⑨ 배터리·안전장치",
+   "name": "BATT_ARM_VOLT",
+   "value": 22.8,
+   "old": "",
+   "why": "6 × 3.8 V 미만이면 시동 금지"
+  },
+  {
+   "group": "⑨ 배터리·안전장치",
+   "name": "BATT_LOW_VOLT",
+   "value": 21,
+   "old": "",
+   "why": "6 × 3.5 V (부하 중)"
+  },
+  {
+   "group": "⑨ 배터리·안전장치",
+   "name": "BATT_CRT_VOLT",
+   "value": 20.1,
+   "old": "",
+   "why": "6 × 3.35 V"
+  },
+  {
+   "group": "⑨ 배터리·안전장치",
+   "name": "BATT_FS_VOLTSRC",
+   "value": 1,
+   "old": "",
+   "why": "전압강하 보정 전압 사용"
+  },
+  {
+   "group": "⑨ 배터리·안전장치",
+   "name": "BATT_LOW_MAH",
+   "value": 7050,
+   "old": "",
+   "why": "20 % + 호버 1.5분 + 순항 2분 (1069 / 505 mAh/분)"
+  },
+  {
+   "group": "⑨ 배터리·안전장치",
+   "name": "BATT_CRT_MAH",
+   "value": 3300,
+   "old": "",
+   "why": "10 % + 호버 1분"
+  },
+  {
+   "group": "⑨ 배터리·안전장치",
+   "name": "BATT_FS_LOW_ACT",
+   "value": 1,
+   "old": "",
+   "why": "1 = RTL: 고정익으로 집까지 돌아와 Q_RTL_MODE 1 로 집 위에서 QRTL 착륙. 6(Loiter to QLand)은 4.7.1 SITL 에서 집으로 오지 않고 그 자리(집에서 671 m)에 내려앉음 → 쓰지 않음. LOW 예비량은 820 m 귀환+착륙 사용량(SITL 1294 mAh)의 약 5배 (SITL_REPORT 3.3)"
+  },
+  {
+   "group": "⑨ 배터리·안전장치",
+   "name": "BATT_FS_CRT_ACT",
+   "value": 4,
+   "old": "",
+   "why": "4 = QLand (그 자리 VTOL 착륙)"
+  },
+  {
+   "group": "⑨ 배터리·안전장치",
+   "name": "THR_FAILSAFE",
+   "value": 1,
+   "old": "",
+   "why": ""
+  },
+  {
+   "group": "⑨ 배터리·안전장치",
+   "name": "THR_FS_VALUE",
+   "value": 950,
+   "old": "",
+   "why": "수신기 실패 시 스로틀 PWM 이 이 아래로 떨어지게 수신기 설정"
+  },
+  {
+   "group": "⑨ 배터리·안전장치",
+   "name": "FS_SHORT_ACTN",
+   "value": 0,
+   "old": "",
+   "why": ""
+  },
+  {
+   "group": "⑨ 배터리·안전장치",
+   "name": "FS_LONG_ACTN",
+   "value": 1,
+   "old": "",
+   "why": "RTL (고정익 모드). VTOL 모드 중에는 Q_OPTIONS 비트 5 로 QRTL"
+  },
+  {
+   "group": "⑨ 배터리·안전장치",
+   "name": "FS_LONG_TIMEOUT",
+   "value": 5,
+   "old": "",
+   "why": "s"
+  },
+  {
+   "group": "⑨ 배터리·안전장치",
+   "name": "FENCE_ENABLE",
+   "value": 1,
+   "old": "",
+   "why": ""
+  },
+  {
+   "group": "⑨ 배터리·안전장치",
+   "name": "FENCE_TYPE",
+   "value": 3,
+   "old": "",
+   "why": "최대고도 + 원"
+  },
+  {
+   "group": "⑨ 배터리·안전장치",
+   "name": "FENCE_ALT_MAX",
+   "value": 120,
+   "old": "",
+   "why": "m (국내 150 m 제한보다 낮게)"
+  },
+  {
+   "group": "⑨ 배터리·안전장치",
+   "name": "FENCE_RADIUS",
+   "value": 1700,
+   "old": "",
+   "why": "m (시험장 길이의 3배 이상). 장거리 임무 전에는 경로에 맞게 반드시 키움 — SITL 3 km 직선 경로가 1500 m 울타리에 걸려 RTL 됨"
+  },
+  {
+   "group": "⑨ 배터리·안전장치",
+   "name": "FENCE_ACTION",
+   "value": 1,
+   "old": "",
+   "why": "RTL"
+  },
+  {
+   "group": "⑩ 비행 모드 (6단 스위치, 채널 8)",
+   "name": "FLTMODE_CH",
+   "value": 8,
+   "old": "",
+   "why": ""
+  },
+  {
+   "group": "⑩ 비행 모드 (6단 스위치, 채널 8)",
+   "name": "FLTMODE1",
+   "value": 17,
+   "old": "",
+   "why": "QSTABILIZE"
+  },
+  {
+   "group": "⑩ 비행 모드 (6단 스위치, 채널 8)",
+   "name": "FLTMODE2",
+   "value": 18,
+   "old": "",
+   "why": "QHOVER"
+  },
+  {
+   "group": "⑩ 비행 모드 (6단 스위치, 채널 8)",
+   "name": "FLTMODE3",
+   "value": 19,
+   "old": "",
+   "why": "QLOITER"
+  },
+  {
+   "group": "⑩ 비행 모드 (6단 스위치, 채널 8)",
+   "name": "FLTMODE4",
+   "value": 5,
+   "old": "",
+   "why": "FBWA (천이 시작)"
+  },
+  {
+   "group": "⑩ 비행 모드 (6단 스위치, 채널 8)",
+   "name": "FLTMODE5",
+   "value": 22,
+   "old": "",
+   "why": "QAUTOTUNE → 고정익 튜닝 땐 8 (AUTOTUNE)"
+  },
+  {
+   "group": "⑩ 비행 모드 (6단 스위치, 채널 8)",
+   "name": "FLTMODE6",
+   "value": 11,
+   "old": "",
+   "why": "RTL"
+  },
+  {
+   "group": "⑪ 로그",
+   "name": "LOG_DISARMED",
+   "value": 0,
+   "old": "",
+   "why": "붐 두드림 시험(5-8) 때만 1 → 끝나면 0"
+  }
+ ]
+}

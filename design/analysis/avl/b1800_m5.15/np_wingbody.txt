@@ -1,0 +1,69 @@
+ ---------------------------------------------------------------
+ Vortex Lattice Output -- Total Forces
+
+ Configuration: Quadplane b=1800 (computeDesign snapshot)                   
+     # Surfaces =   2
+     # Strips   =  80
+     # Vortices = 800
+
+  Sref = 0.42300       Cref = 0.23500       Bref =  1.8000    
+  Xref = 0.53600       Yref =  0.0000       Zref = 0.46490E-01
+
+ Standard axis orientation,  X fwd, Z down         
+
+ Run case:  -unnamed-                              
+
+  Alpha =   0.99937     pb/2V =  -0.00000     p'b/2V =  -0.00000
+  Beta  =   0.00000     qc/2V =   0.00000
+  Mach  =     0.000     rb/2V =  -0.00000     r'b/2V =  -0.00000
+
+  CXtot =  -0.01232     Cltot =  -0.00000     Cl'tot =  -0.00000
+  CYtot =   0.00000     Cmtot =  -0.05937
+  CZtot =  -0.50029     Cntot =   0.00000     Cn'tot =   0.00000
+
+  CLtot =   0.50000
+  CDtot =   0.02105
+  CDvis =   0.01165     CDind = 0.0093968
+  CLff  =   0.49382     CDff  = 0.0102304    | Trefftz
+  CYff  =   0.00000         e =    0.9906    | Plane  
+
+   aileron         =   0.00000
+
+ ---------------------------------------------------------------
+
+ Stability-axis derivatives...
+
+                             alpha                beta
+                  ----------------    ----------------
+ z' force CL |    CLa =   4.581178    CLb =  -0.000000
+ y  force CY |    CYa =   0.000000    CYb =  -0.025877
+ x  force CD |    CDa =   0.189564    CDb =  -0.000000
+ x' mom.  Cl'|    Cla =  -0.000000    Clb =  -0.002324
+ y  mom.  Cm |    Cma =   0.391531    Cmb =  -0.000000
+ z' mom.  Cn'|    Cna =   0.000000    Cnb =  -0.018951
+
+                     roll rate  p'      pitch rate  q'        yaw rate  r'
+                  ----------------    ----------------    ----------------
+ z' force CL |    CLp =   0.000000    CLq =   3.581211    CLr =  -0.000000
+ y  force CY |    CYp =   0.010398    CYq =   0.000000    CYr =  -0.041640
+ x  force CD |    CDp =   0.000000    CDq =   0.039274    CDr =  -0.000000
+ x' mom.  Cl'|    Clp =  -0.505281    Clq =  -0.000000    Clr =   0.113486
+ y  mom.  Cm |    Cmp =   0.000000    Cmq =  -1.009882    Cmr =   0.000000
+ z' mom.  Cn'|    Cnp =  -0.031106    Cnq =   0.000000    Cnr =  -0.015349
+
+                  aileron      d01 
+                  ----------------
+ z' force CL |   CLd01 =   0.000000
+ y  force CY |   CYd01 =   0.000130
+ x  force CD |   CDd01 =   0.000000
+ x' mom.  Cl'|   Cld01 =  -0.006408
+ y  mom.  Cm |   Cmd01 =  -0.000000
+ z' mom.  Cn'|   Cnd01 =   0.000358
+ Trefftz drag| CDffd01 =   0.000000
+ span eff.   |    ed01 =  -0.000000
+
+
+
+ Neutral point  Xnp =   0.515919
+
+ Clb Cnr / Clr Cnb  =  -0.016584    (  > 1 if spirally stable )

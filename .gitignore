@@ -11,3 +11,10 @@ __pycache__/
 *.pyc
 # >90 MB (GitHub 100 MB limit) — regenerate with: python build_all.py --skip-build
 design/cad/out/quadplane_assembly.step
+design/cad/out/quadplane_assembly_lite.step
+design/cad/out/fuselage_nurbs.step
+design/cad/out/step/tail_fin_R.step
+design/cad/out/step/tail_fin_L.step
+design/cad/out/step/fus_hatch_A.step
+design/cad/out/step/fus_hatch_B.step
+design/cad/out/step/fus_nose_2.step

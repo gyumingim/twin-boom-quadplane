@@ -1,0 +1,628 @@
+{
+ "_about": "출력 파트 목록 (cadlib.export_part). STL = 출력 방향, 베드 원점; STEP = 기체 좌표(조립 확인용).",
+ "parts": {
+  "tool_drill_jig_foot": {
+   "name": "tool_drill_jig_foot",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "gyroid",
+   "construction_note": "rev3.1: 꽉 찬 외형 + 벽 n줄 + 위/아래 층 + 자이로이드 채움 (SLICER_PROFILES) — 질량 = gyroid_mass() (슬라이서 보정 SLICER_CAL) + modifier 100 %",
+   "fill": 0.05,
+   "wall": null,
+   "module": null,
+   "slicer_profile": {
+    "walls": 3,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "노드 클램프·꼬리 이음(포드·플러그)·방화벽·FC 판·혼. 벽 3~5줄, 인서트·클램프 자리는 modifier 100 %"
+   },
+   "mass_breakdown": {
+    "g": 44.54,
+    "shell_g": 33.52,
+    "infill_g": 7.54,
+    "modifier_g": 3.49,
+    "f_eff": 0.0681,
+    "walls": 3,
+    "top": 5,
+    "bottom": 3
+   },
+   "modifier_mm3": 3016.0,
+   "modifier_stl": "stl/tool_drill_jig_foot__mod100.stl",
+   "orientation": "Z",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     -0.0,
+     -25.0,
+     -0.0
+    ],
+    "max": [
+     177.87,
+     25.0,
+     17.75
+    ],
+    "size": [
+     177.87,
+     50.0,
+     17.75
+    ]
+   },
+   "bbox_print": [
+    177.87,
+    50.0,
+    17.75
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 116313.7,
+   "volume_method": "mesh_props",
+   "volume_acc_mm3": 116314.3,
+   "area_mm2": 28455.7,
+   "est_mass_g": 44.5,
+   "hardware": {
+    "insert M3 insert (jig half screw 1)": 1,
+    "insert M3 insert (jig half screw 2)": 1,
+    "insert M3 insert (jig half screw 3)": 1,
+    "insert M3 insert (jig half screw 4)": 1,
+    "insert M3 insert (stop plate)": 2
+   },
+   "hardware_detail": [
+    {
+     "kind": "insert",
+     "pos": [
+      15.0,
+      -17.25,
+      17.75
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "label": "M3 insert (jig half screw 1)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      15.0,
+      17.25,
+      17.75
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "label": "M3 insert (jig half screw 2)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      170.87,
+      -17.25,
+      17.75
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "label": "M3 insert (jig half screw 3)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      170.87,
+      17.25,
+      17.75
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "label": "M3 insert (jig half screw 4)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      0.0,
+      -17.25,
+      9.0
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "label": "M3 insert (stop plate)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    },
+    {
+     "kind": "insert",
+     "pos": [
+      0.0,
+      17.25,
+      9.0
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "label": "M3 insert (stop plate)",
+     "d": 4.2,
+     "depth": 6.7,
+     "chamfer": 1.0
+    }
+   ],
+   "stl": "stl/tool_drill_jig_foot.stl",
+   "step": "step/tool_drill_jig_foot.step",
+   "time": "2026-10-11T23:26:57",
+   "meta": {
+    "what": "드릴 지그 아래 반쪽 (평평한 발 = 롤 기준, 붐 반원 홈, 인서트 6)",
+    "print": "발 아랫면을 베드에, 서포트 없음",
+    "profile_note": "벽 4 + 채움 20 % (block), 부싱 둘레 r 4 · 인서트 보스 r 5 modifier 100 %",
+    "qty": 1,
+    "module": "parts_small.py",
+    "tool": true,
+    "t_build_s": 1.7,
+    "not_in_airframe_mass": true
+   }
+  },
+  "tool_drill_jig_block": {
+   "name": "tool_drill_jig_block",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "gyroid",
+   "construction_note": "rev3.1: 꽉 찬 외형 + 벽 n줄 + 위/아래 층 + 자이로이드 채움 (SLICER_PROFILES) — 질량 = gyroid_mass() (슬라이서 보정 SLICER_CAL) + modifier 100 %",
+   "fill": 0.05,
+   "wall": null,
+   "module": null,
+   "slicer_profile": {
+    "walls": 3,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "노드 클램프·꼬리 이음(포드·플러그)·방화벽·FC 판·혼. 벽 3~5줄, 인서트·클램프 자리는 modifier 100 %"
+   },
+   "mass_breakdown": {
+    "g": 58.16,
+    "shell_g": 42.31,
+    "infill_g": 7.45,
+    "modifier_g": 8.4,
+    "f_eff": 0.0681,
+    "walls": 3,
+    "top": 5,
+    "bottom": 3
+   },
+   "modifier_mm3": 7270.1,
+   "modifier_stl": "stl/tool_drill_jig_block__mod100.stl",
+   "orientation": "Z",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     -0.0,
+     -25.0,
+     18.75
+    ],
+    "max": [
+     177.87,
+     25.0,
+     44.0
+    ],
+    "size": [
+     177.87,
+     50.0,
+     25.25
+    ]
+   },
+   "bbox_print": [
+    177.87,
+    50.0,
+    25.25
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 122369.5,
+   "volume_method": "mesh_props",
+   "volume_acc_mm3": 122371.1,
+   "area_mm2": 35142.5,
+   "est_mass_g": 58.2,
+   "hardware": {
+    "screw M3x20 SHCS jig half -> foot insert (from top, vertical)": 4
+   },
+   "hardware_detail": [
+    {
+     "kind": "screw",
+     "pos": [
+      15.0,
+      -17.25,
+      35.45
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "id": "tool_drill_jig_block-1",
+     "axis": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "screw_len": 20,
+     "head_surface": "upper",
+     "counterbore": [
+      6.0,
+      3.2
+     ],
+     "label": "M3x20 SHCS jig half -> foot insert (from top, vertical)",
+     "d": 3.5,
+     "length": 16.7,
+     "engage": 5.5,
+     "head_part": "tool_drill_jig_block",
+     "insert_part": "tool_drill_jig_foot"
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      15.0,
+      17.25,
+      35.45
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "id": "tool_drill_jig_block-2",
+     "axis": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "screw_len": 20,
+     "head_surface": "upper",
+     "counterbore": [
+      6.0,
+      3.2
+     ],
+     "label": "M3x20 SHCS jig half -> foot insert (from top, vertical)",
+     "d": 3.5,
+     "length": 16.7,
+     "engage": 5.5,
+     "head_part": "tool_drill_jig_block",
+     "insert_part": "tool_drill_jig_foot"
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      170.87,
+      -17.25,
+      35.45
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "id": "tool_drill_jig_block-3",
+     "axis": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "screw_len": 20,
+     "head_surface": "upper",
+     "counterbore": [
+      6.0,
+      3.2
+     ],
+     "label": "M3x20 SHCS jig half -> foot insert (from top, vertical)",
+     "d": 3.5,
+     "length": 16.7,
+     "engage": 5.5,
+     "head_part": "tool_drill_jig_block",
+     "insert_part": "tool_drill_jig_foot"
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      170.87,
+      17.25,
+      35.45
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "id": "tool_drill_jig_block-4",
+     "axis": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "screw_len": 20,
+     "head_surface": "upper",
+     "counterbore": [
+      6.0,
+      3.2
+     ],
+     "label": "M3x20 SHCS jig half -> foot insert (from top, vertical)",
+     "d": 3.5,
+     "length": 16.7,
+     "engage": 5.5,
+     "head_part": "tool_drill_jig_block",
+     "insert_part": "tool_drill_jig_foot"
+    }
+   ],
+   "stl": "stl/tool_drill_jig_block.stl",
+   "step": "step/tool_drill_jig_block.step",
+   "time": "2026-10-11T23:27:01",
+   "meta": {
+    "what": "드릴 지그 위 반쪽 (수직 부싱 4 + 다리 핀 ±45° 안내 쌍 J-leg45 · 보기 창 · 눈금 창 · 펜 주머니 · 글자)",
+    "print": "분할면(아랫면, 그린 그대로 orientation Z)을 베드에, 서포트 없음 — 부싱 축이 Z (구멍이 둥글게), 붐 구멍은 위로 향한 평평한 티어드롭 지붕 (다리 약 9.6), 홈 가장자리 0.5 모따기, 글자는 어깨 윗면",
+    "profile_note": "벽 4 + 채움 20 % (block), 부싱 둘레 r 4 · 인서트 보스 r 5 modifier 100 %",
+    "qty": 1,
+    "module": "parts_small.py",
+    "tool": true,
+    "t_build_s": 1.7,
+    "not_in_airframe_mass": true
+   }
+  },
+  "tool_drill_jig_stop": {
+   "name": "tool_drill_jig_stop",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "gyroid",
+   "construction_note": "rev3.1: 꽉 찬 외형 + 벽 n줄 + 위/아래 층 + 자이로이드 채움 (SLICER_PROFILES) — 질량 = gyroid_mass() (슬라이서 보정 SLICER_CAL) + modifier 100 %",
+   "fill": 0.05,
+   "wall": null,
+   "module": null,
+   "slicer_profile": {
+    "walls": 3,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "노드 클램프·꼬리 이음(포드·플러그)·방화벽·FC 판·혼. 벽 3~5줄, 인서트·클램프 자리는 modifier 100 %"
+   },
+   "mass_breakdown": {
+    "g": 12.07,
+    "shell_g": 4.71,
+    "infill_g": 0.5,
+    "modifier_g": 6.85,
+    "f_eff": 0.0681,
+    "walls": 3,
+    "top": 5,
+    "bottom": 3
+   },
+   "modifier_mm3": 9731.8,
+   "modifier_stl": "stl/tool_drill_jig_stop__mod100.stl",
+   "orientation": "X",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     -6.0,
+     -25.0,
+     -0.0
+    ],
+    "max": [
+     0.0,
+     25.0,
+     33.25
+    ],
+    "size": [
+     6.0,
+     50.0,
+     33.25
+    ]
+   },
+   "bbox_print": [
+    33.25,
+    50.0,
+    6.0
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 9731.8,
+   "volume_method": "mesh_props",
+   "volume_acc_mm3": 9731.9,
+   "area_mm2": 4505.2,
+   "est_mass_g": 12.1,
+   "hardware": {
+    "screw M3x8 SHCS stop plate -> foot end-face insert (horizontal)": 2
+   },
+   "hardware_detail": [
+    {
+     "kind": "screw",
+     "pos": [
+      -6.0,
+      -17.25,
+      9.0
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "id": "tool_drill_jig_stop-1",
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "screw_len": 8,
+     "head_surface": "outer",
+     "counterbore": [
+      6.0,
+      3.2
+     ],
+     "label": "M3x8 SHCS stop plate -> foot end-face insert (horizontal)",
+     "d": 3.5,
+     "length": 6.0,
+     "engage": 5.2,
+     "head_part": "tool_drill_jig_stop",
+     "insert_part": "tool_drill_jig_foot"
+    },
+    {
+     "kind": "screw",
+     "pos": [
+      -6.0,
+      17.25,
+      9.0
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "id": "tool_drill_jig_stop-2",
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "screw_len": 8,
+     "head_surface": "outer",
+     "counterbore": [
+      6.0,
+      3.2
+     ],
+     "label": "M3x8 SHCS stop plate -> foot end-face insert (horizontal)",
+     "d": 3.5,
+     "length": 6.0,
+     "engage": 5.2,
+     "head_part": "tool_drill_jig_stop",
+     "insert_part": "tool_drill_jig_foot"
+    }
+   ],
+   "stl": "stl/tool_drill_jig_stop.stl",
+   "step": "step/tool_drill_jig_stop.step",
+   "time": "2026-10-11T23:27:01",
+   "meta": {
+    "what": "떼는 끝 멈춤판 (붐 끝면이 닿는 면 = 지그 x 0)",
+    "print": "넓은 면(바깥 면)을 베드에, 100 %",
+    "qty": 1,
+    "module": "parts_small.py",
+    "tool": true,
+    "t_build_s": 1.7,
+    "not_in_airframe_mass": true
+   }
+  },
+  "tool_boom_stand": {
+   "name": "tool_boom_stand",
+   "material": "PLA",
+   "material_name": "PLA",
+   "rho": 1.24,
+   "construction": "gyroid",
+   "construction_note": "rev3.1: 꽉 찬 외형 + 벽 n줄 + 위/아래 층 + 자이로이드 채움 (SLICER_PROFILES) — 질량 = gyroid_mass() (슬라이서 보정 SLICER_CAL) + modifier 100 %",
+   "fill": 0.05,
+   "wall": null,
+   "module": null,
+   "slicer_profile": {
+    "walls": 3,
+    "top": 5,
+    "bottom": 3,
+    "infill": 0.05,
+    "pattern": "gyroid",
+    "note": "노드 클램프·꼬리 이음(포드·플러그)·방화벽·FC 판·혼. 벽 3~5줄, 인서트·클램프 자리는 modifier 100 %"
+   },
+   "mass_breakdown": {
+    "g": 5.71,
+    "shell_g": 4.98,
+    "infill_g": 0.73,
+    "modifier_g": 0.0,
+    "f_eff": 0.0681,
+    "walls": 3,
+    "top": 5,
+    "bottom": 3
+   },
+   "modifier_mm3": 0.0,
+   "modifier_stl": null,
+   "orientation": "Z",
+   "rz": 0.0,
+   "bbox_datum": {
+    "min": [
+     0.0,
+     -25.0,
+     0.0
+    ],
+    "max": [
+     20.0,
+     25.0,
+     16.75
+    ],
+    "size": [
+     20.0,
+     50.0,
+     16.75
+    ]
+   },
+   "bbox_print": [
+    20.0,
+    50.0,
+    16.75
+   ],
+   "bed_limit": [
+    240.0,
+    240.0,
+    240.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 12658.7,
+   "volume_method": "mesh_props",
+   "volume_acc_mm3": 12658.7,
+   "area_mm2": 4153.0,
+   "est_mass_g": 5.7,
+   "hardware": {},
+   "hardware_detail": [],
+   "stl": "stl/tool_boom_stand.stl",
+   "step": "step/tool_boom_stand.step",
+   "time": "2026-10-11T23:27:01",
+   "meta": {
+    "what": "붐 받침 (붐 축 높이 18.5, 지그 발 위와 같음)",
+    "print": "바닥을 베드에, 홈 위",
+    "qty": 2,
+    "module": "parts_small.py",
+    "tool": true,
+    "t_build_s": 1.7,
+    "not_in_airframe_mass": true
+   }
+  }
+ }
+}

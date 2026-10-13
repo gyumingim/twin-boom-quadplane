@@ -1,0 +1,3 @@
+{'inner_body_status': 'Error.NoError', 'rail_nose1': {'all': 7319.4, 'inside_skin': 7007.4}, 'rail_nose2': {'all': 10798.5, 'inside_skin': 10321.8}, 'hatch_A': {'all': 22472.9, 'inside_skin': 8365.3}, 'hatch_B': {'all': 27810.6, 'inside_skin': 10350.4}}
+{'method': 'Oml.section 단면 (외피 링) ∩ 영역 넓이, x 0.25 간격 사다리꼴 적분', 'skin_new_opening': 31894.5, 'skin_old_opening': 16143.0}
+DONE

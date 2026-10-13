@@ -1,0 +1,899 @@
+{
+ "s1_hover": {
+  "THST_HOVER_final": 0.4537604749202728,
+  "hover_window_s": [
+   137.8,
+   212.9
+  ],
+  "hover_ThO_mean": 0.45297673684523404,
+  "hover_curr_A": 56.32053572836316,
+  "hover_volt_V": 24.289759769261916,
+  "hover_lift_pwm_mean": 1660.1870340788073,
+  "ThH_track": [
+   [
+    42.0,
+    0.25
+   ],
+   [
+    53.0,
+    0.25
+   ],
+   [
+    63.0,
+    0.25
+   ],
+   [
+    73.0,
+    0.3
+   ],
+   [
+    83.0,
+    0.395
+   ],
+   [
+    93.0,
+    0.43
+   ],
+   [
+    103.0,
+    0.443
+   ],
+   [
+    114.0,
+    0.448
+   ],
+   [
+    124.0,
+    0.45
+   ],
+   [
+    134.0,
+    0.451
+   ],
+   [
+    144.0,
+    0.452
+   ],
+   [
+    154.0,
+    0.452
+   ],
+   [
+    165.0,
+    0.453
+   ],
+   [
+    175.0,
+    0.453
+   ],
+   [
+    185.0,
+    0.453
+   ],
+   [
+    195.0,
+    0.453
+   ],
+   [
+    205.0,
+    0.453
+   ],
+   [
+    215.0,
+    0.454
+   ],
+   [
+    226.0,
+    0.454
+   ],
+   [
+    236.0,
+    0.454
+   ],
+   [
+    246.0,
+    0.454
+   ]
+  ],
+  "scenario_result": {},
+  "messages": [
+   [
+    42.4,
+    "Throttle armed"
+   ],
+   [
+    42.4,
+    "5dd0021f5faf4041990abe9e0ff91352"
+   ],
+   [
+    42.4,
+    "RC Protocol: UDP"
+   ],
+   [
+    42.4,
+    "New mission"
+   ],
+   [
+    42.4,
+    "New rally"
+   ],
+   [
+    42.4,
+    "New fence"
+   ],
+   [
+    42.4,
+    "QuadPlane Frame: QUAD/X"
+   ],
+   [
+    240.3,
+    "SIM Hit ground at 0.499621 m/s"
+   ],
+   [
+    246.2,
+    "Land complete"
+   ],
+   [
+    246.2,
+    "Throttle disarmed"
+   ]
+  ]
+ },
+ "s2_mission": {
+  "transition": {
+   "start_t": 55.55277,
+   "airspeed_reached_t": 65.752022,
+   "done_t": 70.754187,
+   "t_to_airspeed_s": 10.199251999999994,
+   "t_total_s": 15.201417,
+   "alt_start": 30.265310287475586,
+   "alt_min": 30.265310287475586,
+   "alt_end": 37.453128814697266,
+   "alt_loss_max_m": 0.0,
+   "pusher_ThO_mean": 88.98721708548976,
+   "curr_peak_A": 94.97245025634766,
+   "ground_dist_m": 226.6254752096169
+  },
+  "cruise": {
+   "window": [
+    100.8,
+    213.2
+   ],
+   "airspeed_mean": 21.99951246879279,
+   "ThO_mean": 70.39289934638553,
+   "curr_A": 14.20601602466081,
+   "volt_V": 25.070741653442383,
+   "pitch_deg": 0.16883712660028435
+  },
+  "back_transition": {
+   "t_s": 9.168831000000011,
+   "alt_change_m": 2.0038528442382812,
+   "alt_max_gain_m": 4.504009246826172,
+   "ground_dist_m": 163.1821493934125
+  },
+  "vtol_overshoot_msgs": [
+   "VTOL Overshoot d=3.7 cs=6.0 yerr=-62.6"
+  ],
+  "final_descent_CRt_mean": -0.49758823529411766,
+  "mAh_used_total": 2190.7734375,
+  "flight_s": 271.572994,
+  "scenario_result": {},
+  "messages": [
+   [
+    42.4,
+    "Throttle armed"
+   ],
+   [
+    42.4,
+    "5dd0021f5faf4041990abe9e0ff91352"
+   ],
+   [
+    42.4,
+    "RC Protocol: UDP"
+   ],
+   [
+    42.4,
+    "New mission"
+   ],
+   [
+    42.4,
+    "New rally"
+   ],
+   [
+    42.4,
+    "New fence"
+   ],
+   [
+    42.4,
+    "QuadPlane Frame: QUAD/X"
+   ],
+   [
+    55.6,
+    "Transition started airspeed 0.3"
+   ],
+   [
+    65.8,
+    "Transition airspeed reached 21.0"
+   ],
+   [
+    70.8,
+    "Transition done"
+   ],
+   [
+    88.5,
+    "Reached waypoint #2 dist 72m"
+   ],
+   [
+    118.6,
+    "Reached waypoint #3 dist 74m"
+   ],
+   [
+    162.3,
+    "Reached waypoint #4 dist 74m"
+   ],
+   [
+    192.5,
+    "Reached waypoint #5 dist 74m"
+   ],
+   [
+    218.2,
+    "Reached waypoint #6 dist 73m"
+   ],
+   [
+    218.2,
+    "VTOL approach d=226.2"
+   ],
+   [
+    230.8,
+    "VTOL airbrake v=21.3 d=154 sd=156 h=59.6"
+   ],
+   [
+    234.9,
+    "VTOL position1 v=20.9 d=76.2 h=59.7 dc=17.4"
+   ],
+   [
+    239.0,
+    "VTOL Overshoot d=3.7 cs=6.0 yerr=-62.6"
+   ],
+   [
+    240.0,
+    "VTOL position2 started v=9.0 d=9.5 h=61.6"
+   ],
+   [
+    255.8,
+    "Land descend started"
+   ],
+   [
+    295.7,
+    "Land final started"
+   ],
+   [
+    307.2,
+    "SIM Hit ground at 0.501100 m/s"
+   ],
+   [
+    313.2,
+    "Land complete"
+   ],
+   [
+    313.2,
+    "Throttle disarmed"
+   ]
+  ]
+ },
+ "s3a_batt_act6": {
+  "modes": [
+   [
+    42.5,
+    "AUTO",
+    2
+   ],
+   [
+    110.1,
+    "LOITERALTQLAND",
+    4
+   ],
+   [
+    125.9,
+    "QLAND",
+    46
+   ]
+  ],
+  "assist_active_samples": 0,
+  "airspeed_min_flying": 21.191329956054688,
+  "scenario_result": {
+   "BATT_FS_LOW_ACT": 6,
+   "trigger_t": 110.047,
+   "trigger_dist_m": 821.8028728650811,
+   "trigger_alt": 60.108,
+   "end_t": 162.948,
+   "end_mode": "QLAND",
+   "land_dist_home_m": 671.2472075282918,
+   "log": "/home/system/qpsim_runs/s3a_batt_act6/logs/00000001.BIN"
+  },
+  "messages": [
+   [
+    42.5,
+    "Throttle armed"
+   ],
+   [
+    42.5,
+    "5dd0021f5faf4041990abe9e0ff91352"
+   ],
+   [
+    42.5,
+    "RC Protocol: UDP"
+   ],
+   [
+    42.5,
+    "New mission"
+   ],
+   [
+    42.5,
+    "New rally"
+   ],
+   [
+    42.5,
+    "New fence"
+   ],
+   [
+    42.5,
+    "QuadPlane Frame: QUAD/X"
+   ],
+   [
+    55.7,
+    "Transition started airspeed 0.2"
+   ],
+   [
+    65.9,
+    "Transition airspeed reached 21.1"
+   ],
+   [
+    70.9,
+    "Transition done"
+   ],
+   [
+    88.7,
+    "Reached waypoint #2 dist 72m"
+   ],
+   [
+    110.1,
+    "Battery 1 is low 25.07V used 628 mAh"
+   ],
+   [
+    157.1,
+    "SIM Hit ground at 0.495948 m/s"
+   ]
+  ]
+ },
+ "s3b_batt_act1": {
+  "modes": [
+   [
+    42.4,
+    "AUTO",
+    2
+   ],
+   [
+    110.1,
+    "RTL",
+    4
+   ],
+   [
+    146.4,
+    "QRTL",
+    39
+   ]
+  ],
+  "final_descent_CRt_mean": -0.506696428571428,
+  "assist_active_samples": 45,
+  "assist_first_t": 146.420575,
+  "airspeed_min_flying": 0.37714046239852905,
+  "scenario_result": {
+   "BATT_FS_LOW_ACT": 1,
+   "trigger_t": 110.047,
+   "trigger_dist_m": 823.2263245898282,
+   "trigger_alt": 60.09,
+   "end_t": 232.047,
+   "end_mode": "QRTL",
+   "land_dist_home_m": 0.16818695238056636,
+   "log": "/home/system/qpsim_runs/s3b_batt_act1/logs/00000001.BIN"
+  },
+  "messages": [
+   [
+    42.4,
+    "Throttle armed"
+   ],
+   [
+    42.4,
+    "5dd0021f5faf4041990abe9e0ff91352"
+   ],
+   [
+    42.4,
+    "RC Protocol: UDP"
+   ],
+   [
+    42.4,
+    "New mission"
+   ],
+   [
+    42.4,
+    "New rally"
+   ],
+   [
+    42.4,
+    "New fence"
+   ],
+   [
+    42.4,
+    "QuadPlane Frame: QUAD/X"
+   ],
+   [
+    55.6,
+    "Transition started airspeed 0.5"
+   ],
+   [
+    65.8,
+    "Transition airspeed reached 21.1"
+   ],
+   [
+    70.8,
+    "Transition done"
+   ],
+   [
+    88.6,
+    "Reached waypoint #2 dist 72m"
+   ],
+   [
+    110.1,
+    "Battery 1 is low 25.07V used 629 mAh"
+   ],
+   [
+    146.4,
+    "VTOL airbrake v=22.2 d=129 sd=124 h=60.0"
+   ],
+   [
+    149.0,
+    "VTOL position1 v=20.7 d=75.3 h=59.9 dc=17.3"
+   ],
+   [
+    153.1,
+    "VTOL Overshoot d=0.1 cs=-9.7 yerr=-141.2"
+   ],
+   [
+    153.8,
+    "VTOL position2 started v=9.0 d=7.7 h=60.2"
+   ],
+   [
+    198.6,
+    "Land descend started"
+   ],
+   [
+    214.0,
+    "Land final started"
+   ],
+   [
+    225.6,
+    "SIM Hit ground at 0.497667 m/s"
+   ]
+  ]
+ },
+ "s4_rcloss": {
+  "modes": [
+   [
+    42.6,
+    "QLOITER",
+    2
+   ],
+   [
+    95.7,
+    "QRTL",
+    3
+   ]
+  ],
+  "final_descent_CRt_mean": -0.496792452830189,
+  "assist_active_samples": 0,
+  "airspeed_min_flying": NaN,
+  "scenario_result": {
+   "trigger_t": 94.422,
+   "trigger_dist_m": 65.4486444040464,
+   "trigger_alt": 26.139,
+   "end_t": 147.023,
+   "end_mode": "QRTL",
+   "land_dist_home_m": 0.06352296757872147,
+   "log": "/home/system/qpsim_runs/s4_rcloss/logs/00000001.BIN"
+  },
+  "messages": [
+   [
+    42.6,
+    "Throttle armed"
+   ],
+   [
+    42.6,
+    "5dd0021f5faf4041990abe9e0ff91352"
+   ],
+   [
+    42.6,
+    "RC Protocol: UDP"
+   ],
+   [
+    42.6,
+    "New mission"
+   ],
+   [
+    42.6,
+    "New rally"
+   ],
+   [
+    42.6,
+    "New fence"
+   ],
+   [
+    42.6,
+    "QuadPlane Frame: QUAD/X"
+   ],
+   [
+    95.7,
+    "Throttle failsafe on"
+   ],
+   [
+    95.7,
+    "VTOL position1 d=65.3 r=195.0"
+   ],
+   [
+    95.7,
+    "VTOL Position1 d=65.3"
+   ],
+   [
+    95.7,
+    "RC Short Failsafe: switched to QRTL"
+   ],
+   [
+    95.7,
+    "VTOL Overshoot d=65.3 cs=0.2 yerr=178.9"
+   ],
+   [
+    99.6,
+    "RC Long Failsafe On: switched to QRTL"
+   ],
+   [
+    109.8,
+    "VTOL position2 started v=3.5 d=9.7 h=25.0"
+   ],
+   [
+    113.2,
+    "Land descend started"
+   ],
+   [
+    128.6,
+    "Land final started"
+   ],
+   [
+    140.2,
+    "SIM Hit ground at 0.508546 m/s"
+   ]
+  ]
+ },
+ "s5a_assist18": {
+  "modes": [
+   [
+    42.5,
+    "AUTO",
+    2
+   ],
+   [
+    90.7,
+    "FBWA",
+    2
+   ],
+   [
+    133.3,
+    "QRTL",
+    23
+   ],
+   [
+    161.4,
+    "RTL",
+    2
+   ],
+   [
+    185.4,
+    "QRTL",
+    39
+   ]
+  ],
+  "final_descent_CRt_mean": -0.5023300970873789,
+  "assist_active_samples": 755,
+  "assist_first_t": 103.321155,
+  "airspeed_min_flying": 0.03548363596200943,
+  "scenario_result": {
+   "Q_ASSIST_SPEED": 18,
+   "pullup_t": 101.347,
+   "pullup_alt": 95.194,
+   "pullup_aspd": 22.0068416595459,
+   "min_aspd": 0.062154412269592285,
+   "min_alt": 88.872,
+   "alt_loss_m": 6.322000000000003,
+   "recover_alt": 48.885,
+   "recover_aspd": 5.11675500869751,
+   "end_mode": "QRTL",
+   "land_dist_home_m": 1.191239142719183,
+   "log": "/home/system/qpsim_runs/s5a_assist18/logs/00000001.BIN"
+  },
+  "messages": [
+   [
+    42.5,
+    "Throttle armed"
+   ],
+   [
+    42.5,
+    "5dd0021f5faf4041990abe9e0ff91352"
+   ],
+   [
+    42.5,
+    "RC Protocol: UDP"
+   ],
+   [
+    42.5,
+    "New mission"
+   ],
+   [
+    42.5,
+    "New rally"
+   ],
+   [
+    42.5,
+    "New fence"
+   ],
+   [
+    42.5,
+    "QuadPlane Frame: QUAD/X"
+   ],
+   [
+    55.7,
+    "Transition started airspeed 0.8"
+   ],
+   [
+    66.7,
+    "Transition airspeed reached 21.0"
+   ],
+   [
+    71.7,
+    "Transition done"
+   ],
+   [
+    84.8,
+    "Reached waypoint #2 dist 70m"
+   ],
+   [
+    103.3,
+    "Transition started airspeed 17.7"
+   ],
+   [
+    133.3,
+    "Transition failed, exceeded time limit"
+   ],
+   [
+    133.3,
+    "VTOL approach d=748.6"
+   ],
+   [
+    133.3,
+    "VTOL Overshoot d=748.6 cs=-2.2 yerr=147.3"
+   ],
+   [
+    161.4,
+    "Transition started airspeed 5.1"
+   ],
+   [
+    169.4,
+    "Transition airspeed reached 21.1"
+   ],
+   [
+    174.4,
+    "Transition done"
+   ],
+   [
+    185.4,
+    "VTOL airbrake v=24.1 d=144 sd=145 h=55.8"
+   ],
+   [
+    188.1,
+    "VTOL position1 v=21.8 d=83.9 h=56.6 dc=18.1"
+   ],
+   [
+    192.7,
+    "VTOL Overshoot d=0.3 cs=-11.5 yerr=-178.8"
+   ],
+   [
+    193.1,
+    "VTOL position2 started v=9.0 d=3.9 h=58.1"
+   ],
+   [
+    401.6,
+    "Potential VTOL Thrust Loss (2)"
+   ],
+   [
+    439.7,
+    "Land descend started"
+   ],
+   [
+    455.1,
+    "Land final started"
+   ],
+   [
+    466.7,
+    "SIM Hit ground at 0.488244 m/s"
+   ]
+  ]
+ },
+ "s5b_assist0": {
+  "modes": [
+   [
+    42.5,
+    "AUTO",
+    2
+   ],
+   [
+    90.7,
+    "FBWA",
+    2
+   ],
+   [
+    161.4,
+    "RTL",
+    2
+   ]
+  ],
+  "assist_active_samples": 0,
+  "airspeed_min_flying": 13.117086410522461,
+  "scenario_result": {
+   "Q_ASSIST_SPEED": 0,
+   "pullup_t": 101.347,
+   "pullup_alt": 95.53,
+   "pullup_aspd": 21.988140106201172,
+   "min_aspd": 0.13860975205898285,
+   "min_alt": -0.363,
+   "alt_loss_m": 95.893,
+   "recover_alt": 0.217,
+   "recover_aspd": 0.9365649223327637,
+   "end_mode": "RTL",
+   "land_dist_home_m": 994.2733558592425,
+   "log": "/home/system/qpsim_runs/s5b_assist0/logs/00000001.BIN"
+  },
+  "messages": [
+   [
+    42.5,
+    "Throttle armed"
+   ],
+   [
+    42.5,
+    "5dd0021f5faf4041990abe9e0ff91352"
+   ],
+   [
+    42.5,
+    "RC Protocol: UDP"
+   ],
+   [
+    42.5,
+    "New mission"
+   ],
+   [
+    42.5,
+    "New rally"
+   ],
+   [
+    42.5,
+    "New fence"
+   ],
+   [
+    42.5,
+    "QuadPlane Frame: QUAD/X"
+   ],
+   [
+    55.7,
+    "Transition airspeed wait"
+   ],
+   [
+    66.7,
+    "Transition airspeed reached 21.0"
+   ],
+   [
+    71.7,
+    "Transition done"
+   ],
+   [
+    84.7,
+    "Reached waypoint #2 dist 71m"
+   ],
+   [
+    125.7,
+    "SIM Hit ground at 6.521410 m/s"
+   ]
+  ]
+ },
+ "s6_margins": {
+  "hover_full_25V": {
+   "ThO": 0.44992654859826786,
+   "lift_pwm_mean": 1653.9795597484276,
+   "lift_pwm_max": 1661,
+   "volt": 24.529929683322,
+   "curr": 55.77747830890474,
+   "roll_abs_max": 0.17995144426822662,
+   "pitch_abs_max": 0.19517366588115692,
+   "climb_max": 0.01
+  },
+  "hover_low_21V": {
+   "ThO": 0.533699813581282,
+   "lift_pwm_mean": 1781.2619808306708,
+   "lift_pwm_max": 1792,
+   "volt": 20.368736281218354,
+   "curr": 67.1831697817202,
+   "roll_abs_max": 0.17932894825935364,
+   "pitch_abs_max": 0.2316635102033615,
+   "climb_max": 0.01
+  },
+  "climb_full_stick_21V": {
+   "ThO": 0.5658737821321861,
+   "lift_pwm_mean": 1814.388888888889,
+   "lift_pwm_max": 1838,
+   "volt": 20.12074773064975,
+   "curr": 72.02255722572063,
+   "roll_abs_max": 0.31165018677711487,
+   "pitch_abs_max": 0.9179922938346863,
+   "climb_max": 2.69
+  },
+  "hover_wind_8ms": {
+   "ThO": 0.4220356157998623,
+   "lift_pwm_mean": 1610.1859070464768,
+   "lift_pwm_max": 1860,
+   "volt": 24.630276335046645,
+   "curr": 52.64973703343818,
+   "roll_abs_max": 5.574423789978027,
+   "pitch_abs_max": 5.524359226226807,
+   "climb_max": 0.32
+  },
+  "pwm_max_possible": 1950.0,
+  "scenario_result": {
+   "t_full": 101.748,
+   "t_low": 141.847,
+   "t_climb_end": 156.848,
+   "t_wind": 171.947,
+   "t_wind_end": 231.948,
+   "log": "/home/system/qpsim_runs/s6_margins/logs/00000001.BIN"
+  },
+  "messages": [
+   [
+    42.5,
+    "Throttle armed"
+   ],
+   [
+    42.5,
+    "5dd0021f5faf4041990abe9e0ff91352"
+   ],
+   [
+    42.5,
+    "RC Protocol: UDP"
+   ],
+   [
+    42.5,
+    "New mission"
+   ],
+   [
+    42.5,
+    "New rally"
+   ],
+   [
+    42.5,
+    "New fence"
+   ],
+   [
+    42.5,
+    "QuadPlane Frame: QUAD/X"
+   ],
+   [
+    284.7,
+    "SIM Hit ground at 0.317565 m/s"
+   ]
+  ]
+ }
+}

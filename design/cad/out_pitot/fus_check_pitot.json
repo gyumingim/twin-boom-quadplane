@@ -1,0 +1,1021 @@
+{
+ "made": "2026-10-07T18:57:23",
+ "b": 2050,
+ "kernel": "nurbs",
+ "parts": {
+  "fus_nose_1": {
+   "solids": 1,
+   "brep_solids": 1,
+   "valid": true,
+   "open_edges": 0,
+   "stl_bad_edges": 0,
+   "stl": {
+    "n_tri": 310958,
+    "bad_edges": 0,
+    "limits": {
+     "dev_mm": 0.05,
+     "dvol": 0.005,
+     "mesh": [
+      0.01,
+      0.2,
+      "abs",
+      "ForceFaceDeflection"
+     ]
+    },
+    "dev_max_mm": 0.035,
+    "dev_at": [
+     -47.0,
+     -3.3,
+     174.3
+    ],
+    "dev_face": [
+     0,
+     "BSplineSurface"
+    ],
+    "dev_n_over": 0,
+    "vol_stl": 60405.5,
+    "edge_tol": {
+     "max": 0.0025,
+     "n_over": 0,
+     "at": []
+    },
+    "t_s": 11.4,
+    "vol_ref": 60389.0,
+    "dvol": 0.00027,
+    "ok": true,
+    "dev_at_frame": "STL (출력 방향) 좌표",
+    "build_n_tri": 311154
+   },
+   "face_types": {
+    "BSplineSurface": 4,
+    "Plane": 107,
+    "SurfaceOfExtrusion": 18,
+    "Cylinder": 16,
+    "Cone": 8
+   },
+   "inserts_wall_ok": true,
+   "holes_ok": true,
+   "dims": [
+    139.2,
+    150.0,
+    207.1
+   ],
+   "rz": 0,
+   "slack": 32.9,
+   "fits": true,
+   "inserts_bad": null,
+   "mass_g": 74.9,
+   "oml": {
+    "n_out": 0,
+    "max_mm": 0.0,
+    "at": null
+   },
+   "cg_mm": [
+    135.84,
+    -0.01,
+    -9.17
+   ],
+   "construction": "shell",
+   "faces": 153
+  },
+  "fus_nose_2": {
+   "solids": 1,
+   "brep_solids": 1,
+   "valid": true,
+   "open_edges": 0,
+   "stl_bad_edges": 0,
+   "stl": {
+    "n_tri": 279120,
+    "bad_edges": 0,
+    "limits": {
+     "dev_mm": 0.05,
+     "dvol": 0.005,
+     "mesh": [
+      0.01,
+      0.2,
+      "abs",
+      "ForceFaceDeflection"
+     ]
+    },
+    "dev_max_mm": 0.025,
+    "dev_at": [
+     28.0,
+     -74.5,
+     189.7
+    ],
+    "dev_face": [
+     118,
+     "BSplineSurface"
+    ],
+    "dev_n_over": 0,
+    "vol_stl": 102781.6,
+    "edge_tol": {
+     "max": 0.0992,
+     "n_over": 2,
+     "at": [
+      [
+       0.099,
+       [
+        394.9,
+        74.6,
+        -16.0
+       ]
+      ],
+      [
+       0.099,
+       [
+        394.9,
+        -74.6,
+        -16.0
+       ]
+      ]
+     ]
+    },
+    "t_s": 13.9,
+    "vol_ref": 102769.4,
+    "dvol": 0.00012,
+    "ok": true,
+    "dev_at_frame": "STL (출력 방향) 좌표",
+    "build_n_tri": 279066
+   },
+   "face_types": {
+    "BSplineSurface": 4,
+    "Cylinder": 28,
+    "Plane": 234,
+    "Cone": 16,
+    "SurfaceOfExtrusion": 8
+   },
+   "inserts_wall_ok": true,
+   "holes_ok": true,
+   "dims": [
+    171.8,
+    155.7,
+    220.6
+   ],
+   "rz": 0,
+   "slack": 19.4,
+   "fits": true,
+   "inserts_bad": null,
+   "mass_g": 127.4,
+   "oml": {
+    "n_out": 0,
+    "max_mm": 0.0,
+    "at": null
+   },
+   "cg_mm": [
+    332.78,
+    0.0,
+    -16.08
+   ],
+   "construction": "shell",
+   "faces": 290
+  },
+  "fus_centre": {
+   "solids": 1,
+   "brep_solids": 1,
+   "valid": true,
+   "open_edges": 0,
+   "stl_bad_edges": 0,
+   "stl": {
+    "n_tri": 1176326,
+    "bad_edges": 0,
+    "limits": {
+     "dev_mm": 0.05,
+     "dvol": 0.005,
+     "mesh": [
+      0.01,
+      0.2,
+      "abs",
+      "ForceFaceDeflection"
+     ]
+    },
+    "dev_max_mm": 0.035,
+    "dev_at": [
+     37.8,
+     65.3,
+     40.0
+    ],
+    "dev_face": [
+     57,
+     "BSplineSurface"
+    ],
+    "dev_n_over": 0,
+    "vol_stl": 130226.5,
+    "edge_tol": {
+     "max": 0.1989,
+     "n_over": 10,
+     "at": [
+      [
+       0.199,
+       [
+        646.1,
+        -57.1,
+        9.5
+       ]
+      ],
+      [
+       0.155,
+       [
+        423.2,
+        74.5,
+        15.0
+       ]
+      ],
+      [
+       0.155,
+       [
+        423.2,
+        -74.5,
+        15.0
+       ]
+      ],
+      [
+       0.091,
+       [
+        639.6,
+        -58.4,
+        25.8
+       ]
+      ],
+      [
+       0.087,
+       [
+        643.7,
+        57.6,
+        12.1
+       ]
+      ],
+      [
+       0.077,
+       [
+        420.1,
+        74.6,
+        -17.0
+       ]
+      ],
+      [
+       0.077,
+       [
+        420.1,
+        -74.6,
+        -17.0
+       ]
+      ],
+      [
+       0.053,
+       [
+        643.7,
+        57.6,
+        23.2
+       ]
+      ],
+      [
+       0.052,
+       [
+        639.6,
+        -58.4,
+        8.8
+       ]
+      ],
+      [
+       0.051,
+       [
+        639.7,
+        58.4,
+        25.8
+       ]
+      ]
+     ]
+    },
+    "t_s": 48.6,
+    "vol_ref": 130284.2,
+    "dvol": -0.00044,
+    "ok": true,
+    "dev_at_frame": "STL (출력 방향) 좌표",
+    "build_n_tri": 1177116
+   },
+   "face_types": {
+    "BSplineSurface": 14,
+    "Plane": 335,
+    "Cylinder": 68,
+    "SurfaceOfExtrusion": 10,
+    "Cone": 29,
+    "Torus": 2
+   },
+   "inserts_wall_ok": true,
+   "holes_ok": true,
+   "dims": [
+    174.4,
+    235.4,
+    236.4
+   ],
+   "rz": 0,
+   "slack": 3.6,
+   "fits": true,
+   "inserts_bad": null,
+   "mass_g": 161.6,
+   "oml": {
+    "n_out": 0,
+    "max_mm": 0.0,
+    "at": null
+   },
+   "cg_mm": [
+    525.88,
+    0.0,
+    33.53
+   ],
+   "construction": "shell",
+   "faces": 458
+  },
+  "fus_tail": {
+   "solids": 1,
+   "brep_solids": 1,
+   "valid": true,
+   "open_edges": 0,
+   "stl_bad_edges": 0,
+   "stl": {
+    "n_tri": 195974,
+    "bad_edges": 0,
+    "limits": {
+     "dev_mm": 0.05,
+     "dvol": 0.005,
+     "mesh": [
+      0.01,
+      0.2,
+      "abs",
+      "ForceFaceDeflection"
+     ]
+    },
+    "dev_max_mm": 0.025,
+    "dev_at": [
+     2.4,
+     -51.7,
+     93.1
+    ],
+    "dev_face": [
+     15,
+     "BSplineSurface"
+    ],
+    "dev_n_over": 0,
+    "vol_stl": 38795.1,
+    "edge_tol": {
+     "max": 0.0048,
+     "n_over": 0,
+     "at": []
+    },
+    "t_s": 7.0,
+    "vol_ref": 38799.7,
+    "dvol": -0.00012,
+    "ok": true,
+    "dev_at_frame": "STL (출력 방향) 좌표",
+    "build_n_tri": 195944
+   },
+   "face_types": {
+    "BSplineSurface": 12,
+    "Plane": 120,
+    "Cylinder": 14,
+    "Cone": 6
+   },
+   "inserts_wall_ok": true,
+   "holes_ok": true,
+   "dims": [
+    117.8,
+    115.0,
+    129.8
+   ],
+   "rz": 0,
+   "slack": 110.2,
+   "fits": true,
+   "inserts_bad": null,
+   "mass_g": 48.1,
+   "oml": {
+    "n_out": 0,
+    "max_mm": 0.0,
+    "at": null
+   },
+   "cg_mm": [
+    679.19,
+    0.0,
+    12.15
+   ],
+   "construction": "shell",
+   "faces": 152
+  },
+  "fus_joiner_x207_R": {
+   "solids": 1,
+   "brep_solids": 1,
+   "valid": true,
+   "open_edges": 0,
+   "stl_bad_edges": 0,
+   "stl": {
+    "n_tri": 2164,
+    "bad_edges": 0,
+    "limits": {
+     "dev_mm": 0.05,
+     "dvol": 0.005,
+     "mesh": [
+      0.01,
+      0.2,
+      "abs",
+      "ForceFaceDeflection"
+     ]
+    },
+    "dev_max_mm": 0.0153,
+    "dev_at": [
+     -9.5,
+     -6.8,
+     0.5
+    ],
+    "dev_face": [
+     8,
+     "Cone"
+    ],
+    "dev_n_over": 0,
+    "vol_stl": 6078.9,
+    "edge_tol": {
+     "max": 0.0,
+     "n_over": 0,
+     "at": []
+    },
+    "t_s": 0.1,
+    "vol_ref": 6078.0,
+    "dvol": 0.00015,
+    "ok": true,
+    "dev_at_frame": "STL (출력 방향) 좌표",
+    "build_n_tri": 2164
+   },
+   "face_types": {
+    "Plane": 10,
+    "Cone": 4,
+    "Cylinder": 4
+   },
+   "inserts_wall_ok": true,
+   "holes_ok": true,
+   "dims": [
+    27.0,
+    30.0,
+    8.0
+   ],
+   "rz": 0,
+   "slack": 210.0,
+   "fits": true,
+   "inserts_bad": null,
+   "mass_g": 7.5,
+   "oml": {
+    "n_out": 0,
+    "max_mm": 0.0,
+    "at": null
+   },
+   "cg_mm": [
+    207.1,
+    65.74,
+    -1.36
+   ],
+   "construction": "shell",
+   "faces": 18
+  },
+  "fus_joiner_x207_L": {
+   "solids": 1,
+   "brep_solids": 1,
+   "valid": true,
+   "open_edges": 0,
+   "stl_bad_edges": 0,
+   "stl": {
+    "n_tri": 2164,
+    "bad_edges": 0,
+    "limits": {
+     "dev_mm": 0.05,
+     "dvol": 0.005,
+     "mesh": [
+      0.01,
+      0.2,
+      "abs",
+      "ForceFaceDeflection"
+     ]
+    },
+    "dev_max_mm": 0.0153,
+    "dev_at": [
+     -9.5,
+     -6.8,
+     0.5
+    ],
+    "dev_face": [
+     6,
+     "Cone"
+    ],
+    "dev_n_over": 0,
+    "vol_stl": 6078.9,
+    "edge_tol": {
+     "max": 0.0,
+     "n_over": 0,
+     "at": []
+    },
+    "t_s": 0.1,
+    "vol_ref": 6078.0,
+    "dvol": 0.00015,
+    "ok": true,
+    "dev_at_frame": "STL (출력 방향) 좌표",
+    "build_n_tri": 2164
+   },
+   "face_types": {
+    "Plane": 10,
+    "Cone": 4,
+    "Cylinder": 4
+   },
+   "inserts_wall_ok": true,
+   "holes_ok": true,
+   "dims": [
+    27.0,
+    30.0,
+    8.0
+   ],
+   "rz": 0,
+   "slack": 210.0,
+   "fits": true,
+   "inserts_bad": null,
+   "mass_g": 7.5,
+   "oml": {
+    "n_out": 0,
+    "max_mm": 0.0,
+    "at": null
+   },
+   "cg_mm": [
+    207.1,
+    -65.74,
+    -1.36
+   ],
+   "construction": "shell",
+   "faces": 18
+  },
+  "fus_joiner_x207_B": {
+   "solids": 1,
+   "brep_solids": 1,
+   "valid": true,
+   "open_edges": 0,
+   "stl_bad_edges": 0,
+   "stl": {
+    "n_tri": 2164,
+    "bad_edges": 0,
+    "limits": {
+     "dev_mm": 0.05,
+     "dvol": 0.005,
+     "mesh": [
+      0.01,
+      0.2,
+      "abs",
+      "ForceFaceDeflection"
+     ]
+    },
+    "dev_max_mm": 0.0153,
+    "dev_at": [
+     8.1,
+     9.5,
+     0.5
+    ],
+    "dev_face": [
+     5,
+     "Cone"
+    ],
+    "dev_n_over": 0,
+    "vol_stl": 7590.9,
+    "edge_tol": {
+     "max": 0.0,
+     "n_over": 0,
+     "at": []
+    },
+    "t_s": 0.1,
+    "vol_ref": 7590.0,
+    "dvol": 0.00012,
+    "ok": true,
+    "dev_at_frame": "STL (출력 방향) 좌표",
+    "build_n_tri": 2164
+   },
+   "face_types": {
+    "Plane": 10,
+    "Cone": 4,
+    "Cylinder": 4
+   },
+   "inserts_wall_ok": true,
+   "holes_ok": true,
+   "dims": [
+    27.0,
+    37.0,
+    8.0
+   ],
+   "rz": 0,
+   "slack": 203.0,
+   "fits": true,
+   "inserts_bad": null,
+   "mass_g": 9.4,
+   "oml": {
+    "n_out": 0,
+    "max_mm": 0.0,
+    "at": null
+   },
+   "cg_mm": [
+    207.1,
+    0.0,
+    -61.75
+   ],
+   "construction": "shell",
+   "faces": 18
+  },
+  "fus_hatch": {
+   "solids": 1,
+   "brep_solids": 1,
+   "valid": true,
+   "open_edges": 0,
+   "stl_bad_edges": 0,
+   "stl": {
+    "n_tri": 94572,
+    "bad_edges": 0,
+    "limits": {
+     "dev_mm": 0.05,
+     "dvol": 0.005,
+     "mesh": [
+      0.01,
+      0.2,
+      "abs",
+      "ForceFaceDeflection"
+     ]
+    },
+    "dev_max_mm": 0.0242,
+    "dev_at": [
+     0.2,
+     -30.0,
+     138.1
+    ],
+    "dev_face": [
+     90,
+     "BSplineSurface"
+    ],
+    "dev_n_over": 0,
+    "vol_stl": 21332.8,
+    "edge_tol": {
+     "max": 0.0219,
+     "n_over": 0,
+     "at": []
+    },
+    "t_s": 7.8,
+    "vol_ref": 21324.3,
+    "dvol": 0.0004,
+    "ok": true,
+    "dev_at_frame": "STL (출력 방향) 좌표",
+    "build_n_tri": 94572
+   },
+   "face_types": {
+    "BSplineSurface": 11,
+    "Plane": 58,
+    "SurfaceOfExtrusion": 26,
+    "Cylinder": 12
+   },
+   "inserts_wall_ok": null,
+   "holes_ok": true,
+   "dims": [
+    50.8,
+    137.7,
+    229.7
+   ],
+   "rz": 0,
+   "slack": 10.3,
+   "fits": true,
+   "inserts_bad": null,
+   "mass_g": 26.4,
+   "oml": {
+    "n_out": 0,
+    "max_mm": 0.0,
+    "at": null
+   },
+   "cg_mm": [
+    263.47,
+    -0.01,
+    64.13
+   ],
+   "construction": "shell",
+   "faces": 107
+  },
+  "fus_firewall": {
+   "solids": 1,
+   "brep_solids": 1,
+   "valid": true,
+   "open_edges": 0,
+   "stl_bad_edges": 0,
+   "stl": {
+    "n_tri": 19862,
+    "bad_edges": 0,
+    "limits": {
+     "dev_mm": 0.05,
+     "dvol": 0.005,
+     "mesh": [
+      0.01,
+      0.2,
+      "abs",
+      "ForceFaceDeflection"
+     ]
+    },
+    "dev_max_mm": 0.0153,
+    "dev_at": [
+     -9.9,
+     30.3,
+     7.6
+    ],
+    "dev_face": [
+     49,
+     "Cone"
+    ],
+    "dev_n_over": 0,
+    "vol_stl": 21871.9,
+    "edge_tol": {
+     "max": 0.0001,
+     "n_over": 0,
+     "at": []
+    },
+    "t_s": 2.6,
+    "vol_ref": 21874.2,
+    "dvol": -0.00011,
+    "ok": true,
+    "dev_at_frame": "STL (출력 방향) 좌표",
+    "build_n_tri": 19862
+   },
+   "face_types": {
+    "SurfaceOfExtrusion": 5,
+    "Plane": 50,
+    "Cylinder": 5,
+    "Cone": 4
+   },
+   "inserts_wall_ok": true,
+   "holes_ok": true,
+   "dims": [
+    67.8,
+    68.8,
+    15.8
+   ],
+   "rz": 0,
+   "slack": 171.2,
+   "fits": true,
+   "inserts_bad": null,
+   "mass_g": 34.9,
+   "oml": {
+    "n_out": 0,
+    "max_mm": 0.0,
+    "at": null
+   },
+   "cg_mm": [
+    761.27,
+    -0.0,
+    32.37
+   ],
+   "construction": "light",
+   "faces": 64
+  },
+  "fus_fc_plate": {
+   "solids": 1,
+   "brep_solids": 1,
+   "valid": true,
+   "open_edges": 0,
+   "stl_bad_edges": 0,
+   "stl": {
+    "n_tri": 4448,
+    "bad_edges": 0,
+    "limits": {
+     "dev_mm": 0.05,
+     "dvol": 0.005,
+     "mesh": [
+      0.01,
+      0.2,
+      "abs",
+      "ForceFaceDeflection"
+     ]
+    },
+    "dev_max_mm": 0.0153,
+    "dev_at": [
+     -40.3,
+     17.8,
+     48.6
+    ],
+    "dev_face": [
+     70,
+     "Cone"
+    ],
+    "dev_n_over": 0,
+    "vol_stl": 18237.1,
+    "edge_tol": {
+     "max": 0.0,
+     "n_over": 0,
+     "at": []
+    },
+    "t_s": 0.4,
+    "vol_ref": 18251.9,
+    "dvol": -0.00081,
+    "ok": true,
+    "dev_at_frame": "STL (출력 방향) 좌표",
+    "build_n_tri": 4448
+   },
+   "face_types": {
+    "Plane": 66,
+    "Cylinder": 12,
+    "Cone": 4
+   },
+   "inserts_wall_ok": true,
+   "holes_ok": true,
+   "dims": [
+    90.0,
+    68.0,
+    49.1
+   ],
+   "rz": 0,
+   "slack": 150.0,
+   "fits": true,
+   "inserts_bad": null,
+   "mass_g": 21.2,
+   "oml": {
+    "n_out": 0,
+    "max_mm": 0.0,
+    "at": null
+   },
+   "cg_mm": [
+    483.77,
+    0.0,
+    -30.25
+   ],
+   "construction": "light",
+   "faces": 82
+  }
+ },
+ "mass_total_g": 518.9,
+ "mass_total_manifest_g": 497.3,
+ "budget": [
+  320,
+  384
+ ],
+ "interference": {
+  "fus_nose_1 × fus_hatch": {
+   "mm3": 1.0,
+   "thick": 0.002
+  },
+  "fus_nose_2 × fus_hatch": {
+   "mm3": 3.2,
+   "thick": 0.002
+  }
+ },
+ "cut_warn": [],
+ "info": {
+  "kernel": "nurbs",
+  "hatch": {
+   "x": [
+    148.2,
+    378.2
+   ],
+   "z0": 34.5
+  },
+  "battery": {
+   "bat_LWH_used": [
+    215.0,
+    91.0
+   ],
+   "bat_real": [
+    206.0,
+    91.0,
+    61.0
+   ],
+   "x_bat": 263.2,
+   "slide": 45.0,
+   "x_range": [
+    110.7,
+    415.7
+   ],
+   "z_bottom": -57.0,
+   "strap_x": [
+    244.1,
+    317.0
+   ],
+   "z_bottom_why": {
+    "K.bat.z1": -63.0,
+    "gear_boss_or_frame_top": -59.19,
+    "bottom_lap_top": -57.5
+   },
+   "gear_inserts": [
+    {
+     "x": 370.0,
+     "y": -40.0,
+     "z_entry": -69.19,
+     "z_surf": -70.41,
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "x": 370.0,
+     "y": 40.0,
+     "z_entry": -69.19,
+     "z_surf": -70.41,
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "x": 600.0,
+     "y": -40.0,
+     "z_entry": -50.41,
+     "z_surf": -53.24,
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "x": 600.0,
+     "y": 40.0,
+     "z_entry": -50.41,
+     "z_surf": -53.24,
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   ],
+   "fc_plate_top_z": -16.7,
+   "pitot_cable_tabs": [
+    {
+     "x": [
+      441.0,
+      459.0
+     ],
+     "y": [
+      26.0,
+      34.0
+     ],
+     "clip": {
+      "x": [
+       446.27,
+       453.73
+      ],
+      "y": [
+       27.0,
+       33.0
+      ],
+      "z": [
+       -23.99,
+       -18.72
+      ],
+      "seat_center_z": -21.25
+     },
+     "cable_x": 450.0
+    },
+    {
+     "x": [
+      441.0,
+      459.0
+     ],
+     "y": [
+      -34.0,
+      -26.0
+     ],
+     "clip": {
+      "x": [
+       446.27,
+       453.73
+      ],
+      "y": [
+       -33.0,
+       -27.0
+      ],
+      "z": [
+       -23.99,
+       -18.72
+      ],
+      "seat_center_z": -21.25
+     },
+     "cable_x": 450.0
+    }
+   ]
+  },
+  "t_build_s": 251.9,
+  "grid_n": 184,
+  "refined": 27,
+  "op_warn": [],
+  "loft_s": {
+   "0.0": 6.6,
+   "0.45": 2.9,
+   "5.2": 2.9,
+   "2.05": 2.8,
+   "3.5": 2.9,
+   "2.0": 3.2,
+   "0.225": 3.5
+  },
+  "t_export_s": 132.8,
+  "t_steps_s": {
+   "mass": 12.4,
+   "check": 34.7,
+   "oml": 8.1,
+   "interference": 0.2
+  },
+  "t_total_s": 440.3
+ }
+}

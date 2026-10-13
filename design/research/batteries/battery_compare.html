@@ -1,0 +1,226 @@
+<title>6S 20Ah 팩 무게 비교</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* layout: spec-sheet — verdict strip, to-scale weight chart, then product cards grouped by chemistry */
+:root {
+  --bg:#f3f5f6; --panel:#ffffff; --ink:#1d2327; --muted:#5d6970; --line:#d6dde1;
+  --ss:#0f7c74; --li:#2f5fb3; --lp:#c2541b; --band:#e9b62a;
+  --f-body:"IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg:#14191c; --panel:#1c2327; --ink:#e7ecee; --muted:#9aa7ae; --line:#2e383d;
+  --ss:#3fb8ac; --li:#7aa2ea; --lp:#ee8a55; --band:#d9a521; color-scheme:dark } }
+:root[data-theme="dark"] {
+  --bg:#14191c; --panel:#1c2327; --ink:#e7ecee; --muted:#9aa7ae; --line:#2e383d;
+  --ss:#3fb8ac; --li:#7aa2ea; --lp:#ee8a55; --band:#d9a521; color-scheme:dark }
+body { background:var(--bg); color:var(--ink); font:15px/1.6 var(--f-body); }
+.wrap { max-width:1080px; margin:0 auto; padding-inline:16px; padding-block:28px 56px; display:flex; flex-direction:column; gap:28px; }
+h1 { font-size:1.7rem; line-height:1.25; margin:0; text-wrap:balance; font-weight:700; }
+.lede { color:var(--muted); margin:6px 0 0; max-width:65ch; }
+.num { font-family:var(--f-mono); font-variant-numeric:tabular-nums; }
+.verdict { background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--band); border-radius:6px; padding:16px 18px; display:grid; gap:6px; }
+.verdict p { margin:0; max-width:75ch; }
+.chart { background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:14px; overflow-x:auto; }
+.chart h2 { font-size:1rem; margin:0 0 6px; }
+svg { width:100%; min-width:520px; height:auto; display:block; }
+line.gl { stroke:var(--line); stroke-width:1; }
+.tick, .lbl, .val { fill:var(--muted); font:12px var(--f-body); }
+.val { fill:var(--ink); font-family:var(--f-mono); }
+.band { fill:var(--band); opacity:.22; }
+.bandlbl { fill:var(--band); font:600 12px var(--f-body); }
+.bar.ss { fill:var(--ss); } .bar.li { fill:var(--li); } .bar.lp { fill:var(--lp); }
+.grp { display:flex; flex-direction:column; gap:12px; }
+.ghead { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 14px; border-bottom:2px solid currentColor; padding-bottom:6px; }
+.ghead h2 { margin:0; font-size:1.2rem; }
+.ghead p { margin:0; color:var(--muted); }
+.ghead.ss { color:var(--ss); } .ghead.li { color:var(--li); } .ghead.lp { color:var(--lp); }
+.ghead.ss h2, .ghead.li h2, .ghead.lp h2 { color:inherit; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:14px; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:6px; overflow:hidden; display:flex; flex-direction:column; min-width:0; }
+.ph { aspect-ratio:4/3; background:#fff; display:grid; place-items:center; border-bottom:1px solid var(--line); max-width:100%; }
+.ph img { width:100%; height:100%; object-fit:contain; }
+.noimg { display:grid; gap:6px; place-items:center; color:#5d6970; font-size:.85rem; }
+.noimg a { color:#2f5fb3; }
+.body { padding:12px 14px 14px; display:flex; flex-direction:column; gap:6px; flex:1; }
+.chip { align-self:flex-start; font-size:.72rem; letter-spacing:.04em; padding:2px 8px; border-radius:99px; color:var(--panel); }
+.card.ss .chip { background:var(--ss); } .card.li .chip { background:var(--li); } .card.lp .chip { background:var(--lp); }
+.card h3 { margin:0; font-size:1rem; line-height:1.35; text-wrap:balance; }
+dl { margin:0; display:grid; gap:2px; }
+dl div { display:grid; grid-template-columns:3.2em 1fr; gap:8px; }
+dt { color:var(--muted); font-size:.85rem; } dd { margin:0; font-size:.88rem; overflow-wrap:anywhere; }
+.note { margin:0; color:var(--muted); font-size:.85rem; }
+.src { margin-top:auto; color:var(--li); font-size:.88rem; text-decoration:none; }
+.src:hover, .src:focus-visible { text-decoration:underline; }
+a:focus-visible { outline:2px solid var(--band); outline-offset:2px; }
+.foot { color:var(--muted); font-size:.85rem; max-width:75ch; }
+</style>
+<main class="wrap">
+  <header>
+    <h1>6S 20000 mAh 팩, 무게로 종류 가려내기</h1>
+    <p class="lede">가지고 있는 6S 20000 mAh 두 개가 어떤 종류인지, 시중 제품 11개와 무게를 나란히 놓고 비교했다. 같은 용량(약 444 Wh)이라도 화학 방식에 따라 무게가 1.5배 가까이 차이 난다.</p>
+  </header>
+  <div class="verdict">
+    <p><b>결론:</b> 시중에서 가장 가벼운 6S 20000 mAh는 <b class="num">1,595 g</b>(MAD 반고체)이다. <b>1.0–1.5 kg 제품은 찾지 못했다.</b></p>
+    <p>무게가 1.6–1.8 kg 근처면 <b>반고체 또는 리튬이온 21700</b>, 2.4 kg 이상이면 <b>LiPo</b>일 가능성이 높다. 라벨의 "Li-ion", "Semi-Solid", "LiPo" 표기나 저울 한 번이면 확정된다.</p>
+  </div>
+  <section class="chart">
+    <h2>무게 비교 (무게가 적힌 제품만, 같은 축척)</h2>
+    <svg viewBox="0 0 640 282" role="img" aria-label="6S 20000~22000 mAh 팩 무게 비교"><line x1="190.0" x2="190.0" y1="20" y2="256" class="gl"/><text x="190.0" y="272" class="tick" text-anchor="middle">0 kg</text><line x1="260.0" x2="260.0" y1="20" y2="256" class="gl"/><text x="260.0" y="272" class="tick" text-anchor="middle">0.5 kg</text><line x1="330.0" x2="330.0" y1="20" y2="256" class="gl"/><text x="330.0" y="272" class="tick" text-anchor="middle">1 kg</text><line x1="400.0" x2="400.0" y1="20" y2="256" class="gl"/><text x="400.0" y="272" class="tick" text-anchor="middle">1.5 kg</text><line x1="470.0" x2="470.0" y1="20" y2="256" class="gl"/><text x="470.0" y="272" class="tick" text-anchor="middle">2 kg</text><line x1="540.0" x2="540.0" y1="20" y2="256" class="gl"/><text x="540.0" y="272" class="tick" text-anchor="middle">2.5 kg</text><line x1="610.0" x2="610.0" y1="20" y2="256" class="gl"/><text x="610.0" y="272" class="tick" text-anchor="middle">3 kg</text><rect x="330.0" y="18" width="70.0" height="236" class="band"/><text x="365.0" y="13" class="bandlbl" text-anchor="middle">말한 무게 1.0–1.5 kg</text><text x="182" y="39" class="lbl" text-anchor="end">MAD 6S 20Ah 반고체</text><rect x="190" y="28" width="223.3" height="16" rx="2" class="bar ss"/><text x="419.3" y="40" class="val">1,595 g</text><text x="182" y="65" class="lbl" text-anchor="end">MaxAmps 6S4P 20000 Li-ion</text><rect x="190" y="54" width="245.0" height="16" rx="2" class="bar li"/><text x="441.0" y="66" class="val">1,750 g</text><text x="182" y="91" class="lbl" text-anchor="end">DOGCOM 21700 6S4P 20000</text><rect x="190" y="80" width="245.0" height="16" rx="2" class="bar li"/><text x="441.0" y="92" class="val">1,750 g</text><text x="182" y="117" class="lbl" text-anchor="end">Topwell 6S4P 20000 21700</text><rect x="190" y="106" width="245.0" height="16" rx="2" class="bar li"/><text x="441.0" y="118" class="val">1,750 g</text><text x="182" y="143" class="lbl" text-anchor="end">WREKD 6S4P Samsung 50S</text><rect x="190" y="132" width="252.0" height="16" rx="2" class="bar li"/><text x="448.0" y="144" class="val">1,800 g</text><text x="182" y="169" class="lbl" text-anchor="end">Tattu 반고체 6S 20000 5C</text><rect x="190" y="158" width="254.8" height="16" rx="2" class="bar ss"/><text x="450.8" y="170" class="val">1,820 g</text><text x="182" y="195" class="lbl" text-anchor="end">Tattu G-Tech 6S 22000 30C</text><rect x="190" y="184" width="344.4" height="16" rx="2" class="bar lp"/><text x="540.4" y="196" class="val">2,460 g</text><text x="182" y="221" class="lbl" text-anchor="end">Tattu 6S 22000 25C LiPo</text><rect x="190" y="210" width="356.2" height="16" rx="2" class="bar lp"/><text x="552.2" y="222" class="val">2,544 g</text></svg>
+  </section>
+  <section class="grp">
+  <header class="ghead ss"><h2>반고체</h2><p><b class="num">약 1.6–1.8 kg</b> · 가벼움 · 방전 5–10C</p></header>
+  <div class="grid"><article class="card ss">
+  <div class="ph"><div class="noimg"><span>사진은 판매 페이지에서</span><a href="https://rcdrone.top/products/mad-6s-20ah-solid-state-lithium-ion-drone-battery" target="_blank" rel="noopener">열기 ↗</a></div></div>
+  <div class="body">
+    <span class="chip">반고체</span>
+    <h3>MAD 6S 20Ah 반고체</h3>
+    <dl>
+      <div><dt>무게</dt><dd class="num">1,595 g</dd></div>
+      <div><dt>용량</dt><dd class="num">20,000 mAh · 444 Wh · 278 Wh/kg</dd></div>
+      <div><dt>방전</dt><dd class="num">—</dd></div>
+    </dl>
+    <p class="note">셀 300 Wh/kg, 시중 최경량</p>
+    <a class="src" href="https://rcdrone.top/products/mad-6s-20ah-solid-state-lithium-ion-drone-battery" target="_blank" rel="noopener">판매 페이지 ↗</a>
+  </div>
+</article><article class="card ss">
+  <div class="ph"><img src="data:," alt="Tattu 반고체 6S 20000 5C 사진" loading="lazy"></div>
+  <div class="body">
+    <span class="chip">반고체</span>
+    <h3>Tattu 반고체 6S 20000 5C</h3>
+    <dl>
+      <div><dt>무게</dt><dd class="num">1,820 g</dd></div>
+      <div><dt>용량</dt><dd class="num">20,000 mAh · 444 Wh · 244 Wh/kg</dd></div>
+      <div><dt>방전</dt><dd class="num">5C (100 A)</dd></div>
+    </dl>
+    <p class="note">192 × 76 × 58 mm, 234 Wh/kg</p>
+    <a class="src" href="https://genstattu.com/tattu-semi-solid-state-20000mah-6s-5c-22-2v-lipo-battery-pack-with-xt90s-plug/" target="_blank" rel="noopener">판매 페이지 ↗</a>
+  </div>
+</article><article class="card ss">
+  <div class="ph"><div class="noimg"><span>사진은 판매 페이지에서</span><a href="https://www.foxtechfpv.com/foxtech-diamond-6s-22000mah-semi-solid-state-li-ion-battery.html" target="_blank" rel="noopener">열기 ↗</a></div></div>
+  <div class="body">
+    <span class="chip">반고체</span>
+    <h3>Foxtech Diamond 6S 22000 반고체</h3>
+    <dl>
+      <div><dt>무게</dt><dd class="num">무게 미기재</dd></div>
+      <div><dt>용량</dt><dd class="num">22,000 mAh · 488 Wh</dd></div>
+      <div><dt>방전</dt><dd class="num">—</dd></div>
+    </dl>
+    <p class="note">무게는 판매 페이지 확인</p>
+    <a class="src" href="https://www.foxtechfpv.com/foxtech-diamond-6s-22000mah-semi-solid-state-li-ion-battery.html" target="_blank" rel="noopener">판매 페이지 ↗</a>
+  </div>
+</article><article class="card ss">
+  <div class="ph"><div class="noimg"><span>사진은 판매 페이지에서</span><a href="https://zeeebattery.com/products/zeee-6s-semi-solid-state-li-ion-battery-22000mah" target="_blank" rel="noopener">열기 ↗</a></div></div>
+  <div class="body">
+    <span class="chip">반고체</span>
+    <h3>Zeee 6S 22000 반고체 10C</h3>
+    <dl>
+      <div><dt>무게</dt><dd class="num">무게 미기재</dd></div>
+      <div><dt>용량</dt><dd class="num">22,000 mAh · 488 Wh</dd></div>
+      <div><dt>방전</dt><dd class="num">10C</dd></div>
+    </dl>
+    <p class="note">무게는 판매 페이지 확인</p>
+    <a class="src" href="https://zeeebattery.com/products/zeee-6s-semi-solid-state-li-ion-battery-22000mah" target="_blank" rel="noopener">판매 페이지 ↗</a>
+  </div>
+</article></div>
+</section><section class="grp">
+  <header class="ghead li"><h2>리튬이온 21700</h2><p><b class="num">약 1.75–1.8 kg</b> · 가벼움 · 방전 낮음</p></header>
+  <div class="grid"><article class="card li">
+  <div class="ph"><div class="noimg"><span>사진은 판매 페이지에서</span><a href="https://maxamps.com/products/li-ion-20000-6s4p-21-6v-battery-pack" target="_blank" rel="noopener">열기 ↗</a></div></div>
+  <div class="body">
+    <span class="chip">리튬이온 21700</span>
+    <h3>MaxAmps 6S4P 20000 Li-ion</h3>
+    <dl>
+      <div><dt>무게</dt><dd class="num">1,750 g</dd></div>
+      <div><dt>용량</dt><dd class="num">20,000 mAh · 444 Wh · 254 Wh/kg</dd></div>
+      <div><dt>방전</dt><dd class="num">—</dd></div>
+    </dl>
+    <p class="note">21700 셀 24개</p>
+    <a class="src" href="https://maxamps.com/products/li-ion-20000-6s4p-21-6v-battery-pack" target="_blank" rel="noopener">판매 페이지 ↗</a>
+  </div>
+</article><article class="card li">
+  <div class="ph"><img src="data:," alt="DOGCOM 21700 6S4P 20000 사진" loading="lazy"></div>
+  <div class="body">
+    <span class="chip">리튬이온 21700</span>
+    <h3>DOGCOM 21700 6S4P 20000</h3>
+    <dl>
+      <div><dt>무게</dt><dd class="num">1,750 g</dd></div>
+      <div><dt>용량</dt><dd class="num">20,000 mAh · 444 Wh · 254 Wh/kg</dd></div>
+      <div><dt>방전</dt><dd class="num">—</dd></div>
+    </dl>
+    <p class="note">21700 셀 24개</p>
+    <a class="src" href="https://dogcombattery.com/products/dogcom-21700-li-ion-battery-20000mah-6s4p-222v" target="_blank" rel="noopener">판매 페이지 ↗</a>
+  </div>
+</article><article class="card li">
+  <div class="ph"><div class="noimg"><span>사진은 판매 페이지에서</span><a href="https://wrekd.com/products/6s4p-21-6v-samsung-50s-20000mah-li-ion-battery-pack" target="_blank" rel="noopener">열기 ↗</a></div></div>
+  <div class="body">
+    <span class="chip">리튬이온 21700</span>
+    <h3>WREKD 6S4P Samsung 50S</h3>
+    <dl>
+      <div><dt>무게</dt><dd class="num">1,800 g</dd></div>
+      <div><dt>용량</dt><dd class="num">20,000 mAh · 444 Wh · 247 Wh/kg</dd></div>
+      <div><dt>방전</dt><dd class="num">—</dd></div>
+    </dl>
+    <p class="note">Samsung 50S 셀</p>
+    <a class="src" href="https://wrekd.com/products/6s4p-21-6v-samsung-50s-20000mah-li-ion-battery-pack" target="_blank" rel="noopener">판매 페이지 ↗</a>
+  </div>
+</article><article class="card li">
+  <div class="ph"><img src="data:," alt="Topwell 6S4P 20000 21700 사진" loading="lazy"></div>
+  <div class="body">
+    <span class="chip">리튬이온 21700</span>
+    <h3>Topwell 6S4P 20000 21700</h3>
+    <dl>
+      <div><dt>무게</dt><dd class="num">1,750 g</dd></div>
+      <div><dt>용량</dt><dd class="num">20,000 mAh · 444 Wh · 254 Wh/kg</dd></div>
+      <div><dt>방전</dt><dd class="num">—</dd></div>
+    </dl>
+    <p class="note">FPV·UAV용</p>
+    <a class="src" href="https://www.topwellpower.com/products/fpv-drone-battery-21700-6s4p-216v-20000mah-li-ion-battery-pack" target="_blank" rel="noopener">판매 페이지 ↗</a>
+  </div>
+</article><article class="card li">
+  <div class="ph"><div class="noimg"><span>사진은 판매 페이지에서</span><a href="https://mpowerlithium.com/products/mpower-6s-20000mah-lithium-ion-battery-for-surveillance-drones" target="_blank" rel="noopener">열기 ↗</a></div></div>
+  <div class="body">
+    <span class="chip">리튬이온 21700</span>
+    <h3>mPower 6S 20000 Li-ion</h3>
+    <dl>
+      <div><dt>무게</dt><dd class="num">무게 미기재</dd></div>
+      <div><dt>용량</dt><dd class="num">20,000 mAh · 444 Wh</dd></div>
+      <div><dt>방전</dt><dd class="num">—</dd></div>
+    </dl>
+    <p class="note">무게는 판매 페이지 확인</p>
+    <a class="src" href="https://mpowerlithium.com/products/mpower-6s-20000mah-lithium-ion-battery-for-surveillance-drones" target="_blank" rel="noopener">판매 페이지 ↗</a>
+  </div>
+</article></div>
+</section><section class="grp">
+  <header class="ghead lp"><h2>LiPo</h2><p><b class="num">약 2.4–2.7 kg</b> · 무거움 · 방전 높음</p></header>
+  <div class="grid"><article class="card lp">
+  <div class="ph"><div class="noimg"><span>사진은 판매 페이지에서</span><a href="https://www.getfpv.com/tattu-22000mah-6s-25c-lipo-battery-5341.html" target="_blank" rel="noopener">열기 ↗</a></div></div>
+  <div class="body">
+    <span class="chip">LiPo</span>
+    <h3>Tattu 6S 22000 25C LiPo</h3>
+    <dl>
+      <div><dt>무게</dt><dd class="num">2,544 g</dd></div>
+      <div><dt>용량</dt><dd class="num">22,000 mAh · 488 Wh · 192 Wh/kg</dd></div>
+      <div><dt>방전</dt><dd class="num">25C</dd></div>
+    </dl>
+    <p class="note">일반 LiPo</p>
+    <a class="src" href="https://www.getfpv.com/tattu-22000mah-6s-25c-lipo-battery-5341.html" target="_blank" rel="noopener">판매 페이지 ↗</a>
+  </div>
+</article><article class="card lp">
+  <div class="ph"><img src="data:," alt="Tattu G-Tech 6S 22000 30C 사진" loading="lazy"></div>
+  <div class="body">
+    <span class="chip">LiPo</span>
+    <h3>Tattu G-Tech 6S 22000 30C</h3>
+    <dl>
+      <div><dt>무게</dt><dd class="num">2,460 g</dd></div>
+      <div><dt>용량</dt><dd class="num">22,000 mAh · 488 Wh · 198 Wh/kg</dd></div>
+      <div><dt>방전</dt><dd class="num">30C</dd></div>
+    </dl>
+    <p class="note">일반 LiPo</p>
+    <a class="src" href="https://genstattu.com/tattu-22-2v-30c-6s-22000mah-lipo-battery-with-xt90-s-plug-for-uav.html" target="_blank" rel="noopener">판매 페이지 ↗</a>
+  </div>
+</article></div>
+</section>
+  <p class="foot">무게·방전율은 각 판매 페이지 표기값(2026-10 기준). Wh = 용량 × 22.2 V 공칭. 사진이 없는 카드는 판매 사이트가 자동 수집을 막아 링크로 대신했다.</p>
+</main>

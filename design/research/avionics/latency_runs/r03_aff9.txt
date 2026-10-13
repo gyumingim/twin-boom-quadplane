@@ -1,0 +1,76 @@
+# r03_aff9 2026-10-13 16:10:17 args: --ez native true --el dur 60000 --ei nice -10 --ei affinity 512 --ez canary true --ei canaryaff 256 --ez dual true --ei dualaff 128
+Unknown command: get-fixed-performance-mode-enabled
+Thermal Status: 0
+	Temperature{mValue=58.4, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=35.9, mType=3, mName=SKIN, mStatus=0}
+	Temperature{mValue=32.8, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=32.1, mType=3, mName=SKIN, mStatus=0}
+	TemperatureThreshold{mType=3, mName=SKIN, mHotThrottlingThresholds=[36.0, 38.0, 40.0, 42.0, 45.0, 60.0, 90.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+RESULT NAME r03_aff9 SUSTAINED requested=false supported=false
+RESULT CONFIG dur_ms=60000 nice=-10(applied) aff=0x200 busy=0 adpf=0 aaudio=0 aaSpinUs=0 aaFrames=0 aaExcl=1 canary=1(aff 0x100) dual=1(aff 0x80)
+RESULT ADPF off
+RESULT AAUDIO off
+RESULT R1 Accel rate=499.9Hz n=29492 lat_ms[p50=1.348 p90=2.240 p99=3.217 p99.9=4.874 max=9.71] >5ms=27 >10ms=0
+RESULT R1 Gyro  rate=499.9Hz n=29492 lat_ms[p50=1.350 p90=2.242 p99=3.225 p99.9=4.874 max=9.71] >5ms=27 >10ms=0
+RESULT R1 ALL   n=58984 lat_ms[p50=1.349 p99=3.221 p99.9=4.874 max=9.71]
+RESULT R1 rxInterval_ms hist: <0.5=5173 0.5-1.5=4489 1.5-2.5=14707 2.5-3.5=6092 3.5-5=1555 5-10=85 10-20=1 >20=0 max=10.26
+RESULT R1 batch(events/read) mean=1.84 max=8 reads=32103
+RESULT R1 SPIKE t=3.264s lat=6.10ms batch=6 spikesInRead=2 loopGap=-1.00ms other=5.54ms canary=0.00ms cpu=9 -> UP
+RESULT R1 SPIKE t=4.312s lat=6.10ms batch=6 spikesInRead=2 loopGap=-1.00ms other=5.46ms canary=0.00ms cpu=9 -> UP
+RESULT R1 SPIKE t=4.398s lat=5.36ms batch=4 spikesInRead=2 loopGap=-1.00ms other=4.71ms canary=0.00ms cpu=9 -> UP
+RESULT R1 SPIKE t=9.661s lat=5.63ms batch=2 spikesInRead=2 loopGap=-1.00ms other=4.72ms canary=0.00ms cpu=9 -> UP
+RESULT R1 SPIKE t=12.018s lat=6.43ms batch=6 spikesInRead=2 loopGap=-1.00ms other=5.83ms canary=0.00ms cpu=9 -> UP
+RESULT R1 SPIKE t=12.746s lat=5.49ms batch=4 spikesInRead=2 loopGap=-1.00ms other=4.83ms canary=0.00ms cpu=9 -> UP
+RESULT R1 SPIKE t=13.418s lat=5.17ms batch=4 spikesInRead=2 loopGap=-1.00ms other=4.05ms canary=0.00ms cpu=9 -> UP
+RESULT R1 SPIKE t=23.583s lat=5.08ms batch=4 spikesInRead=2 loopGap=-1.00ms other=4.50ms canary=0.00ms cpu=9 -> UP
+RESULT R1 SPIKE t=24.313s lat=5.42ms batch=4 spikesInRead=2 loopGap=-1.00ms other=4.82ms canary=0.00ms cpu=9 -> UP
+RESULT R1 SPIKE t=24.675s lat=6.11ms batch=6 spikesInRead=2 loopGap=-1.00ms other=5.36ms canary=0.00ms cpu=9 -> UP
+RESULT R1 SPIKE t=31.506s lat=6.36ms batch=6 spikesInRead=2 loopGap=-1.00ms other=5.70ms canary=0.00ms cpu=9 -> UP
+RESULT R1 SPIKE t=32.068s lat=5.44ms batch=1 spikesInRead=1 loopGap=-1.00ms other=4.58ms canary=0.00ms cpu=9 -> UP
+RESULT R1 SPIKE t=32.068s lat=5.45ms batch=5 spikesInRead=1 loopGap=-1.00ms other=4.60ms canary=0.00ms cpu=9 -> UP
+RESULT R1 SPIKE t=32.086s lat=6.01ms batch=1 spikesInRead=1 loopGap=-1.00ms other=5.13ms canary=0.00ms cpu=9 -> UP
+RESULT R1 SPIKE t=32.086s lat=6.02ms batch=1 spikesInRead=1 loopGap=-1.00ms other=5.14ms canary=0.00ms cpu=9 -> UP
+RESULT R1 SPIKE t=32.110s lat=5.43ms batch=2 spikesInRead=2 loopGap=-1.00ms other=4.66ms canary=0.00ms cpu=9 -> UP
+RESULT R1 SPIKE t=33.732s lat=6.29ms batch=4 spikesInRead=2 loopGap=-1.00ms other=5.67ms canary=0.00ms cpu=9 -> UP
+RESULT R1 SPIKE t=34.008s lat=6.28ms batch=4 spikesInRead=2 loopGap=-1.00ms other=5.63ms canary=0.00ms cpu=9 -> UP
+RESULT R1 SPIKE t=35.760s lat=9.71ms batch=1 spikesInRead=1 loopGap=-1.00ms other=9.21ms canary=0.00ms cpu=9 -> UP
+RESULT R1 SPIKE t=35.760s lat=9.71ms batch=1 spikesInRead=1 loopGap=-1.00ms other=9.22ms canary=0.00ms cpu=9 -> UP
+RESULT R1 SPIKE t=35.762s lat=7.72ms batch=2 spikesInRead=2 loopGap=-1.00ms other=7.22ms canary=0.00ms cpu=9 -> UP
+RESULT R1 SPIKE t=35.764s lat=5.72ms batch=1 spikesInRead=1 loopGap=-1.00ms other=5.23ms canary=0.00ms cpu=9 -> UP
+RESULT R1 SPIKE t=35.764s lat=5.72ms batch=1 spikesInRead=1 loopGap=-1.00ms other=5.23ms canary=0.00ms cpu=9 -> UP
+RESULT R1 SPIKE t=36.074s lat=5.12ms batch=2 spikesInRead=2 loopGap=-1.00ms other=0.34ms canary=0.00ms cpu=9 -> APP
+RESULT R1 SPIKE t=43.404s lat=5.83ms batch=6 spikesInRead=2 loopGap=-1.00ms other=5.78ms canary=0.00ms cpu=5 -> UP
+RESULT R1 SPIKE t=46.011s lat=5.63ms batch=6 spikesInRead=2 loopGap=-1.00ms other=5.59ms canary=0.00ms cpu=5 -> UP
+RESULT R1 SPIKE t=49.916s lat=7.95ms batch=2 spikesInRead=2 loopGap=-1.00ms other=7.85ms canary=0.00ms cpu=5 -> UP
+RESULT R1 SPIKE t=49.918s lat=5.96ms batch=6 spikesInRead=2 loopGap=-1.00ms other=5.87ms canary=0.00ms cpu=5 -> UP
+RESULT R1 SPIKE t=56.377s lat=6.34ms batch=2 spikesInRead=2 loopGap=-1.00ms other=6.25ms canary=0.00ms cpu=6 -> UP
+RESULT R1 SPIKE t=58.082s lat=8.49ms batch=8 spikesInRead=4 loopGap=-1.00ms other=8.45ms canary=0.00ms cpu=4 -> UP
+RESULT R1 SPIKES events=54 episodes=30 verdict APP=1 UP=29 unknown=0 withSYS=0
+RESULT R2 Accel rate=499.9Hz n=29492 lat_ms[p50=0.501 p90=1.304 p99=2.532 p99.9=4.422 max=9.21] >5ms=18 >10ms=0
+RESULT R2 Gyro  rate=499.9Hz n=29492 lat_ms[p50=0.502 p90=1.314 p99=2.568 p99.9=4.422 max=9.22] >5ms=18 >10ms=0
+RESULT R2 ALL   n=58984 lat_ms[p50=0.501 p99=2.543 p99.9=4.422 max=9.22]
+RESULT R2 rxInterval_ms hist: <0.5=3232 0.5-1.5=6584 1.5-2.5=15107 2.5-3.5=6720 3.5-5=378 5-10=80 10-20=1 >20=0 max=10.87
+RESULT R2 batch(events/read) mean=1.84 max=8 reads=32103
+RESULT R2 SPIKE t=3.264s lat=5.54ms batch=6 spikesInRead=2 loopGap=-1.00ms other=6.10ms canary=0.00ms cpu=7 -> UP
+RESULT R2 SPIKE t=4.312s lat=5.46ms batch=6 spikesInRead=2 loopGap=-1.00ms other=6.10ms canary=0.00ms cpu=7 -> UP
+RESULT R2 SPIKE t=12.018s lat=5.83ms batch=6 spikesInRead=2 loopGap=-1.00ms other=6.43ms canary=0.00ms cpu=7 -> UP
+RESULT R2 SPIKE t=24.675s lat=5.36ms batch=6 spikesInRead=2 loopGap=-1.00ms other=6.11ms canary=0.00ms cpu=7 -> UP
+RESULT R2 SPIKE t=31.506s lat=5.70ms batch=6 spikesInRead=2 loopGap=-1.00ms other=6.36ms canary=0.00ms cpu=7 -> UP
+RESULT R2 SPIKE t=32.086s lat=5.13ms batch=1 spikesInRead=1 loopGap=-1.00ms other=6.01ms canary=0.00ms cpu=7 -> UP
+RESULT R2 SPIKE t=32.086s lat=5.14ms batch=1 spikesInRead=1 loopGap=-1.00ms other=6.02ms canary=0.00ms cpu=7 -> UP
+RESULT R2 SPIKE t=33.732s lat=5.67ms batch=4 spikesInRead=2 loopGap=-1.00ms other=6.29ms canary=0.00ms cpu=7 -> UP
+RESULT R2 SPIKE t=34.008s lat=5.63ms batch=4 spikesInRead=2 loopGap=-1.00ms other=6.28ms canary=0.00ms cpu=7 -> UP
+RESULT R2 SPIKE t=35.760s lat=9.21ms batch=1 spikesInRead=1 loopGap=-1.00ms other=9.71ms canary=0.00ms cpu=7 -> UP
+RESULT R2 SPIKE t=35.760s lat=9.22ms batch=1 spikesInRead=1 loopGap=-1.00ms other=9.71ms canary=0.00ms cpu=7 -> UP
+RESULT R2 SPIKE t=35.762s lat=7.22ms batch=2 spikesInRead=2 loopGap=-1.00ms other=7.72ms canary=0.00ms cpu=7 -> UP
+RESULT R2 SPIKE t=35.764s lat=5.23ms batch=1 spikesInRead=1 loopGap=-1.00ms other=5.72ms canary=0.00ms cpu=7 -> UP
+RESULT R2 SPIKE t=35.764s lat=5.23ms batch=1 spikesInRead=1 loopGap=-1.00ms other=5.72ms canary=0.00ms cpu=7 -> UP
+RESULT R2 SPIKE t=43.404s lat=5.78ms batch=6 spikesInRead=2 loopGap=-1.00ms other=5.83ms canary=0.00ms cpu=5 -> UP
+RESULT R2 SPIKE t=46.011s lat=5.59ms batch=6 spikesInRead=2 loopGap=-1.00ms other=5.63ms canary=0.00ms cpu=5 -> UP
+RESULT R2 SPIKE t=49.916s lat=7.85ms batch=2 spikesInRead=2 loopGap=-1.00ms other=7.95ms canary=0.00ms cpu=5 -> UP
+RESULT R2 SPIKE t=49.918s lat=5.87ms batch=6 spikesInRead=2 loopGap=-1.00ms other=5.96ms canary=0.00ms cpu=5 -> UP
+RESULT R2 SPIKE t=56.377s lat=6.25ms batch=2 spikesInRead=2 loopGap=-1.00ms other=6.34ms canary=0.00ms cpu=4 -> UP
+RESULT R2 SPIKE t=58.082s lat=8.45ms batch=8 spikesInRead=4 loopGap=-1.00ms other=8.49ms canary=0.00ms cpu=4 -> UP
+RESULT R2 SPIKES events=36 episodes=20 verdict APP=0 UP=20 unknown=0 withSYS=0
+RESULT CANARY n=59961 overshoot_ms p50=0.093 p99=0.155 p99.9=0.545 max=6.44 >2ms=7
+RESULT RAW /storage/emulated/0/Android/data/com.quadplane.imurate/files/r03_aff9.csv

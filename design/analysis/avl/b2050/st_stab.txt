@@ -1,0 +1,67 @@
+ ---------------------------------------------------------------
+ Vortex Lattice Output -- Total Forces
+
+ Configuration: Quadplane b=2050 (computeDesign snapshot)                   
+     # Surfaces =   2
+     # Strips   =  20
+     # Vortices = 160
+
+  Sref = 0.48175       Cref = 0.23500       Bref =  2.0500    
+  Xref = 0.48600       Yref =  0.0000       Zref = 0.30950E-01
+
+ Standard axis orientation,  X fwd, Z down         
+
+ Run case:  -unnamed-                              
+
+  Alpha =   2.00000     pb/2V =  -0.00000     p'b/2V =  -0.00000
+  Beta  =   0.00000     qc/2V =   0.00000
+  Mach  =     0.000     rb/2V =  -0.00000     r'b/2V =  -0.00000
+
+  CXtot =  -0.00161     Cltot =   0.00000     Cl'tot =   0.00000
+  CYtot =   0.00000     Cmtot =  -0.08424
+  CZtot =  -0.02344     Cntot =   0.00000     Cn'tot =   0.00000
+
+  CLtot =   0.02337
+  CDtot =   0.00242
+  CDvis =   0.00220     CDind = 0.0002214
+  CLff  =   0.02338     CDff  = 0.0002215    | Trefftz
+  CYff  =   0.00000         e =    0.0900    | Plane  
+
+   elevator        =   0.00000
+
+ ---------------------------------------------------------------
+
+ Stability-axis derivatives...
+
+                             alpha                beta
+                  ----------------    ----------------
+ z' force CL |    CLa =   0.668802    CLb =   0.000000
+ y  force CY |    CYa =   0.000000    CYb =  -0.002204
+ x  force CD |    CDa =   0.014246    CDb =   0.000000
+ x' mom.  Cl'|    Cla =   0.000000    Clb =  -0.000218
+ y  mom.  Cm |    Cma =  -2.487567    Cmb =  -0.000000
+ z' mom.  Cn'|    Cna =  -0.000000    Cnb =   0.000935
+
+                     roll rate  p'      pitch rate  q'        yaw rate  r'
+                  ----------------    ----------------    ----------------
+ z' force CL |    CLp =   0.000000    CLq =   5.296478    CLr =   0.000000
+ y  force CY |    CYp =  -0.000437    CYq =   0.000000    CYr =   0.001871
+ x  force CD |    CDp =   0.000000    CDq =  -0.067061    CDr =   0.000000
+ x' mom.  Cl'|    Clp =  -0.005921    Clq =   0.000000    Clr =   0.000668
+ y  mom.  Cm |    Cmp =  -0.000000    Cmq = -19.669741    Cmr =  -0.000000
+ z' mom.  Cn'|    Cnp =   0.000100    Cnq =   0.000000    Cnr =  -0.000868
+
+                  elevator     d01 
+                  ----------------
+ z' force CL |   CLd01 =   0.007514
+ y  force CY |   CYd01 =   0.000000
+ x  force CD |   CDd01 =   0.000161
+ x' mom.  Cl'|   Cld01 =   0.000000
+ y  mom.  Cm |   Cmd01 =  -0.028728
+ z' mom.  Cn'|   Cnd01 =  -0.000000
+ Trefftz drag| CDffd01 =   0.000143
+ span eff.   |    ed01 =  -0.000274
+
+
+
+ Neutral point  Xnp =   1.360067

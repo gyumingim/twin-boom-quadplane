@@ -1,0 +1,86 @@
+diff --git a/libraries/SITL/SIM_Plane.cpp b/libraries/SITL/SIM_Plane.cpp
+index 6a0322c84a..82f7488e1e 100644
+--- a/libraries/SITL/SIM_Plane.cpp
++++ b/libraries/SITL/SIM_Plane.cpp
+@@ -189,6 +189,10 @@ void Plane::load_coeffs(const char *model_json)
+         COFF_FLOAT(deltae_max),
+         COFF_FLOAT(deltar_max),
+         { "CGOffset", &coefficient.CGOffset, VarType::VECTOR3F },
++        COFF_FLOAT(thrust_max_N),
++        COFF_FLOAT(thrust_v0),
++        COFF_FLOAT(thrust_vref),
++        COFF_FLOAT(fwd_current_max_A),
+     };
+ 
+     for (uint8_t i=0; i<ARRAY_SIZE(vars); i++) {
+@@ -499,7 +503,21 @@ void Plane::calculate_forces(const struct sitl_input &input, Vector3f &rot_accel
+     rpm[2] = thrust * 7000;
+     
+     // scale thrust to newtons
+-    thrust *= thrust_scale;
++    if (coefficient.thrust_max_N > 0 && !reverse_thrust && !ice_engine) {
++        // design/sim patch: fixed-pitch prop, rpm ~ throttle*voltage, thrust falls with airspeed
++        const float thr = constrain_float(thrust, 0, 1);
++        const float vref = coefficient.thrust_vref > 0 ? coefficient.thrust_vref : 1.0f;
++        const float vs = coefficient.thrust_vref > 0 ? constrain_float(battery.get_voltage() / vref, 0, 1.5) : 1.0f;
++        // T = Tmax * (vs^2 thr^2 - vs thr V / v0)  (v0 = zero-thrust airspeed at full throttle, full ref voltage)
++        const float v0 = coefficient.thrust_v0 > 0 ? coefficient.thrust_v0 : 1.0e6f;
++        float tn = coefficient.thrust_max_N * (vs*vs*thr*thr - vs*thr*MAX(airspeed, 0.0f)/v0);
++        if (!isfinite(tn) || tn < 0) {
++            tn = 0;
++        }
++        thrust = tn;
++    } else {
++        thrust *= thrust_scale;
++    }
+ 
+     accel_body = Vector3f(thrust, 0, 0) + force;
+     accel_body /= mass;
+diff --git a/libraries/SITL/SIM_Plane.h b/libraries/SITL/SIM_Plane.h
+index 98584f523e..7fb33d409d 100644
+--- a/libraries/SITL/SIM_Plane.h
++++ b/libraries/SITL/SIM_Plane.h
+@@ -89,6 +89,11 @@ protected:
+         // the X CoG offset should be -0.02, but that makes the plane too tail heavy
+         // in manual flight. Adjusted to -0.15 gives reasonable flight
+         Vector3f CGOffset{-0.15, 0, -0.05};
++        // design/sim patch: optional physical pusher model (0 = stock linear thrust_scale model)
++        float thrust_max_N = 0;      // static thrust at full throttle and thrust_vref volts
++        float thrust_v0 = 0;         // airspeed where full-throttle thrust falls to zero, T = Tmax*vs^2*(thr^2 - thr*V/v0)
++        float thrust_vref = 0;       // reference battery voltage for thrust_max_N
++        float fwd_current_max_A = 0; // pusher current at full throttle (I = Imax*thr^3)
+     } default_coefficients;
+ 
+     struct Coefficients coefficient;
+diff --git a/libraries/SITL/SIM_QuadPlane.cpp b/libraries/SITL/SIM_QuadPlane.cpp
+index 924e1af4be..348eb9919c 100644
+--- a/libraries/SITL/SIM_QuadPlane.cpp
++++ b/libraries/SITL/SIM_QuadPlane.cpp
+@@ -138,8 +138,6 @@ void QuadPlane::update(const struct sitl_input &input)
+     // estimate voltage and current
+     frame->current_and_voltage(battery_voltage, battery_current);
+ 
+-    battery.set_current(battery_current);
+-
+     float throttle;
+     if (reverse_thrust) {
+         throttle = filtered_servo_angle(input, 2);
+@@ -148,7 +146,17 @@ void QuadPlane::update(const struct sitl_input &input)
+     }
+     // assume 20A at full fwd throttle
+     throttle = fabsf(throttle);
+-    battery_current += 20 * throttle;
++    if (coefficient.fwd_current_max_A > 0) {
++        // design/sim patch: pusher current I = Imax * thr^3 * (V/Vref)^2 (rpm ~ thr*V, power ~ rpm^3),
++        // added before battery.set_current so the pusher also drains / sags the simulated battery
++        const float vref = coefficient.thrust_vref > 0 ? coefficient.thrust_vref : battery_voltage;
++        const float vs = constrain_float(battery_voltage / vref, 0, 1.5);
++        battery_current += coefficient.fwd_current_max_A * throttle * throttle * throttle * vs * vs;
++        battery.set_current(battery_current);
++    } else {
++        battery.set_current(battery_current);
++        battery_current += 20 * throttle;
++    }
+     
+     rot_accel += quad_rot_accel;
+     accel_body += quad_accel_body;

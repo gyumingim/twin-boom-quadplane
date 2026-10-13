@@ -1,0 +1,6 @@
+# CAD 환경 고정 (tools/toolchain.json 과 같은 값). 설치: pip install -r tools/requirements-cad.txt
+# 업그레이드는 리비전 경계에서만 (감사 cad-1 / N11)
+build123d==0.11.1
+cadquery-ocp-novtk==7.9.3.1.1
+numpy>=2.0
+manifold3d==3.5.4   # rev3 동체 외피 메시 불리언 (parts_fus_shell.py, parts_fuselage.py)

@@ -1,655 +1,985 @@
 {
  "inputs": {
-  "b": 1800.0,
-  "mPlane": 2.3,
-  "mVtol": 3.3
+  "b": 2050,
+  "mPlane": 7.7,
+  "mVtol": 9.25
  },
  "out_dir": "C:\\Users\\a3162\\Desktop\\비행기\\design\\cad\\out",
- "build": {},
- "n_parts": 46,
- "n_refs": 26,
+ "build": {
+  "wing": {
+   "rc": 0,
+   "time_s": 68.9,
+   "tail": [
+    "  OK  conduit_mouth_opens_into_plug_zone   [[440.0, 697.0, 84.0], [440.0, 699.0, 81.0]]",
+    "  OK  nose_socket_wall>=1.2                [1.21, [420.5, 745.0, 1]]",
+    "전체 65.5 s. 결과: 모두 통과"
+   ]
+  },
+  "nodes": {
+   "rc": 0,
+   "time_s": 12.9,
+   "tail": [
+    "시편 (out_tools): {'tool_clamp_coupon_upper': (10.59, [24.0, 45.0, 18.5]), 'tool_clamp_coupon_g03_cap': (12.31, [24.0, 45.0, 19.3]), 'tool_clamp_coupon_g08_cap': (12.07, [24.0, 45.0, 18.8]), 'tool_clamp_coupon_g12_cap': (11.87, [24.0, 45.0, 18.4]), 'tool_clamp_coupon_pin_cap': (12.01, [24.0, 45.0, 18.6])}",
+    "정보: {'main': {'groove_mouth_chamfer': 0.3, 'insert_chamfer': 1.0, 'zlow': 68.7, 'lo_range_at_boom_y': [69.0, 69.89], 'boom_groove_d': 25.2, 'boom_od_measured': None, 'split_gap': 1.0, 'residual_gap_est': 0.8, 'low_half_w': 22.5, 'cap_screws': 4, 'spar_step_y': 362.5, 'spar_bore': [25.2, 18.3], 'spar_z': 85.51, 'wall_above_spar_td': 2.75, 'web_boom_spar': 4.81}, 'cap_main': {'end_chamfer': 4.0, 'ztop': 53.5, 'split_gap': 1.0, 'groove_d': 25.2, 'low_half_w': 22.5, 'chamfer': 6.5, 'web_under_groove': 7.0, 'cbore_depth': 5.3, 'torque_Nm': 0.2, 'anti_rot_pin': {'pos': (473.75, 365.0, 41.9), 'd': 3.2, 'len_above_floor': 2.0, 'z_tip': 43.9, 'boom_inner_z': 43.0, 'shear_est_N': 201.0, 'into_boom_mm': 0.9, 'hole_d': 3.5, 'radial_clr': 0.15, 'mod100_r': 3.0, 'shear_note': '세운 핀의 뿌리 전단면 = 층 경계 (층간 전단). 25 MPa 는 층 안 값이라 실제는 더 낮을 수 있음 (추정 120~200 N)'}}, 'rear': {'groove_mouth_chamfer': 0.3, 'insert_chamfer': 1.0, 'zlow': 69.68, 'lo_range_at_boom_y': [69.98, 70.66], 'boom_groove_d': 25.2, 'boom_od_measured': None, 'split_gap': 1.0, 'residual_gap_est': 0.8, 'low_half_w': 22.5, 'cap_screws': 4, 'rear_bore': 10.2, 'rear_z': 81.27, 'web_boom_rear': 8.07}, 'cap_rear': {'end_chamfer': 4.0, 'ztop': 53.5, 'split_gap': 1.0, 'groove_d': 25.2, 'low_half_w': 22.5, 'chamfer': 6.5, 'web_under_groove': 7.0, 'cbore_depth': 5.3, 'torque_Nm': 0.2}, 'spar_rings': {'od': 22.9, 'id': 18.2, 'y_overlap': (287.0, 362.0), 'ring_L': 15.0, 'ring_centre_gap_mm': 60.0, 'Mjoin_Nm': 57.85, 'ring_force_N': 964.1, 'ring_bearing_MPa': 3.57, 'note': '지압 = Mjoin / 고리 중심 간격 / (Ø바깥 스파 × 고리 길이), Mjoin 은 geom 극한값 (추정)'}, 't_build_s': 0.5}",
+    "ALL OK [] total 9.6s"
+   ]
+  },
+  "tail": {
+   "rc": 0,
+   "time_s": 2254.0,
+   "tail": [
+    "꼬리 출력물 394.1 g (export_part) / 394.1 g (셸 메시) (+ modifier 18.2 g) → 관문 412.3 g / 예산 (200, 413) → GATE",
+    "체적계수: {'Vh_cad': 0.6587, 'Vh_geom': 0.6587, 'VhRef': 0.6548, 'Vh_ok': True, 'VvCos2_geom': 0.0458, 'VvT': 0.045, 'Vv_ok': True, 'lh': 874.9, 'Bfc_cad': 617.6, 'ch': 138.0}  나사: {'M3x12': 4, 'M3x8': 24}",
+    "결과: 통과 (2250.7s)"
+   ]
+  },
+  "fuselage": {
+   "rc": 0,
+   "time_s": 805.9,
+   "tail": [
+    "  C:\\Users\\a3162\\Desktop\\비행기\\design\\cad\\out\\img\\fus_rev3_exploded.png",
+    "  C:\\Users\\a3162\\Desktop\\비행기\\design\\cad\\out\\img\\fus_rev3_side_top.png",
+    "끝 802 s"
+   ]
+  },
+  "small": {
+   "rc": 0,
+   "time_s": 25.8,
+   "tail": [
+    "도구 무게 합 126.2 g (기체 무게 아님)",
+    "검사: 도구 모두 유효 · 닫힌 솔리드 1개 · 230 안 · 간섭 0",
+    "전체 22 s"
+   ]
+  }
+ },
+ "n_parts": 85,
+ "n_refs": 33,
  "interf": [],
  "interf_ref": [],
- "n_pairs": 47,
+ "n_pairs": 88,
  "bed": {
-  "tail_stab_L": {
-   "ok": true,
-   "dims": [
-    135.0,
-    13.68,
-    206.07
-   ],
-   "tris": 13558,
-   "slack": 33.9
-  },
-  "tail_stab_C": {
-   "ok": true,
-   "dims": [
-    92.37,
-    13.68,
-    200.0
-   ],
-   "tris": 12278,
-   "slack": 40.0
-  },
-  "tail_stab_R": {
-   "ok": true,
-   "dims": [
-    135.0,
-    13.68,
-    206.07
-   ],
-   "tris": 13558,
-   "slack": 33.9
-  },
-  "tail_elev_L": {
-   "ok": true,
-   "dims": [
-    51.87,
-    9.64,
-    168.5
-   ],
-   "tris": 2378,
-   "slack": 71.5
-  },
-  "tail_elev_C": {
-   "ok": true,
-   "dims": [
-    51.87,
-    28.44,
-    179.0
-   ],
-   "tris": 3980,
-   "slack": 61.0
-  },
-  "tail_elev_R": {
-   "ok": true,
-   "dims": [
-    51.87,
-    9.64,
-    168.5
-   ],
-   "tris": 2378,
-   "slack": 71.5
-  },
   "tail_fin_R": {
    "ok": true,
    "dims": [
-    110.54,
-    13.93,
-    173.45
+    202.89,
+    200.72,
+    233.73
    ],
-   "tris": 22458,
-   "slack": 66.6
+   "tris": 492942,
+   "slack": 6.3
   },
   "tail_rudder_R": {
    "ok": true,
    "dims": [
-    51.52,
-    28.22,
-    167.23
+    73.63,
+    12.11,
+    154.57
    ],
-   "tris": 3204,
-   "slack": 72.8
-  },
-  "tail_joint_R": {
-   "ok": true,
-   "dims": [
-    157.67,
-    26.19,
-    55.8
-   ],
-   "tris": 5912,
-   "slack": 82.3
+   "tris": 5620,
+   "slack": 85.4
   },
   "tail_fin_L": {
    "ok": true,
    "dims": [
-    110.54,
-    13.93,
-    173.45
+    202.89,
+    200.72,
+    233.73
    ],
-   "tris": 22458,
-   "slack": 66.6
+   "tris": 492940,
+   "slack": 6.3
   },
   "tail_rudder_L": {
    "ok": true,
    "dims": [
-    51.52,
-    28.22,
-    167.23
+    73.63,
+    12.11,
+    154.57
    ],
-   "tris": 3204,
-   "slack": 72.8
-  },
-  "tail_joint_L": {
-   "ok": true,
-   "dims": [
-    157.67,
-    26.19,
-    55.8
-   ],
-   "tris": 5912,
-   "slack": 82.3
-  },
-  "node_block_R": {
-   "ok": true,
-   "dims": [
-    46.4,
-    84.0,
-    118.0
-   ],
-   "tris": 14170,
-   "slack": 122.0
-  },
-  "node_block_L": {
-   "ok": true,
-   "dims": [
-    46.4,
-    84.0,
-    118.0
-   ],
-   "tris": 14170,
-   "slack": 122.0
-  },
-  "node_cap_front_R": {
-   "ok": true,
-   "dims": [
-    25.0,
-    37.0,
-    13.8
-   ],
-   "tris": 2492,
-   "slack": 203.0
-  },
-  "node_cap_front_L": {
-   "ok": true,
-   "dims": [
-    25.0,
-    37.0,
-    13.8
-   ],
-   "tris": 2492,
-   "slack": 203.0
+   "tris": 5620,
+   "slack": 85.4
   },
   "node_cap_rear_R": {
    "ok": true,
    "dims": [
-    25.0,
-    37.0,
-    13.8
+    28.0,
+    45.0,
+    18.6
    ],
-   "tris": 2492,
-   "slack": 203.0
+   "tris": 4448,
+   "slack": 195.0
   },
   "node_cap_rear_L": {
    "ok": true,
    "dims": [
-    25.0,
-    37.0,
-    13.8
+    28.0,
+    45.0,
+    18.6
    ],
-   "tris": 2492,
-   "slack": 203.0
-  },
-  "horn_ail": {
-   "ok": true,
-   "dims": [
-    27.5,
-    17.0,
-    27.0
-   ],
-   "tris": 3636,
-   "slack": 212.5
-  },
-  "wing_C1": {
-   "ok": true,
-   "dims": [
-    227.53,
-    66.25,
-    228.0
-   ],
-   "tris": 13254,
-   "slack": 12.0
-  },
-  "wing_C2": {
-   "ok": true,
-   "dims": [
-    227.15,
-    73.37,
-    228.0
-   ],
-   "tris": 33762,
-   "slack": 12.0
-  },
-  "wing_C3": {
-   "ok": true,
-   "dims": [
-    227.73,
-    74.68,
-    228.0
-   ],
-   "tris": 13180,
-   "slack": 12.0
+   "tris": 4448,
+   "slack": 195.0
   },
   "wing_OR1": {
    "ok": true,
    "dims": [
-    182.28,
-    158.25,
-    185.5
+    234.83,
+    33.06,
+    207.3
    ],
-   "tris": 13164,
-   "slack": 54.5
+   "tris": 59930,
+   "slack": 5.2
   },
   "wing_OR2": {
    "ok": true,
    "dims": [
-    174.88,
-    39.62,
-    186.0
+    179.34,
+    33.58,
+    207.4
    ],
-   "tris": 24316,
-   "slack": 54.0
+   "tris": 67418,
+   "slack": 32.6
   },
   "wing_OR3": {
    "ok": true,
    "dims": [
-    180.52,
-    161.22,
-    186.0
+    235.08,
+    34.39,
+    193.8
    ],
-   "tris": 9800,
-   "slack": 54.0
+   "tris": 55868,
+   "slack": 4.9
   },
   "ail_R1": {
    "ok": true,
    "dims": [
-    65.14,
-    25.92,
-    236.81
+    65.08,
+    16.64,
+    185.8
    ],
-   "tris": 1442,
-   "slack": 3.2
+   "tris": 6744,
+   "slack": 54.2
   },
   "ail_R2": {
    "ok": true,
    "dims": [
-    65.36,
-    35.32,
-    239.81
+    65.27,
+    15.45,
+    186.9
    ],
-   "tris": 1992,
-   "slack": 0.2
+   "tris": 9306,
+   "slack": 53.1
   },
   "servo_cover_R": {
    "ok": true,
    "dims": [
-    54.0,
-    50.5,
-    4.4
+    46.8,
+    74.0,
+    5.25
    ],
-   "tris": 6160,
-   "slack": 186.0
+   "tris": 3436,
+   "slack": 166.0
   },
   "wing_OL1": {
    "ok": true,
    "dims": [
-    185.0,
-    154.03,
-    185.5
+    234.83,
+    33.06,
+    207.3
    ],
-   "tris": 13190,
-   "slack": 54.5
+   "tris": 59930,
+   "slack": 5.2
   },
   "wing_OL2": {
    "ok": true,
    "dims": [
-    174.88,
-    39.62,
-    186.0
+    179.34,
+    33.58,
+    207.4
    ],
-   "tris": 24316,
-   "slack": 54.0
+   "tris": 67418,
+   "slack": 32.6
   },
   "wing_OL3": {
    "ok": true,
    "dims": [
-    182.07,
-    160.24,
-    186.0
+    235.08,
+    34.39,
+    193.8
    ],
-   "tris": 9526,
-   "slack": 54.0
+   "tris": 55868,
+   "slack": 4.9
   },
   "ail_L1": {
    "ok": true,
    "dims": [
-    65.14,
-    25.92,
-    236.81
+    65.08,
+    16.64,
+    185.8
    ],
-   "tris": 1442,
-   "slack": 3.2
+   "tris": 6744,
+   "slack": 54.2
   },
   "ail_L2": {
    "ok": true,
    "dims": [
-    65.36,
-    35.32,
-    239.81
+    65.27,
+    15.45,
+    186.9
    ],
-   "tris": 1992,
-   "slack": 0.2
+   "tris": 9306,
+   "slack": 53.1
   },
   "servo_cover_L": {
    "ok": true,
    "dims": [
-    54.0,
-    50.5,
-    4.4
+    46.8,
+    74.0,
+    5.25
    ],
-   "tris": 6160,
-   "slack": 186.0
+   "tris": 3436,
+   "slack": 166.0
   },
-  "gear_foot": {
+  "tail_servo_cover_R": {
    "ok": true,
    "dims": [
-    26.0,
-    41.09,
-    28.3
+    24.3,
+    34.5,
+    5.05
    ],
-   "tris": 3282,
-   "slack": 198.9
+   "tris": 2292,
+   "slack": 205.5
   },
-  "fus_shell_s0": {
+  "tail_boom_plug_R": {
    "ok": true,
    "dims": [
-    108.96,
-    129.21,
-    192.95
+    119.87,
+    22.8,
+    22.0
    ],
-   "tris": 27022,
-   "slack": 47.1
+   "tris": 4184,
+   "slack": 120.1
   },
-  "fus_shell_s1": {
+  "tail_servo_cover_L": {
    "ok": true,
    "dims": [
-    120.82,
-    130.01,
-    196.0
+    24.3,
+    34.5,
+    5.05
    ],
-   "tris": 33366,
-   "slack": 44.0
+   "tris": 2292,
+   "slack": 205.5
   },
-  "fus_shell_s2": {
+  "tail_boom_plug_L": {
    "ok": true,
    "dims": [
-    134.61,
-    165.2,
-    197.0
+    119.87,
+    22.8,
+    22.0
    ],
-   "tris": 65648,
-   "slack": 43.0
+   "tris": 4184,
+   "slack": 120.1
   },
-  "fus_shell_s3": {
+  "wing_CR": {
    "ok": true,
    "dims": [
-    124.26,
-    163.4,
-    196.0
+    234.75,
+    32.92,
+    182.0
    ],
-   "tris": 45602,
-   "slack": 44.0
+   "tris": 31026,
+   "slack": 5.2
   },
-  "fus_hatch_a": {
+  "wing_CL": {
    "ok": true,
    "dims": [
-    51.71,
-    117.4,
-    203.85
+    234.75,
+    32.92,
+    182.0
    ],
-   "tris": 5040,
-   "slack": 36.2
+   "tris": 31026,
+   "slack": 5.2
   },
-  "fus_hatch_b": {
+  "ail_R3": {
    "ok": true,
    "dims": [
-    31.13,
-    117.4,
-    200.7
+    65.39,
+    14.39,
+    174.38
    ],
-   "tris": 6803,
-   "slack": 39.3
+   "tris": 5442,
+   "slack": 65.6
   },
-  "fus_gear_mount_455": {
+  "ail_L3": {
    "ok": true,
    "dims": [
-    102.17,
-    128.14,
-    32.5
+    65.39,
+    14.39,
+    174.38
    ],
-   "tris": 5418,
-   "slack": 111.9
+   "tris": 5442,
+   "slack": 65.6
   },
-  "fus_gear_mount_645": {
+  "node_boom_nose_R": {
    "ok": true,
    "dims": [
-    109.21,
-    137.3,
-    32.5
+    25.0,
+    25.0,
+    29.5
    ],
-   "tris": 8978,
-   "slack": 102.7
+   "tris": 18028,
+   "slack": 210.5
   },
-  "fus_gear_wedge_645": {
+  "node_boom_nose_L": {
    "ok": true,
    "dims": [
-    30.0,
-    83.0,
-    20.86
+    25.0,
+    25.0,
+    29.5
    ],
-   "tris": 1546,
-   "slack": 157.0
+   "tris": 18112,
+   "slack": 210.5
   },
-  "fus_bat_tray": {
+  "tail_rod_cap_R": {
    "ok": true,
    "dims": [
-    232.0,
-    108.85,
+    24.54,
+    26.81,
+    5.12
+   ],
+   "tris": 4302,
+   "slack": 213.2
+  },
+  "tail_rod_cap_L": {
+   "ok": true,
+   "dims": [
+    24.54,
+    26.81,
+    5.12
+   ],
+   "tris": 4288,
+   "slack": 213.2
+  },
+  "node_clamp_main_R": {
+   "ok": true,
+   "dims": [
+    44.0,
+    52.0,
+    47.42
+   ],
+   "tris": 5608,
+   "slack": 188.0
+  },
+  "node_clamp_main_L": {
+   "ok": true,
+   "dims": [
+    44.0,
+    52.0,
+    47.42
+   ],
+   "tris": 5608,
+   "slack": 188.0
+  },
+  "node_cap_main_R": {
+   "ok": true,
+   "dims": [
+    44.0,
+    45.0,
+    18.6
+   ],
+   "tris": 5586,
+   "slack": 195.0
+  },
+  "node_cap_main_L": {
+   "ok": true,
+   "dims": [
+    44.0,
+    45.0,
+    18.6
+   ],
+   "tris": 5586,
+   "slack": 195.0
+  },
+  "node_clamp_rear_R": {
+   "ok": true,
+   "dims": [
+    28.0,
+    45.0,
+    40.64
+   ],
+   "tris": 5142,
+   "slack": 195.0
+  },
+  "node_clamp_rear_L": {
+   "ok": true,
+   "dims": [
+    28.0,
+    45.0,
+    40.64
+   ],
+   "tris": 5142,
+   "slack": 195.0
+  },
+  "horn_ail_R": {
+   "ok": true,
+   "dims": [
+    22.0,
+    8.0,
+    8.59
+   ],
+   "tris": 1954,
+   "slack": 218.0
+  },
+  "horn_ail_L": {
+   "ok": true,
+   "dims": [
+    22.0,
+    8.0,
+    8.59
+   ],
+   "tris": 1954,
+   "slack": 218.0
+  },
+  "horn_rud_R": {
+   "ok": true,
+   "dims": [
+    22.0,
+    8.0,
+    8.58
+   ],
+   "tris": 2014,
+   "slack": 218.0
+  },
+  "horn_rud_L": {
+   "ok": true,
+   "dims": [
+    22.0,
+    8.0,
+    8.58
+   ],
+   "tris": 2014,
+   "slack": 218.0
+  },
+  "wing_NR": {
+   "ok": true,
+   "dims": [
+    234.88,
+    32.96,
+    183.0
+   ],
+   "tris": 46374,
+   "slack": 5.1
+  },
+  "wing_NL": {
+   "ok": true,
+   "dims": [
+    234.88,
+    32.96,
+    183.0
+   ],
+   "tris": 46374,
+   "slack": 5.1
+  },
+  "node_spar_ring_in_R": {
+   "ok": true,
+   "dims": [
+    22.89,
+    22.9,
+    15.0
+   ],
+   "tris": 1008,
+   "slack": 217.1
+  },
+  "node_spar_ring_in_L": {
+   "ok": true,
+   "dims": [
+    22.89,
+    22.9,
+    15.0
+   ],
+   "tris": 1008,
+   "slack": 217.1
+  },
+  "node_spar_ring_out_R": {
+   "ok": true,
+   "dims": [
+    22.89,
+    22.9,
+    15.0
+   ],
+   "tris": 1008,
+   "slack": 217.1
+  },
+  "node_spar_ring_out_L": {
+   "ok": true,
+   "dims": [
+    22.89,
+    22.9,
+    15.0
+   ],
+   "tris": 1008,
+   "slack": 217.1
+  },
+  "pitot_cover_R": {
+   "ok": true,
+   "dims": [
+    33.0,
+    78.4,
     11.0
    ],
-   "tris": 6800,
-   "slack": 8.0
+   "tris": 5896,
+   "slack": 161.6
   },
-  "fus_saddle_fc": {
+  "pitot_cover_L": {
    "ok": true,
    "dims": [
-    165.0,
-    155.94,
-    116.18
+    33.0,
+    78.4,
+    11.0
    ],
-   "tris": 25918,
-   "slack": 75.0
+   "tris": 5896,
+   "slack": 161.6
+  },
+  "gear_elbow_front_low_R": {
+   "ok": true,
+   "dims": [
+    63.0,
+    45.0,
+    62.0
+   ],
+   "tris": 17408,
+   "slack": 177.0
+  },
+  "gear_elbow_front_cap_R": {
+   "ok": true,
+   "dims": [
+    40.0,
+    45.0,
+    16.0
+   ],
+   "tris": 5000,
+   "slack": 195.0
+  },
+  "gear_foot_front_R": {
+   "ok": true,
+   "dims": [
+    60.0,
+    38.35,
+    36.0
+   ],
+   "tris": 16450,
+   "slack": 180.0
+  },
+  "gear_elbow_front_low_L": {
+   "ok": true,
+   "dims": [
+    63.0,
+    45.0,
+    62.0
+   ],
+   "tris": 17408,
+   "slack": 177.0
+  },
+  "gear_elbow_front_cap_L": {
+   "ok": true,
+   "dims": [
+    40.0,
+    45.0,
+    16.0
+   ],
+   "tris": 5000,
+   "slack": 195.0
+  },
+  "gear_foot_front_L": {
+   "ok": true,
+   "dims": [
+    60.0,
+    38.35,
+    36.0
+   ],
+   "tris": 16450,
+   "slack": 180.0
+  },
+  "gear_elbow_rear_low_R": {
+   "ok": true,
+   "dims": [
+    63.0,
+    45.0,
+    62.0
+   ],
+   "tris": 17408,
+   "slack": 177.0
+  },
+  "gear_elbow_rear_cap_R": {
+   "ok": true,
+   "dims": [
+    40.0,
+    45.0,
+    16.0
+   ],
+   "tris": 5000,
+   "slack": 195.0
+  },
+  "gear_foot_rear_R": {
+   "ok": true,
+   "dims": [
+    60.0,
+    38.35,
+    36.0
+   ],
+   "tris": 16450,
+   "slack": 180.0
+  },
+  "gear_elbow_rear_low_L": {
+   "ok": true,
+   "dims": [
+    63.0,
+    45.0,
+    62.0
+   ],
+   "tris": 17408,
+   "slack": 177.0
+  },
+  "gear_elbow_rear_cap_L": {
+   "ok": true,
+   "dims": [
+    40.0,
+    45.0,
+    16.0
+   ],
+   "tris": 5000,
+   "slack": 195.0
+  },
+  "gear_foot_rear_L": {
+   "ok": true,
+   "dims": [
+    60.0,
+    38.35,
+    36.0
+   ],
+   "tris": 16450,
+   "slack": 180.0
+  },
+  "gear_fair_front_R": {
+   "ok": true,
+   "dims": [
+    60.0,
+    19.99,
+    155.0
+   ],
+   "tris": 908,
+   "slack": 85.0
+  },
+  "gear_fair_front_L": {
+   "ok": true,
+   "dims": [
+    60.0,
+    19.99,
+    155.0
+   ],
+   "tris": 908,
+   "slack": 85.0
+  },
+  "gear_fair_rear_R": {
+   "ok": true,
+   "dims": [
+    60.0,
+    19.99,
+    155.0
+   ],
+   "tris": 908,
+   "slack": 85.0
+  },
+  "gear_fair_rear_L": {
+   "ok": true,
+   "dims": [
+    60.0,
+    19.99,
+    155.0
+   ],
+   "tris": 908,
+   "slack": 85.0
+  },
+  "tail_stab_C": {
+   "ok": true,
+   "dims": [
+    102.81,
+    16.8,
+    222.01
+   ],
+   "tris": 16310,
+   "slack": 18.0
+  },
+  "tail_stab_R": {
+   "ok": true,
+   "dims": [
+    102.81,
+    16.8,
+    181.0
+   ],
+   "tris": 22022,
+   "slack": 59.0
+  },
+  "tail_stab_L": {
+   "ok": true,
+   "dims": [
+    102.81,
+    16.8,
+    181.0
+   ],
+   "tris": 22022,
+   "slack": 59.0
+  },
+  "tail_elev_in_R": {
+   "ok": true,
+   "dims": [
+    40.79,
+    9.89,
+    214.35
+   ],
+   "tris": 4084,
+   "slack": 25.7
+  },
+  "tail_elev_in_L": {
+   "ok": true,
+   "dims": [
+    40.79,
+    9.89,
+    214.35
+   ],
+   "tris": 4084,
+   "slack": 25.7
+  },
+  "tail_elev_out_R": {
+   "ok": true,
+   "dims": [
+    40.79,
+    9.89,
+    74.95
+   ],
+   "tris": 2192,
+   "slack": 165.1
+  },
+  "tail_elev_out_L": {
+   "ok": true,
+   "dims": [
+    40.79,
+    9.89,
+    74.95
+   ],
+   "tris": 2192,
+   "slack": 165.1
+  },
+  "tail_servo_cover_ER": {
+   "ok": true,
+   "dims": [
+    24.3,
+    34.5,
+    5.17
+   ],
+   "tris": 2506,
+   "slack": 205.5
+  },
+  "tail_servo_cover_EL": {
+   "ok": true,
+   "dims": [
+    24.3,
+    34.5,
+    5.17
+   ],
+   "tris": 2506,
+   "slack": 205.5
+  },
+  "tail_rod_cap2_R": {
+   "ok": true,
+   "dims": [
+    28.07,
+    28.07,
+    6.97
+   ],
+   "tris": 5332,
+   "slack": 211.9
+  },
+  "tail_rod_cap2_L": {
+   "ok": true,
+   "dims": [
+    28.07,
+    28.07,
+    6.97
+   ],
+   "tris": 5332,
+   "slack": 211.9
+  },
+  "horn_ele_R": {
+   "ok": true,
+   "dims": [
+    22.0,
+    8.0,
+    8.59
+   ],
+   "tris": 2014,
+   "slack": 218.0
+  },
+  "horn_ele_L": {
+   "ok": true,
+   "dims": [
+    22.0,
+    8.0,
+    8.59
+   ],
+   "tris": 2014,
+   "slack": 218.0
+  },
+  "fus_nose_1": {
+   "ok": true,
+   "dims": [
+    97.0,
+    150.0,
+    207.05
+   ],
+   "tris": 226688,
+   "slack": 32.9
+  },
+  "fus_nose_2": {
+   "ok": true,
+   "dims": [
+    172.28,
+    155.73,
+    219.11
+   ],
+   "tris": 285784,
+   "slack": 20.9
+  },
+  "fus_centre": {
+   "ok": true,
+   "dims": [
+    174.38,
+    235.4,
+    236.45
+   ],
+   "tris": 1204172,
+   "slack": 3.6
+  },
+  "fus_tail": {
+   "ok": true,
+   "dims": [
+    122.93,
+    115.93,
+    126.35
+   ],
+   "tris": 203470,
+   "slack": 113.7
+  },
+  "fus_bond_band_x207": {
+   "ok": true,
+   "dims": [
+    90.25,
+    148.8,
+    24.0
+   ],
+   "tris": 7732,
+   "slack": 91.2
+  },
+  "fus_hatch_A": {
+   "ok": true,
+   "dims": [
+    62.41,
+    150.0,
+    200.1
+   ],
+   "tris": 105784,
+   "slack": 39.9
+  },
+  "fus_hatch_B": {
+   "ok": true,
+   "dims": [
+    75.82,
+    150.0,
+    200.5
+   ],
+   "tris": 131878,
+   "slack": 39.5
   },
   "fus_firewall": {
    "ok": true,
    "dims": [
-    59.84,
-    57.84,
-    20.0
+    67.8,
+    68.8,
+    15.84
    ],
-   "tris": 13418,
-   "slack": 180.2
+   "tris": 19862,
+   "slack": 171.2
   }
  },
  "holes": [
   {
-   "part": "fus_gear_wedge_645",
-   "kind": "screw",
-   "label": "M3 기어 볼트 통과",
+   "part": "node_boom_nose_R",
+   "kind": "insert",
+   "label": "M3 insert (boom nose plug, radial from below)",
    "pos": [
-    645.0,
-    -33.5,
-    -52.0
+    -58.0,
+    365.0,
+    43.1
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "node_boom_nose_R",
+   "kind": "screw",
+   "label": "M3x8 SHCS boom nose plug: through Ø3.5 drill in carbon boom bottom (x -58) into plug insert",
+   "pos": [
+    -58.0,
+    365.0,
+    42.0
    ],
    "rec_d": 3.5,
-   "meas_d": 3.5,
-   "probe": "ok",
+   "meas_d": null,
+   "probe": "open",
    "ok": true,
    "errs": []
   },
   {
-   "part": "fus_gear_wedge_645",
-   "kind": "screw",
-   "label": "M3 기어 볼트 통과",
+   "part": "node_boom_nose_L",
+   "kind": "insert",
+   "label": "M3 insert (boom nose plug, radial from below)",
    "pos": [
-    645.0,
-    33.5,
-    -52.0
+    -58.0,
+    -365.0,
+    43.1
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "node_boom_nose_L",
+   "kind": "screw",
+   "label": "M3x8 SHCS boom nose plug: through Ø3.5 drill in carbon boom bottom (x -58) into plug insert",
+   "pos": [
+    -58.0,
+    -365.0,
+    42.0
    ],
    "rec_d": 3.5,
-   "meas_d": 3.5,
-   "probe": "ok",
-   "ok": true,
-   "errs": []
-  },
-  {
-   "part": "tail_elev_L",
-   "kind": "bore",
-   "label": "Ø3 힌지봉 (돎)",
-   "pos": [
-    1322.75,
-    -0.0,
-    236.75
-   ],
-   "rec_d": 3.2,
-   "nominal": 3.0,
    "meas_d": null,
    "probe": "open",
    "ok": true,
    "errs": []
   },
   {
-   "part": "tail_elev_L",
-   "kind": "bore",
-   "label": "Ø3 D컷 토크봉 (평면 2.5)",
-   "pos": [
-    1329.75,
-    -0.0,
-    236.75
-   ],
-   "rec_d": 3.2,
-   "nominal": 3.0,
-   "meas_d": null,
-   "probe": "open",
-   "ok": true,
-   "errs": []
-  },
-  {
-   "part": "tail_elev_R",
-   "kind": "bore",
-   "label": "Ø3 힌지봉 (돎)",
-   "pos": [
-    1322.75,
-    0.0,
-    236.75
-   ],
-   "rec_d": 3.2,
-   "nominal": 3.0,
-   "meas_d": null,
-   "probe": "open",
-   "ok": true,
-   "errs": []
-  },
-  {
-   "part": "tail_elev_R",
-   "kind": "bore",
-   "label": "Ø3 D컷 토크봉 (평면 2.5)",
-   "pos": [
-    1329.75,
-    0.0,
-    236.75
-   ],
-   "rec_d": 3.2,
-   "nominal": 3.0,
-   "meas_d": null,
-   "probe": "open",
-   "ok": true,
-   "errs": []
-  },
-  {
-   "part": "ail_R1",
-   "kind": "bore",
-   "label": "hinge rod Ø3.0 (Ø3.2, free rotation)",
-   "pos": [
-    656.25,
-    360.5,
-    73.4
-   ],
-   "rec_d": 3.2,
-   "nominal": 3.0,
-   "meas_d": 3.2,
-   "probe": "ok",
-   "ok": true,
-   "errs": []
-  },
-  {
-   "part": "ail_R1",
-   "kind": "dowel",
-   "label": "coupling pin Ø3.0x30.0 carbon (both halves turn together)",
-   "pos": [
-    668.25,
-    597.0,
-    83.81
-   ],
-   "rec_d": 3.2,
-   "nominal": 3.0,
-   "meas_d": null,
-   "probe": "open",
-   "ok": true,
-   "errs": []
-  },
-  {
-   "part": "ail_L1",
-   "kind": "bore",
-   "label": "hinge rod Ø3.0 (Ø3.2, free rotation)",
-   "pos": [
-    656.25,
-    -360.5,
-    73.4
-   ],
-   "rec_d": 3.2,
-   "nominal": 3.0,
-   "meas_d": 3.2,
-   "probe": "ok",
-   "ok": true,
-   "errs": []
-  },
-  {
-   "part": "ail_L1",
-   "kind": "dowel",
-   "label": "coupling pin Ø3.0x30.0 carbon (both halves turn together)",
-   "pos": [
-    668.25,
-    -597.0,
-    83.81
-   ],
-   "rec_d": 3.2,
-   "nominal": 3.0,
-   "meas_d": null,
-   "probe": "open",
-   "ok": true,
-   "errs": []
-  },
-  {
-   "part": "node_cap_front_R",
+   "part": "tail_rod_cap2_R",
    "kind": "screw",
-   "label": "M3x8 SHCS (boom clamp)",
+   "label": "M3x8",
    "pos": [
-    538.75,
-    286.0,
-    44.0
+    1396.26,
+    311.11,
+    260.46
    ],
    "rec_d": 3.5,
    "meas_d": 3.5,
@@ -659,13 +989,13 @@
    "errs": []
   },
   {
-   "part": "node_cap_front_R",
+   "part": "tail_rod_cap2_L",
    "kind": "screw",
-   "label": "M3x8 SHCS (boom clamp)",
+   "label": "M3x8",
    "pos": [
-    538.75,
-    314.0,
-    44.0
+    1396.26,
+    -311.11,
+    260.46
    ],
    "rec_d": 3.5,
    "meas_d": 3.5,
@@ -675,13 +1005,13 @@
    "errs": []
   },
   {
-   "part": "node_cap_front_L",
+   "part": "tail_rod_cap_R",
    "kind": "screw",
-   "label": "M3x8 SHCS (boom clamp)",
+   "label": "M3x8",
    "pos": [
-    538.75,
-    -286.0,
-    44.0
+    1345.81,
+    308.45,
+    265.1
    ],
    "rec_d": 3.5,
    "meas_d": 3.5,
@@ -691,13 +1021,301 @@
    "errs": []
   },
   {
-   "part": "node_cap_front_L",
+   "part": "tail_rod_cap_L",
    "kind": "screw",
-   "label": "M3x8 SHCS (boom clamp)",
+   "label": "M3x8",
    "pos": [
-    538.75,
-    -314.0,
-    44.0
+    1345.81,
+    -308.45,
+    265.1
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "servo_cover_R",
+   "kind": "screw",
+   "label": "M3x8 SHCS servo cover (lower surface, head flush)",
+   "pos": [
+    520.76,
+    667.2,
+    70.93
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "servo_cover_R",
+   "kind": "screw",
+   "label": "M3x8 SHCS servo cover (lower surface, head flush)",
+   "pos": [
+    520.74,
+    729.2,
+    71.23
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "servo_cover_L",
+   "kind": "screw",
+   "label": "M3x8 SHCS servo cover (lower surface, head flush)",
+   "pos": [
+    520.76,
+    -667.2,
+    70.93
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "servo_cover_L",
+   "kind": "screw",
+   "label": "M3x8 SHCS servo cover (lower surface, head flush)",
+   "pos": [
+    520.74,
+    -729.2,
+    71.23
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "horn_ail_R",
+   "kind": "insert",
+   "label": "M3 인서트 (혼 바닥, 막힌 6.7) ← 조종면 반대쪽 겉면 M3×8",
+   "pos": [
+    600.85,
+    719.5,
+    79.25
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.601,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "horn_ail_L",
+   "kind": "insert",
+   "label": "M3 인서트 (혼 바닥, 막힌 6.7) ← 조종면 반대쪽 겉면 M3×8",
+   "pos": [
+    600.85,
+    -719.5,
+    79.25
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.601,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "tail_servo_cover_R",
+   "kind": "screw",
+   "label": "M3x8",
+   "pos": [
+    1334.99,
+    335.95,
+    129.86
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "tail_servo_cover_R",
+   "kind": "screw",
+   "label": "M3x8",
+   "pos": [
+    1348.29,
+    336.48,
+    130.0
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "tail_boom_plug_R",
+   "kind": "insert",
+   "label": "pod insert ← tail_pod_R-1",
+   "pos": [
+    1233.23,
+    365.0,
+    43.9
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "tail_boom_plug_R",
+   "kind": "insert",
+   "label": "pod insert ← tail_pod_R-2",
+   "pos": [
+    1343.1,
+    365.0,
+    43.9
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "tail_servo_cover_L",
+   "kind": "screw",
+   "label": "M3x8",
+   "pos": [
+    1334.99,
+    -335.95,
+    129.86
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "tail_servo_cover_L",
+   "kind": "screw",
+   "label": "M3x8",
+   "pos": [
+    1348.29,
+    -336.48,
+    130.0
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "tail_boom_plug_L",
+   "kind": "insert",
+   "label": "pod insert ← tail_pod_L-1",
+   "pos": [
+    1233.23,
+    -365.0,
+    43.9
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "tail_boom_plug_L",
+   "kind": "insert",
+   "label": "pod insert ← tail_pod_L-2",
+   "pos": [
+    1343.1,
+    -365.0,
+    43.9
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "tail_servo_cover_ER",
+   "kind": "screw",
+   "label": "M3x8",
+   "pos": [
+    1368.7,
+    121.0,
+    256.09
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "tail_servo_cover_ER",
+   "kind": "screw",
+   "label": "M3x8",
+   "pos": [
+    1382.0,
+    121.0,
+    256.71
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "tail_servo_cover_EL",
+   "kind": "screw",
+   "label": "M3x8",
+   "pos": [
+    1368.7,
+    -121.0,
+    256.09
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "tail_servo_cover_EL",
+   "kind": "screw",
+   "label": "M3x8",
+   "pos": [
+    1382.0,
+    -121.0,
+    256.71
    ],
    "rec_d": 3.5,
    "meas_d": 3.5,
@@ -709,15 +1327,16 @@
   {
    "part": "node_cap_rear_R",
    "kind": "screw",
-   "label": "M3x8 SHCS (boom clamp)",
+   "label": "M3x20 SHCS boom clamp cap -> node_clamp_rear_R split-face insert (from below, vertical)",
    "pos": [
-    621.0,
-    286.0,
-    44.0
+    549.0,
+    347.0,
+    34.9
    ],
    "rec_d": 3.5,
    "meas_d": 3.5,
    "probe": "ok",
+   "note": "카운터보어 깊이 5.3 (규칙 3.2 보다 깊음 — 설계 의도, meta 참고)",
    "meas_cb_d": 6.0,
    "ok": true,
    "errs": []
@@ -725,15 +1344,33 @@
   {
    "part": "node_cap_rear_R",
    "kind": "screw",
-   "label": "M3x8 SHCS (boom clamp)",
+   "label": "M3x20 SHCS boom clamp cap -> node_clamp_rear_R split-face insert (from below, vertical)",
    "pos": [
-    621.0,
-    314.0,
-    44.0
+    549.0,
+    383.0,
+    34.9
    ],
    "rec_d": 3.5,
    "meas_d": 3.5,
    "probe": "ok",
+   "note": "카운터보어 깊이 5.3 (규칙 3.2 보다 깊음 — 설계 의도, meta 참고)",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "node_cap_rear_R",
+   "kind": "screw",
+   "label": "M3x20 SHCS boom clamp cap -> node_clamp_rear_R split-face insert (from below, vertical)",
+   "pos": [
+    563.0,
+    347.0,
+    34.9
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "note": "카운터보어 깊이 5.3 (규칙 3.2 보다 깊음 — 설계 의도, meta 참고)",
    "meas_cb_d": 6.0,
    "ok": true,
    "errs": []
@@ -741,15 +1378,16 @@
   {
    "part": "node_cap_rear_L",
    "kind": "screw",
-   "label": "M3x8 SHCS (boom clamp)",
+   "label": "M3x20 SHCS boom clamp cap -> node_clamp_rear_R split-face insert (from below, vertical)",
    "pos": [
-    621.0,
-    -286.0,
-    44.0
+    549.0,
+    -347.0,
+    34.9
    ],
    "rec_d": 3.5,
    "meas_d": 3.5,
    "probe": "ok",
+   "note": "카운터보어 깊이 5.3 (규칙 3.2 보다 깊음 — 설계 의도, meta 참고)",
    "meas_cb_d": 6.0,
    "ok": true,
    "errs": []
@@ -757,11 +1395,147 @@
   {
    "part": "node_cap_rear_L",
    "kind": "screw",
-   "label": "M3x8 SHCS (boom clamp)",
+   "label": "M3x20 SHCS boom clamp cap -> node_clamp_rear_R split-face insert (from below, vertical)",
    "pos": [
-    621.0,
-    -314.0,
-    44.0
+    549.0,
+    -383.0,
+    34.9
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "note": "카운터보어 깊이 5.3 (규칙 3.2 보다 깊음 — 설계 의도, meta 참고)",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "node_cap_rear_L",
+   "kind": "screw",
+   "label": "M3x20 SHCS boom clamp cap -> node_clamp_rear_R split-face insert (from below, vertical)",
+   "pos": [
+    563.0,
+    -347.0,
+    34.9
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "note": "카운터보어 깊이 5.3 (규칙 3.2 보다 깊음 — 설계 의도, meta 참고)",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "node_cap_main_R",
+   "kind": "screw",
+   "label": "M3x20 SHCS boom clamp cap -> node_clamp_main_R split-face insert (from below, vertical)",
+   "pos": [
+    458.75,
+    347.0,
+    34.9
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "note": "카운터보어 깊이 5.3 (규칙 3.2 보다 깊음 — 설계 의도, meta 참고)",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "node_cap_main_R",
+   "kind": "screw",
+   "label": "M3x20 SHCS boom clamp cap -> node_clamp_main_R split-face insert (from below, vertical)",
+   "pos": [
+    458.75,
+    383.0,
+    34.9
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "note": "카운터보어 깊이 5.3 (규칙 3.2 보다 깊음 — 설계 의도, meta 참고)",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "node_cap_main_R",
+   "kind": "screw",
+   "label": "M3x20 SHCS boom clamp cap -> node_clamp_main_R split-face insert (from below, vertical)",
+   "pos": [
+    488.75,
+    347.0,
+    34.9
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "note": "카운터보어 깊이 5.3 (규칙 3.2 보다 깊음 — 설계 의도, meta 참고)",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "node_cap_main_L",
+   "kind": "screw",
+   "label": "M3x20 SHCS boom clamp cap -> node_clamp_main_R split-face insert (from below, vertical)",
+   "pos": [
+    458.75,
+    -347.0,
+    34.9
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "note": "카운터보어 깊이 5.3 (규칙 3.2 보다 깊음 — 설계 의도, meta 참고)",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "node_cap_main_L",
+   "kind": "screw",
+   "label": "M3x20 SHCS boom clamp cap -> node_clamp_main_R split-face insert (from below, vertical)",
+   "pos": [
+    458.75,
+    -383.0,
+    34.9
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "note": "카운터보어 깊이 5.3 (규칙 3.2 보다 깊음 — 설계 의도, meta 참고)",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "node_cap_main_L",
+   "kind": "screw",
+   "label": "M3x20 SHCS boom clamp cap -> node_clamp_main_R split-face insert (from below, vertical)",
+   "pos": [
+    488.75,
+    -347.0,
+    34.9
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "note": "카운터보어 깊이 5.3 (규칙 3.2 보다 깊음 — 설계 의도, meta 참고)",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "gear_elbow_front_cap_R",
+   "kind": "screw",
+   "label": "M3x12 leg elbow cap flange -> lower half insert (from top)",
+   "pos": [
+    15.0,
+    347.0,
+    63.0
    ],
    "rec_d": 3.5,
    "meas_d": 3.5,
@@ -771,13 +1545,189 @@
    "errs": []
   },
   {
-   "part": "ail_R2",
-   "kind": "bore",
-   "label": "hinge rod Ø3.0 (Ø3.2, free rotation)",
+   "part": "gear_elbow_front_cap_R",
+   "kind": "screw",
+   "label": "M3x12 leg elbow cap flange -> lower half insert (from top)",
    "pos": [
-    656.25,
-    597.0,
-    84.88
+    15.0,
+    383.0,
+    63.0
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "gear_elbow_front_cap_R",
+   "kind": "screw",
+   "label": "M3x12 leg elbow cap flange -> lower half insert (from top)",
+   "pos": [
+    39.0,
+    347.0,
+    63.0
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "gear_elbow_front_cap_L",
+   "kind": "screw",
+   "label": "M3x12 leg elbow cap flange -> lower half insert (from top)",
+   "pos": [
+    15.0,
+    -347.0,
+    63.0
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "gear_elbow_front_cap_L",
+   "kind": "screw",
+   "label": "M3x12 leg elbow cap flange -> lower half insert (from top)",
+   "pos": [
+    15.0,
+    -383.0,
+    63.0
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "gear_elbow_front_cap_L",
+   "kind": "screw",
+   "label": "M3x12 leg elbow cap flange -> lower half insert (from top)",
+   "pos": [
+    39.0,
+    -347.0,
+    63.0
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "gear_elbow_rear_cap_R",
+   "kind": "screw",
+   "label": "M3x12 leg elbow cap flange -> lower half insert (from top)",
+   "pos": [
+    933.0,
+    347.0,
+    63.0
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "gear_elbow_rear_cap_R",
+   "kind": "screw",
+   "label": "M3x12 leg elbow cap flange -> lower half insert (from top)",
+   "pos": [
+    933.0,
+    383.0,
+    63.0
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "gear_elbow_rear_cap_R",
+   "kind": "screw",
+   "label": "M3x12 leg elbow cap flange -> lower half insert (from top)",
+   "pos": [
+    957.0,
+    347.0,
+    63.0
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "gear_elbow_rear_cap_L",
+   "kind": "screw",
+   "label": "M3x12 leg elbow cap flange -> lower half insert (from top)",
+   "pos": [
+    933.0,
+    -347.0,
+    63.0
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "gear_elbow_rear_cap_L",
+   "kind": "screw",
+   "label": "M3x12 leg elbow cap flange -> lower half insert (from top)",
+   "pos": [
+    933.0,
+    -383.0,
+    63.0
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "gear_elbow_rear_cap_L",
+   "kind": "screw",
+   "label": "M3x12 leg elbow cap flange -> lower half insert (from top)",
+   "pos": [
+    957.0,
+    -347.0,
+    63.0
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "ail_R3",
+   "kind": "bore",
+   "label": "hinge rod Ø3 [확인 필요] (Ø3.2, free rotation), notches at [831.2, 889.6, 948.0]",
+   "pos": [
+    591.25,
+    834.7,
+    83.28
    ],
    "rec_d": 3.2,
    "nominal": 3.0,
@@ -787,13 +1737,13 @@
    "errs": []
   },
   {
-   "part": "ail_R2",
+   "part": "ail_R3",
    "kind": "dowel",
-   "label": "coupling pin Ø3.0x30.0 carbon (both halves turn together)",
+   "label": "coupling pin Ø3x30 carbon, hinge+9 (slip fit Ø3.2)",
    "pos": [
-    668.25,
-    597.0,
-    83.81
+    600.25,
+    834.7,
+    82.62
    ],
    "rec_d": 3.2,
    "nominal": 3.0,
@@ -803,29 +1753,13 @@
    "errs": []
   },
   {
-   "part": "ail_L2",
-   "kind": "bore",
-   "label": "hinge rod Ø3.0 (Ø3.2, free rotation)",
-   "pos": [
-    656.25,
-    -597.0,
-    84.88
-   ],
-   "rec_d": 3.2,
-   "nominal": 3.0,
-   "meas_d": 3.2,
-   "probe": "ok",
-   "ok": true,
-   "errs": []
-  },
-  {
-   "part": "ail_L2",
+   "part": "ail_R3",
    "kind": "dowel",
-   "label": "coupling pin Ø3.0x30.0 carbon (both halves turn together)",
+   "label": "coupling pin Ø3x30 carbon, hinge+20 (slip fit Ø3.2)",
    "pos": [
-    668.25,
-    -597.0,
-    83.81
+    611.25,
+    834.7,
+    81.75
    ],
    "rec_d": 3.2,
    "nominal": 3.0,
@@ -835,493 +1769,13 @@
    "errs": []
   },
   {
-   "part": "tail_joint_R",
+   "part": "ail_L3",
    "kind": "bore",
-   "label": "Ø20 붐 (끝막이 2)",
+   "label": "hinge rod Ø3 [확인 필요] (Ø3.2, free rotation), notches at [831.2, 889.6, 948.0]",
    "pos": [
-    1214.33,
-    300.0,
-    50.0
-   ],
-   "rec_d": 20.2,
-   "nominal": 20.0,
-   "meas_d": 20.2,
-   "probe": "ok",
-   "ok": true,
-   "errs": []
-  },
-  {
-   "part": "tail_joint_R",
-   "kind": "bore",
-   "label": "Ø8 핀 스파 소켓 25",
-   "pos": [
-    1275.5,
-    300.0,
-    87.0
-   ],
-   "rec_d": 8.2,
-   "nominal": 8.0,
-   "meas_d": 8.2,
-   "probe": "ok",
-   "ok": true,
-   "errs": []
-  },
-  {
-   "part": "tail_joint_R",
-   "kind": "screw",
-   "label": "M3×35 조인트→붐→핀 (아래 카운터보어)",
-   "pos": [
-    1240.0,
-    300.0,
-    31.2
-   ],
-   "rec_d": 3.5,
-   "meas_d": 3.5,
-   "probe": "ok",
-   "meas_cb_d": 6.0,
-   "ok": true,
-   "errs": []
-  },
-  {
-   "part": "tail_joint_R",
-   "kind": "screw",
-   "label": "M3×35 조인트→붐→핀 (아래 카운터보어)",
-   "pos": [
-    1290.0,
-    300.0,
-    31.2
-   ],
-   "rec_d": 3.5,
-   "meas_d": 3.5,
-   "probe": "ok",
-   "meas_cb_d": 6.0,
-   "ok": true,
-   "errs": []
-  },
-  {
-   "part": "tail_joint_L",
-   "kind": "bore",
-   "label": "Ø20 붐 (끝막이 2)",
-   "pos": [
-    1214.33,
-    -300.0,
-    50.0
-   ],
-   "rec_d": 20.2,
-   "nominal": 20.0,
-   "meas_d": 20.2,
-   "probe": "ok",
-   "ok": true,
-   "errs": []
-  },
-  {
-   "part": "tail_joint_L",
-   "kind": "bore",
-   "label": "Ø8 핀 스파 소켓 25",
-   "pos": [
-    1275.5,
-    -300.0,
-    87.0
-   ],
-   "rec_d": 8.2,
-   "nominal": 8.0,
-   "meas_d": 8.2,
-   "probe": "ok",
-   "ok": true,
-   "errs": []
-  },
-  {
-   "part": "tail_joint_L",
-   "kind": "screw",
-   "label": "M3×35 조인트→붐→핀 (아래 카운터보어)",
-   "pos": [
-    1240.0,
-    -300.0,
-    31.2
-   ],
-   "rec_d": 3.5,
-   "meas_d": 3.5,
-   "probe": "ok",
-   "meas_cb_d": 6.0,
-   "ok": true,
-   "errs": []
-  },
-  {
-   "part": "tail_joint_L",
-   "kind": "screw",
-   "label": "M3×35 조인트→붐→핀 (아래 카운터보어)",
-   "pos": [
-    1290.0,
-    -300.0,
-    31.2
-   ],
-   "rec_d": 3.5,
-   "meas_d": 3.5,
-   "probe": "ok",
-   "meas_cb_d": 6.0,
-   "ok": true,
-   "errs": []
-  },
-  {
-   "part": "tail_stab_L",
-   "kind": "bore",
-   "label": "Ø10 수평 스파 (|y|≤290, 바깥 조각은 막힘)",
-   "pos": [
-    1275.5,
-    -0.0,
-    236.75
-   ],
-   "rec_d": 10.2,
-   "nominal": 10.0,
-   "meas_d": null,
-   "probe": "open",
-   "ok": true,
-   "errs": []
-  },
-  {
-   "part": "tail_stab_L",
-   "kind": "bore",
-   "label": "Ø3 승강타 힌지봉 (|y|≤289.5)",
-   "pos": [
-    1322.75,
-    -0.0,
-    236.75
-   ],
-   "rec_d": 3.2,
-   "nominal": 3.0,
-   "meas_d": null,
-   "probe": "open",
-   "ok": true,
-   "errs": []
-  },
-  {
-   "part": "tail_stab_L",
-   "kind": "insert",
-   "label": "M3 insert 분할면",
-   "pos": [
-    1252.0,
-    -100.0,
-    236.75
-   ],
-   "rec_d": 4.2,
-   "meas_d": 4.2,
-   "meas_chamfer_d_at_0p3": 5.6,
-   "void_at_6p4": true,
-   "ok": true,
-   "errs": []
-  },
-  {
-   "part": "tail_stab_L",
-   "kind": "insert",
-   "label": "M3 insert 분할면",
-   "pos": [
-    1292.0,
-    -100.0,
-    236.75
-   ],
-   "rec_d": 4.2,
-   "meas_d": 4.2,
-   "meas_chamfer_d_at_0p3": 5.6,
-   "void_at_6p4": true,
-   "ok": true,
-   "errs": []
-  },
-  {
-   "part": "tail_stab_L",
-   "kind": "screw",
-   "label": "M3×16 수평꼬리→핀 (윗면 카운터보어)",
-   "pos": [
-    1252.0,
-    -300.0,
-    242.45
-   ],
-   "rec_d": 3.5,
-   "meas_d": 3.5,
-   "probe": "ok",
-   "meas_cb_d": 6.0,
-   "ok": true,
-   "errs": []
-  },
-  {
-   "part": "tail_stab_L",
-   "kind": "screw",
-   "label": "M3×16 수평꼬리→핀 (윗면 카운터보어)",
-   "pos": [
-    1292.0,
-    -300.0,
-    243.17
-   ],
-   "rec_d": 3.5,
-   "meas_d": 3.5,
-   "probe": "ok",
-   "meas_cb_d": 6.0,
-   "ok": true,
-   "errs": []
-  },
-  {
-   "part": "tail_stab_L",
-   "kind": "bore",
-   "label": "Ø8 핀 스파 소켓 (z 240 까지)",
-   "pos": [
-    1275.5,
-    -300.0,
-    229.0
-   ],
-   "rec_d": 8.2,
-   "nominal": 8.0,
-   "meas_d": 8.2,
-   "probe": "ok",
-   "ok": true,
-   "errs": []
-  },
-  {
-   "part": "tail_stab_R",
-   "kind": "bore",
-   "label": "Ø10 수평 스파 (|y|≤290, 바깥 조각은 막힘)",
-   "pos": [
-    1275.5,
-    0.0,
-    236.75
-   ],
-   "rec_d": 10.2,
-   "nominal": 10.0,
-   "meas_d": null,
-   "probe": "open",
-   "ok": true,
-   "errs": []
-  },
-  {
-   "part": "tail_stab_R",
-   "kind": "bore",
-   "label": "Ø3 승강타 힌지봉 (|y|≤289.5)",
-   "pos": [
-    1322.75,
-    0.0,
-    236.75
-   ],
-   "rec_d": 3.2,
-   "nominal": 3.0,
-   "meas_d": null,
-   "probe": "open",
-   "ok": true,
-   "errs": []
-  },
-  {
-   "part": "tail_stab_R",
-   "kind": "insert",
-   "label": "M3 insert 분할면",
-   "pos": [
-    1252.0,
-    100.0,
-    236.75
-   ],
-   "rec_d": 4.2,
-   "meas_d": 4.2,
-   "meas_chamfer_d_at_0p3": 5.6,
-   "void_at_6p4": true,
-   "ok": true,
-   "errs": []
-  },
-  {
-   "part": "tail_stab_R",
-   "kind": "insert",
-   "label": "M3 insert 분할면",
-   "pos": [
-    1292.0,
-    100.0,
-    236.75
-   ],
-   "rec_d": 4.2,
-   "meas_d": 4.2,
-   "meas_chamfer_d_at_0p3": 5.6,
-   "void_at_6p4": true,
-   "ok": true,
-   "errs": []
-  },
-  {
-   "part": "tail_stab_R",
-   "kind": "screw",
-   "label": "M3×16 수평꼬리→핀 (윗면 카운터보어)",
-   "pos": [
-    1252.0,
-    300.0,
-    242.45
-   ],
-   "rec_d": 3.5,
-   "meas_d": 3.5,
-   "probe": "ok",
-   "meas_cb_d": 6.0,
-   "ok": true,
-   "errs": []
-  },
-  {
-   "part": "tail_stab_R",
-   "kind": "screw",
-   "label": "M3×16 수평꼬리→핀 (윗면 카운터보어)",
-   "pos": [
-    1292.0,
-    300.0,
-    243.17
-   ],
-   "rec_d": 3.5,
-   "meas_d": 3.5,
-   "probe": "ok",
-   "meas_cb_d": 6.0,
-   "ok": true,
-   "errs": []
-  },
-  {
-   "part": "tail_stab_R",
-   "kind": "bore",
-   "label": "Ø8 핀 스파 소켓 (z 240 까지)",
-   "pos": [
-    1275.5,
-    300.0,
-    229.0
-   ],
-   "rec_d": 8.2,
-   "nominal": 8.0,
-   "meas_d": 8.2,
-   "probe": "ok",
-   "ok": true,
-   "errs": []
-  },
-  {
-   "part": "fus_gear_mount_455",
-   "kind": "insert",
-   "label": "M3 인서트 기어 볼트",
-   "pos": [
-    455.0,
-    -33.5,
-    -53.0
-   ],
-   "rec_d": 4.2,
-   "meas_d": 4.2,
-   "meas_chamfer_d_at_0p3": 5.599,
-   "void_at_6p4": true,
-   "ok": true,
-   "errs": []
-  },
-  {
-   "part": "fus_gear_mount_455",
-   "kind": "insert",
-   "label": "M3 인서트 기어 볼트",
-   "pos": [
-    455.0,
-    33.5,
-    -53.0
-   ],
-   "rec_d": 4.2,
-   "meas_d": 4.2,
-   "meas_chamfer_d_at_0p3": 5.599,
-   "void_at_6p4": true,
-   "ok": true,
-   "errs": []
-  },
-  {
-   "part": "gear_foot",
-   "kind": "insert",
-   "label": "M3 insert (발 위)",
-   "pos": [
-    455.0,
-    148.33,
-    -108.42
-   ],
-   "rec_d": 4.2,
-   "meas_d": 4.2,
-   "meas_chamfer_d_at_0p3": 5.599,
-   "void_at_6p4": true,
-   "ok": true,
-   "errs": []
-  },
-  {
-   "part": "gear_foot",
-   "kind": "screw",
-   "label": "M3×16 발 고정 (아래·바깥 카운터보어, 카본판 Ø3.2 관통)",
-   "pos": [
-    455.0,
-    137.94,
-    -126.67
-   ],
-   "rec_d": 3.5,
-   "meas_d": 3.5,
-   "probe": "ok",
-   "meas_cb_d": 6.0,
-   "ok": true,
-   "errs": []
-  },
-  {
-   "part": "fus_gear_mount_645",
-   "kind": "insert",
-   "label": "M3 인서트 기어 볼트",
-   "pos": [
-    645.0,
-    -33.5,
-    -31.06
-   ],
-   "rec_d": 4.2,
-   "meas_d": 4.2,
-   "meas_chamfer_d_at_0p3": 5.599,
-   "void_at_6p4": true,
-   "ok": true,
-   "errs": []
-  },
-  {
-   "part": "fus_gear_mount_645",
-   "kind": "insert",
-   "label": "M3 인서트 기어 볼트",
-   "pos": [
-    645.0,
-    33.5,
-    -31.06
-   ],
-   "rec_d": 4.2,
-   "meas_d": 4.2,
-   "meas_chamfer_d_at_0p3": 5.599,
-   "void_at_6p4": true,
-   "ok": true,
-   "errs": []
-  },
-  {
-   "part": "fus_gear_mount_645",
-   "kind": "bore",
-   "label": "Ø4 롱저론 통과",
-   "pos": [
-    627.5,
-    22.92,
-    29.0
-   ],
-   "rec_d": 4.2,
-   "nominal": 4.0,
-   "meas_d": 4.2,
-   "probe": "ok",
-   "ok": true,
-   "errs": []
-  },
-  {
-   "part": "fus_gear_mount_645",
-   "kind": "bore",
-   "label": "Ø4 롱저론 통과",
-   "pos": [
-    627.5,
-    -22.92,
-    29.0
-   ],
-   "rec_d": 4.2,
-   "nominal": 4.0,
-   "meas_d": 4.2,
-   "probe": "ok",
-   "ok": true,
-   "errs": []
-  },
-  {
-   "part": "tail_elev_C",
-   "kind": "bore",
-   "label": "Ø3 힌지봉 (돎)",
-   "pos": [
-    1322.75,
-    0.0,
-    236.75
+    591.25,
+    -834.7,
+    83.28
    ],
    "rec_d": 3.2,
    "nominal": 3.0,
@@ -1331,13 +1785,13 @@
    "errs": []
   },
   {
-   "part": "tail_elev_C",
-   "kind": "bore",
-   "label": "Ø3 D컷 토크봉 (평면 2.5)",
+   "part": "ail_L3",
+   "kind": "dowel",
+   "label": "coupling pin Ø3x30 carbon, hinge+9 (slip fit Ø3.2)",
    "pos": [
-    1329.75,
-    0.0,
-    236.75
+    600.25,
+    -834.7,
+    82.62
    ],
    "rec_d": 3.2,
    "nominal": 3.0,
@@ -1347,13 +1801,189 @@
    "errs": []
   },
   {
-   "part": "servo_cover_R",
-   "kind": "screw",
-   "label": "M3x10 SHCS (servo cover)",
+   "part": "ail_L3",
+   "kind": "dowel",
+   "label": "coupling pin Ø3x30 carbon, hinge+20 (slip fit Ø3.2)",
    "pos": [
-    607.92,
-    618.98,
-    76.67
+    611.25,
+    -834.7,
+    81.75
+   ],
+   "rec_d": 3.2,
+   "nominal": 3.0,
+   "meas_d": 3.2,
+   "probe": "ok",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "node_clamp_rear_R",
+   "kind": "insert",
+   "label": "M3 insert (clamp split face, cap M3x20 from below)",
+   "pos": [
+    549.0,
+    347.0,
+    54.5
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "node_clamp_rear_R",
+   "kind": "insert",
+   "label": "M3 insert (clamp split face, cap M3x20 from below)",
+   "pos": [
+    549.0,
+    383.0,
+    54.5
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "node_clamp_rear_R",
+   "kind": "insert",
+   "label": "M3 insert (clamp split face, cap M3x20 from below)",
+   "pos": [
+    563.0,
+    347.0,
+    54.5
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "node_clamp_rear_L",
+   "kind": "insert",
+   "label": "M3 insert (clamp split face, cap M3x20 from below)",
+   "pos": [
+    549.0,
+    -347.0,
+    54.5
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "node_clamp_rear_L",
+   "kind": "insert",
+   "label": "M3 insert (clamp split face, cap M3x20 from below)",
+   "pos": [
+    549.0,
+    -383.0,
+    54.5
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "node_clamp_rear_L",
+   "kind": "insert",
+   "label": "M3 insert (clamp split face, cap M3x20 from below)",
+   "pos": [
+    563.0,
+    -347.0,
+    54.5
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "horn_rud_R",
+   "kind": "insert",
+   "label": "M3 인서트 (혼 바닥, 막힌 6.7) ← 조종면 반대쪽 겉면 M3×8",
+   "pos": [
+    1385.96,
+    351.73,
+    99.93
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "horn_rud_L",
+   "kind": "insert",
+   "label": "M3 인서트 (혼 바닥, 막힌 6.7) ← 조종면 반대쪽 겉면 M3×8",
+   "pos": [
+    1385.96,
+    -351.73,
+    99.93
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "horn_ele_R",
+   "kind": "insert",
+   "label": "M3 인서트 (혼 바닥, 막힌 6.7) ← 조종면 반대쪽 겉면 M3×8",
+   "pos": [
+    1422.4,
+    154.0,
+    263.34
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "horn_ele_L",
+   "kind": "insert",
+   "label": "M3 인서트 (혼 바닥, 막힌 6.7) ← 조종면 반대쪽 겉면 M3×8",
+   "pos": [
+    1422.4,
+    -154.0,
+    263.34
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "pitot_cover_R",
+   "kind": "screw",
+   "label": "M3x8 SHCS pitot cover (lower surface, head flush)",
+   "pos": [
+    455.0,
+    691.8,
+    69.08
    ],
    "rec_d": 3.5,
    "meas_d": 3.5,
@@ -1363,13 +1993,13 @@
    "errs": []
   },
   {
-   "part": "servo_cover_R",
+   "part": "pitot_cover_R",
    "kind": "screw",
-   "label": "M3x10 SHCS (servo cover)",
+   "label": "M3x8 SHCS pitot cover (lower surface, head flush)",
    "pos": [
-    608.01,
-    578.02,
-    75.02
+    455.0,
+    758.2,
+    68.95
    ],
    "rec_d": 3.5,
    "meas_d": 3.5,
@@ -1379,13 +2009,13 @@
    "errs": []
   },
   {
-   "part": "servo_cover_R",
+   "part": "pitot_cover_L",
    "kind": "screw",
-   "label": "M3x10 SHCS (servo cover)",
+   "label": "M3x8 SHCS pitot cover (lower surface, head flush)",
    "pos": [
-    563.49,
-    618.98,
-    74.22
+    455.0,
+    -691.8,
+    69.08
    ],
    "rec_d": 3.5,
    "meas_d": 3.5,
@@ -1395,13 +2025,13 @@
    "errs": []
   },
   {
-   "part": "servo_cover_L",
+   "part": "pitot_cover_L",
    "kind": "screw",
-   "label": "M3x10 SHCS (servo cover)",
+   "label": "M3x8 SHCS pitot cover (lower surface, head flush)",
    "pos": [
-    607.92,
-    -618.98,
-    76.67
+    455.0,
+    -758.2,
+    68.95
    ],
    "rec_d": 3.5,
    "meas_d": 3.5,
@@ -1411,13 +2041,29 @@
    "errs": []
   },
   {
-   "part": "servo_cover_L",
-   "kind": "screw",
-   "label": "M3x10 SHCS (servo cover)",
+   "part": "gear_foot_front_R",
+   "kind": "bore",
+   "label": "carbon leg socket (foot)",
    "pos": [
-    608.01,
-    -578.02,
-    75.02
+    27.0,
+    365.0,
+    -157.0
+   ],
+   "rec_d": 18.2,
+   "nominal": null,
+   "meas_d": 18.2,
+   "probe": "ok",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "gear_foot_front_R",
+   "kind": "screw",
+   "label": "M3x12 leg socket slit clamp (ear rear face -> insert, horizontal)",
+   "pos": [
+    35.5,
+    379.85,
+    -166.0
    ],
    "rec_d": 3.5,
    "meas_d": 3.5,
@@ -1427,45 +2073,301 @@
    "errs": []
   },
   {
-   "part": "servo_cover_L",
-   "kind": "screw",
-   "label": "M3x10 SHCS (servo cover)",
+   "part": "gear_foot_front_R",
+   "kind": "insert",
+   "label": "M3 insert (leg socket slit clamp)",
    "pos": [
-    563.49,
-    -618.98,
-    74.22
+    26.4,
+    379.85,
+    -166.0
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "gear_foot_front_L",
+   "kind": "bore",
+   "label": "carbon leg socket (foot)",
+   "pos": [
+    27.0,
+    -365.0,
+    -157.0
+   ],
+   "rec_d": 18.2,
+   "nominal": null,
+   "meas_d": 18.2,
+   "probe": "ok",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "gear_foot_front_L",
+   "kind": "screw",
+   "label": "M3x12 leg socket slit clamp (ear rear face -> insert, horizontal)",
+   "pos": [
+    35.5,
+    -379.85,
+    -166.0
    ],
    "rec_d": 3.5,
    "meas_d": 3.5,
    "probe": "ok",
    "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "gear_foot_front_L",
+   "kind": "insert",
+   "label": "M3 insert (leg socket slit clamp)",
+   "pos": [
+    26.4,
+    -379.85,
+    -166.0
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "gear_foot_rear_R",
+   "kind": "bore",
+   "label": "carbon leg socket (foot)",
+   "pos": [
+    945.0,
+    365.0,
+    -157.0
+   ],
+   "rec_d": 18.2,
+   "nominal": null,
+   "meas_d": 18.2,
+   "probe": "ok",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "gear_foot_rear_R",
+   "kind": "screw",
+   "label": "M3x12 leg socket slit clamp (ear rear face -> insert, horizontal)",
+   "pos": [
+    953.5,
+    379.85,
+    -166.0
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "gear_foot_rear_R",
+   "kind": "insert",
+   "label": "M3 insert (leg socket slit clamp)",
+   "pos": [
+    944.4,
+    379.85,
+    -166.0
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "gear_foot_rear_L",
+   "kind": "bore",
+   "label": "carbon leg socket (foot)",
+   "pos": [
+    945.0,
+    -365.0,
+    -157.0
+   ],
+   "rec_d": 18.2,
+   "nominal": null,
+   "meas_d": 18.2,
+   "probe": "ok",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "gear_foot_rear_L",
+   "kind": "screw",
+   "label": "M3x12 leg socket slit clamp (ear rear face -> insert, horizontal)",
+   "pos": [
+    953.5,
+    -379.85,
+    -166.0
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "gear_foot_rear_L",
+   "kind": "insert",
+   "label": "M3 insert (leg socket slit clamp)",
+   "pos": [
+    944.4,
+    -379.85,
+    -166.0
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
    "ok": true,
    "errs": []
   },
   {
    "part": "tail_rudder_R",
-   "kind": "bore",
-   "label": "Ø3 방향타 힌지봉 (돎)",
+   "kind": "screw",
+   "label": "M3x8",
    "pos": [
-    1322.75,
-    300.0,
-    64.0
+    1385.96,
+    356.91,
+    101.31
    ],
-   "rec_d": 3.2,
-   "nominal": 3.0,
-   "meas_d": 3.2,
+   "rec_d": 3.5,
+   "meas_d": 3.5,
    "probe": "ok",
+   "meas_cb_d": 6.0,
    "ok": true,
    "errs": []
   },
   {
    "part": "tail_rudder_L",
-   "kind": "bore",
-   "label": "Ø3 방향타 힌지봉 (돎)",
+   "kind": "screw",
+   "label": "M3x8",
    "pos": [
-    1322.75,
-    -300.0,
-    64.0
+    1385.96,
+    -356.91,
+    101.31
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "node_clamp_main_R",
+   "kind": "insert",
+   "label": "M3 insert (clamp split face, cap M3x20 from below)",
+   "pos": [
+    458.75,
+    347.0,
+    54.5
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "node_clamp_main_R",
+   "kind": "insert",
+   "label": "M3 insert (clamp split face, cap M3x20 from below)",
+   "pos": [
+    458.75,
+    383.0,
+    54.5
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "node_clamp_main_R",
+   "kind": "insert",
+   "label": "M3 insert (clamp split face, cap M3x20 from below)",
+   "pos": [
+    488.75,
+    347.0,
+    54.5
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "node_clamp_main_L",
+   "kind": "insert",
+   "label": "M3 insert (clamp split face, cap M3x20 from below)",
+   "pos": [
+    458.75,
+    -347.0,
+    54.5
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "node_clamp_main_L",
+   "kind": "insert",
+   "label": "M3 insert (clamp split face, cap M3x20 from below)",
+   "pos": [
+    458.75,
+    -383.0,
+    54.5
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "node_clamp_main_L",
+   "kind": "insert",
+   "label": "M3 insert (clamp split face, cap M3x20 from below)",
+   "pos": [
+    488.75,
+    -347.0,
+    54.5
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "ail_R1",
+   "kind": "bore",
+   "label": "hinge rod Ø3 [확인 필요] (Ø3.2, free rotation), notches at [451.0, 513.1, 575.2, 637.3]",
+   "pos": [
+    591.25,
+    448.0,
+    78.49
    ],
    "rec_d": 3.2,
    "nominal": 3.0,
@@ -1475,13 +2377,157 @@
    "errs": []
   },
   {
-   "part": "tail_stab_C",
-   "kind": "bore",
-   "label": "Ø10 수평 스파 (|y|≤290, 바깥 조각은 막힘)",
+   "part": "ail_R1",
+   "kind": "dowel",
+   "label": "coupling pin Ø3x30 carbon, hinge+9 (press fit Ø3.0)",
    "pos": [
-    1275.5,
-    0.0,
-    236.75
+    600.25,
+    633.8,
+    79.94
+   ],
+   "rec_d": 3.0,
+   "nominal": 3.0,
+   "meas_d": 3.0,
+   "probe": "ok",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "ail_R1",
+   "kind": "dowel",
+   "label": "coupling pin Ø3x30 carbon, hinge+20 (press fit Ø3.0)",
+   "pos": [
+    611.25,
+    633.8,
+    78.82
+   ],
+   "rec_d": 3.0,
+   "nominal": 3.0,
+   "meas_d": 3.0,
+   "probe": "ok",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "ail_L1",
+   "kind": "bore",
+   "label": "hinge rod Ø3 [확인 필요] (Ø3.2, free rotation), notches at [451.0, 513.1, 575.2, 637.3]",
+   "pos": [
+    591.25,
+    -448.0,
+    78.49
+   ],
+   "rec_d": 3.2,
+   "nominal": 3.0,
+   "meas_d": 3.2,
+   "probe": "ok",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "ail_L1",
+   "kind": "dowel",
+   "label": "coupling pin Ø3x30 carbon, hinge+9 (press fit Ø3.0)",
+   "pos": [
+    600.25,
+    -633.8,
+    79.94
+   ],
+   "rec_d": 3.0,
+   "nominal": 3.0,
+   "meas_d": 3.0,
+   "probe": "ok",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "ail_L1",
+   "kind": "dowel",
+   "label": "coupling pin Ø3x30 carbon, hinge+20 (press fit Ø3.0)",
+   "pos": [
+    611.25,
+    -633.8,
+    78.82
+   ],
+   "rec_d": 3.0,
+   "nominal": 3.0,
+   "meas_d": 3.0,
+   "probe": "ok",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_CR",
+   "kind": "screw",
+   "label": "M3x8 SHCS lap joint centre wing C3 -> centre body stub (lower surface, head flush)",
+   "pos": [
+    500.74,
+    111.7,
+    69.08
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_CR",
+   "kind": "screw",
+   "label": "M3x8 SHCS lap joint centre wing C3 -> centre body stub (lower surface, head flush)",
+   "pos": [
+    536.51,
+    111.7,
+    69.84
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_CR",
+   "kind": "screw",
+   "label": "M3x8 SHCS lap joint centre wing C3 -> wing_N (node-zone piece) (lower surface, head flush)",
+   "pos": [
+    500.74,
+    279.5,
+    69.08
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_CR",
+   "kind": "bore",
+   "label": "centre spar Ø25 (Ø25.2)",
+   "pos": [
+    473.75,
+    104.5,
+    85.51
+   ],
+   "rec_d": 25.2,
+   "nominal": 25.0,
+   "meas_d": 25.2,
+   "probe": "ok",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_CR",
+   "kind": "bore",
+   "label": "rear tube Ø10 (Ø10.2)",
+   "pos": [
+    556.0,
+    104.5,
+    81.27
    ],
    "rec_d": 10.2,
    "nominal": 10.0,
@@ -1491,106 +2537,525 @@
    "errs": []
   },
   {
-   "part": "tail_stab_C",
-   "kind": "bore",
-   "label": "Ø3 승강타 힌지봉 (|y|≤289.5)",
+   "part": "wing_CL",
+   "kind": "screw",
+   "label": "M3x8 SHCS lap joint centre wing C3 -> centre body stub (lower surface, head flush)",
    "pos": [
-    1322.75,
-    0.0,
-    236.75
+    500.74,
+    -111.7,
+    69.08
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_CL",
+   "kind": "screw",
+   "label": "M3x8 SHCS lap joint centre wing C3 -> centre body stub (lower surface, head flush)",
+   "pos": [
+    536.51,
+    -111.7,
+    69.84
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_CL",
+   "kind": "screw",
+   "label": "M3x8 SHCS lap joint centre wing C3 -> wing_N (node-zone piece) (lower surface, head flush)",
+   "pos": [
+    500.74,
+    -279.5,
+    69.08
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_CL",
+   "kind": "bore",
+   "label": "centre spar Ø25 (Ø25.2)",
+   "pos": [
+    473.75,
+    -104.5,
+    85.51
+   ],
+   "rec_d": 25.2,
+   "nominal": 25.0,
+   "meas_d": 25.2,
+   "probe": "ok",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_CL",
+   "kind": "bore",
+   "label": "rear tube Ø10 (Ø10.2)",
+   "pos": [
+    556.0,
+    -104.5,
+    81.27
+   ],
+   "rec_d": 10.2,
+   "nominal": 10.0,
+   "meas_d": 10.2,
+   "probe": "ok",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "tail_elev_in_R",
+   "kind": "screw",
+   "label": "M3x8",
+   "pos": [
+    1422.4,
+    154.0,
+    268.39
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "tail_elev_in_L",
+   "kind": "screw",
+   "label": "M3x8",
+   "pos": [
+    1422.4,
+    -154.0,
+    268.39
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "tail_stab_C",
+   "kind": "screw",
+   "label": "M3x8",
+   "pos": [
+    1336.28,
+    105.5,
+    256.7
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "tail_stab_C",
+   "kind": "screw",
+   "label": "M3x8",
+   "pos": [
+    1379.06,
+    105.5,
+    256.55
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "tail_stab_C",
+   "kind": "screw",
+   "label": "M3x8",
+   "pos": [
+    1336.28,
+    -105.5,
+    256.7
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_OR3",
+   "kind": "screw",
+   "label": "M3x8 SHCS lap joint wing segment joint y 831.2 (lower surface, head flush)",
+   "pos": [
+    500.74,
+    838.7,
+    70.41
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_OR3",
+   "kind": "screw",
+   "label": "M3x8 SHCS lap joint wing segment joint y 831.2 (lower surface, head flush)",
+   "pos": [
+    536.51,
+    838.7,
+    72.95
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_OR3",
+   "kind": "bore",
+   "label": "outer spar Ø18 (Ø18.2), blind end y 926",
+   "pos": [
+    473.75,
+    831.2,
+    85.51
+   ],
+   "rec_d": 18.2,
+   "nominal": 18.0,
+   "meas_d": 18.2,
+   "probe": "ok",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_OR3",
+   "kind": "bore",
+   "label": "rear tube Ø10 (Ø10.2), blind end y 923",
+   "pos": [
+    556.0,
+    831.2,
+    84.0
+   ],
+   "rec_d": 10.2,
+   "nominal": 10.0,
+   "meas_d": 10.2,
+   "probe": "ok",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_OR3",
+   "kind": "bore",
+   "label": "aileron hinge rod Ø3 [확인 필요] (Ø3.2) knuckles [831.2, 889.6, 948.0], blind end y 961",
+   "pos": [
+    591.25,
+    831.2,
+    83.24
    ],
    "rec_d": 3.2,
    "nominal": 3.0,
+   "meas_d": 3.2,
+   "probe": "ok",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_OL3",
+   "kind": "screw",
+   "label": "M3x8 SHCS lap joint wing segment joint y 831.2 (lower surface, head flush)",
+   "pos": [
+    500.74,
+    -838.7,
+    70.41
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_OL3",
+   "kind": "screw",
+   "label": "M3x8 SHCS lap joint wing segment joint y 831.2 (lower surface, head flush)",
+   "pos": [
+    536.51,
+    -838.7,
+    72.95
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_OL3",
+   "kind": "bore",
+   "label": "outer spar Ø18 (Ø18.2), blind end y 926",
+   "pos": [
+    473.75,
+    -831.2,
+    85.51
+   ],
+   "rec_d": 18.2,
+   "nominal": 18.0,
+   "meas_d": 18.2,
+   "probe": "ok",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_OL3",
+   "kind": "bore",
+   "label": "rear tube Ø10 (Ø10.2), blind end y 923",
+   "pos": [
+    556.0,
+    -831.2,
+    84.0
+   ],
+   "rec_d": 10.2,
+   "nominal": 10.0,
+   "meas_d": 10.2,
+   "probe": "ok",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_OL3",
+   "kind": "bore",
+   "label": "aileron hinge rod Ø3 [확인 필요] (Ø3.2) knuckles [831.2, 889.6, 948.0], blind end y 961",
+   "pos": [
+    591.25,
+    -831.2,
+    83.24
+   ],
+   "rec_d": 3.2,
+   "nominal": 3.0,
+   "meas_d": 3.2,
+   "probe": "ok",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_NR",
+   "kind": "insert",
+   "label": "M3 insert (lap-joint tongue)",
+   "pos": [
+    500.68,
+    279.5,
+    74.28
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_NR",
+   "kind": "insert",
+   "label": "M3 insert (lap-joint tongue)",
+   "pos": [
+    536.37,
+    279.5,
+    75.04
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.601,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_NR",
+   "kind": "insert",
+   "label": "M3 insert (lap-joint tongue)",
+   "pos": [
+    500.64,
+    450.5,
+    74.52
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.601,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_NR",
+   "kind": "bore",
+   "label": "centre spar end Ø25 (Ø25.2), blind end y 362",
+   "pos": [
+    473.75,
+    287.0,
+    85.51
+   ],
+   "rec_d": 25.2,
+   "nominal": 25.0,
+   "meas_d": 25.2,
+   "probe": "ok",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_NR",
+   "kind": "bore",
+   "label": "outer spar (Ø25.2 클램프 소켓은 노드 담당) Ø18 (Ø18.2)",
+   "pos": [
+    473.75,
+    362.0,
+    85.51
+   ],
+   "rec_d": 18.2,
+   "nominal": 25.2,
    "meas_d": null,
    "probe": "open",
    "ok": true,
    "errs": []
   },
   {
-   "part": "tail_stab_C",
-   "kind": "screw",
-   "label": "M3×10 분할면 (머리 = 아랫면 접근창)",
-   "pos": [
-    1252.0,
-    96.0,
-    236.75
-   ],
-   "rec_d": 3.5,
-   "meas_d": 3.5,
-   "probe": "ok",
-   "ok": true,
-   "errs": []
-  },
-  {
-   "part": "tail_stab_C",
-   "kind": "screw",
-   "label": "M3×10 분할면 (머리 = 아랫면 접근창)",
-   "pos": [
-    1292.0,
-    96.0,
-    236.75
-   ],
-   "rec_d": 3.5,
-   "meas_d": 3.5,
-   "probe": "ok",
-   "ok": true,
-   "errs": []
-  },
-  {
-   "part": "tail_stab_C",
-   "kind": "screw",
-   "label": "M3×10 분할면 (머리 = 아랫면 접근창)",
-   "pos": [
-    1252.0,
-    -96.0,
-    236.75
-   ],
-   "rec_d": 3.5,
-   "meas_d": 3.5,
-   "probe": "ok",
-   "ok": true,
-   "errs": []
-  },
-  {
-   "part": "tail_fin_R",
+   "part": "wing_NR",
    "kind": "bore",
-   "label": "Ø8 핀 스파 (관통)",
+   "label": "centre rear tube end (through rear clamp) Ø10 (Ø10.2), blind end y 400",
    "pos": [
-    1275.5,
-    300.0,
-    62.0
+    556.0,
+    287.0,
+    81.27
    ],
-   "rec_d": 8.2,
-   "nominal": 8.0,
-   "meas_d": 8.2,
+   "rec_d": 10.2,
+   "nominal": 10.0,
+   "meas_d": 10.2,
    "probe": "ok",
    "ok": true,
    "errs": []
   },
   {
-   "part": "tail_fin_R",
-   "kind": "bore",
-   "label": "조인트 보스 구멍",
+   "part": "wing_NL",
+   "kind": "insert",
+   "label": "M3 insert (lap-joint tongue)",
    "pos": [
-    1275.5,
-    300.0,
-    62.0
+    500.68,
+    -279.5,
+    74.28
    ],
-   "rec_d": 12.578,
-   "nominal": null,
-   "meas_d": 12.578,
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_NL",
+   "kind": "insert",
+   "label": "M3 insert (lap-joint tongue)",
+   "pos": [
+    536.37,
+    -279.5,
+    75.04
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.601,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_NL",
+   "kind": "insert",
+   "label": "M3 insert (lap-joint tongue)",
+   "pos": [
+    500.64,
+    -450.5,
+    74.52
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.601,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_NL",
+   "kind": "bore",
+   "label": "centre spar end Ø25 (Ø25.2), blind end y 362",
+   "pos": [
+    473.75,
+    -287.0,
+    85.51
+   ],
+   "rec_d": 25.2,
+   "nominal": 25.0,
+   "meas_d": 25.2,
    "probe": "ok",
    "ok": true,
    "errs": []
   },
   {
-   "part": "tail_fin_R",
+   "part": "wing_NL",
    "kind": "bore",
-   "label": "Ø3 방향타 힌지봉",
+   "label": "outer spar (Ø25.2 클램프 소켓은 노드 담당) Ø18 (Ø18.2)",
    "pos": [
-    1322.75,
-    300.0,
-    300.0
+    473.75,
+    -362.0,
+    85.51
+   ],
+   "rec_d": 18.2,
+   "nominal": 25.2,
+   "meas_d": null,
+   "probe": "open",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_NL",
+   "kind": "bore",
+   "label": "centre rear tube end (through rear clamp) Ø10 (Ø10.2), blind end y 400",
+   "pos": [
+    556.0,
+    -287.0,
+    81.27
+   ],
+   "rec_d": 10.2,
+   "nominal": 10.0,
+   "meas_d": 10.2,
+   "probe": "ok",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "ail_R2",
+   "kind": "bore",
+   "label": "hinge rod Ø3 [확인 필요] (Ø3.2, free rotation), notches at [637.3, 701.9, 766.6, 831.2]",
+   "pos": [
+    591.25,
+    640.8,
+    80.88
    ],
    "rec_d": 3.2,
    "nominal": 3.0,
@@ -1600,93 +3065,13 @@
    "errs": []
   },
   {
-   "part": "tail_fin_R",
-   "kind": "insert",
-   "label": "M3 insert 뿌리 (조인트 M3×35)",
+   "part": "ail_R2",
+   "kind": "dowel",
+   "label": "coupling pin Ø3x30 carbon, hinge+9 (slip fit Ø3.2)",
    "pos": [
-    1240.0,
-    300.0,
-    63.3
-   ],
-   "rec_d": 4.2,
-   "meas_d": 4.2,
-   "meas_chamfer_d_at_0p3": 5.6,
-   "void_at_6p4": true,
-   "ok": true,
-   "errs": []
-  },
-  {
-   "part": "tail_fin_R",
-   "kind": "insert",
-   "label": "M3 insert 뿌리 (조인트 M3×35)",
-   "pos": [
-    1290.0,
-    300.0,
-    63.3
-   ],
-   "rec_d": 4.2,
-   "meas_d": 4.2,
-   "meas_chamfer_d_at_0p3": 5.6,
-   "void_at_6p4": true,
-   "ok": true,
-   "errs": []
-  },
-  {
-   "part": "tail_fin_R",
-   "kind": "insert",
-   "label": "M3 insert 꼭대기 (수평꼬리 M3×16)",
-   "pos": [
-    1252.0,
-    300.0,
-    231.05
-   ],
-   "rec_d": 4.2,
-   "meas_d": 4.2,
-   "meas_chamfer_d_at_0p3": 5.6,
-   "void_at_6p4": true,
-   "ok": true,
-   "errs": []
-  },
-  {
-   "part": "tail_fin_L",
-   "kind": "bore",
-   "label": "Ø8 핀 스파 (관통)",
-   "pos": [
-    1275.5,
-    -300.0,
-    62.0
-   ],
-   "rec_d": 8.2,
-   "nominal": 8.0,
-   "meas_d": 8.2,
-   "probe": "ok",
-   "ok": true,
-   "errs": []
-  },
-  {
-   "part": "tail_fin_L",
-   "kind": "bore",
-   "label": "조인트 보스 구멍",
-   "pos": [
-    1275.5,
-    -300.0,
-    62.0
-   ],
-   "rec_d": 12.578,
-   "nominal": null,
-   "meas_d": 12.578,
-   "probe": "ok",
-   "ok": true,
-   "errs": []
-  },
-  {
-   "part": "tail_fin_L",
-   "kind": "bore",
-   "label": "Ø3 방향타 힌지봉",
-   "pos": [
-    1322.75,
-    -300.0,
-    300.0
+    600.25,
+    640.8,
+    80.03
    ],
    "rec_d": 3.2,
    "nominal": 3.0,
@@ -1696,13 +3081,159 @@
    "errs": []
   },
   {
-   "part": "tail_fin_L",
-   "kind": "insert",
-   "label": "M3 insert 뿌리 (조인트 M3×35)",
+   "part": "ail_R2",
+   "kind": "dowel",
+   "label": "coupling pin Ø3x30 carbon, hinge+20 (slip fit Ø3.2)",
    "pos": [
-    1240.0,
-    -300.0,
-    63.3
+    611.25,
+    640.8,
+    78.93
+   ],
+   "rec_d": 3.2,
+   "nominal": 3.0,
+   "meas_d": 3.2,
+   "probe": "ok",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "ail_R2",
+   "kind": "dowel",
+   "label": "coupling pin Ø3x30 carbon, hinge+9 (press fit Ø3.0)",
+   "pos": [
+    600.25,
+    827.7,
+    82.53
+   ],
+   "rec_d": 3.0,
+   "nominal": 3.0,
+   "meas_d": 3.0,
+   "probe": "ok",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "ail_R2",
+   "kind": "screw",
+   "label": "M3x8 SHCS exposed horn (upper surface, head recessed) -> insert in PLA horn (parts_small horn_ail)",
+   "pos": [
+    600.85,
+    719.5,
+    86.29
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "note": "카운터보어 깊이 5.4 (규칙 3.2 보다 깊음 — 설계 의도, meta 참고)",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "ail_L2",
+   "kind": "bore",
+   "label": "hinge rod Ø3 [확인 필요] (Ø3.2, free rotation), notches at [637.3, 701.9, 766.6, 831.2]",
+   "pos": [
+    591.25,
+    -640.8,
+    80.88
+   ],
+   "rec_d": 3.2,
+   "nominal": 3.0,
+   "meas_d": 3.2,
+   "probe": "ok",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "ail_L2",
+   "kind": "dowel",
+   "label": "coupling pin Ø3x30 carbon, hinge+9 (slip fit Ø3.2)",
+   "pos": [
+    600.25,
+    -640.8,
+    80.03
+   ],
+   "rec_d": 3.2,
+   "nominal": 3.0,
+   "meas_d": 3.2,
+   "probe": "ok",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "ail_L2",
+   "kind": "dowel",
+   "label": "coupling pin Ø3x30 carbon, hinge+20 (slip fit Ø3.2)",
+   "pos": [
+    611.25,
+    -640.8,
+    78.93
+   ],
+   "rec_d": 3.2,
+   "nominal": 3.0,
+   "meas_d": 3.2,
+   "probe": "ok",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "ail_L2",
+   "kind": "dowel",
+   "label": "coupling pin Ø3x30 carbon, hinge+9 (press fit Ø3.0)",
+   "pos": [
+    600.25,
+    -827.7,
+    82.53
+   ],
+   "rec_d": 3.0,
+   "nominal": 3.0,
+   "meas_d": 3.0,
+   "probe": "ok",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "ail_L2",
+   "kind": "screw",
+   "label": "M3x8 SHCS exposed horn (upper surface, head recessed) -> insert in PLA horn (parts_small horn_ail)",
+   "pos": [
+    600.85,
+    -719.5,
+    86.29
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "note": "카운터보어 깊이 5.4 (규칙 3.2 보다 깊음 — 설계 의도, meta 참고)",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "fus_firewall",
+   "kind": "insert",
+   "label": "M3 인서트 방화벽 러그 (막힌 구멍)",
+   "pos": [
+    757.14,
+    30.03,
+    44.55
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.601,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "fus_firewall",
+   "kind": "insert",
+   "label": "M3 인서트 방화벽 러그 (막힌 구멍)",
+   "pos": [
+    756.83,
+    30.45,
+    20.07
    ],
    "rec_d": 4.2,
    "meas_d": 4.2,
@@ -1712,13 +3243,13 @@
    "errs": []
   },
   {
-   "part": "tail_fin_L",
+   "part": "fus_firewall",
    "kind": "insert",
-   "label": "M3 insert 뿌리 (조인트 M3×35)",
+   "label": "M3 인서트 방화벽 러그 (막힌 구멍)",
    "pos": [
-    1290.0,
-    -300.0,
-    63.3
+    757.14,
+    -30.03,
+    44.55
    ],
    "rec_d": 4.2,
    "meas_d": 4.2,
@@ -1728,18 +3259,1154 @@
    "errs": []
   },
   {
-   "part": "tail_fin_L",
-   "kind": "insert",
-   "label": "M3 insert 꼭대기 (수평꼬리 M3×16)",
+   "part": "fus_tail",
+   "kind": "screw",
+   "label": "M3×8 방화벽 반경 나사 (꼬리 옆면 바깥에서 곧게, 머리 묻힘)",
    "pos": [
-    1252.0,
-    -300.0,
-    231.05
+    758.0,
+    35.28,
+    45.97
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "fus_tail",
+   "kind": "screw",
+   "label": "M3×8 방화벽 반경 나사 (꼬리 옆면 바깥에서 곧게, 머리 묻힘)",
+   "pos": [
+    758.0,
+    35.72,
+    19.03
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "fus_tail",
+   "kind": "screw",
+   "label": "M3×8 방화벽 반경 나사 (꼬리 옆면 바깥에서 곧게, 머리 묻힘)",
+   "pos": [
+    758.0,
+    -35.28,
+    45.97
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_OR1",
+   "kind": "screw",
+   "label": "M3x8 SHCS lap joint outer panel OR1 -> wing_N (node-zone piece) (lower surface, head flush)",
+   "pos": [
+    500.74,
+    450.5,
+    69.33
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_OR1",
+   "kind": "screw",
+   "label": "M3x8 SHCS lap joint outer panel OR1 -> wing_N (node-zone piece) (lower surface, head flush)",
+   "pos": [
+    536.51,
+    450.5,
+    70.4
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_OR1",
+   "kind": "insert",
+   "label": "M3 insert (lap-joint tongue)",
+   "pos": [
+    500.53,
+    644.8,
+    75.07
    ],
    "rec_d": 4.2,
    "meas_d": 4.2,
    "meas_chamfer_d_at_0p3": 5.6,
    "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_OR1",
+   "kind": "insert",
+   "label": "M3 insert (lap-joint tongue)",
+   "pos": [
+    536.22,
+    644.8,
+    76.87
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_OR1",
+   "kind": "bore",
+   "label": "outer spar Ø18 (Ø18.2)",
+   "pos": [
+    473.75,
+    443.5,
+    85.51
+   ],
+   "rec_d": 18.2,
+   "nominal": 18.0,
+   "meas_d": 18.2,
+   "probe": "ok",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_OR1",
+   "kind": "bore",
+   "label": "rear tube Ø10 (Ø10.2)",
+   "pos": [
+    556.0,
+    443.5,
+    84.0
+   ],
+   "rec_d": 10.2,
+   "nominal": 10.0,
+   "meas_d": 10.2,
+   "probe": "ok",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_OR1",
+   "kind": "bore",
+   "label": "aileron hinge rod Ø3 [확인 필요] (Ø3.2) entry (root face, covered by wing_N) knuckles [451.0, 513.1, 575.2, 637.3]",
+   "pos": [
+    591.25,
+    443.5,
+    78.44
+   ],
+   "rec_d": 3.2,
+   "nominal": 3.0,
+   "meas_d": 3.2,
+   "probe": "ok",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_OL1",
+   "kind": "screw",
+   "label": "M3x8 SHCS lap joint outer panel OR1 -> wing_N (node-zone piece) (lower surface, head flush)",
+   "pos": [
+    500.74,
+    -450.5,
+    69.33
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_OL1",
+   "kind": "screw",
+   "label": "M3x8 SHCS lap joint outer panel OR1 -> wing_N (node-zone piece) (lower surface, head flush)",
+   "pos": [
+    536.51,
+    -450.5,
+    70.4
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_OL1",
+   "kind": "insert",
+   "label": "M3 insert (lap-joint tongue)",
+   "pos": [
+    500.53,
+    -644.8,
+    75.07
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_OL1",
+   "kind": "insert",
+   "label": "M3 insert (lap-joint tongue)",
+   "pos": [
+    536.22,
+    -644.8,
+    76.87
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_OL1",
+   "kind": "bore",
+   "label": "outer spar Ø18 (Ø18.2)",
+   "pos": [
+    473.75,
+    -443.5,
+    85.51
+   ],
+   "rec_d": 18.2,
+   "nominal": 18.0,
+   "meas_d": 18.2,
+   "probe": "ok",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_OL1",
+   "kind": "bore",
+   "label": "rear tube Ø10 (Ø10.2)",
+   "pos": [
+    556.0,
+    -443.5,
+    84.0
+   ],
+   "rec_d": 10.2,
+   "nominal": 10.0,
+   "meas_d": 10.2,
+   "probe": "ok",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_OL1",
+   "kind": "bore",
+   "label": "aileron hinge rod Ø3 [확인 필요] (Ø3.2) entry (root face, covered by wing_N) knuckles [451.0, 513.1, 575.2, 637.3]",
+   "pos": [
+    591.25,
+    -443.5,
+    78.44
+   ],
+   "rec_d": 3.2,
+   "nominal": 3.0,
+   "meas_d": 3.2,
+   "probe": "ok",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "tail_stab_R",
+   "kind": "insert",
+   "label": "lap insert ← tail_stab_C-lapR100-1",
+   "pos": [
+    1336.28,
+    105.5,
+    261.25
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "tail_stab_R",
+   "kind": "insert",
+   "label": "lap insert ← tail_stab_C-lapR100-2",
+   "pos": [
+    1379.06,
+    105.5,
+    261.1
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "tail_stab_R",
+   "kind": "screw",
+   "label": "M3x8",
+   "pos": [
+    1336.28,
+    275.5,
+    256.7
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "tail_stab_R",
+   "kind": "screw",
+   "label": "M3x8",
+   "pos": [
+    1379.06,
+    275.5,
+    256.55
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "tail_stab_R",
+   "kind": "insert",
+   "label": "servo cover insert ← tail_servo_cover_ER-1",
+   "pos": [
+    1368.7,
+    121.0,
+    260.64
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "tail_stab_L",
+   "kind": "insert",
+   "label": "lap insert ← tail_stab_C-lapL100-1",
+   "pos": [
+    1336.28,
+    -105.5,
+    261.25
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "tail_stab_L",
+   "kind": "insert",
+   "label": "lap insert ← tail_stab_C-lapL100-2",
+   "pos": [
+    1379.06,
+    -105.5,
+    261.1
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "tail_stab_L",
+   "kind": "screw",
+   "label": "M3x8",
+   "pos": [
+    1336.28,
+    -275.5,
+    256.7
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "tail_stab_L",
+   "kind": "screw",
+   "label": "M3x8",
+   "pos": [
+    1379.06,
+    -275.5,
+    256.55
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "tail_stab_L",
+   "kind": "insert",
+   "label": "servo cover insert ← tail_servo_cover_EL-1",
+   "pos": [
+    1368.7,
+    -121.0,
+    260.64
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "gear_elbow_front_low_R",
+   "kind": "bore",
+   "label": "carbon leg Ø18/16 socket (horizontal in print, flat teardrop +x)",
+   "pos": [
+    27.0,
+    365.0,
+    -1.0
+   ],
+   "rec_d": 18.2,
+   "nominal": 18.0,
+   "meas_d": 18.2,
+   "probe": "ok",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "gear_elbow_front_low_R",
+   "kind": "screw",
+   "label": "M3x12 leg socket slit clamp (ear rear face -> insert, horizontal)",
+   "pos": [
+    35.5,
+    379.85,
+    11.0
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "gear_elbow_front_low_R",
+   "kind": "insert",
+   "label": "M3 insert (leg socket slit clamp)",
+   "pos": [
+    26.4,
+    379.85,
+    11.0
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "gear_elbow_front_low_R",
+   "kind": "insert",
+   "label": "M3 insert (leg elbow clamp 1, from split face)",
+   "pos": [
+    15.0,
+    347.0,
+    54.0
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "gear_elbow_front_low_R",
+   "kind": "insert",
+   "label": "M3 insert (leg elbow clamp 2, from split face)",
+   "pos": [
+    15.0,
+    383.0,
+    54.0
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "gear_elbow_front_low_R",
+   "kind": "screw",
+   "label": "M3x12 steel anti-rotation pin screw (pad face -> insert -> boom wall hole)",
+   "pos": [
+    13.0,
+    383.74,
+    35.76
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "gear_elbow_front_low_R",
+   "kind": "screw",
+   "label": "M3x12 steel anti-rotation pin screw (pad face -> insert -> boom wall hole)",
+   "pos": [
+    13.0,
+    346.26,
+    35.76
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "gear_elbow_front_low_L",
+   "kind": "bore",
+   "label": "carbon leg Ø18/16 socket (horizontal in print, flat teardrop +x)",
+   "pos": [
+    27.0,
+    -365.0,
+    -1.0
+   ],
+   "rec_d": 18.2,
+   "nominal": 18.0,
+   "meas_d": 18.2,
+   "probe": "ok",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "gear_elbow_front_low_L",
+   "kind": "screw",
+   "label": "M3x12 leg socket slit clamp (ear rear face -> insert, horizontal)",
+   "pos": [
+    35.5,
+    -379.85,
+    11.0
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "gear_elbow_front_low_L",
+   "kind": "insert",
+   "label": "M3 insert (leg socket slit clamp)",
+   "pos": [
+    26.4,
+    -379.85,
+    11.0
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "gear_elbow_front_low_L",
+   "kind": "insert",
+   "label": "M3 insert (leg elbow clamp 1, from split face)",
+   "pos": [
+    15.0,
+    -347.0,
+    54.0
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "gear_elbow_front_low_L",
+   "kind": "insert",
+   "label": "M3 insert (leg elbow clamp 2, from split face)",
+   "pos": [
+    15.0,
+    -383.0,
+    54.0
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "gear_elbow_front_low_L",
+   "kind": "screw",
+   "label": "M3x12 steel anti-rotation pin screw (pad face -> insert -> boom wall hole)",
+   "pos": [
+    13.0,
+    -383.74,
+    35.76
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "gear_elbow_front_low_L",
+   "kind": "screw",
+   "label": "M3x12 steel anti-rotation pin screw (pad face -> insert -> boom wall hole)",
+   "pos": [
+    13.0,
+    -346.26,
+    35.76
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "gear_elbow_rear_low_R",
+   "kind": "bore",
+   "label": "carbon leg Ø18/16 socket (horizontal in print, flat teardrop +x)",
+   "pos": [
+    945.0,
+    365.0,
+    -1.0
+   ],
+   "rec_d": 18.2,
+   "nominal": 18.0,
+   "meas_d": 18.2,
+   "probe": "ok",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "gear_elbow_rear_low_R",
+   "kind": "screw",
+   "label": "M3x12 leg socket slit clamp (ear rear face -> insert, horizontal)",
+   "pos": [
+    953.5,
+    379.85,
+    11.0
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "gear_elbow_rear_low_R",
+   "kind": "insert",
+   "label": "M3 insert (leg socket slit clamp)",
+   "pos": [
+    944.4,
+    379.85,
+    11.0
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "gear_elbow_rear_low_R",
+   "kind": "insert",
+   "label": "M3 insert (leg elbow clamp 1, from split face)",
+   "pos": [
+    933.0,
+    347.0,
+    54.0
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "gear_elbow_rear_low_R",
+   "kind": "insert",
+   "label": "M3 insert (leg elbow clamp 2, from split face)",
+   "pos": [
+    933.0,
+    383.0,
+    54.0
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "gear_elbow_rear_low_R",
+   "kind": "screw",
+   "label": "M3x12 steel anti-rotation pin screw (pad face -> insert -> boom wall hole)",
+   "pos": [
+    931.0,
+    383.74,
+    35.76
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "gear_elbow_rear_low_R",
+   "kind": "screw",
+   "label": "M3x12 steel anti-rotation pin screw (pad face -> insert -> boom wall hole)",
+   "pos": [
+    931.0,
+    346.26,
+    35.76
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "gear_elbow_rear_low_L",
+   "kind": "bore",
+   "label": "carbon leg Ø18/16 socket (horizontal in print, flat teardrop +x)",
+   "pos": [
+    945.0,
+    -365.0,
+    -1.0
+   ],
+   "rec_d": 18.2,
+   "nominal": 18.0,
+   "meas_d": 18.2,
+   "probe": "ok",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "gear_elbow_rear_low_L",
+   "kind": "screw",
+   "label": "M3x12 leg socket slit clamp (ear rear face -> insert, horizontal)",
+   "pos": [
+    953.5,
+    -379.85,
+    11.0
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "gear_elbow_rear_low_L",
+   "kind": "insert",
+   "label": "M3 insert (leg socket slit clamp)",
+   "pos": [
+    944.4,
+    -379.85,
+    11.0
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "gear_elbow_rear_low_L",
+   "kind": "insert",
+   "label": "M3 insert (leg elbow clamp 1, from split face)",
+   "pos": [
+    933.0,
+    -347.0,
+    54.0
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "gear_elbow_rear_low_L",
+   "kind": "insert",
+   "label": "M3 insert (leg elbow clamp 2, from split face)",
+   "pos": [
+    933.0,
+    -383.0,
+    54.0
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "gear_elbow_rear_low_L",
+   "kind": "screw",
+   "label": "M3x12 steel anti-rotation pin screw (pad face -> insert -> boom wall hole)",
+   "pos": [
+    931.0,
+    -383.74,
+    35.76
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "gear_elbow_rear_low_L",
+   "kind": "screw",
+   "label": "M3x12 steel anti-rotation pin screw (pad face -> insert -> boom wall hole)",
+   "pos": [
+    931.0,
+    -346.26,
+    35.76
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_OR2",
+   "kind": "screw",
+   "label": "M3x8 SHCS lap joint wing segment joint y 637.3 (lower surface, head flush)",
+   "pos": [
+    500.74,
+    644.8,
+    69.87
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_OR2",
+   "kind": "screw",
+   "label": "M3x8 SHCS lap joint wing segment joint y 637.3 (lower surface, head flush)",
+   "pos": [
+    536.51,
+    644.8,
+    71.68
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_OR2",
+   "kind": "insert",
+   "label": "M3 insert (lap-joint tongue)",
+   "pos": [
+    500.43,
+    838.7,
+    75.6
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.599,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_OR2",
+   "kind": "insert",
+   "label": "M3 insert (lap-joint tongue)",
+   "pos": [
+    536.11,
+    838.7,
+    78.13
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.601,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_OR2",
+   "kind": "bore",
+   "label": "outer spar Ø18 (Ø18.2)",
+   "pos": [
+    473.75,
+    637.3,
+    85.51
+   ],
+   "rec_d": 18.2,
+   "nominal": 18.0,
+   "meas_d": 18.2,
+   "probe": "ok",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_OR2",
+   "kind": "bore",
+   "label": "rear tube Ø10 (Ø10.2)",
+   "pos": [
+    556.0,
+    637.3,
+    84.0
+   ],
+   "rec_d": 10.2,
+   "nominal": 10.0,
+   "meas_d": 10.2,
+   "probe": "ok",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_OR2",
+   "kind": "bore",
+   "label": "aileron hinge rod Ø3 [확인 필요] (Ø3.2) knuckles [637.3, 701.9, 766.6, 831.2]",
+   "pos": [
+    591.25,
+    637.3,
+    80.83
+   ],
+   "rec_d": 3.2,
+   "nominal": 3.0,
+   "meas_d": 3.2,
+   "probe": "ok",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_OR2",
+   "kind": "insert",
+   "label": "M3 insert (pitot cover)",
+   "pos": [
+    455.0,
+    691.8,
+    74.28
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_OL2",
+   "kind": "screw",
+   "label": "M3x8 SHCS lap joint wing segment joint y 637.3 (lower surface, head flush)",
+   "pos": [
+    500.74,
+    -644.8,
+    69.87
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_OL2",
+   "kind": "screw",
+   "label": "M3x8 SHCS lap joint wing segment joint y 637.3 (lower surface, head flush)",
+   "pos": [
+    536.51,
+    -644.8,
+    71.68
+   ],
+   "rec_d": 3.5,
+   "meas_d": 3.5,
+   "probe": "ok",
+   "meas_cb_d": 6.0,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_OL2",
+   "kind": "insert",
+   "label": "M3 insert (lap-joint tongue)",
+   "pos": [
+    500.43,
+    -838.7,
+    75.6
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.599,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_OL2",
+   "kind": "insert",
+   "label": "M3 insert (lap-joint tongue)",
+   "pos": [
+    536.11,
+    -838.7,
+    78.13
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.601,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_OL2",
+   "kind": "bore",
+   "label": "outer spar Ø18 (Ø18.2)",
+   "pos": [
+    473.75,
+    -637.3,
+    85.51
+   ],
+   "rec_d": 18.2,
+   "nominal": 18.0,
+   "meas_d": 18.2,
+   "probe": "ok",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_OL2",
+   "kind": "bore",
+   "label": "rear tube Ø10 (Ø10.2)",
+   "pos": [
+    556.0,
+    -637.3,
+    84.0
+   ],
+   "rec_d": 10.2,
+   "nominal": 10.0,
+   "meas_d": 10.2,
+   "probe": "ok",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_OL2",
+   "kind": "bore",
+   "label": "aileron hinge rod Ø3 [확인 필요] (Ø3.2) knuckles [637.3, 701.9, 766.6, 831.2]",
+   "pos": [
+    591.25,
+    -637.3,
+    80.83
+   ],
+   "rec_d": 3.2,
+   "nominal": 3.0,
+   "meas_d": 3.2,
+   "probe": "ok",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "wing_OL2",
+   "kind": "insert",
+   "label": "M3 insert (pitot cover)",
+   "pos": [
+    455.0,
+    -691.8,
+    74.28
+   ],
+   "rec_d": 4.2,
+   "meas_d": 4.2,
+   "meas_chamfer_d_at_0p3": 5.6,
+   "void_at_6p4": true,
+   "ok": true,
+   "errs": []
+  },
+  {
+   "part": "fus_centre",
+   "kind": "bore",
+   "label": "메인 스파 Ø25 (Ø25.2, 관통)",
+   "pos": [
+    473.75,
+    -104.2,
+    85.51
+   ],
+   "rec_d": 25.2,
+   "nominal": 25.0,
+   "meas_d": 25.2,
+   "probe": "ok",
    "ok": true,
    "errs": []
   }
@@ -1747,120 +4414,178 @@
  "summary": {
   "n_interf": 0,
   "n_bed_bad": 0,
-  "n_holes": 79,
+  "n_holes": 218,
   "n_hole_bad": 0,
-  "tightest": "ail_R2 (여유 0.2 mm)",
+  "tightest": "fus_centre (여유 3.6 mm)",
   "build_fail": [],
-  "all_ok": true
+  "all_ok": true,
+  "printed_over_gate": false
  },
  "mass_budget": {
   "rows": [
    [
-    "출력물 LW-PLA (외피)",
-    949
-   ],
-   [
     "출력물 일반 PLA",
-    786
+    2607
    ],
    [
     "구입 리프트 모터 마운트 ×4",
-    72
+    120
    ],
    [
-    "M3 볼트 93 + 인서트 79",
-    115
+    "M3 볼트 146 + 인서트 120",
+    173
    ],
    [
-    "카본: 붐 Ø20×18 ×2, 길이 1304 (주익 LE 뒤 부분)",
-    165
+    "카본: 붐 Ø25×23 ×2, 길이 1474.3 (주익 LE 뒤 부분)",
+    233
    ],
    [
     "카본: 붐 앞 연장부 (VTOL 전용)",
-    77
+    112
    ],
    [
-    "카본: 중앙 주스파 Ø16×14, 길이 612",
-    45
+    "카본: 중앙 주스파 Ø25×23, 길이 724",
+    85
    ],
    [
-    "카본: 외측 주스파 Ø10×8 ×2, 길이 498 (소켓 30 포함)",
-    44
+    "카본: 외측 주스파 Ø18×16 ×2, 길이 639 (소켓 75 포함)",
+    106
    ],
    [
-    "카본: 뒤 스파 봉 Ø4 (전폭의 90 %)",
-    33
-   ],
-   [
-    "카본: 수평꼬리 스파 Ø10×8, 핀 스파 Ø8×6 ×2",
-    41
-   ],
-   [
-    "카본: 보조익·승강타 토크봉 Ø2",
-    8
-   ],
-   [
-    "카본: 랜딩기어 카본판 20×2.5 ×2",
-    74
-   ],
-   [
-    "푸셔 모터",
-    102
-   ],
-   [
-    "푸셔 프롭 + 어댑터",
-    17
-   ],
-   [
-    "푸셔 ESC",
-    23
-   ],
-   [
-    "보조익 서보 ×2 + 링키지",
-    36
-   ],
-   [
-    "승강타 1 + 방향타 2 서보 (핀 안) + 링키지",
-    54
-   ],
-   [
-    "FC·GPS·수신기·대기속도계·전원모듈",
-    95
-   ],
-   [
-    "배선·커넥터·잡자재",
-    92
-   ],
-   [
-    "리프트 모터 ×4",
-    407
-   ],
-   [
-    "리프트 프롭 ×4",
+    "카본: 뒤 스파 튜브 Ø10×8 (전폭의 90 %)",
     81
    ],
    [
-    "리프트 ESC ×4",
-    92
+    "카본: 수평꼬리 스파 Ø12×10, 핀 스파 Ø10×8 ×2",
+    61
+   ],
+   [
+    "카본: 보조익·승강타 토크봉 Ø3",
+    20
+   ],
+   [
+    "카본: 붐 착륙다리 Ø18×16 롤랩 ×4, 길이 218",
+    72
+   ],
+   [
+    "나사·열압입 인서트 (구조의 5.5 %, CAD 실측 비율)",
+    160
+   ],
+   [
+    "푸셔 모터 (T-MOTOR AT3520 KV550, 218 g 공식 (케이블 포함))",
+    218
+   ],
+   [
+    "푸셔 프롭 APC APC 12×10E + 어댑터",
+    48
+   ],
+   [
+    "푸셔 ESC (6S 60A급 (60 g 추정)) — rev3.8 해치 밑",
+    60
+   ],
+   [
+    "보조익 서보 ×2 (25 g급) + 링키지",
+    60
+   ],
+   [
+    "승강타 2 + 방향타 2 서보 (13 g급) + 링키지",
+    72
+   ],
+   [
+    "STM32 보드 (Matek H743-WING V3 (STM32H743), 30 g 판매처) + ELRS 수신기 (CRSF) (5 g 추정)",
+    35
+   ],
+   [
+    "배선 중계·CAN 분기 커넥터·GPS 마스트 케이블 (닫힌 동체 = 배선 통과만, 무게는 옛 묶음 그대로 둔 보수적 배선 추정)",
+    60
+   ],
+   [
+    "폰 Samsung Galaxy S24 (케이스 없음) (167 g 공식) + 홀스터·패드·케이블 (추정, CR-E1)",
+    195
+   ],
+   [
+    "해치 토글 걸쇠 ×2 (Savigny 40018 IB 스테인리스 소형 토글 걸쇠 (RS 687-231) — 걸이판 포함, 1조 6.5 g 추정, CR-H2)",
+    13
+   ],
+   [
+    "날개 피토 2개 구입품 (DLVR 센서·피토 머리·연장관 10×8·실리콘 튜브·CAN 선, CR-P1, 추정)",
+    71
+   ],
+   [
+    "배선·커넥터·잡자재",
+    308
+   ],
+   [
+    "리프트 모터 ×4 (T-MOTOR MN501-S KV360, 개당 175 g)",
+    700
+   ],
+   [
+    "리프트 프롭 ×4",
+    156
+   ],
+   [
+    "리프트 ESC ×4 (T-MOTOR AIR 40A (공식 권장), 무게 공식)",
+    104
    ],
    [
     "리프트 전원선 (붐 내부)",
-    203
+    226
    ],
    [
-    "배터리 LiPo 6S 3500 mAh",
-    506
+    "배터리 Tattu G-Tech 6S 22000 mAh 30C (보유), 하나로 리프트·푸셔·전장",
+    2460
    ]
   ],
-  "total_g": 4116,
-  "design_mVtol_g": 3300,
-  "battery": "6S 3500 mAh LiPo (78 Wh, 80 % 사용 62 Wh, 506 g)",
-  "P_hover_W": 539,
-  "P_cruise_W": 179,
-  "V_cruise": 17,
-  "t_hover_only_min": 6.9,
-  "t_cruise_min_after_hover": 14.8,
+  "total_g": 8616,
+  "design_mVtol_g": 9250,
+  "battery": "6S 22000 mAh LiPo (488 Wh, 80 % 사용 391 Wh, 2460 g)",
+  "P_hover_W": 1303,
+  "P_cruise_W": 490,
+  "V_cruise": 22.3,
+  "t_hover_only_min": 18.0,
+  "t_cruise_min_after_hover": 42.6,
   "hover_s": 120,
   "note": "출력물 무게는 슬라이서 설정(벽·채움)에 따라 ±15 %. 전력은 computeDesign 값(설계 무게 기준)을 무게 비로 환산 — 제자리 ∝ m^1.5, 순항 ∝ m"
+ },
+ "module_budget": {
+  "modules": {
+   "wing": {
+    "g": 1168.8,
+    "target": 1155,
+    "gate": 1170,
+    "status": "GATE"
+   },
+   "fuselage": {
+    "g": 395.2,
+    "target": 410,
+    "gate": 430,
+    "status": "OK"
+   },
+   "tail": {
+    "g": 412.3,
+    "target": 200,
+    "gate": 413,
+    "status": "GATE",
+    "fallback_gate": 413,
+    "fallback_active": true
+   },
+   "nodes": {
+    "g": 185.2,
+    "target": 160,
+    "gate": 186,
+    "status": "GATE"
+   },
+   "small": {
+    "g": 445.8,
+    "target": 330,
+    "gate": 450,
+    "status": "GATE"
+   }
+  },
+  "other_g": 0.0,
+  "total_g": 2607.3,
+  "target_g": 2300,
+  "gate_g": 2660,
+  "module_gate_sum_g": 2649
  }
 }

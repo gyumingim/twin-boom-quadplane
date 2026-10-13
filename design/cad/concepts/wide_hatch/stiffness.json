@@ -1,0 +1,62 @@
+{
+ "x120": {
+  "closed": {
+   "A_mm2": 212.4,
+   "EI_vert_Nm2": 1890.7,
+   "EI_lat_Nm2": 2213.1,
+   "GJ_Nm2": 1475.0
+  },
+  "current_opening": {
+   "A_mm2": 212.4,
+   "EI_vert_Nm2": 1890.7,
+   "EI_lat_Nm2": 2213.1,
+   "GJ_Nm2": 1475.0,
+   "closed_here": true,
+   "sigma_4g_MPa": 1.72
+  },
+  "new_bare": {
+   "A_mm2": 127.5,
+   "EI_vert_Nm2": 372.1,
+   "EI_lat_Nm2": 1512.0,
+   "GJ_Nm2": 0.011
+  },
+  "new_with_rails": {
+   "A_mm2": 137.4,
+   "EI_vert_Nm2": 484.2,
+   "EI_lat_Nm2": 1688.8,
+   "sigma_4g_MPa": 5.66,
+   "GJ_Nm2": 0.024
+  },
+  "note": "추정: 얇은 벽 이론, 해치 몫 0 (나사 2+2 로 해치가 닫히면 비틀림은 닫힌 단면 쪽으로 크게 회복 — 계산 안 함)"
+ },
+ "x300": {
+  "closed": {
+   "A_mm2": 227.9,
+   "EI_vert_Nm2": 2358.7,
+   "EI_lat_Nm2": 2598.2,
+   "GJ_Nm2": 1733.7
+  },
+  "current_opening": {
+   "A_mm2": 222.3,
+   "EI_vert_Nm2": 1729.8,
+   "EI_lat_Nm2": 3232.3,
+   "GJ_Nm2": 0.046,
+   "closed_here": false,
+   "sigma_4g_MPa": 1.78
+  },
+  "new_bare": {
+   "A_mm2": 132.7,
+   "EI_vert_Nm2": 404.6,
+   "EI_lat_Nm2": 1666.3,
+   "GJ_Nm2": 0.012
+  },
+  "new_with_rails": {
+   "A_mm2": 142.5,
+   "EI_vert_Nm2": 523.5,
+   "EI_lat_Nm2": 1848.5,
+   "sigma_4g_MPa": 5.43,
+   "GJ_Nm2": 0.024
+  },
+  "note": "추정: 얇은 벽 이론, 해치 몫 0 (나사 2+2 로 해치가 닫히면 비틀림은 닫힌 단면 쪽으로 크게 회복 — 계산 안 함)"
+ }
+}

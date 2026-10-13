@@ -1,0 +1,28 @@
+# r10_base_radiosoff 2026-10-13 16:20:01 args: --ez native true --el dur 60000 --ei nice -10 --ez canary true --ei canaryaff 256 --ez dual true --ei dualaff 128
+Unknown command: get-fixed-performance-mode-enabled
+Thermal Status: 0
+	Temperature{mValue=58.4, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=35.9, mType=3, mName=SKIN, mStatus=0}
+	Temperature{mValue=35.6, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=34.1, mType=3, mName=SKIN, mStatus=0}
+	TemperatureThreshold{mType=3, mName=SKIN, mHotThrottlingThresholds=[36.0, 38.0, 40.0, 42.0, 45.0, 60.0, 90.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+RESULT NAME r10_base_radiosoff SUSTAINED requested=false supported=false
+RESULT CONFIG dur_ms=60000 nice=-10(applied) aff=0x0 busy=0 adpf=0 aaudio=0 aaSpinUs=0 aaFrames=0 aaExcl=1 canary=1(aff 0x100) dual=1(aff 0x80)
+RESULT ADPF off
+RESULT AAUDIO off
+RESULT R1 Accel rate=500.4Hz n=29525 lat_ms[p50=0.564 p90=1.509 p99=2.297 p99.9=2.933 max=5.24] >5ms=1 >10ms=0
+RESULT R1 Gyro  rate=500.4Hz n=29525 lat_ms[p50=0.565 p90=1.519 p99=2.319 p99.9=2.972 max=5.24] >5ms=1 >10ms=0
+RESULT R1 ALL   n=59050 lat_ms[p50=0.565 p99=2.307 p99.9=2.972 max=5.24]
+RESULT R1 rxInterval_ms hist: <0.5=2117 0.5-1.5=6466 1.5-2.5=15447 2.5-3.5=6513 3.5-5=520 5-10=12 10-20=0 >20=0 max=6.87
+RESULT R1 batch(events/read) mean=1.90 max=6 reads=31076
+RESULT R1 SPIKE t=49.371s lat=5.24ms batch=6 spikesInRead=2 loopGap=-1.00ms other=5.47ms canary=0.00ms cpu=4 -> UP
+RESULT R1 SPIKES events=2 episodes=1 verdict APP=0 UP=1 unknown=0 withSYS=0
+RESULT R2 Accel rate=500.4Hz n=29525 lat_ms[p50=0.547 p90=1.491 p99=2.252 p99.9=3.197 max=5.47] >5ms=1 >10ms=0
+RESULT R2 Gyro  rate=500.4Hz n=29525 lat_ms[p50=0.547 p90=1.499 p99=2.275 p99.9=3.205 max=5.47] >5ms=1 >10ms=0
+RESULT R2 ALL   n=59050 lat_ms[p50=0.547 p99=2.264 p99.9=3.205 max=5.47]
+RESULT R2 rxInterval_ms hist: <0.5=2110 0.5-1.5=6461 1.5-2.5=15452 2.5-3.5=6526 3.5-5=511 5-10=15 10-20=0 >20=0 max=7.11
+RESULT R2 batch(events/read) mean=1.90 max=6 reads=31076
+RESULT R2 SPIKE t=49.371s lat=5.47ms batch=6 spikesInRead=2 loopGap=-1.00ms other=5.24ms canary=0.00ms cpu=7 -> UP
+RESULT R2 SPIKES events=2 episodes=1 verdict APP=0 UP=1 unknown=0 withSYS=0
+RESULT CANARY n=59980 overshoot_ms p50=0.098 p99=0.133 p99.9=0.234 max=4.59 >2ms=2
+RESULT RAW /storage/emulated/0/Android/data/com.quadplane.imurate/files/r10_base_radiosoff.csv

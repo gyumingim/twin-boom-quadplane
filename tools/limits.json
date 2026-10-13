@@ -1,0 +1,40 @@
+{
+  "_about": "verify.py 와 tools/*.py 가 읽는 한계값 한 곳. REQUIREMENTS.md 에서 온 값은 출처를 적는다. 리비전 시작 때만 고친다(CLAUDE.md 5장). computeDesign 이 같은 값을 내보내게 되면 이 파일 대신 그쪽을 읽도록 바꾼다.",
+  "bed_mm": 240,
+  "bed_height_warn_mm": 238,
+  "screw_lengths": [
+    8,
+    12,
+    20
+  ],
+  "printed_g_at_1800": [
+    1773.23,
+    2050.78
+  ],
+  "printed_scale_exp": 2,
+  "mass_margin": 1.1,
+  "requirement_span_mm": 2050,
+  "requirement_mVtol_kg": 9.25,
+  "tw_min": 1.7,
+  "cad_vs_design_printed_tol": 0.15,
+  "tiny_part_volume_mm3": 1000,
+  "tiny_part_min_dim_mm": 15,
+  "aero_mass_budget_tol": 0.1,
+  "aero_spiral_double_min_s": 4.0,
+  "aero_stall_req_ms": 15.5,
+  "aero_stall_tol": 1.1,
+  "uncommitted_warn": 100,
+  "golden_volume_tol": 0.1,
+  "golden_bbox_tol_mm": 5.0,
+  "_sources": {
+    "bed_mm": "출력 크기 240 x 240 x 240 (대각 배치 허용 — 사용자 확인 2026-10-05). 날개 조각은 세워서 시위 250까지 (CHANGE_REQUESTS)",
+    "screw_lengths": "REQUIREMENTS.md: M3x8, x12, x20 세 가지만",
+    "printed_g_at_1800": "REQUIREMENTS 2026-10-09: 출력물 목표 2.3 / 관문 2.66 kg @ b 2050 (다리 덮개 반영, 위임 결정)",
+    "mass_margin": "REQUIREMENTS: 무게 닫힘 여유 10 %",
+    "tw_min": "REQUIREMENTS 2026-10-09: T/W 공칭 >= 1.7, 배터리 끝 >= 1.55 (tw_min_sag) — 위임 결정",
+    "aero_stall_req_ms": "REQUIREMENTS 2026-10-08: 실속 <= 약 15.5 m/s",
+    "requirement_span_mm": "REQUIREMENTS rev3: 날개폭 2050",
+    "requirement_mVtol_kg": "rev3.8 (2026-10-11, 통합 담당): 폰 S24 묶음 +195 g (CR-E1) · 승강타 서보 +1 · 접착제 · 걸쇠, 접착 이음·나사 감량 (추정) 뒤 닫힘 9.25 kg (추정 8.40 × 1.10, T/W 1.72 / 1.56) — 닫힘 값이지 한계 완화 아님. 이전 rev3.6 (2026-10-09, 통합 담당): 다리 덮개 + 엘보·발 다듬기 (DECISIONS 2026-10-09 위임 결정, SITL S7) +113.2 g 뒤 닫힘 9.2 kg (추정 8.32 × 1.10, T/W 1.73 / 1.57). 이전 rev3.5b (2026-10-09, 통합 담당): DECISIONS 2026-10-09 위임 결정 (배터리 끝 T/W ≥ 1.55, 출력물 관문 2.55 kg) 뒤 닫힘 9.05 kg (추정 8.20 × 1.10, T/W 1.75 / 1.59). 이전 rev3.5 9.0 · rev3.3b (2026-10-08, 통합 담당): 날개 자이로이드 3 % (DECISIONS 2026-10-08) → 출력물 2385 g (CADCAL 을 rev3.3 통합 빌드 2600.8 g 에 다시 맞춤), 닫힘 8.9 kg. 이전 — rev3.3 (2026-10-08, 통합 담당): computeDesign 기본 9.1 = 무게 닫힘(여유 10 %) — 출력물을 CAD 실측으로 보정(CADCAL, 2534 g 피토 포함) + 피토 구입품 71 g. 이전 rev3.1 8.55 (출력물 2157 g = 날개 gyroid 모델 + 날개 밖 예산 880 g, 실측보다 16 % 작았음). REQUIREMENTS 예상 8.1~8.5 보다 무거움 — 보고함"
+  },
+  "tw_min_sag": 1.55
+}

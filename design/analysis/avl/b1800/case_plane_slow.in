@@ -5,10 +5,10 @@ LOAD plane.avl
 MASS plane.mass
 MSET 0
 OPER
-A C 0.67500
+A C 0.69105
 D2 PM 0
 M
-V 11.1243
+V 13.8481
 CD 0.012
 
 X

@@ -1,0 +1,36 @@
+M1 AT3520 KV550  12x8E  dm  +0 esc60 T0  26.1 I0  31.3 rpm0 9472 lim 12500 T15  19.7 T20  16.9 Imax  33.8/50 | bare a 0.44/0.32 t 17.5 cr 1.14 P 597 | fair a 0.71/0.59 t 14.1 cr 1.42 P 461 | shp a 0.85/0.73 t 13.2
+M1 AT3520 KV550  12x10E dm  +0 esc60 T0  26.1 I0  35.2 rpm0 9170 lim 12500 T15  21.3 T20  19.1 Imax  40.2/50 | bare a 0.68/0.56 t 14.1 cr 1.31 P 621 | fair a 0.96/0.84 t 12.2 cr 1.63 P 475 | shp a 1.09/0.97 t 11.6
+M1 AT3520 KV550  12x12E dm  +0 esc60 T0  25.1 I0  38.7 rpm0 8900 lim 12500 T15  21.8 T20  20.1 Imax  45.4/50 | bare a 0.79/0.67 t 13.4 cr 1.38 P 654 | fair a 1.07/0.95 t 11.9 cr 1.73 P 496 | shp a 1.20/1.08 t 11.3
+M1 AT3520 KV550  13x8E  dm  +8 esc60 T0  30.5 I0  37.2 rpm0 9012 lim 11538 T15  22.4 T20  19.0 Imax  39.7/50 | bare a 0.67/0.54 t 13.1 cr 1.28 P 604 | fair a 0.95/0.82 t 11.4 cr 1.6 P 468 | shp a 1.08/0.95 t 10.8
+M1 AT3520 KV550  13x10E dm +28 esc80 T0  30.5 I0  41.7 rpm0 8670 lim 11538 T15  24.1 T20  21.3 Imax  46.4/50 | bare a 0.93/0.79 t 11.3 cr 1.45 P 627 | fair a 1.20/1.07 t 10.2 cr 1.81 P 480 | shp a 1.33/1.20 t 9.7
+M1 AT4120 KV500  12x10E dm +87 esc60 T0  26.3 I0  33.6 rpm0 9206 lim 12500 T15  22.2 T20  20.0 Imax  39.2/75 | bare a 0.77/0.63 t 13.3 cr 1.36 P 587 | fair a 1.04/0.91 t 11.7 cr 1.7 P 457 | shp a 1.17/1.04 t 11.2
+M1 AT4120 KV500  12x12E dm +87 esc60 T0  25.8 I0  37.4 rpm0 9022 lim 12500 T15  23.2 T20  21.6 Imax  45.1/75 | bare a 0.95/0.82 t 12.2 cr 1.49 P 606 | fair a 1.22/1.09 t 11.0 cr 1.86 P 468 | shp a 1.35/1.22 t 10.6
+M1 AT4120 KV500  13x10E dm+114 esc80 T0  31.9 I0  40.8 rpm0 8860 lim 11538 T15  26.1 T20  23.3 Imax  46.5/75 | bare a 1.13/0.97 t 10.0 cr 1.58 P 584 | fair a 1.40/1.25 t 9.2 cr 1.97 P 455 | shp a 1.53/1.38 t 8.9
+M1 AT4120 KV560  12x10E dm+102 esc80 T0  32.7 I0  46.1 rpm0 10239 lim 12500 T15  28.2 T20  25.9 Imax  53.8/80 | bare a 1.43/1.26 t 8.9 cr 1.78 P 587 | fair a 1.70/1.53 t 8.3 cr 2.22 P 458 | shp a 1.83/1.66 t 8.1
+M1 AT4120 KV560  12x12E dm+102 esc80 T0  32.0 I0  51.4 rpm0 10025 lim 12500 T15  29.1 T20  27.5 Imax  61.0/80 | bare a 1.60/1.44 t 8.5 cr 1.91 P 605 | fair a 1.88/1.71 t 8.0 cr 2.38 P 468 | shp a 2.01/1.84 t 7.8
+M1 AT4120 KV560  13x10E dm+140 esc110 T0  39.5 I0  56.0 rpm0 9839 lim 11538 T15  33.2 T20  30.2 Imax  64.1/80 | bare a 1.89/1.70 t 7.1 cr 2.06 P 584 | fair a 2.16/1.97 t 6.7 cr 2.58 P 456 | shp a 2.29/2.10 t 6.6
+M1 AT4125 KV540  12x10E dm+157 esc80 T0  31.8 I0  43.7 rpm0 10108 lim 12500 T15  27.6 T20  25.4 Imax  51.3/85 | bare a 1.35/1.19 t 9.3 cr 1.73 P 581 | fair a 1.62/1.46 t 8.6 cr 2.17 P 455 | shp a 1.75/1.59 t 8.4
+M1 AT4125 KV540  12x12E dm+157 esc80 T0  31.3 I0  48.9 rpm0 9922 lim 12500 T15  28.7 T20  27.2 Imax  58.5/85 | bare a 1.55/1.39 t 8.8 cr 1.88 P 597 | fair a 1.82/1.66 t 8.3 cr 2.35 P 463 | shp a 1.95/1.79 t 8.0
+M1 AT4125 KV540  13x10E dm+194 esc110 T0  38.8 I0  53.5 rpm0 9759 lim 11538 T15  32.8 T20  29.9 Imax  61.5/85 | bare a 1.84/1.65 t 7.3 cr 2.03 P 576 | fair a 2.11/1.91 t 6.9 cr 2.54 P 452 | shp a 2.24/2.04 t 6.7
+M1 AT4130 KV450  12x12E dm+190 esc60 T0  24.0 I0  32.3 rpm0 8701 lim 12500 T15  21.9 T20  20.5 Imax  39.9/75 | bare a 0.81/0.68 t 13.7 cr 1.41 P 582 | fair a 1.08/0.95 t 12.2 cr 1.76 P 455 | shp a 1.21/1.08 t 11.6
+M1 AT4130 KV450  13x10E dm+198 esc60 T0  30.0 I0  35.6 rpm0 8599 lim 11538 T15  24.9 T20  22.1 Imax  41.1/75 | bare a 0.98/0.83 t 11.0 cr 1.49 P 563 | fair a 1.25/1.10 t 10.0 cr 1.86 P 444 | shp a 1.38/1.23 t 9.6
+M1 AT4130 KV450  14x10E dm+226 esc80 T0  35.8 I0  42.2 rpm0 8390 lim 10714 T15  28.9 T20  25.4 Imax  48.0/75 | bare a 1.34/1.16 t 8.7 cr 1.71 P 560 | fair a 1.61/1.43 t 8.1 cr 2.13 P 443 | shp a 1.74/1.56 t 7.9
+M2 AT3520 KV550  12x8E  dm  +0 esc60 T0  29.3 I0  35.0 rpm0 9184 lim 12500 T15  21.7 T20  18.5 Imax  37.7/50 | bare a 0.62/0.49 t 14.0 cr 1.24 P 596 | fair a 0.89/0.76 t 11.9 cr 1.55 P 461 | shp a 1.02/0.89 t 11.3
+M2 AT3520 KV550  12x10E dm  +0 esc60 T0  29.1 I0  39.2 rpm0 8862 lim 12500 T15  23.3 T20  20.8 Imax  44.4/50 | bare a 0.87/0.74 t 11.9 cr 1.41 P 620 | fair a 1.14/1.01 t 10.6 cr 1.77 P 475 | shp a 1.28/1.15 t 10.2
+M2 AT3520 KV550  12x12E dm +20 esc80 T0  27.9 I0  42.9 rpm0 8577 lim 12500 T15  23.7 T20  21.7 Imax  50.0/50 | bare a 0.97/0.84 t 11.5 cr 1.49 P 655 | fair a 1.24/1.12 t 10.4 cr 1.86 P 497 | shp a 1.38/1.25 t 10.0
+M2 AT3520 KV550  13x8E  dm  +8 esc60 T0  33.9 I0  41.4 rpm0 8695 lim 11538 T15  24.3 T20  20.6 Imax  43.9/50 | bare a 0.85/0.71 t 11.2 cr 1.38 P 607 | fair a 1.12/0.98 t 9.9 cr 1.72 P 472 | shp a 1.26/1.11 t 9.5
+M2 AT3520 KV550  13x10E dm +28 esc80 T0  33.7 I0  46.0 rpm0 8338 lim 11538 T15  26.0 T20  22.8 Imax  51.0/50 | bare a 1.10/0.96 t 9.9 cr 1.55 P 630 | fair a 1.37/1.23 t 9.1 cr 1.94 P 484 | shp a 1.50/1.36 t 8.7
+M2 AT4120 KV500  12x10E dm +87 esc60 T0  30.0 I0  38.0 rpm0 8996 lim 12500 T15  25.0 T20  22.4 Imax  44.1/75 | bare a 1.03/0.88 t 10.8 cr 1.52 P 581 | fair a 1.30/1.15 t 9.8 cr 1.9 P 453 | shp a 1.43/1.29 t 9.4
+M2 AT4120 KV500  12x12E dm+107 esc80 T0  29.3 I0  42.2 rpm0 8794 lim 12500 T15  26.0 T20  24.1 Imax  50.6/75 | bare a 1.22/1.07 t 10.1 cr 1.65 P 600 | fair a 1.49/1.34 t 9.3 cr 2.07 P 464 | shp a 1.62/1.48 t 9.0
+M2 AT4120 KV500  13x10E dm+114 esc80 T0  36.0 I0  45.9 rpm0 8619 lim 11538 T15  29.0 T20  25.7 Imax  51.9/75 | bare a 1.40/1.23 t 8.5 cr 1.74 P 581 | fair a 1.67/1.50 t 7.9 cr 2.17 P 455 | shp a 1.80/1.63 t 7.7
+M2 AT4120 KV560  12x10E dm+102 esc80 T0  37.2 I0  52.1 rpm0 9995 lim 12500 T15  31.7 T20  29.0 Imax  60.6/80 | bare a 1.77/1.58 t 7.5 cr 1.98 P 580 | fair a 2.04/1.85 t 7.1 cr 2.48 P 453 | shp a 2.17/1.98 t 6.9
+M2 AT4120 KV560  12x12E dm+132 esc110 T0  36.2 I0  57.9 rpm0 9763 lim 12500 T15  32.6 T20  30.7 Imax  68.5/80 | bare a 1.94/1.76 t 7.3 cr 2.12 P 598 | fair a 2.21/2.03 t 6.9 cr 2.64 P 464 | shp a 2.34/2.16 t 6.8
+M2 AT4120 KV560  13x10E dm+140 esc110 T0  44.5 I0  62.9 rpm0 9561 lim 11538 T15  36.8 T20  33.3 Imax  71.4/80 | bare a 2.24/2.03 t 6.1 cr 2.27 P 580 | fair a 2.51/2.30 t 5.9 cr 2.84 P 455 | shp a 2.64/2.43 t 5.8
+M2 AT4125 KV540  12x10E dm+157 esc80 T0  36.4 I0  49.6 rpm0 9896 lim 12500 T15  31.2 T20  28.6 Imax  58.0/85 | bare a 1.70/1.52 t 7.7 cr 1.95 P 573 | fair a 1.97/1.79 t 7.3 cr 2.44 P 450 | shp a 2.10/1.92 t 7.1
+M2 AT4125 KV540  12x12E dm+187 esc110 T0  35.7 I0  55.3 rpm0 9692 lim 12500 T15  32.3 T20  30.5 Imax  66.1/85 | bare a 1.91/1.72 t 7.4 cr 2.1 P 589 | fair a 2.18/1.99 t 7.1 cr 2.62 P 458 | shp a 2.31/2.12 t 6.9
+M2 AT4125 KV540  13x10E dm+194 esc110 T0  44.0 I0  60.3 rpm0 9513 lim 11538 T15  36.7 T20  33.2 Imax  69.0/85 | bare a 2.21/2.00 t 6.2 cr 2.26 P 571 | fair a 2.48/2.27 t 6.0 cr 2.82 P 450 | shp a 2.61/2.40 t 5.8
+M2 AT4130 KV450  12x12E dm+190 esc60 T0  27.8 I0  36.9 rpm0 8556 lim 12500 T15  25.1 T20  23.4 Imax  45.4/75 | bare a 1.12/0.98 t 10.8 cr 1.6 P 571 | fair a 1.39/1.24 t 10.0 cr 2.0 P 447 | shp a 1.52/1.37 t 9.6
+M2 AT4130 KV450  13x10E dm+218 esc80 T0  34.6 I0  40.6 rpm0 8442 lim 11538 T15  28.3 T20  25.0 Imax  46.7/75 | bare a 1.30/1.12 t 9.0 cr 1.68 P 556 | fair a 1.57/1.39 t 8.4 cr 2.1 P 441 | shp a 1.70/1.52 t 8.1
+M2 AT4130 KV450  14x10E dm+226 esc80 T0  40.9 I0  47.9 rpm0 8210 lim 10714 T15  32.6 T20  28.5 Imax  54.3/75 | bare a 1.68/1.48 t 7.3 cr 1.91 P 556 | fair a 1.95/1.75 t 6.9 cr 2.38 P 441 | shp a 2.08/1.88 t 6.7
+
+[exited with code 0]

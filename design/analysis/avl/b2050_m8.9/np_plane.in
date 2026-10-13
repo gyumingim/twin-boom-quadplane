@@ -1,0 +1,15 @@
+PLOP
+G F
+
+LOAD plane.avl
+MASS vtol.mass
+MSET 0
+OPER
+A C 0.5
+X
+ST np_plane.txt
+
+
+
+
+QUIT

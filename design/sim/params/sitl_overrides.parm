@@ -1,0 +1,26 @@
+# SITL 전용 덮어쓰기 (실기체에 넣지 말 것)
+# 채널: SIM_Plane 은 SERVO1 보조익 · 2 승강타 · 3 스로틀 · 4 방향타 · 5~8 리프트 모터를 가정 (flight.js 의 실제 배치와 다름 — 동역학에는 영향 없음)
+# rev3.8 (2026-10-11 통합 담당, 설명서 담당 ae72fe3 요청 2): 실기체 출력 배정은 design/modules/wiring.js OUT_MAP 한 곳 (S1 푸셔 · S3~6 리프트 · S7/8 보조익 ·
+#   S9/10 승강타 R/L · S11/12 방향타 L/R, STM32 보드 기준). SITL 은 SIM_Plane 고정 채널이라 위 SERVO1~4 를 그대로 둔다 (실기체에 넣지 말 것).
+#   비상정지 (H1): 채널 8 = 비행 모드 (FLTMODE_CH 8) 와 겹치지 않게 채널 9 로 옮김 (wiring.js rcChanMap 과 같음).
+SERVO1_FUNCTION 4
+SERVO2_FUNCTION 19
+SERVO3_FUNCTION 70
+SERVO4_FUNCTION 21
+Q_M_PWM_TYPE 0
+RC9_OPTION 31
+ARSPD_TYPE 100
+ARSPD_USE 1
+FLTMODE_CH 8
+FLTMODE1 17
+FLTMODE2 18
+FLTMODE3 19
+FLTMODE4 5
+FLTMODE5 10
+FLTMODE6 11
+LOG_DISARMED 0
+LOG_BITMASK 65534
+# 시동 검사: SITL 에는 실제 RC 가 없으니 RC 검사만 그대로
+ARMING_RUDDER 2
+# 스크립트 RC 덮어쓰기가 끊겨도 RC 실패로 보지 않음 (RC 실패 시험은 덮어쓰기를 풀고 SIM_RC_FAIL=1)
+RC_OVERRIDE_TIME -1

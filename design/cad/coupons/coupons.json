@@ -1,0 +1,250 @@
+{
+ "generated": "2026-10-11T13:12:35",
+ "by": "통합 담당 (rev3.8 1단계)",
+ "units": "mm",
+ "inputs": {
+  "BOND_GAP_now": 0.15,
+  "BOND_L_now": 12.0,
+  "BOND_T": 1.2,
+  "BOND_COLLAR_L": 3.0,
+  "geom": "C:\\Users\\a3162\\Desktop\\비행기\\design\\cad\\geom_2050.json",
+  "x_ring": 650.7
+ },
+ "files": {
+  "coupon_bond_A10-12_R.stl": {
+   "volume_mm3": 9515.2,
+   "mass_g_PLA": 11.8,
+   "gap": 0.1,
+   "L": 12.0,
+   "R_h": 30.0,
+   "S_skin_h": 25.0,
+   "collar": 3.0,
+   "sleeve_t": 1.2,
+   "fit": "S 슬리브를 R 의 z=0 쪽 (접합면) 에 끼움 → 접합면끼리 맞닿음"
+  },
+  "coupon_bond_A10-12_S.stl": {
+   "volume_mm3": 15965.7,
+   "mass_g_PLA": 19.8,
+   "gap": 0.1,
+   "L": 12.0,
+   "R_h": 30.0,
+   "S_skin_h": 25.0,
+   "collar": 3.0,
+   "sleeve_t": 1.2,
+   "fit": "S 슬리브를 R 의 z=0 쪽 (접합면) 에 끼움 → 접합면끼리 맞닿음"
+  },
+  "coupon_bond_A15-12_R.stl": {
+   "volume_mm3": 9515.2,
+   "mass_g_PLA": 11.8,
+   "gap": 0.15,
+   "L": 12.0,
+   "R_h": 30.0,
+   "S_skin_h": 25.0,
+   "collar": 3.0,
+   "sleeve_t": 1.2,
+   "fit": "S 슬리브를 R 의 z=0 쪽 (접합면) 에 끼움 → 접합면끼리 맞닿음"
+  },
+  "coupon_bond_A15-12_S.stl": {
+   "volume_mm3": 16016.3,
+   "mass_g_PLA": 19.9,
+   "gap": 0.15,
+   "L": 12.0,
+   "R_h": 30.0,
+   "S_skin_h": 25.0,
+   "collar": 3.0,
+   "sleeve_t": 1.2,
+   "fit": "S 슬리브를 R 의 z=0 쪽 (접합면) 에 끼움 → 접합면끼리 맞닿음"
+  },
+  "coupon_bond_A20-12_R.stl": {
+   "volume_mm3": 9515.2,
+   "mass_g_PLA": 11.8,
+   "gap": 0.2,
+   "L": 12.0,
+   "R_h": 30.0,
+   "S_skin_h": 25.0,
+   "collar": 3.0,
+   "sleeve_t": 1.2,
+   "fit": "S 슬리브를 R 의 z=0 쪽 (접합면) 에 끼움 → 접합면끼리 맞닿음"
+  },
+  "coupon_bond_A20-12_S.stl": {
+   "volume_mm3": 16066.8,
+   "mass_g_PLA": 19.9,
+   "gap": 0.2,
+   "L": 12.0,
+   "R_h": 30.0,
+   "S_skin_h": 25.0,
+   "collar": 3.0,
+   "sleeve_t": 1.2,
+   "fit": "S 슬리브를 R 의 z=0 쪽 (접합면) 에 끼움 → 접합면끼리 맞닿음"
+  },
+  "coupon_bond_A15-6_R.stl": {
+   "volume_mm3": 9515.2,
+   "mass_g_PLA": 11.8,
+   "gap": 0.15,
+   "L": 6.0,
+   "R_h": 30.0,
+   "S_skin_h": 25.0,
+   "collar": 3.0,
+   "sleeve_t": 1.2,
+   "fit": "S 슬리브를 R 의 z=0 쪽 (접합면) 에 끼움 → 접합면끼리 맞닿음"
+  },
+  "coupon_bond_A15-6_S.stl": {
+   "volume_mm3": 13347.7,
+   "mass_g_PLA": 16.6,
+   "gap": 0.15,
+   "L": 6.0,
+   "R_h": 30.0,
+   "S_skin_h": 25.0,
+   "collar": 3.0,
+   "sleeve_t": 1.2,
+   "fit": "S 슬리브를 R 의 z=0 쪽 (접합면) 에 끼움 → 접합면끼리 맞닿음"
+  },
+  "coupon_bond_A15-9_R.stl": {
+   "volume_mm3": 9515.2,
+   "mass_g_PLA": 11.8,
+   "gap": 0.15,
+   "L": 9.0,
+   "R_h": 30.0,
+   "S_skin_h": 25.0,
+   "collar": 3.0,
+   "sleeve_t": 1.2,
+   "fit": "S 슬리브를 R 의 z=0 쪽 (접합면) 에 끼움 → 접합면끼리 맞닿음"
+  },
+  "coupon_bond_A15-9_S.stl": {
+   "volume_mm3": 14682.0,
+   "mass_g_PLA": 18.2,
+   "gap": 0.15,
+   "L": 9.0,
+   "R_h": 30.0,
+   "S_skin_h": 25.0,
+   "collar": 3.0,
+   "sleeve_t": 1.2,
+   "fit": "S 슬리브를 R 의 z=0 쪽 (접합면) 에 끼움 → 접합면끼리 맞닿음"
+  },
+  "coupon_bond_C0_control.stl": {
+   "volume_mm3": 19030.3,
+   "mass_g_PLA": 23.6,
+   "what": "이음 없는 대조 링 (외피만, 양 끝 잡이 띠)"
+  },
+  "coupon_hatch_nose_fixed.stl": {
+   "volume_mm3": 2595.8,
+   "mass_g_PLA": 3.2,
+   "valid": true,
+   "x": [
+    3.0,
+    32.0
+   ],
+   "roof_plate": {
+    "x": [
+     6.0,
+     12.6
+    ],
+    "y_half": 11.0,
+    "t": 1.0
+   },
+   "tongue": {
+    "x": [
+     7.0,
+     24.0
+    ],
+    "y_half": 8.0,
+    "inset": [
+     1.95,
+     3.95
+    ],
+    "neck_x_min": 13.6
+   },
+   "gap_tongue_roof_inset": 0.5,
+   "edge_gap": 0.3,
+   "seam_z": 20.0,
+   "test": "해치 쪽을 8° 이하로 기울여 혀를 지붕 밑에 넣고 내림 → 들림·흔들림·걸림, 뒤로 6 mm 빼서 빠지는지"
+  },
+  "coupon_hatch_nose_hatch.stl": {
+   "volume_mm3": 1383.0,
+   "mass_g_PLA": 1.7,
+   "valid": true,
+   "x": [
+    3.0,
+    32.0
+   ],
+   "roof_plate": {
+    "x": [
+     6.0,
+     12.6
+    ],
+    "y_half": 11.0,
+    "t": 1.0
+   },
+   "tongue": {
+    "x": [
+     7.0,
+     24.0
+    ],
+    "y_half": 8.0,
+    "inset": [
+     1.95,
+     3.95
+    ],
+    "neck_x_min": 13.6
+   },
+   "gap_tongue_roof_inset": 0.5,
+   "edge_gap": 0.3,
+   "seam_z": 20.0,
+   "test": "해치 쪽을 8° 이하로 기울여 혀를 지붕 밑에 넣고 내림 → 들림·흔들림·걸림, 뒤로 6 mm 빼서 빠지는지"
+  },
+  "coupon_latch_fuselage.stl": {
+   "volume_mm3": 2197.5,
+   "mass_g_PLA": 2.7,
+   "valid": true,
+   "x_latch": 233.1,
+   "z_body_row": -6.1,
+   "z_keeper_row": 25.0,
+   "row_dist": 31.1,
+   "body_pitch": 8.5,
+   "keeper_pitch": 10.5,
+   "insert": "Ø4.2 × 6.7 막힌 (겉면에서 넣음)",
+   "boss": {
+    "d": 8.0,
+    "depth_from_outer": 7.7
+   },
+   "seam_z": 20.0,
+   "gap_at_seam": 0.6,
+   "rim": [
+    2.0,
+    3.0
+   ],
+   "test": "실물 걸쇠 (Savigny 40018 IB 또는 대체품) 를 대고 M3×8 로 조여 잠금 → 두 판이 당겨 붙는지 (행정), 레버가 열린 자리 반경, 구멍 위치 오차"
+  },
+  "coupon_latch_hatch.stl": {
+   "volume_mm3": 1510.5,
+   "mass_g_PLA": 1.9,
+   "valid": true,
+   "x_latch": 233.1,
+   "z_body_row": -6.1,
+   "z_keeper_row": 25.0,
+   "row_dist": 31.1,
+   "body_pitch": 8.5,
+   "keeper_pitch": 10.5,
+   "insert": "Ø4.2 × 6.7 막힌 (겉면에서 넣음)",
+   "boss": {
+    "d": 8.0,
+    "depth_from_outer": 7.7
+   },
+   "seam_z": 20.0,
+   "gap_at_seam": 0.6,
+   "rim": [
+    2.0,
+    3.0
+   ],
+   "test": "실물 걸쇠 (Savigny 40018 IB 또는 대체품) 를 대고 M3×8 로 조여 잠금 → 두 판이 당겨 붙는지 (행정), 레버가 열린 자리 반경, 구멍 위치 오차"
+  }
+ },
+ "ring_section": {
+  "w": 56.259100834587336,
+  "zt": 68.87871901209708,
+  "zb": -38.527193504970086,
+  "rc": 35.92054794520548
+ },
+ "total_PLA_g": 186.5,
+ "seconds": 6.4
+}

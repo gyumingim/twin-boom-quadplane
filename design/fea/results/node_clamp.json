@@ -1,0 +1,494 @@
+{
+ "time": "2026-10-09T00:05:34",
+ "k_vert_N_per_mm": {
+  "main": 180036.0,
+  "rear": 83255.0
+ },
+ "note": "k_vert = 0.5 × 몸체 강성 (스파 구멍 고정, 홈 cos 압력). 0.5 = 접촉·붐 링·캡·나사 유연성 (추정).",
+ "k_body_N_per_mm": {
+  "main": 360072.0,
+  "rear": 166511.0
+ },
+ "frame_loads": {
+  "main": {
+   "hard": {
+    "My": [
+     68367.9502335435,
+     "roll5_side2"
+    ],
+    "F_end_down": [
+     2405.0583292610927,
+     "roll5_side2"
+    ],
+    "F_end_up": [
+     2256.3928230259635,
+     "roll5_side2"
+    ],
+    "Tx": [
+     21618.07070034244,
+     "level_side_mu05_v2"
+    ],
+    "Fy": [
+     368.3489472428581,
+     "roll5_side_mu05"
+    ]
+   },
+   "design": {
+    "Fz": 4.151350213704468,
+    "Fy": 22.231180669326058,
+    "Tx": 0.045392485777118186,
+    "My": 36139.3598489745,
+    "Mz": 425.51980430875216,
+    "F_end_up": 1234.0993063218918,
+    "F_end_down": 1229.9479561081873
+   }
+  },
+  "rear": {
+   "hard": {
+    "My": [
+     19804.520850277182,
+     "roll5_side2"
+    ],
+    "F_end_down": [
+     760.7654677682574,
+     "roll5_side2"
+    ],
+    "F_end_up": [
+     1361.8539755782786,
+     "roll5_side2"
+    ],
+    "Tx": [
+     18880.09000423213,
+     "level_side_mu05_v2"
+    ],
+    "Fy": [
+     442.6757317545428,
+     "roll5_side_mu05"
+    ]
+   },
+   "design": {
+    "Fz": 176.45196185520038,
+    "Fy": -24.70708497759794,
+    "Tx": 160.17170876951593,
+    "My": -8564.391410564902,
+    "Mz": -493.711920614048,
+    "F_end_up": 547.0326636364342,
+    "F_end_down": 370.58070178123387
+   }
+  }
+ },
+ "cases": {
+  "main": {
+   "preload": {
+    "Fz": 0.0,
+    "My_Nm": 0.0,
+    "F_end_down": 0.0,
+    "insert_N": [
+     500.0,
+     500.0,
+     500.0,
+     500.0
+    ],
+    "groove_up_resultant": 542.7,
+    "vm": {
+     "robust": 8.93,
+     "max": 13.05
+    },
+    "p1": {
+     "robust": 7.77,
+     "max": 14.5
+    },
+    "szz": {
+     "robust": 6.16,
+     "max": 13.95
+    },
+    "pxy": {
+     "robust": 3.57,
+     "max": 8.34
+    },
+    "tauz": {
+     "robust": 4.15,
+     "max": 6.11
+    },
+    "insert_zone_szz": 9.4,
+    "insert_zone_tauz": 5.22,
+    "margin_xy": 7.0,
+    "margin_z": 1.95,
+    "margin_shear_z": 2.41,
+    "insert_margin_vs_test": 3.08,
+    "insert_margin_vs_design": 1.03
+   },
+   "cap_preload": {
+    "vm": {
+     "robust": 31.36,
+     "far_from_seats": 18.2,
+     "max": 258.4
+    },
+    "p1": {
+     "robust": 22.27,
+     "far_from_seats": 20.0,
+     "max": 91.1
+    },
+    "szz": {
+     "robust": 17.63,
+     "far_from_seats": 2.28,
+     "max": 90.1
+    },
+    "pxy": {
+     "robust": 21.39,
+     "far_from_seats": 19.98,
+     "max": 48.1
+    },
+    "tauz": {
+     "robust": 12.07,
+     "far_from_seats": 4.66,
+     "max": 53.8
+    },
+    "margin_xy_far": 1.25,
+    "margin_sustained_preload": 0.95
+   },
+   "design_6g": {
+    "Fz": 4.2,
+    "My_Nm": 36.14,
+    "F_end_down": 1229.9,
+    "insert_N": [
+     500.0,
+     500.0,
+     807.5,
+     807.5
+    ],
+    "groove_up_resultant": 659.3,
+    "vm": {
+     "robust": 12.51,
+     "max": 21.31
+    },
+    "p1": {
+     "robust": 11.09,
+     "max": 24.03
+    },
+    "szz": {
+     "robust": 9.04,
+     "max": 23.45
+    },
+    "pxy": {
+     "robust": 4.65,
+     "max": 12.99
+    },
+    "tauz": {
+     "robust": 5.46,
+     "max": 9.8
+    },
+    "insert_zone_szz": 12.91,
+    "insert_zone_tauz": 8.01,
+    "margin_xy": 5.38,
+    "margin_z": 1.33,
+    "margin_shear_z": 1.83,
+    "insert_margin_vs_test": 1.91,
+    "insert_margin_vs_design": 0.64
+   },
+   "cap_design_6g": {
+    "vm": {
+     "robust": 50.65,
+     "far_from_seats": 31.2,
+     "max": 439.6
+    },
+    "p1": {
+     "robust": 42.4,
+     "far_from_seats": 33.8,
+     "max": 155.1
+    },
+    "szz": {
+     "robust": 29.22,
+     "far_from_seats": 5.17,
+     "max": 153.5
+    },
+    "pxy": {
+     "robust": 37.13,
+     "far_from_seats": 33.71,
+     "max": 81.8
+    },
+    "tauz": {
+     "robust": 20.26,
+     "far_from_seats": 9.49,
+     "max": 91.7
+    },
+    "margin_xy_far": 0.74,
+    "margin_sustained_preload": null
+   },
+   "hard": {
+    "Fz": 0.0,
+    "My_Nm": 68.37,
+    "F_end_down": 2330.7,
+    "insert_N": [
+     500.0,
+     500.0,
+     1165.4,
+     1165.4
+    ],
+    "groove_up_resultant": 928.0,
+    "vm": {
+     "robust": 18.02,
+     "max": 30.8
+    },
+    "p1": {
+     "robust": 15.81,
+     "max": 34.77
+    },
+    "szz": {
+     "robust": 12.95,
+     "max": 33.95
+    },
+    "pxy": {
+     "robust": 6.43,
+     "max": 18.76
+    },
+    "tauz": {
+     "robust": 7.72,
+     "max": 14.12
+    },
+    "insert_zone_szz": 18.09,
+    "insert_zone_tauz": 11.53,
+    "margin_xy": 3.89,
+    "margin_z": 0.93,
+    "margin_shear_z": 1.3,
+    "insert_margin_vs_test": 1.32,
+    "insert_margin_vs_design": 0.44
+   },
+   "cap_hard": {
+    "vm": {
+     "robust": 70.86,
+     "far_from_seats": 44.96,
+     "max": 601.7
+    },
+    "p1": {
+     "robust": 60.97,
+     "far_from_seats": 47.84,
+     "max": 212.4
+    },
+    "szz": {
+     "robust": 39.75,
+     "far_from_seats": 7.86,
+     "max": 210.1
+    },
+    "pxy": {
+     "robust": 53.98,
+     "far_from_seats": 47.72,
+     "max": 111.9
+    },
+    "tauz": {
+     "robust": 28.16,
+     "far_from_seats": 14.53,
+     "max": 125.6
+    },
+    "margin_xy_far": 0.52,
+    "margin_sustained_preload": null
+   }
+  },
+  "rear": {
+   "preload": {
+    "Fz": 0.0,
+    "My_Nm": 0.0,
+    "F_end_down": 0.0,
+    "insert_N": [
+     500.0,
+     500.0,
+     500.0,
+     500.0
+    ],
+    "groove_up_resultant": 540.4,
+    "vm": {
+     "robust": 10.09,
+     "max": 13.72
+    },
+    "p1": {
+     "robust": 8.71,
+     "max": 15.07
+    },
+    "szz": {
+     "robust": 7.45,
+     "max": 14.74
+    },
+    "pxy": {
+     "robust": 4.16,
+     "max": 7.52
+    },
+    "tauz": {
+     "robust": 4.79,
+     "max": 6.04
+    },
+    "insert_zone_szz": 9.09,
+    "insert_zone_tauz": 5.26,
+    "margin_xy": 6.01,
+    "margin_z": 1.61,
+    "margin_shear_z": 2.09,
+    "insert_margin_vs_test": 3.08,
+    "insert_margin_vs_design": 1.03
+   },
+   "cap_preload": {
+    "vm": {
+     "robust": 40.91,
+     "far_from_seats": 24.58,
+     "max": 374.2
+    },
+    "p1": {
+     "robust": 31.9,
+     "far_from_seats": 26.21,
+     "max": 131.9
+    },
+    "szz": {
+     "robust": 26.52,
+     "far_from_seats": 3.5,
+     "max": 131.8
+    },
+    "pxy": {
+     "robust": 27.57,
+     "far_from_seats": 26.18,
+     "max": 63.8
+    },
+    "tauz": {
+     "robust": 16.09,
+     "far_from_seats": 6.14,
+     "max": 69.0
+    },
+    "margin_xy_far": 0.95,
+    "margin_sustained_preload": 0.72
+   },
+   "design_6g": {
+    "Fz": 176.5,
+    "My_Nm": 8.56,
+    "F_end_down": 370.6,
+    "insert_N": [
+     500.0,
+     500.0,
+     592.6,
+     592.6
+    ],
+    "groove_up_resultant": 588.2,
+    "vm": {
+     "robust": 11.14,
+     "max": 16.16
+    },
+    "p1": {
+     "robust": 9.7,
+     "max": 17.49
+    },
+    "szz": {
+     "robust": 8.28,
+     "max": 17.09
+    },
+    "pxy": {
+     "robust": 4.57,
+     "max": 9.47
+    },
+    "tauz": {
+     "robust": 5.23,
+     "max": 7.17
+    },
+    "insert_zone_szz": 10.19,
+    "insert_zone_tauz": 5.88,
+    "margin_xy": 5.47,
+    "margin_z": 1.45,
+    "margin_shear_z": 1.91,
+    "insert_margin_vs_test": 2.6,
+    "insert_margin_vs_design": 0.87
+   },
+   "cap_design_6g": {
+    "vm": {
+     "robust": 49.51,
+     "far_from_seats": 29.16,
+     "max": 439.3
+    },
+    "p1": {
+     "robust": 39.51,
+     "far_from_seats": 31.18,
+     "max": 154.8
+    },
+    "szz": {
+     "robust": 31.89,
+     "far_from_seats": 4.63,
+     "max": 154.7
+    },
+    "pxy": {
+     "robust": 32.88,
+     "far_from_seats": 31.14,
+     "max": 77.3
+    },
+    "tauz": {
+     "robust": 19.1,
+     "far_from_seats": 8.06,
+     "max": 81.0
+    },
+    "margin_xy_far": 0.8,
+    "margin_sustained_preload": null
+   },
+   "hard": {
+    "Fz": 0.0,
+    "My_Nm": 19.8,
+    "F_end_down": 1061.0,
+    "insert_N": [
+     500.0,
+     500.0,
+     765.2,
+     765.2
+    ],
+    "groove_up_resultant": 618.5,
+    "vm": {
+     "robust": 13.73,
+     "max": 20.91
+    },
+    "p1": {
+     "robust": 12.2,
+     "max": 22.81
+    },
+    "szz": {
+     "robust": 10.41,
+     "max": 22.31
+    },
+    "pxy": {
+     "robust": 5.63,
+     "max": 12.53
+    },
+    "tauz": {
+     "robust": 6.36,
+     "max": 9.25
+    },
+    "insert_zone_szz": 12.29,
+    "insert_zone_tauz": 7.57,
+    "margin_xy": 4.44,
+    "margin_z": 1.15,
+    "margin_shear_z": 1.57,
+    "insert_margin_vs_test": 2.01,
+    "insert_margin_vs_design": 0.67
+   },
+   "cap_hard": {
+    "vm": {
+     "robust": 64.53,
+     "far_from_seats": 38.88,
+     "max": 572.2
+    },
+    "p1": {
+     "robust": 52.78,
+     "far_from_seats": 40.85,
+     "max": 197.7
+    },
+    "szz": {
+     "robust": 42.41,
+     "far_from_seats": 7.04,
+     "max": 197.5
+    },
+    "pxy": {
+     "robust": 45.73,
+     "far_from_seats": 40.8,
+     "max": 101.7
+    },
+    "tauz": {
+     "robust": 25.16,
+     "far_from_seats": 12.37,
+     "max": 103.6
+    },
+    "margin_xy_far": 0.61,
+    "margin_sustained_preload": null
+   }
+  }
+ }
+}

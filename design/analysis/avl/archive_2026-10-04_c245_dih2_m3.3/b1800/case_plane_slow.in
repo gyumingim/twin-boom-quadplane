@@ -1,0 +1,27 @@
+PLOP
+G F
+
+LOAD plane.avl
+MASS plane.mass
+MSET 0
+OPER
+A C 0.67500
+D2 PM 0
+M
+V 11.1243
+CD 0.012
+
+X
+ST st_plane_slow.txt
+FT ft_plane_slow.txt
+
+MODE
+N
+W
+eig_plane_slow.eig
+
+
+
+
+
+QUIT

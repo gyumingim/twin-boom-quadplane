@@ -1,0 +1,45 @@
+[   1.2s] 구간 -0.5 403.0
+[   6.0s]   body inset 0.00
+[   9.6s]   body inset 0.45
+[  10.2s] Hraw 2055701
+[  13.8s]   body inset 3.50
+[  17.2s]   body inset 1.65
+[  21.4s]   body inset 0.50
+[  29.7s]   body inset 1.00
+[  37.9s]   body inset 1.50
+[  45.6s]   body inset 2.00
+[  53.6s]   body inset 2.50
+[  61.4s]   body inset 3.00
+[ 279.6s]   body inset 0.23
+[ 282.4s]   body inset 0.65
+[ 374.0s] H 34068
+[ 457.2s]   body inset 0.75
+[ 460.1s]   body inset 1.95
+[ 473.4s]   body inset 3.95
+[ 500.7s] A 25372 B 24815
+[ 506.3s]   body inset 2.05
+[ 515.9s]   body inset 3.15
+[ 524.9s]   body inset 2.35
+[ 533.9s]   body inset 1.45
+[ 543.5s]   body inset 13.50
+[ 548.5s]   body inset 5.50
+[ 584.0s] rail 17871
+[ 624.5s]   vol hatch_A {'gk5': 22461.3, 'mesh': 22472.9, 'use': 22461.3, 'diff_pct': -0.05}
+[ 643.6s]   vol hatch_B {'gk5': 27803.4, 'mesh': 27810.6, 'use': 27803.4, 'diff_pct': -0.03}
+[ 644.2s]   vol rail_nose1 {'gk5': 7319.1, 'mesh': 7319.4, 'use': 7319.1, 'diff_pct': -0.0}
+[ 650.5s]   vol rail_nose2 {'gk5': 10798.9, 'mesh': 10798.5, 'use': 10798.9, 'diff_pct': 0.0}
+[ 653.6s]   vol skin_new_opening {'gk5': 31905.3, 'mesh': 31904.8, 'use': 31905.3, 'diff_pct': 0.0}
+[ 657.4s]   vol skin_old_opening {'gk5': 16148.3, 'mesh': 16141.8, 'use': 16148.3, 'diff_pct': 0.04}
+[ 658.6s]   vol shelf {'gk5': 4216.9, 'mesh': 4216.3, 'use': 4216.9, 'diff_pct': 0.01}
+[ 658.7s]   vol doubler {'gk5': 2895.2, 'mesh': 2895.2, 'use': 2895.2, 'diff_pct': -0.0}
+[ 658.8s]   vol lip {'gk5': 1984.6, 'mesh': 1984.6, 'use': 1984.6, 'diff_pct': -0.0}
+[ 665.5s]   vol rear_flange {'gk5': 3356.2, 'mesh': 3356.0, 'use': 3356.2, 'diff_pct': 0.01}
+[ 665.5s]   vol nose_catch {'gk5': 179.7, 'mesh': 179.7, 'use': 179.7, 'diff_pct': 0.0}
+[ 665.6s]   vol bosses {'gk5': 6654.1, 'mesh': 6654.1, 'use': 6654.1, 'diff_pct': 0.0}
+[ 665.7s]   vol a_tongue {'gk5': 1268.9, 'mesh': 1267.9, 'use': 1268.9, 'diff_pct': 0.08}
+[ 665.7s]   vol ring_raise {'gk5': 84.8, 'mesh': 84.8, 'use': 84.8, 'diff_pct': 0.0}
+[ 707.3s] V {'hatch_A': 22461, 'hatch_B': 27803, 'rail_nose1': 7319, 'rail_nose2': 10799, 'skin_new_opening': 31905, 'skin_old_opening': 16148, 'shelf': 4217, 'doubler': 2895, 'lip': 1985, 'rear_flange': 3356, 'nose_catch': 180, 'bosses': 6654, 'a_tongue': 1269, 'ring_raise': 85}
+[ 832.1s] STEP 저장
+[ 846.5s] check_mesh 저장
+[ 846.5s] 끝
+EXIT 0

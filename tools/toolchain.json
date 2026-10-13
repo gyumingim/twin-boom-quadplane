@@ -1,0 +1,16 @@
+{
+  "_about": "도구 버전 고정 (감사 cad-1, N4, N11). verify.py [6] 이 설치된 버전과 비교해 WARN. 업그레이드는 리비전 경계에서 벤치마크 후에만(DECISIONS.md 에 한 줄).",
+  "python_packages": {
+    "build123d": "0.11.1",
+    "cadquery-ocp-novtk": "7.9.3.1.1"
+  },
+  "node_major": 24,
+  "slicer": {
+    "name": "PrusaSlicer",
+    "version_prefix": "2.9.",
+    "why": "PrusaSlicer 3.0 알파가 외부 3MF 의 볼륨 종류(모디파이어)를 무시하는 문제 보고 — https://github.com/prusa3d/PrusaSlicer/issues/15694 (감사 N4). 2.9.x 로 고정."
+  },
+  "upgrade_candidates": {
+    "build123d": "0.13.0 (OCP 8.0.1) — https://pypi.org/project/build123d/ , OCCT 8 불리언 개선은 https://github.com/Open-Cascade-SAS/OCCT/releases/tag/V8_0_0 . 이득은 추정, rev3 시작 때 측정"
+  }
+}

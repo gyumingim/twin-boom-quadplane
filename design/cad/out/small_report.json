@@ -1,0 +1,1403 @@
+{
+ "info": {
+  "legs": {
+   "stations": {
+    "front_R": {
+     "x": [
+      7.0,
+      47.0
+     ],
+     "leg_x": 27.0,
+     "y": 365.0,
+     "screw_seat_z": 59.8,
+     "screw_tip_z": 47.8,
+     "insert_entry_z": 54.0,
+     "engage": 6.2,
+     "steel_pins": [
+      {
+       "angle": 45.0,
+       "x": 13.0,
+       "head": [
+        13.0,
+        383.74,
+        35.76
+       ],
+       "tip_r": 11.3
+      },
+      {
+       "angle": -45.0,
+       "x": 13.0,
+       "head": [
+        13.0,
+        346.26,
+        35.76
+       ],
+       "tip_r": 11.3
+      }
+     ],
+     "boss_R": 16.0,
+     "cone_fillet": 4.0,
+     "print_orientation": "X",
+     "tail_te_x": 69.0,
+     "z_socket": [
+      -1.0,
+      39.0
+     ],
+     "slit_screw": "M3×12 (x 방향, 귀 뒤 → 앞)"
+    },
+    "front_L": {
+     "x": [
+      7.0,
+      47.0
+     ],
+     "leg_x": 27.0,
+     "y": -365.0,
+     "screw_seat_z": 59.8,
+     "screw_tip_z": 47.8,
+     "insert_entry_z": 54.0,
+     "engage": 6.2,
+     "steel_pins": [
+      {
+       "angle": 45.0,
+       "x": 13.0,
+       "head": [
+        13.0,
+        -383.74,
+        35.76
+       ],
+       "tip_r": 11.3
+      },
+      {
+       "angle": -45.0,
+       "x": 13.0,
+       "head": [
+        13.0,
+        -346.26,
+        35.76
+       ],
+       "tip_r": 11.3
+      }
+     ],
+     "boss_R": 16.0,
+     "cone_fillet": 4.0,
+     "print_orientation": "X",
+     "tail_te_x": 69.0,
+     "z_socket": [
+      -1.0,
+      39.0
+     ],
+     "slit_screw": "M3×12 (x 방향, 귀 뒤 → 앞)"
+    },
+    "rear_R": {
+     "x": [
+      925.0,
+      965.0
+     ],
+     "leg_x": 945.0,
+     "y": 365.0,
+     "screw_seat_z": 59.8,
+     "screw_tip_z": 47.8,
+     "insert_entry_z": 54.0,
+     "engage": 6.2,
+     "steel_pins": [
+      {
+       "angle": 45.0,
+       "x": 931.0,
+       "head": [
+        931.0,
+        383.74,
+        35.76
+       ],
+       "tip_r": 11.3
+      },
+      {
+       "angle": -45.0,
+       "x": 931.0,
+       "head": [
+        931.0,
+        346.26,
+        35.76
+       ],
+       "tip_r": 11.3
+      }
+     ],
+     "boss_R": 16.0,
+     "cone_fillet": 4.0,
+     "print_orientation": "X",
+     "tail_te_x": 987.0,
+     "z_socket": [
+      -1.0,
+      39.0
+     ],
+     "slit_screw": "M3×12 (x 방향, 귀 뒤 → 앞)"
+    },
+    "rear_L": {
+     "x": [
+      925.0,
+      965.0
+     ],
+     "leg_x": 945.0,
+     "y": -365.0,
+     "screw_seat_z": 59.8,
+     "screw_tip_z": 47.8,
+     "insert_entry_z": 54.0,
+     "engage": 6.2,
+     "steel_pins": [
+      {
+       "angle": 45.0,
+       "x": 931.0,
+       "head": [
+        931.0,
+        -383.74,
+        35.76
+       ],
+       "tip_r": 11.3
+      },
+      {
+       "angle": -45.0,
+       "x": 931.0,
+       "head": [
+        931.0,
+        -346.26,
+        35.76
+       ],
+       "tip_r": 11.3
+      }
+     ],
+     "boss_R": 16.0,
+     "cone_fillet": 4.0,
+     "print_orientation": "X",
+     "tail_te_x": 987.0,
+     "z_socket": [
+      -1.0,
+      39.0
+     ],
+     "slit_screw": "M3×12 (x 방향, 귀 뒤 → 앞)"
+    }
+   },
+   "tube": "Ø18/16 × 218 × 4",
+   "tube_g_each": 18.0,
+   "clearances": {
+    "push_tip_z": -119.9,
+    "fus_bottom_z": -71.0,
+    "z_ground": -185.0,
+    "push_static": 65.1,
+    "fus_static": 114.0,
+    "push_hard": 42.5,
+    "drop_at_pusher_hard": 22.6,
+    "boom_defl_hard_4legs": 19.4,
+    "boom_defl_hard_rear2": 25.6,
+    "clr_min": 40.0
+   },
+   "boom_sigma_land_MPa": [
+    139.8,
+    121.7
+   ],
+   "hard_landing": {
+    "d4": 19.4,
+    "dRear2": 25.6,
+    "dFront2": 32.3,
+    "dropPush": 22.6,
+    "Fleg": 497,
+    "sigBoom4": 337,
+    "sigBoom": 444,
+    "sigLegSide": 213,
+    "Pcr": 9877
+   },
+   "checks": [
+    {
+     "name": "front clamp clear of mount plate",
+     "ok": true,
+     "detail": "클램프 끝 ↔ 마운트 윗판 2.0 mm (≥ 2)"
+    },
+    {
+     "name": "front pin hole inside clamp",
+     "ok": true,
+     "detail": "핀 구멍 ↔ 클램프 끝 4.25 (≥ 3)"
+    },
+    {
+     "name": "front steel pin through boom wall",
+     "ok": true,
+     "detail": "나사 끝 r 11.3 < 붐 안쪽 11.5 (벽 1.0 를 지남)"
+    },
+    {
+     "name": "front steel pin thread in insert",
+     "ok": true,
+     "detail": "인서트 안 나사산 6.7 (≥ 5)"
+    },
+    {
+     "name": "front steel pin clear of clamp-screw inserts",
+     "ok": true,
+     "detail": "핀 인서트 ↔ 클램프 나사 인서트 벽 2.4 mm (≥ 1.5, 두 구멍 Ø4.2 + 모따기 1)"
+    },
+    {
+     "name": "front clamp screw engage",
+     "ok": true,
+     "detail": "인서트 물림 6.2 (5 ~ 6.6)"
+    },
+    {
+     "name": "rear clamp clear of mount plate",
+     "ok": true,
+     "detail": "클램프 끝 ↔ 마운트 윗판 2.0 mm (≥ 2)"
+    },
+    {
+     "name": "rear pin hole inside clamp",
+     "ok": true,
+     "detail": "핀 구멍 ↔ 클램프 끝 4.25 (≥ 3)"
+    },
+    {
+     "name": "rear steel pin through boom wall",
+     "ok": true,
+     "detail": "나사 끝 r 11.3 < 붐 안쪽 11.5 (벽 1.0 를 지남)"
+    },
+    {
+     "name": "rear steel pin thread in insert",
+     "ok": true,
+     "detail": "인서트 안 나사산 6.7 (≥ 5)"
+    },
+    {
+     "name": "rear steel pin clear of clamp-screw inserts",
+     "ok": true,
+     "detail": "핀 인서트 ↔ 클램프 나사 인서트 벽 2.4 mm (≥ 1.5, 두 구멍 Ø4.2 + 모따기 1)"
+    },
+    {
+     "name": "rear clamp screw engage",
+     "ok": true,
+     "detail": "인서트 물림 6.2 (5 ~ 6.6)"
+    },
+    {
+     "name": "boom landing stress ≤ 150",
+     "ok": true,
+     "detail": "앞 139.8 · 뒤 121.7 MPa"
+    },
+    {
+     "name": "BOSS_R == computeDesign LEG.bossR",
+     "ok": true,
+     "detail": "16.0 vs 16.0"
+    },
+    {
+     "name": "computeDesign LEG drag dims == iface_legs",
+     "ok": true,
+     "detail": "같음"
+    },
+    {
+     "name": "fairing t/c ≈ 0.33",
+     "ok": true,
+     "detail": "t 20.0 / c 60.0 = 0.333"
+    },
+    {
+     "name": "fairing wall at tube ≥ 0.6",
+     "ok": true,
+     "detail": "0.8 mm"
+    },
+    {
+     "name": "fairing length ≤ 240 (세워 출력)",
+     "ok": true,
+     "detail": "[155.0, 155.0]"
+    },
+    {
+     "name": "fairing slot inside skin (≥ 0.8)",
+     "ok": true,
+     "detail": "홈 ↔ 겉면 4.29 mm"
+    },
+    {
+     "name": "elbow/foot tail clear of slit-screw driver (Ø6)",
+     "ok": true,
+     "detail": "꼬리 반폭 @x 8.5: 10.86 ≤ 머리 y 14.85 − 3 (그 뒤로 더 좁아짐)"
+    },
+    {
+     "name": "pusher ground clearance (hard landing) ≥ 40",
+     "ok": true,
+     "detail": "정지 65.1 · 단단한 착지 42.5"
+    },
+    {
+     "name": "fuselage ground clearance ≥ 40",
+     "ok": true,
+     "detail": "114.0"
+    }
+   ]
+  },
+  "horn": {
+   "horn_ail_R": {
+    "pocket_depth_front_screw_back": [
+     3.64,
+     3.43,
+     2.94
+    ],
+    "protrude_target": 5.0,
+    "protrude_max_along_length": 5.0,
+    "protrude_ok_5": true,
+    "height_front_screw_back": [
+     8.64,
+     8.43,
+     7.94
+    ],
+    "insert": {
+     "x_from_front": 5.0,
+     "depth": 6.7,
+     "roof_mm": 1.73
+    },
+    "fin": "없음 (FIN_T None): 지느러미면 승강타 혼 부피 760 < 1000, 앞 인서트 블록이 링크를 막음 → R4 뒤. 지금은 L-벤드 + 키퍼처럼 두께와 무관한 링크",
+    "link_holes": [
+     {
+      "x_from_front": 12.0,
+      "above_surface": 2.6,
+      "arm_mm": 8.4,
+      "flesh_above_mm": 1.6
+     },
+     {
+      "x_from_front": 17.0,
+      "above_surface": 2.6,
+      "arm_mm": 8.25,
+      "flesh_above_mm": 1.6
+     }
+    ]
+   },
+   "horn_ail_L": {
+    "pocket_depth_front_screw_back": [
+     3.64,
+     3.43,
+     2.94
+    ],
+    "protrude_target": 5.0,
+    "protrude_max_along_length": 5.0,
+    "protrude_ok_5": true,
+    "height_front_screw_back": [
+     8.64,
+     8.43,
+     7.94
+    ],
+    "insert": {
+     "x_from_front": 5.0,
+     "depth": 6.7,
+     "roof_mm": 1.73
+    },
+    "fin": "없음 (FIN_T None): 지느러미면 승강타 혼 부피 760 < 1000, 앞 인서트 블록이 링크를 막음 → R4 뒤. 지금은 L-벤드 + 키퍼처럼 두께와 무관한 링크",
+    "link_holes": [
+     {
+      "x_from_front": 12.0,
+      "above_surface": 2.6,
+      "arm_mm": 8.4,
+      "flesh_above_mm": 1.6
+     },
+     {
+      "x_from_front": 17.0,
+      "above_surface": 2.6,
+      "arm_mm": 8.25,
+      "flesh_above_mm": 1.6
+     }
+    ]
+   },
+   "horn_ele_R": {
+    "pocket_depth_front_screw_back": [
+     3.7,
+     3.17,
+     1.18
+    ],
+    "protrude_target": 5.0,
+    "protrude_max_along_length": 5.0,
+    "protrude_ok_5": true,
+    "height_front_screw_back": [
+     8.7,
+     8.17,
+     6.18
+    ],
+    "insert": {
+     "x_from_front": 5.0,
+     "depth": 6.7,
+     "roof_mm": 1.47
+    },
+    "fin": "없음 (FIN_T None): 지느러미면 승강타 혼 부피 760 < 1000, 앞 인서트 블록이 링크를 막음 → R4 뒤. 지금은 L-벤드 + 키퍼처럼 두께와 무관한 링크",
+    "link_holes": [
+     {
+      "x_from_front": 12.0,
+      "above_surface": 2.6,
+      "arm_mm": 5.93,
+      "flesh_above_mm": 1.6
+     },
+     {
+      "x_from_front": 17.0,
+      "above_surface": 2.6,
+      "arm_mm": 5.34,
+      "flesh_above_mm": 1.6
+     }
+    ]
+   },
+   "horn_ele_L": {
+    "pocket_depth_front_screw_back": [
+     3.7,
+     3.17,
+     1.18
+    ],
+    "protrude_target": 5.0,
+    "protrude_max_along_length": 5.0,
+    "protrude_ok_5": true,
+    "height_front_screw_back": [
+     8.7,
+     8.17,
+     6.18
+    ],
+    "insert": {
+     "x_from_front": 5.0,
+     "depth": 6.7,
+     "roof_mm": 1.47
+    },
+    "fin": "없음 (FIN_T None): 지느러미면 승강타 혼 부피 760 < 1000, 앞 인서트 블록이 링크를 막음 → R4 뒤. 지금은 L-벤드 + 키퍼처럼 두께와 무관한 링크",
+    "link_holes": [
+     {
+      "x_from_front": 12.0,
+      "above_surface": 2.6,
+      "arm_mm": 5.93,
+      "flesh_above_mm": 1.6
+     },
+     {
+      "x_from_front": 17.0,
+      "above_surface": 2.6,
+      "arm_mm": 5.34,
+      "flesh_above_mm": 1.6
+     }
+    ]
+   },
+   "horn_rud_R": {
+    "pocket_depth_front_screw_back": [
+     3.68,
+     3.15,
+     1.15
+    ],
+    "protrude_target": 5.0,
+    "protrude_max_along_length": 5.0,
+    "protrude_ok_5": true,
+    "height_front_screw_back": [
+     8.68,
+     8.15,
+     6.15
+    ],
+    "insert": {
+     "x_from_front": 5.0,
+     "depth": 6.7,
+     "roof_mm": 1.45
+    },
+    "fin": "없음 (FIN_T None): 지느러미면 승강타 혼 부피 760 < 1000, 앞 인서트 블록이 링크를 막음 → R4 뒤. 지금은 L-벤드 + 키퍼처럼 두께와 무관한 링크",
+    "link_holes": [
+     {
+      "x_from_front": 12.0,
+      "above_surface": 2.6,
+      "arm_mm": 6.03,
+      "flesh_above_mm": 1.6
+     },
+     {
+      "x_from_front": 17.0,
+      "above_surface": 2.6,
+      "arm_mm": 5.43,
+      "flesh_above_mm": 1.6
+     }
+    ]
+   },
+   "horn_rud_L": {
+    "pocket_depth_front_screw_back": [
+     3.68,
+     3.15,
+     1.15
+    ],
+    "protrude_target": 5.0,
+    "protrude_max_along_length": 5.0,
+    "protrude_ok_5": true,
+    "height_front_screw_back": [
+     8.68,
+     8.15,
+     6.15
+    ],
+    "insert": {
+     "x_from_front": 5.0,
+     "depth": 6.7,
+     "roof_mm": 1.45
+    },
+    "fin": "없음 (FIN_T None): 지느러미면 승강타 혼 부피 760 < 1000, 앞 인서트 블록이 링크를 막음 → R4 뒤. 지금은 L-벤드 + 키퍼처럼 두께와 무관한 링크",
+    "link_holes": [
+     {
+      "x_from_front": 12.0,
+      "above_surface": 2.6,
+      "arm_mm": 6.03,
+      "flesh_above_mm": 1.6
+     },
+     {
+      "x_from_front": 17.0,
+      "above_surface": 2.6,
+      "arm_mm": 5.43,
+      "flesh_above_mm": 1.6
+     }
+    ]
+   }
+  },
+  "horn_skipped_alias": [],
+  "pushrod_guide": "없음 (rev3 리뷰 D8 그대로)",
+  "horn_servo": [
+   {
+    "horn": "horn_ele_R",
+    "servo": "elevator_R",
+    "servo_x": 1375.35,
+    "cover_back_x_est": 1391.6,
+    "horn_front_x": 1417.4,
+    "gap_x": 25.8,
+    "pushrod_offset_dy": 0.0,
+    "ok": true,
+    "detail": "덮개 뒤끝 (추정) 1391.6 → 혼 앞끝 1417.4 = 25.8 mm (≥ 3.0), 푸시로드 옆 어긋남 0.0 mm"
+   },
+   {
+    "horn": "horn_ele_L",
+    "servo": "elevator_L",
+    "servo_x": 1375.35,
+    "cover_back_x_est": 1391.6,
+    "horn_front_x": 1417.4,
+    "gap_x": 25.8,
+    "pushrod_offset_dy": 0.0,
+    "ok": true,
+    "detail": "덮개 뒤끝 (추정) 1391.6 → 혼 앞끝 1417.4 = 25.8 mm (≥ 3.0), 푸시로드 옆 어긋남 0.0 mm"
+   },
+   {
+    "horn": "horn_rud_R",
+    "servo": "rudder",
+    "servo_x": 1338.11,
+    "cover_back_x_est": 1354.36,
+    "horn_front_x": 1380.96,
+    "gap_x": 26.6,
+    "pushrod_offset_span": 12.42,
+    "ok": true,
+    "detail": "덮개 뒤끝 (추정) 1354.4 → 혼 앞끝 1381.0 = 26.6 mm (≥ 3.0), 푸시로드 옆 어긋남 12.4 mm"
+   },
+   {
+    "horn": "horn_rud_L",
+    "servo": "rudder",
+    "servo_x": 1338.11,
+    "cover_back_x_est": 1354.36,
+    "horn_front_x": 1380.96,
+    "gap_x": 26.6,
+    "pushrod_offset_span": 12.42,
+    "ok": true,
+    "detail": "덮개 뒤끝 (추정) 1354.4 → 혼 앞끝 1381.0 = 26.6 mm (≥ 3.0), 푸시로드 옆 어긋남 12.4 mm"
+   }
+  ],
+  "time_s": 3.3,
+  "mass_total_g": 445.8,
+  "budget": {
+   "target": 330,
+   "gate": 450,
+   "status": "GATE"
+  }
+ },
+ "parts": {
+  "gear_elbow_front_low_R": {
+   "valid": true,
+   "n_solids": 1,
+   "closed": true,
+   "dims": [
+    62.0,
+    45.0,
+    63.0
+   ],
+   "vol": 49169.8,
+   "fits": true,
+   "mat": "PLA",
+   "qty": 1,
+   "bbox_print": [
+    63.0,
+    45.0,
+    62.0
+   ],
+   "mass": 61.0,
+   "construction": "gyroid",
+   "profile": "block",
+   "modifier_mm3": 30656.8,
+   "modifier_stl": "stl/gear_elbow_front_low_R__mod100.stl",
+   "mass_breakdown": {
+    "g": 60.97,
+    "shell_g": 24.14,
+    "infill_g": 2.51,
+    "modifier_g": 34.32,
+    "f_eff": 0.0681,
+    "walls": 3,
+    "top": 5,
+    "bottom": 3
+   },
+   "hw": {
+    "bore carbon leg Ø18/16 socket (horizontal in print, flat teardrop +x)": 1,
+    "screw M3x12 leg socket slit clamp (ear rear face -> insert, horizontal)": 1,
+    "insert M3 insert (leg socket slit clamp)": 1,
+    "insert M3 insert (leg elbow clamp 1, from split face)": 1,
+    "insert M3 insert (leg elbow clamp 2, from split face)": 1,
+    "insert M3 insert (leg elbow clamp 3, from split face)": 1,
+    "insert M3 insert (leg elbow clamp 4, from split face)": 1,
+    "insert M3 insert (steel pin, pressed from groove side — screw enters from back)": 2,
+    "screw M3x12 steel anti-rotation pin screw (pad face -> insert -> boom wall hole)": 2
+   }
+  },
+  "gear_elbow_front_cap_R": {
+   "valid": true,
+   "n_solids": 1,
+   "closed": true,
+   "dims": [
+    40.0,
+    45.0,
+    16.0
+   ],
+   "vol": 10403.4,
+   "fits": true,
+   "mat": "PLA",
+   "qty": 1,
+   "bbox_print": [
+    40.0,
+    45.0,
+    16.0
+   ],
+   "mass": 12.9,
+   "construction": "gyroid",
+   "profile": "block",
+   "modifier_mm3": 8294.6,
+   "modifier_stl": "stl/gear_elbow_front_cap_R__mod100.stl",
+   "mass_breakdown": {
+    "g": 12.9,
+    "shell_g": 7.42,
+    "infill_g": 0.37,
+    "modifier_g": 5.11,
+    "f_eff": 0.0681,
+    "walls": 3,
+    "top": 5,
+    "bottom": 3
+   },
+   "hw": {
+    "screw M3x12 leg elbow cap flange -> lower half insert (from top)": 4
+   }
+  },
+  "gear_foot_front_R": {
+   "valid": true,
+   "n_solids": 1,
+   "closed": true,
+   "dims": [
+    60.0,
+    38.35,
+    36.0
+   ],
+   "vol": 22384.0,
+   "fits": true,
+   "mat": "PLA",
+   "qty": 1,
+   "bbox_print": [
+    60.0,
+    38.35,
+    36.0
+   ],
+   "mass": 17.9,
+   "construction": "gyroid",
+   "profile": "block",
+   "modifier_mm3": 5344.5,
+   "modifier_stl": "stl/gear_foot_front_R__mod100.stl",
+   "mass_breakdown": {
+    "g": 17.9,
+    "shell_g": 10.55,
+    "infill_g": 1.17,
+    "modifier_g": 6.18,
+    "f_eff": 0.0681,
+    "walls": 3,
+    "top": 5,
+    "bottom": 3
+   },
+   "hw": {
+    "bore carbon leg socket (foot)": 1,
+    "screw M3x12 leg socket slit clamp (ear rear face -> insert, horizontal)": 1,
+    "insert M3 insert (leg socket slit clamp)": 1
+   }
+  },
+  "gear_fair_front_R": {
+   "valid": true,
+   "n_solids": 1,
+   "closed": true,
+   "dims": [
+    60.0,
+    19.99,
+    155.0
+   ],
+   "vol": 84543.6,
+   "fits": true,
+   "mat": "PLA",
+   "qty": 1,
+   "bbox_print": [
+    60.0,
+    19.99,
+    155.0
+   ],
+   "mass": 17.4,
+   "construction": "vase",
+   "profile": null,
+   "modifier_mm3": 0.0,
+   "modifier_stl": null,
+   "mass_breakdown": null,
+   "hw": {}
+  },
+  "gear_elbow_front_low_L": {
+   "valid": true,
+   "n_solids": 1,
+   "closed": true,
+   "dims": [
+    62.0,
+    45.0,
+    63.0
+   ],
+   "vol": 49169.8,
+   "fits": true,
+   "mat": "PLA",
+   "qty": 1,
+   "bbox_print": [
+    63.0,
+    45.0,
+    62.0
+   ],
+   "mass": 61.0,
+   "construction": "gyroid",
+   "profile": "block",
+   "modifier_mm3": 30656.9,
+   "modifier_stl": "stl/gear_elbow_front_low_L__mod100.stl",
+   "mass_breakdown": {
+    "g": 60.97,
+    "shell_g": 24.14,
+    "infill_g": 2.51,
+    "modifier_g": 34.32,
+    "f_eff": 0.0681,
+    "walls": 3,
+    "top": 5,
+    "bottom": 3
+   },
+   "hw": {
+    "bore carbon leg Ø18/16 socket (horizontal in print, flat teardrop +x)": 1,
+    "screw M3x12 leg socket slit clamp (ear rear face -> insert, horizontal)": 1,
+    "insert M3 insert (leg socket slit clamp)": 1,
+    "insert M3 insert (leg elbow clamp 1, from split face)": 1,
+    "insert M3 insert (leg elbow clamp 2, from split face)": 1,
+    "insert M3 insert (leg elbow clamp 3, from split face)": 1,
+    "insert M3 insert (leg elbow clamp 4, from split face)": 1,
+    "insert M3 insert (steel pin, pressed from groove side — screw enters from back)": 2,
+    "screw M3x12 steel anti-rotation pin screw (pad face -> insert -> boom wall hole)": 2
+   }
+  },
+  "gear_elbow_front_cap_L": {
+   "valid": true,
+   "n_solids": 1,
+   "closed": true,
+   "dims": [
+    40.0,
+    45.0,
+    16.0
+   ],
+   "vol": 10403.4,
+   "fits": true,
+   "mat": "PLA",
+   "qty": 1,
+   "bbox_print": [
+    40.0,
+    45.0,
+    16.0
+   ],
+   "mass": 12.9,
+   "construction": "gyroid",
+   "profile": "block",
+   "modifier_mm3": 8294.6,
+   "modifier_stl": "stl/gear_elbow_front_cap_L__mod100.stl",
+   "mass_breakdown": {
+    "g": 12.9,
+    "shell_g": 7.42,
+    "infill_g": 0.37,
+    "modifier_g": 5.11,
+    "f_eff": 0.0681,
+    "walls": 3,
+    "top": 5,
+    "bottom": 3
+   },
+   "hw": {
+    "screw M3x12 leg elbow cap flange -> lower half insert (from top)": 4
+   }
+  },
+  "gear_foot_front_L": {
+   "valid": true,
+   "n_solids": 1,
+   "closed": true,
+   "dims": [
+    60.0,
+    38.35,
+    36.0
+   ],
+   "vol": 22384.0,
+   "fits": true,
+   "mat": "PLA",
+   "qty": 1,
+   "bbox_print": [
+    60.0,
+    38.35,
+    36.0
+   ],
+   "mass": 17.9,
+   "construction": "gyroid",
+   "profile": "block",
+   "modifier_mm3": 5344.5,
+   "modifier_stl": "stl/gear_foot_front_L__mod100.stl",
+   "mass_breakdown": {
+    "g": 17.9,
+    "shell_g": 10.55,
+    "infill_g": 1.17,
+    "modifier_g": 6.18,
+    "f_eff": 0.0681,
+    "walls": 3,
+    "top": 5,
+    "bottom": 3
+   },
+   "hw": {
+    "bore carbon leg socket (foot)": 1,
+    "screw M3x12 leg socket slit clamp (ear rear face -> insert, horizontal)": 1,
+    "insert M3 insert (leg socket slit clamp)": 1
+   }
+  },
+  "gear_fair_front_L": {
+   "valid": true,
+   "n_solids": 1,
+   "closed": true,
+   "dims": [
+    60.0,
+    19.99,
+    155.0
+   ],
+   "vol": 84543.6,
+   "fits": true,
+   "mat": "PLA",
+   "qty": 1,
+   "bbox_print": [
+    60.0,
+    19.99,
+    155.0
+   ],
+   "mass": 17.4,
+   "construction": "vase",
+   "profile": null,
+   "modifier_mm3": 0.0,
+   "modifier_stl": null,
+   "mass_breakdown": null,
+   "hw": {}
+  },
+  "gear_elbow_rear_low_R": {
+   "valid": true,
+   "n_solids": 1,
+   "closed": true,
+   "dims": [
+    62.0,
+    45.0,
+    63.0
+   ],
+   "vol": 49169.8,
+   "fits": true,
+   "mat": "PLA",
+   "qty": 1,
+   "bbox_print": [
+    63.0,
+    45.0,
+    62.0
+   ],
+   "mass": 61.0,
+   "construction": "gyroid",
+   "profile": "block",
+   "modifier_mm3": 30656.8,
+   "modifier_stl": "stl/gear_elbow_rear_low_R__mod100.stl",
+   "mass_breakdown": {
+    "g": 60.97,
+    "shell_g": 24.14,
+    "infill_g": 2.51,
+    "modifier_g": 34.32,
+    "f_eff": 0.0681,
+    "walls": 3,
+    "top": 5,
+    "bottom": 3
+   },
+   "hw": {
+    "bore carbon leg Ø18/16 socket (horizontal in print, flat teardrop +x)": 1,
+    "screw M3x12 leg socket slit clamp (ear rear face -> insert, horizontal)": 1,
+    "insert M3 insert (leg socket slit clamp)": 1,
+    "insert M3 insert (leg elbow clamp 1, from split face)": 1,
+    "insert M3 insert (leg elbow clamp 2, from split face)": 1,
+    "insert M3 insert (leg elbow clamp 3, from split face)": 1,
+    "insert M3 insert (leg elbow clamp 4, from split face)": 1,
+    "insert M3 insert (steel pin, pressed from groove side — screw enters from back)": 2,
+    "screw M3x12 steel anti-rotation pin screw (pad face -> insert -> boom wall hole)": 2
+   }
+  },
+  "gear_elbow_rear_cap_R": {
+   "valid": true,
+   "n_solids": 1,
+   "closed": true,
+   "dims": [
+    40.0,
+    45.0,
+    16.0
+   ],
+   "vol": 10403.4,
+   "fits": true,
+   "mat": "PLA",
+   "qty": 1,
+   "bbox_print": [
+    40.0,
+    45.0,
+    16.0
+   ],
+   "mass": 12.9,
+   "construction": "gyroid",
+   "profile": "block",
+   "modifier_mm3": 8294.6,
+   "modifier_stl": "stl/gear_elbow_rear_cap_R__mod100.stl",
+   "mass_breakdown": {
+    "g": 12.9,
+    "shell_g": 7.42,
+    "infill_g": 0.37,
+    "modifier_g": 5.11,
+    "f_eff": 0.0681,
+    "walls": 3,
+    "top": 5,
+    "bottom": 3
+   },
+   "hw": {
+    "screw M3x12 leg elbow cap flange -> lower half insert (from top)": 4
+   }
+  },
+  "gear_foot_rear_R": {
+   "valid": true,
+   "n_solids": 1,
+   "closed": true,
+   "dims": [
+    60.0,
+    38.35,
+    36.0
+   ],
+   "vol": 22384.0,
+   "fits": true,
+   "mat": "PLA",
+   "qty": 1,
+   "bbox_print": [
+    60.0,
+    38.35,
+    36.0
+   ],
+   "mass": 17.9,
+   "construction": "gyroid",
+   "profile": "block",
+   "modifier_mm3": 5344.5,
+   "modifier_stl": "stl/gear_foot_rear_R__mod100.stl",
+   "mass_breakdown": {
+    "g": 17.9,
+    "shell_g": 10.55,
+    "infill_g": 1.17,
+    "modifier_g": 6.18,
+    "f_eff": 0.0681,
+    "walls": 3,
+    "top": 5,
+    "bottom": 3
+   },
+   "hw": {
+    "bore carbon leg socket (foot)": 1,
+    "screw M3x12 leg socket slit clamp (ear rear face -> insert, horizontal)": 1,
+    "insert M3 insert (leg socket slit clamp)": 1
+   }
+  },
+  "gear_fair_rear_R": {
+   "valid": true,
+   "n_solids": 1,
+   "closed": true,
+   "dims": [
+    60.0,
+    19.99,
+    155.0
+   ],
+   "vol": 84543.6,
+   "fits": true,
+   "mat": "PLA",
+   "qty": 1,
+   "bbox_print": [
+    60.0,
+    19.99,
+    155.0
+   ],
+   "mass": 17.4,
+   "construction": "vase",
+   "profile": null,
+   "modifier_mm3": 0.0,
+   "modifier_stl": null,
+   "mass_breakdown": null,
+   "hw": {}
+  },
+  "gear_elbow_rear_low_L": {
+   "valid": true,
+   "n_solids": 1,
+   "closed": true,
+   "dims": [
+    62.0,
+    45.0,
+    63.0
+   ],
+   "vol": 49169.8,
+   "fits": true,
+   "mat": "PLA",
+   "qty": 1,
+   "bbox_print": [
+    63.0,
+    45.0,
+    62.0
+   ],
+   "mass": 61.0,
+   "construction": "gyroid",
+   "profile": "block",
+   "modifier_mm3": 30656.9,
+   "modifier_stl": "stl/gear_elbow_rear_low_L__mod100.stl",
+   "mass_breakdown": {
+    "g": 60.97,
+    "shell_g": 24.14,
+    "infill_g": 2.51,
+    "modifier_g": 34.32,
+    "f_eff": 0.0681,
+    "walls": 3,
+    "top": 5,
+    "bottom": 3
+   },
+   "hw": {
+    "bore carbon leg Ø18/16 socket (horizontal in print, flat teardrop +x)": 1,
+    "screw M3x12 leg socket slit clamp (ear rear face -> insert, horizontal)": 1,
+    "insert M3 insert (leg socket slit clamp)": 1,
+    "insert M3 insert (leg elbow clamp 1, from split face)": 1,
+    "insert M3 insert (leg elbow clamp 2, from split face)": 1,
+    "insert M3 insert (leg elbow clamp 3, from split face)": 1,
+    "insert M3 insert (leg elbow clamp 4, from split face)": 1,
+    "insert M3 insert (steel pin, pressed from groove side — screw enters from back)": 2,
+    "screw M3x12 steel anti-rotation pin screw (pad face -> insert -> boom wall hole)": 2
+   }
+  },
+  "gear_elbow_rear_cap_L": {
+   "valid": true,
+   "n_solids": 1,
+   "closed": true,
+   "dims": [
+    40.0,
+    45.0,
+    16.0
+   ],
+   "vol": 10403.4,
+   "fits": true,
+   "mat": "PLA",
+   "qty": 1,
+   "bbox_print": [
+    40.0,
+    45.0,
+    16.0
+   ],
+   "mass": 12.9,
+   "construction": "gyroid",
+   "profile": "block",
+   "modifier_mm3": 8294.6,
+   "modifier_stl": "stl/gear_elbow_rear_cap_L__mod100.stl",
+   "mass_breakdown": {
+    "g": 12.9,
+    "shell_g": 7.42,
+    "infill_g": 0.37,
+    "modifier_g": 5.11,
+    "f_eff": 0.0681,
+    "walls": 3,
+    "top": 5,
+    "bottom": 3
+   },
+   "hw": {
+    "screw M3x12 leg elbow cap flange -> lower half insert (from top)": 4
+   }
+  },
+  "gear_foot_rear_L": {
+   "valid": true,
+   "n_solids": 1,
+   "closed": true,
+   "dims": [
+    60.0,
+    38.35,
+    36.0
+   ],
+   "vol": 22384.0,
+   "fits": true,
+   "mat": "PLA",
+   "qty": 1,
+   "bbox_print": [
+    60.0,
+    38.35,
+    36.0
+   ],
+   "mass": 17.9,
+   "construction": "gyroid",
+   "profile": "block",
+   "modifier_mm3": 5344.5,
+   "modifier_stl": "stl/gear_foot_rear_L__mod100.stl",
+   "mass_breakdown": {
+    "g": 17.9,
+    "shell_g": 10.55,
+    "infill_g": 1.17,
+    "modifier_g": 6.18,
+    "f_eff": 0.0681,
+    "walls": 3,
+    "top": 5,
+    "bottom": 3
+   },
+   "hw": {
+    "bore carbon leg socket (foot)": 1,
+    "screw M3x12 leg socket slit clamp (ear rear face -> insert, horizontal)": 1,
+    "insert M3 insert (leg socket slit clamp)": 1
+   }
+  },
+  "gear_fair_rear_L": {
+   "valid": true,
+   "n_solids": 1,
+   "closed": true,
+   "dims": [
+    60.0,
+    19.99,
+    155.0
+   ],
+   "vol": 84543.6,
+   "fits": true,
+   "mat": "PLA",
+   "qty": 1,
+   "bbox_print": [
+    60.0,
+    19.99,
+    155.0
+   ],
+   "mass": 17.4,
+   "construction": "vase",
+   "profile": null,
+   "modifier_mm3": 0.0,
+   "modifier_stl": null,
+   "mass_breakdown": null,
+   "hw": {}
+  },
+  "horn_ail_R": {
+   "valid": true,
+   "n_solids": 1,
+   "closed": true,
+   "dims": [
+    22.0,
+    8.0,
+    8.59
+   ],
+   "vol": 1307.7,
+   "fits": true,
+   "mat": "PLA",
+   "qty": 1,
+   "bbox_print": [
+    22.0,
+    8.0,
+    8.59
+   ],
+   "mass": 1.6,
+   "construction": "gyroid",
+   "profile": "block",
+   "modifier_mm3": 1307.6,
+   "modifier_stl": "stl/horn_ail_R__mod100.stl",
+   "mass_breakdown": {
+    "g": 1.62,
+    "shell_g": 1.22,
+    "infill_g": 0.03,
+    "modifier_g": 0.38,
+    "f_eff": 0.0681,
+    "walls": 3,
+    "top": 5,
+    "bottom": 3
+   },
+   "hw": {
+    "insert M3 인서트 (혼 바닥, 막힌 6.7) ← 조종면 반대쪽 겉면 M3×8": 1
+   }
+  },
+  "horn_ail_L": {
+   "valid": true,
+   "n_solids": 1,
+   "closed": true,
+   "dims": [
+    22.0,
+    8.0,
+    8.59
+   ],
+   "vol": 1307.7,
+   "fits": true,
+   "mat": "PLA",
+   "qty": 1,
+   "bbox_print": [
+    22.0,
+    8.0,
+    8.59
+   ],
+   "mass": 1.6,
+   "construction": "gyroid",
+   "profile": "block",
+   "modifier_mm3": 1307.6,
+   "modifier_stl": "stl/horn_ail_L__mod100.stl",
+   "mass_breakdown": {
+    "g": 1.62,
+    "shell_g": 1.22,
+    "infill_g": 0.03,
+    "modifier_g": 0.38,
+    "f_eff": 0.0681,
+    "walls": 3,
+    "top": 5,
+    "bottom": 3
+   },
+   "hw": {
+    "insert M3 인서트 (혼 바닥, 막힌 6.7) ← 조종면 반대쪽 겉면 M3×8": 1
+   }
+  },
+  "horn_ele_R": {
+   "valid": true,
+   "n_solids": 1,
+   "closed": true,
+   "dims": [
+    22.0,
+    8.0,
+    8.59
+   ],
+   "vol": 1173.7,
+   "fits": true,
+   "mat": "PLA",
+   "qty": 1,
+   "bbox_print": [
+    22.0,
+    8.0,
+    8.59
+   ],
+   "mass": 1.5,
+   "construction": "gyroid",
+   "profile": "block",
+   "modifier_mm3": 1173.6,
+   "modifier_stl": "stl/horn_ele_R__mod100.stl",
+   "mass_breakdown": {
+    "g": 1.46,
+    "shell_g": 1.18,
+    "infill_g": 0.02,
+    "modifier_g": 0.26,
+    "f_eff": 0.0681,
+    "walls": 3,
+    "top": 5,
+    "bottom": 3
+   },
+   "hw": {
+    "insert M3 인서트 (혼 바닥, 막힌 6.7) ← 조종면 반대쪽 겉면 M3×8": 1
+   }
+  },
+  "horn_ele_L": {
+   "valid": true,
+   "n_solids": 1,
+   "closed": true,
+   "dims": [
+    22.0,
+    8.0,
+    8.59
+   ],
+   "vol": 1173.7,
+   "fits": true,
+   "mat": "PLA",
+   "qty": 1,
+   "bbox_print": [
+    22.0,
+    8.0,
+    8.59
+   ],
+   "mass": 1.5,
+   "construction": "gyroid",
+   "profile": "block",
+   "modifier_mm3": 1173.6,
+   "modifier_stl": "stl/horn_ele_L__mod100.stl",
+   "mass_breakdown": {
+    "g": 1.46,
+    "shell_g": 1.18,
+    "infill_g": 0.02,
+    "modifier_g": 0.26,
+    "f_eff": 0.0681,
+    "walls": 3,
+    "top": 5,
+    "bottom": 3
+   },
+   "hw": {
+    "insert M3 인서트 (혼 바닥, 막힌 6.7) ← 조종면 반대쪽 겉면 M3×8": 1
+   }
+  },
+  "horn_rud_R": {
+   "valid": true,
+   "n_solids": 1,
+   "closed": true,
+   "dims": [
+    22.0,
+    10.35,
+    9.95
+   ],
+   "vol": 1169.6,
+   "fits": true,
+   "mat": "PLA",
+   "qty": 1,
+   "bbox_print": [
+    22.0,
+    8.0,
+    8.58
+   ],
+   "mass": 1.4,
+   "construction": "gyroid",
+   "profile": "block",
+   "modifier_mm3": 1169.6,
+   "modifier_stl": "stl/horn_rud_R__mod100.stl",
+   "mass_breakdown": {
+    "g": 1.45,
+    "shell_g": 1.17,
+    "infill_g": 0.02,
+    "modifier_g": 0.26,
+    "f_eff": 0.0681,
+    "walls": 3,
+    "top": 5,
+    "bottom": 3
+   },
+   "hw": {
+    "insert M3 인서트 (혼 바닥, 막힌 6.7) ← 조종면 반대쪽 겉면 M3×8": 1
+   }
+  },
+  "horn_rud_L": {
+   "valid": true,
+   "n_solids": 1,
+   "closed": true,
+   "dims": [
+    22.0,
+    10.35,
+    9.95
+   ],
+   "vol": 1169.6,
+   "fits": true,
+   "mat": "PLA",
+   "qty": 1,
+   "bbox_print": [
+    22.0,
+    8.0,
+    8.58
+   ],
+   "mass": 1.4,
+   "construction": "gyroid",
+   "profile": "block",
+   "modifier_mm3": 1169.6,
+   "modifier_stl": "stl/horn_rud_L__mod100.stl",
+   "mass_breakdown": {
+    "g": 1.45,
+    "shell_g": 1.17,
+    "infill_g": 0.02,
+    "modifier_g": 0.26,
+    "f_eff": 0.0681,
+    "walls": 3,
+    "top": 5,
+    "bottom": 3
+   },
+   "hw": {
+    "insert M3 인서트 (혼 바닥, 막힌 6.7) ← 조종면 반대쪽 겉면 M3×8": 1
+   }
+  }
+ },
+ "warn": [],
+ "bad": [],
+ "time": "2026-10-11T23:26:52"
+}

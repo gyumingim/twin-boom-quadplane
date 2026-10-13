@@ -1,0 +1,62 @@
+  [base] level: 붐 161 MPa, 다리 145, ΣN 6701 N  (4 s)
+  [base] nose_up5_rear2: 붐 160 MPa, 다리 191, ΣN 3575 N  (8 s)
+  [base] nose_down5_front2: 붐 158 MPa, 다리 170, ΣN 4565 N  (13 s)
+  [base] roll5_side2: 붐 177 MPa, 다리 177, ΣN 3350 N  (18 s)
+  [base] level_free: 붐 160 MPa, 다리 68
+  [base] level_side_mu05: 붐 165 MPa, 다리 155
+  [base] level_fwd_mu05: 붐 167 MPa, 다리 267
+  [base] level_kc2e4: 붐 159 MPa, 다리 170
+  [base] level_kc1e5: 붐 159 MPa, 다리 179
+  [base] level_side_mu05_kc2e4: 붐 164 MPa, 다리 174
+  [base] level_stick: 붐 159 MPa, 다리 184
+  [base] v1p0_level_side_mu05: 붐 115 MPa, 다리 111
+  [base] v1p0_level: 붐 110 MPa, 다리 99
+  [base] level_side_mu05_v2: 붐 171 MPa, 다리 170
+  [base] level_side_inward_mu05: 붐 165 MPa, 다리 155
+  [base] roll5_side_mu05: 붐 161 MPa, 다리 147
+  [clamp_soft_2000] level: 붐 147, 다리 149, ΣN 6700
+  [clamp_soft_2000] nose_up5_rear2: 붐 148, 다리 183, ΣN 3554
+  [clamp_soft_2000] roll5_side2: 붐 170, 다리 185, ΣN 3350
+  [clamp_soft_2000] side/fwd: 붐 151/168, 다리 159/266
+  [elbow_soft] level: 붐 161, 다리 129, ΣN 6658
+  [elbow_soft] nose_up5_rear2: 붐 161, 다리 181, ΣN 3588
+  [elbow_soft] roll5_side2: 붐 184, 다리 161, ΣN 3329
+  [elbow_soft] side/fwd: 붐 166/155, 다리 132/248
+  [boom_25x22] level: 붐 123, 다리 136, ΣN 7057
+  [boom_25x22] nose_up5_rear2: 붐 120, 다리 175, ΣN 4678
+  [boom_25x22] roll5_side2: 붐 143, 다리 134, ΣN 3528
+  [boom_25x22] side/fwd: 붐 127/119, 다리 150/267
+C:\Users\a3162\Desktop\비행기\design\fea\run_boom_legs.py:101: MatrixRankWarning: Matrix is exactly singular
+  u = spla.spsolve(K.tocsc(), F)
+  [legs_ends] level: 붐 82, 다리 86, ΣN 4141
+  [legs_ends] nose_up5_rear2: 붐 82, 다리 86, ΣN 2613
+  [legs_ends] roll5_side2: 붐 82, 다리 90, ΣN 2071
+  [legs_ends] side/fwd: 붐 82/104, 다리 93/185
+  [legs_rear_aft_1060] level: 붐 168, 다리 163, ΣN 6538
+  [legs_rear_aft_1060] nose_up5_rear2: 붐 180, 다리 203, ΣN 4183
+  [legs_rear_aft_1060] roll5_side2: 붐 195, 다리 164, ΣN 3269
+  [legs_rear_aft_1060] side/fwd: 붐 173/165, 다리 167/233
+  [legs_in_100_850] level: 붐 145, 다리 109, ΣN 5045
+  [legs_in_100_850] nose_up5_rear2: 붐 155, 다리 194, ΣN 2515
+  [legs_in_100_850] roll5_side2: 붐 162, 다리 150, ΣN 2522
+  [legs_in_100_850] side/fwd: 붐 150/187, 다리 114/281
+  [leg_18x16] level: 붐 160, 다리 126, ΣN 6815
+  [leg_18x16] nose_up5_rear2: 붐 158, 다리 152, ΣN 3629
+  [leg_18x16] roll5_side2: 붐 175, 다리 144, ΣN 3407
+  [leg_18x16] side/fwd: 붐 165/173, 다리 133/212
+  [leg_18x16_boom_25x22] level: 붐 122, 다리 122, ΣN 7160
+  [leg_18x16_boom_25x22] nose_up5_rear2: 붐 120, 다리 138, ΣN 4773
+  [leg_18x16_boom_25x22] roll5_side2: 붐 143, 다리 112, ΣN 3580
+  [leg_18x16_boom_25x22] side/fwd: 붐 126/123, 다리 131/217
+  [brace_150] level: 붐 160, 다리 144, ΣN 6808
+  [brace_150] nose_up5_rear2: 붐 159, 다리 190, ΣN 3679
+  [brace_150] roll5_side2: 붐 177, 다리 176, ΣN 3404
+  [brace_150] side/fwd: 붐 165/167, 다리 154/267
+  [foot_pad_soft_300] level: 붐 163, 다리 116, ΣN 2163
+  [foot_pad_soft_300] nose_up5_rear2: 붐 200, 다리 97, ΣN 1489
+  [foot_pad_soft_300] roll5_side2: 붐 221, 다리 125, ΣN 1082
+  [foot_pad_soft_300] side/fwd: 붐 167/159, 다리 126/225
+  [foot_pad_soft_150] level: 붐 161, 다리 123, ΣN 1618
+  [foot_pad_soft_150] nose_up5_rear2: 붐 210, 다리 122, ΣN 1068
+  [foot_pad_soft_150] roll5_side2: 붐 221, 다리 159, ΣN 914
+  [foot_pad_soft_150] side/fwd: 붐 165/165, 다리 137/259

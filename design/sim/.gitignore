@@ -1,0 +1,11 @@
+# SITL 실행물·로그는 커밋하지 않음 (WSL ~/qpsim_runs 에 생김). ArduPilot 체크아웃·빌드도 저장소 밖 (~/ap471)
+*.BIN
+*.bin
+*.tlog
+logs/
+runs/
+eeprom.bin
+__pycache__/
+*.pyc
+ardupilot/
+build/

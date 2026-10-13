@@ -1,0 +1,2043 @@
+{
+ "rev": "3.1",
+ "pitot_on": true,
+ "rows": [
+  {
+   "name": "wing_CR",
+   "material": "PLA",
+   "construction": "gyroid",
+   "profile": "wing",
+   "bbox_print": [
+    234.76,
+    32.93,
+    182.0
+   ],
+   "volume_cm3": 737.0,
+   "modifier_cm3": 1.19,
+   "mass_g": 121.1,
+   "mass_breakdown": {
+    "g": 121.08,
+    "shell_g": 61.66,
+    "infill_g": 58.04,
+    "modifier_g": 1.38,
+    "f_eff": 0.0681,
+    "walls": 1,
+    "top": 5,
+    "bottom": 3
+   },
+   "valid": true,
+   "ins_ok": true,
+   "screws_ok": true,
+   "fit240": true,
+   "ok": true,
+   "hardware": {
+    "screw M3x8 SHCS lap joint centre wing C3 -> centre body stub (lower surface, head flush)": 2,
+    "screw M3x8 SHCS lap joint centre wing C3 -> wing_N (node-zone piece) (lower surface, head flush)": 2,
+    "bore centre spar Ø25 (Ø25.2)": 1,
+    "bore rear tube Ø10 (Ø10.2)": 1,
+    "hole pitot sensor cable conduit Ø10 (x 440, z 84) y 104.5–286.5, chamfer 0.8x45 at [104.5, 286.5]": 1,
+    "hole wire pass Ø13 (through)": 1
+   },
+   "t_build_s": null
+  },
+  {
+   "name": "wing_CL",
+   "material": "PLA",
+   "construction": "gyroid",
+   "profile": "wing",
+   "bbox_print": [
+    234.76,
+    32.93,
+    182.0
+   ],
+   "volume_cm3": 737.0,
+   "modifier_cm3": 1.19,
+   "mass_g": 121.1,
+   "mass_breakdown": {
+    "g": 121.08,
+    "shell_g": 61.66,
+    "infill_g": 58.04,
+    "modifier_g": 1.38,
+    "f_eff": 0.0681,
+    "walls": 1,
+    "top": 5,
+    "bottom": 3
+   },
+   "valid": true,
+   "ins_ok": true,
+   "screws_ok": true,
+   "fit240": true,
+   "ok": true,
+   "hardware": {
+    "screw M3x8 SHCS lap joint centre wing C3 -> centre body stub (lower surface, head flush)": 2,
+    "screw M3x8 SHCS lap joint centre wing C3 -> wing_N (node-zone piece) (lower surface, head flush)": 2,
+    "bore centre spar Ø25 (Ø25.2)": 1,
+    "bore rear tube Ø10 (Ø10.2)": 1,
+    "hole pitot sensor cable conduit Ø10 (x 440, z 84) y 104.5–286.5, chamfer 0.8x45 at [104.5, 286.5]": 1,
+    "hole wire pass Ø13 (through)": 1
+   },
+   "t_build_s": null
+  },
+  {
+   "name": "wing_NR",
+   "material": "PLA",
+   "construction": "gyroid",
+   "profile": "wing",
+   "bbox_print": [
+    234.88,
+    32.96,
+    183.0
+   ],
+   "volume_cm3": 582.4,
+   "modifier_cm3": 13.82,
+   "mass_g": 115.5,
+   "mass_breakdown": {
+    "g": 115.55,
+    "shell_g": 54.08,
+    "infill_g": 45.5,
+    "modifier_g": 15.97,
+    "f_eff": 0.0681,
+    "walls": 1,
+    "top": 5,
+    "bottom": 3
+   },
+   "valid": true,
+   "ins_ok": true,
+   "screws_ok": true,
+   "fit240": true,
+   "ok": true,
+   "hardware": {
+    "insert M3 insert (lap-joint tongue)": 4,
+    "bore centre spar end Ø25 (Ø25.2), blind end y 362": 1,
+    "bore outer spar (Ø25.2 클램프 소켓은 노드 담당) Ø18 (Ø18.2)": 1,
+    "bore centre rear tube end (through rear clamp) Ø10 (Ø10.2), blind end y 400": 1,
+    "bore outer rear tube end Ø10 (Ø10.2)": 1,
+    "hole pitot sensor cable conduit Ø10 (x 440, z 84) y 287–443, chamfer 0.8x45 at [287.0, 443.0]": 1,
+    "hole wire pass Ø13 (through)": 1
+   },
+   "t_build_s": null
+  },
+  {
+   "name": "wing_NL",
+   "material": "PLA",
+   "construction": "gyroid",
+   "profile": "wing",
+   "bbox_print": [
+    234.88,
+    32.96,
+    183.0
+   ],
+   "volume_cm3": 582.4,
+   "modifier_cm3": 13.82,
+   "mass_g": 115.5,
+   "mass_breakdown": {
+    "g": 115.55,
+    "shell_g": 54.08,
+    "infill_g": 45.5,
+    "modifier_g": 15.97,
+    "f_eff": 0.0681,
+    "walls": 1,
+    "top": 5,
+    "bottom": 3
+   },
+   "valid": true,
+   "ins_ok": true,
+   "screws_ok": true,
+   "fit240": true,
+   "ok": true,
+   "hardware": {
+    "insert M3 insert (lap-joint tongue)": 4,
+    "bore centre spar end Ø25 (Ø25.2), blind end y 362": 1,
+    "bore outer spar (Ø25.2 클램프 소켓은 노드 담당) Ø18 (Ø18.2)": 1,
+    "bore centre rear tube end (through rear clamp) Ø10 (Ø10.2), blind end y 400": 1,
+    "bore outer rear tube end Ø10 (Ø10.2)": 1,
+    "hole pitot sensor cable conduit Ø10 (x 440, z 84) y 287–443, chamfer 0.8x45 at [287.0, 443.0]": 1,
+    "hole wire pass Ø13 (through)": 1
+   },
+   "t_build_s": null
+  },
+  {
+   "name": "wing_OR1",
+   "material": "PLA",
+   "construction": "gyroid",
+   "profile": "wing",
+   "bbox_print": [
+    234.83,
+    33.06,
+    207.3
+   ],
+   "volume_cm3": 755.8,
+   "modifier_cm3": 8.19,
+   "mass_g": 125.2,
+   "mass_breakdown": {
+    "g": 125.17,
+    "shell_g": 55.68,
+    "infill_g": 60.03,
+    "modifier_g": 9.46,
+    "f_eff": 0.0681,
+    "walls": 1,
+    "top": 5,
+    "bottom": 3
+   },
+   "valid": true,
+   "ins_ok": true,
+   "screws_ok": true,
+   "fit240": true,
+   "ok": true,
+   "hardware": {
+    "screw M3x8 SHCS lap joint outer panel OR1 -> wing_N (node-zone piece) (lower surface, head flush)": 2,
+    "insert M3 insert (lap-joint tongue)": 2,
+    "bore outer spar Ø18 (Ø18.2)": 1,
+    "bore rear tube Ø10 (Ø10.2)": 1,
+    "hole pitot sensor cable conduit Ø10 (x 440, z 84) y 443.5–637.3, chamfer 0.8x45 at [443.5, 637.3]": 1,
+    "bore aileron hinge rod Ø3 [확인 필요] (Ø3.2) entry (root face, covered by wing_N) knuckles [451.0, 513.1, 575.2, 637.3]": 1
+   },
+   "t_build_s": 0.4
+  },
+  {
+   "name": "wing_OR2",
+   "material": "PLA",
+   "construction": "gyroid",
+   "profile": "wing",
+   "bbox_print": [
+    179.34,
+    33.59,
+    207.4
+   ],
+   "volume_cm3": 719.8,
+   "modifier_cm3": 17.09,
+   "mass_g": 132.9,
+   "mass_breakdown": {
+    "g": 132.93,
+    "shell_g": 56.24,
+    "infill_g": 56.96,
+    "modifier_g": 19.74,
+    "f_eff": 0.0681,
+    "walls": 1,
+    "top": 5,
+    "bottom": 3
+   },
+   "valid": true,
+   "ins_ok": true,
+   "screws_ok": true,
+   "fit240": true,
+   "ok": true,
+   "hardware": {
+    "screw M3x8 SHCS lap joint wing segment joint y 637.3 (lower surface, head flush)": 2,
+    "insert M3 insert (lap-joint tongue)": 2,
+    "bore outer spar Ø18 (Ø18.2)": 1,
+    "bore rear tube Ø10 (Ø10.2)": 1,
+    "hole pitot sensor cable conduit Ø10 (x 440, z 84) y 637.3–698, chamfer 0.8x45 at [637.3, 698.0]": 1,
+    "bore aileron hinge rod Ø3 [확인 필요] (Ø3.2) knuckles [637.3, 701.9, 766.6, 831.2]": 1,
+    "bore pitot extension tube socket Ø10 carbon (Ø10.2, teardrop +y) LE → bay x 434, cradle Ø9.8 x 434–446, stop Ø8.4 x 446–448 [CR-P1 확인 필요]": 1,
+    "hole airspeed sensor bay x 434–461 y 698–752 roof = upper − 2 (≥ z 92) (Matek ASPD-DLVR, CR-P1), tube path R10 x 448–459.75": 1,
+    "insert M3 insert (pitot cover)": 2,
+    "insert M3 insert (servo cover)": 2,
+    "hole servo bay [확인 필요 B11] 슬림 날개 서보 25 g급 (≥ 5 kg·cm) + pushrod channel 5x4.5": 1
+   },
+   "t_build_s": 0.9
+  },
+  {
+   "name": "wing_OR3",
+   "material": "PLA",
+   "construction": "gyroid",
+   "profile": "wing",
+   "bbox_print": [
+    235.08,
+    34.39,
+    193.8
+   ],
+   "volume_cm3": 851.1,
+   "modifier_cm3": 3.1,
+   "mass_g": 120.2,
+   "mass_breakdown": {
+    "g": 120.21,
+    "shell_g": 48.03,
+    "infill_g": 68.6,
+    "modifier_g": 3.58,
+    "f_eff": 0.0681,
+    "walls": 1,
+    "top": 5,
+    "bottom": 3
+   },
+   "valid": true,
+   "ins_ok": true,
+   "screws_ok": true,
+   "fit240": true,
+   "ok": true,
+   "hardware": {
+    "screw M3x8 SHCS lap joint wing segment joint y 831.2 (lower surface, head flush)": 2,
+    "bore outer spar Ø18 (Ø18.2), blind end y 926": 1,
+    "bore rear tube Ø10 (Ø10.2), blind end y 923": 1,
+    "bore aileron hinge rod Ø3 [확인 필요] (Ø3.2) knuckles [831.2, 889.6, 948.0], blind end y 961": 1
+   },
+   "t_build_s": 0.2
+  },
+  {
+   "name": "ail_R1",
+   "material": "PLA",
+   "construction": "gyroid",
+   "profile": "wing",
+   "bbox_print": [
+    65.08,
+    16.64,
+    185.8
+   ],
+   "volume_cm3": 71.1,
+   "modifier_cm3": 1.98,
+   "mass_g": 20.6,
+   "mass_breakdown": {
+    "g": 20.6,
+    "shell_g": 13.2,
+    "infill_g": 5.1,
+    "modifier_g": 2.29,
+    "f_eff": 0.0681,
+    "walls": 1,
+    "top": 5,
+    "bottom": 3
+   },
+   "valid": true,
+   "ins_ok": true,
+   "screws_ok": true,
+   "fit240": true,
+   "ok": true,
+   "hardware": {
+    "bore hinge rod Ø3 [확인 필요] (Ø3.2, free rotation), notches at [451.0, 513.1, 575.2, 637.3]": 1,
+    "dowel coupling pin Ø3x30 carbon, hinge+9 (press fit Ø3.0)": 1,
+    "dowel coupling pin Ø3x30 carbon, hinge+20 (press fit Ø3.0)": 1
+   },
+   "t_build_s": 0.2
+  },
+  {
+   "name": "ail_R2",
+   "material": "PLA",
+   "construction": "gyroid",
+   "profile": "wing",
+   "bbox_print": [
+    65.27,
+    15.45,
+    186.9
+   ],
+   "volume_cm3": 71.1,
+   "modifier_cm3": 3.98,
+   "mass_g": 23.4,
+   "mass_breakdown": {
+    "g": 23.43,
+    "shell_g": 13.76,
+    "infill_g": 5.07,
+    "modifier_g": 4.6,
+    "f_eff": 0.0681,
+    "walls": 1,
+    "top": 5,
+    "bottom": 3
+   },
+   "valid": true,
+   "ins_ok": true,
+   "screws_ok": true,
+   "fit240": true,
+   "ok": true,
+   "hardware": {
+    "bore hinge rod Ø3 [확인 필요] (Ø3.2, free rotation), notches at [637.3, 701.9, 766.6, 831.2]": 1,
+    "dowel coupling pin Ø3x30 carbon, hinge+9 (slip fit Ø3.2)": 1,
+    "dowel coupling pin Ø3x30 carbon, hinge+20 (slip fit Ø3.2)": 1,
+    "dowel coupling pin Ø3x30 carbon, hinge+9 (press fit Ø3.0)": 1,
+    "dowel coupling pin Ø3x30 carbon, hinge+20 (press fit Ø3.0)": 1,
+    "screw M3x8 SHCS exposed horn (upper surface, head recessed) -> insert in PLA horn (parts_small horn_ail)": 1
+   },
+   "t_build_s": 0.3
+  },
+  {
+   "name": "ail_R3",
+   "material": "PLA",
+   "construction": "gyroid",
+   "profile": "wing",
+   "bbox_print": [
+    65.39,
+    14.39,
+    174.38
+   ],
+   "volume_cm3": 50.6,
+   "modifier_cm3": 1.67,
+   "mass_g": 15.8,
+   "mass_breakdown": {
+    "g": 15.76,
+    "shell_g": 10.25,
+    "infill_g": 3.57,
+    "modifier_g": 1.93,
+    "f_eff": 0.0681,
+    "walls": 1,
+    "top": 5,
+    "bottom": 3
+   },
+   "valid": true,
+   "ins_ok": true,
+   "screws_ok": true,
+   "fit240": true,
+   "ok": true,
+   "hardware": {
+    "bore hinge rod Ø3 [확인 필요] (Ø3.2, free rotation), notches at [831.2, 889.6, 948.0]": 1,
+    "dowel coupling pin Ø3x30 carbon, hinge+9 (slip fit Ø3.2)": 1,
+    "dowel coupling pin Ø3x30 carbon, hinge+20 (slip fit Ø3.2)": 1
+   },
+   "t_build_s": 0.2
+  },
+  {
+   "name": "servo_cover_R",
+   "material": "PLA",
+   "construction": "gyroid",
+   "profile": "block",
+   "bbox_print": [
+    46.8,
+    72.8,
+    5.25
+   ],
+   "volume_cm3": 4.3,
+   "modifier_cm3": 0.0,
+   "mass_g": 5.3,
+   "mass_breakdown": {
+    "g": 5.27,
+    "shell_g": 5.27,
+    "infill_g": 0.0,
+    "modifier_g": 0.0,
+    "f_eff": 0.0681,
+    "walls": 3,
+    "top": 5,
+    "bottom": 3
+   },
+   "valid": true,
+   "ins_ok": true,
+   "screws_ok": true,
+   "fit240": true,
+   "ok": true,
+   "hardware": {
+    "screw M3x8 SHCS servo cover (lower surface, head flush)": 2
+   },
+   "t_build_s": null
+  },
+  {
+   "name": "pitot_cover_R",
+   "material": "PLA",
+   "construction": "gyroid",
+   "profile": "block",
+   "bbox_print": [
+    33.0,
+    76.0,
+    11.0
+   ],
+   "volume_cm3": 4.4,
+   "modifier_cm3": 0.0,
+   "mass_g": 5.5,
+   "mass_breakdown": {
+    "g": 5.46,
+    "shell_g": 5.46,
+    "infill_g": 0.0,
+    "modifier_g": 0.0,
+    "f_eff": 0.0681,
+    "walls": 3,
+    "top": 5,
+    "bottom": 3
+   },
+   "valid": true,
+   "ins_ok": true,
+   "screws_ok": true,
+   "fit240": true,
+   "ok": true,
+   "hardware": {
+    "screw M3x8 SHCS pitot cover (lower surface, head flush)": 2,
+    "hole drain Ø1.5": 1
+   },
+   "t_build_s": null
+  },
+  {
+   "name": "wing_OL1",
+   "material": "PLA",
+   "construction": "gyroid",
+   "profile": "wing",
+   "bbox_print": [
+    234.83,
+    33.06,
+    207.3
+   ],
+   "volume_cm3": 755.8,
+   "modifier_cm3": 8.19,
+   "mass_g": 125.2,
+   "mass_breakdown": {
+    "g": 125.17,
+    "shell_g": 55.68,
+    "infill_g": 60.03,
+    "modifier_g": 9.46,
+    "f_eff": 0.0681,
+    "walls": 1,
+    "top": 5,
+    "bottom": 3
+   },
+   "valid": true,
+   "ins_ok": true,
+   "screws_ok": true,
+   "fit240": true,
+   "ok": true,
+   "hardware": {
+    "screw M3x8 SHCS lap joint outer panel OR1 -> wing_N (node-zone piece) (lower surface, head flush)": 2,
+    "insert M3 insert (lap-joint tongue)": 2,
+    "bore outer spar Ø18 (Ø18.2)": 1,
+    "bore rear tube Ø10 (Ø10.2)": 1,
+    "hole pitot sensor cable conduit Ø10 (x 440, z 84) y 443.5–637.3, chamfer 0.8x45 at [443.5, 637.3]": 1,
+    "bore aileron hinge rod Ø3 [확인 필요] (Ø3.2) entry (root face, covered by wing_N) knuckles [451.0, 513.1, 575.2, 637.3]": 1
+   },
+   "t_build_s": 0.4
+  },
+  {
+   "name": "wing_OL2",
+   "material": "PLA",
+   "construction": "gyroid",
+   "profile": "wing",
+   "bbox_print": [
+    179.34,
+    33.59,
+    207.4
+   ],
+   "volume_cm3": 719.8,
+   "modifier_cm3": 17.09,
+   "mass_g": 132.9,
+   "mass_breakdown": {
+    "g": 132.93,
+    "shell_g": 56.24,
+    "infill_g": 56.96,
+    "modifier_g": 19.74,
+    "f_eff": 0.0681,
+    "walls": 1,
+    "top": 5,
+    "bottom": 3
+   },
+   "valid": true,
+   "ins_ok": true,
+   "screws_ok": true,
+   "fit240": true,
+   "ok": true,
+   "hardware": {
+    "screw M3x8 SHCS lap joint wing segment joint y 637.3 (lower surface, head flush)": 2,
+    "insert M3 insert (lap-joint tongue)": 2,
+    "bore outer spar Ø18 (Ø18.2)": 1,
+    "bore rear tube Ø10 (Ø10.2)": 1,
+    "hole pitot sensor cable conduit Ø10 (x 440, z 84) y 637.3–698, chamfer 0.8x45 at [637.3, 698.0]": 1,
+    "bore aileron hinge rod Ø3 [확인 필요] (Ø3.2) knuckles [637.3, 701.9, 766.6, 831.2]": 1,
+    "bore pitot extension tube socket Ø10 carbon (Ø10.2, teardrop +y) LE → bay x 434, cradle Ø9.8 x 434–446, stop Ø8.4 x 446–448 [CR-P1 확인 필요]": 1,
+    "hole airspeed sensor bay x 434–461 y 698–752 roof = upper − 2 (≥ z 92) (Matek ASPD-DLVR, CR-P1), tube path R10 x 448–459.75": 1,
+    "insert M3 insert (pitot cover)": 2,
+    "insert M3 insert (servo cover)": 2,
+    "hole servo bay [확인 필요 B11] 슬림 날개 서보 25 g급 (≥ 5 kg·cm) + pushrod channel 5x4.5": 1
+   },
+   "t_build_s": 0.9
+  },
+  {
+   "name": "wing_OL3",
+   "material": "PLA",
+   "construction": "gyroid",
+   "profile": "wing",
+   "bbox_print": [
+    235.08,
+    34.39,
+    193.8
+   ],
+   "volume_cm3": 851.1,
+   "modifier_cm3": 3.1,
+   "mass_g": 120.2,
+   "mass_breakdown": {
+    "g": 120.21,
+    "shell_g": 48.03,
+    "infill_g": 68.6,
+    "modifier_g": 3.58,
+    "f_eff": 0.0681,
+    "walls": 1,
+    "top": 5,
+    "bottom": 3
+   },
+   "valid": true,
+   "ins_ok": true,
+   "screws_ok": true,
+   "fit240": true,
+   "ok": true,
+   "hardware": {
+    "screw M3x8 SHCS lap joint wing segment joint y 831.2 (lower surface, head flush)": 2,
+    "bore outer spar Ø18 (Ø18.2), blind end y 926": 1,
+    "bore rear tube Ø10 (Ø10.2), blind end y 923": 1,
+    "bore aileron hinge rod Ø3 [확인 필요] (Ø3.2) knuckles [831.2, 889.6, 948.0], blind end y 961": 1
+   },
+   "t_build_s": 0.2
+  },
+  {
+   "name": "ail_L1",
+   "material": "PLA",
+   "construction": "gyroid",
+   "profile": "wing",
+   "bbox_print": [
+    65.08,
+    16.64,
+    185.8
+   ],
+   "volume_cm3": 71.1,
+   "modifier_cm3": 1.98,
+   "mass_g": 20.6,
+   "mass_breakdown": {
+    "g": 20.6,
+    "shell_g": 13.2,
+    "infill_g": 5.1,
+    "modifier_g": 2.29,
+    "f_eff": 0.0681,
+    "walls": 1,
+    "top": 5,
+    "bottom": 3
+   },
+   "valid": true,
+   "ins_ok": true,
+   "screws_ok": true,
+   "fit240": true,
+   "ok": true,
+   "hardware": {
+    "bore hinge rod Ø3 [확인 필요] (Ø3.2, free rotation), notches at [451.0, 513.1, 575.2, 637.3]": 1,
+    "dowel coupling pin Ø3x30 carbon, hinge+9 (press fit Ø3.0)": 1,
+    "dowel coupling pin Ø3x30 carbon, hinge+20 (press fit Ø3.0)": 1
+   },
+   "t_build_s": 0.2
+  },
+  {
+   "name": "ail_L2",
+   "material": "PLA",
+   "construction": "gyroid",
+   "profile": "wing",
+   "bbox_print": [
+    65.27,
+    15.45,
+    186.9
+   ],
+   "volume_cm3": 71.1,
+   "modifier_cm3": 3.98,
+   "mass_g": 23.4,
+   "mass_breakdown": {
+    "g": 23.43,
+    "shell_g": 13.76,
+    "infill_g": 5.07,
+    "modifier_g": 4.6,
+    "f_eff": 0.0681,
+    "walls": 1,
+    "top": 5,
+    "bottom": 3
+   },
+   "valid": true,
+   "ins_ok": true,
+   "screws_ok": true,
+   "fit240": true,
+   "ok": true,
+   "hardware": {
+    "bore hinge rod Ø3 [확인 필요] (Ø3.2, free rotation), notches at [637.3, 701.9, 766.6, 831.2]": 1,
+    "dowel coupling pin Ø3x30 carbon, hinge+9 (slip fit Ø3.2)": 1,
+    "dowel coupling pin Ø3x30 carbon, hinge+20 (slip fit Ø3.2)": 1,
+    "dowel coupling pin Ø3x30 carbon, hinge+9 (press fit Ø3.0)": 1,
+    "dowel coupling pin Ø3x30 carbon, hinge+20 (press fit Ø3.0)": 1,
+    "screw M3x8 SHCS exposed horn (upper surface, head recessed) -> insert in PLA horn (parts_small horn_ail)": 1
+   },
+   "t_build_s": 0.3
+  },
+  {
+   "name": "ail_L3",
+   "material": "PLA",
+   "construction": "gyroid",
+   "profile": "wing",
+   "bbox_print": [
+    65.39,
+    14.39,
+    174.38
+   ],
+   "volume_cm3": 50.6,
+   "modifier_cm3": 1.67,
+   "mass_g": 15.8,
+   "mass_breakdown": {
+    "g": 15.76,
+    "shell_g": 10.25,
+    "infill_g": 3.57,
+    "modifier_g": 1.93,
+    "f_eff": 0.0681,
+    "walls": 1,
+    "top": 5,
+    "bottom": 3
+   },
+   "valid": true,
+   "ins_ok": true,
+   "screws_ok": true,
+   "fit240": true,
+   "ok": true,
+   "hardware": {
+    "bore hinge rod Ø3 [확인 필요] (Ø3.2, free rotation), notches at [831.2, 889.6, 948.0]": 1,
+    "dowel coupling pin Ø3x30 carbon, hinge+9 (slip fit Ø3.2)": 1,
+    "dowel coupling pin Ø3x30 carbon, hinge+20 (slip fit Ø3.2)": 1
+   },
+   "t_build_s": 0.2
+  },
+  {
+   "name": "servo_cover_L",
+   "material": "PLA",
+   "construction": "gyroid",
+   "profile": "block",
+   "bbox_print": [
+    46.8,
+    72.8,
+    5.25
+   ],
+   "volume_cm3": 4.3,
+   "modifier_cm3": 0.0,
+   "mass_g": 5.3,
+   "mass_breakdown": {
+    "g": 5.27,
+    "shell_g": 5.27,
+    "infill_g": 0.0,
+    "modifier_g": 0.0,
+    "f_eff": 0.0681,
+    "walls": 3,
+    "top": 5,
+    "bottom": 3
+   },
+   "valid": true,
+   "ins_ok": true,
+   "screws_ok": true,
+   "fit240": true,
+   "ok": true,
+   "hardware": {
+    "screw M3x8 SHCS servo cover (lower surface, head flush)": 2
+   },
+   "t_build_s": null
+  },
+  {
+   "name": "pitot_cover_L",
+   "material": "PLA",
+   "construction": "gyroid",
+   "profile": "block",
+   "bbox_print": [
+    33.0,
+    76.0,
+    11.0
+   ],
+   "volume_cm3": 4.4,
+   "modifier_cm3": 0.0,
+   "mass_g": 5.5,
+   "mass_breakdown": {
+    "g": 5.46,
+    "shell_g": 5.46,
+    "infill_g": 0.0,
+    "modifier_g": 0.0,
+    "f_eff": 0.0681,
+    "walls": 3,
+    "top": 5,
+    "bottom": 3
+   },
+   "valid": true,
+   "ins_ok": true,
+   "screws_ok": true,
+   "fit240": true,
+   "ok": true,
+   "hardware": {
+    "screw M3x8 SHCS pitot cover (lower surface, head flush)": 2,
+    "hole drain Ø1.5": 1
+   },
+   "t_build_s": null
+  }
+ ],
+ "mass_total_g": 1371.0,
+ "budget": [
+  1280,
+  1345
+ ],
+ "mass_gate_ok": false,
+ "info": {
+  "layout": {
+   "centre": [
+    104.5,
+    286.5
+   ],
+   "outer": [
+    [
+     443.5,
+     637.3
+    ],
+    [
+     637.3,
+     831.2
+    ],
+    [
+     831.2,
+     1025.0
+    ]
+   ],
+   "outer_cuts": [
+    637.3,
+    831.2
+   ],
+   "node": [
+    287.0,
+    443.0
+   ],
+   "tip": 1025.0,
+   "y1": 446.0,
+   "y2": 953.0,
+   "knuckles": [
+    451.0,
+    513.1,
+    575.2,
+    637.3,
+    701.9,
+    766.6,
+    831.2,
+    889.6,
+    948.0
+   ],
+   "ail_cuts": [
+    637.3,
+    831.2
+   ],
+   "xh": 591.25,
+   "h": 6.480007716777578,
+   "pA": [
+    591.25,
+    446.0,
+    78.47
+   ],
+   "pB": [
+    591.25,
+    953.0,
+    84.74
+   ],
+   "gap": 1.2,
+   "te": 650.0,
+   "spar_c": [
+    473.75,
+    85.50742422716982,
+    25.0
+   ],
+   "rod_c": [
+    556.0,
+    81.26636235924494,
+    10.0
+   ],
+   "spar_o": [
+    473.75,
+    85.50742422716982,
+    18.0
+   ],
+   "yEnd": 926.0,
+   "rod_o": [
+    556.0,
+    83.99715264514498,
+    10.0
+   ],
+   "yRodEnd": 923.0,
+   "wire": [
+    514.875,
+    84.29641070908536,
+    13.0
+   ],
+   "horn_y": 719.5
+  },
+  "centre": {
+   "time_s": 0.1,
+   "span": [
+    104.5,
+    286.5
+   ]
+  },
+  "node": {
+   "time_s": 0.3,
+   "span": [
+    287.0,
+    443.0
+   ],
+   "windows": [
+    {
+     "id": "node_clamp_main_R",
+     "x": [
+      451.45,
+      496.05
+     ],
+     "y": [
+      338.7,
+      391.3
+     ]
+    },
+    {
+     "id": "node_clamp_rear_R",
+     "x": [
+      541.7,
+      570.3
+     ],
+     "y": [
+      343.7,
+      386.3
+     ]
+    }
+   ],
+   "clamp_tab_vs_spar": []
+  },
+  "panel": {
+   "servo": {
+    "servo_box_uvw": [
+     30.0,
+     30.0,
+     12.5
+    ],
+    "pocket_u": [
+     -20.4,
+     20.4
+    ],
+    "pocket_v_skin": [
+     -27.3,
+     23.5
+    ],
+    "pocket_v_roof": [
+     -12.8,
+     23.5
+    ],
+    "w_roof": 14.5,
+    "u_shaft": 9.0,
+    "v_arm": 20.0,
+    "cover_uv": [
+     [
+      -23.4,
+      23.4
+     ],
+     [
+      -38.3,
+      34.5
+     ]
+    ],
+    "cover_screws_v": [
+     -32.3,
+     28.5
+    ]
+   },
+   "plane": {
+    "origin": [
+     520.75,
+     699.5,
+     71.09
+    ],
+    "u": [
+     0.9984,
+     0.0,
+     0.0559
+    ],
+    "w": [
+     -0.0559,
+     -0.0049,
+     0.9984
+    ]
+   },
+   "pitot": {
+    "piece": "wing_OR2",
+    "socket_x": [
+     412.0,
+     434.0
+    ],
+    "teardrop_tip_y": 750.6,
+    "nose_cut_x": {
+     "top": 420.5,
+     "bottom": 417.15
+    },
+    "cradle": {
+     "x": [
+      434.0,
+      461.0
+     ],
+     "y": [
+      739.0,
+      752.0
+     ],
+     "z_from": 80.1,
+     "bite_d": 9.8,
+     "bite_x": [
+      434.0,
+      446.0
+     ]
+    },
+    "stop": {
+     "x": [
+      446.0,
+      448.0
+     ],
+     "d": 8.4
+    },
+    "tube_path": {
+     "x_start": 446.0,
+     "arc_x0": 448.0,
+     "centre": [
+      448.0,
+      735.0
+     ],
+     "R": 10.0,
+     "end": [
+      458.0,
+      735.0
+     ],
+     "z": 80.0,
+     "strands_z": [
+      78.25,
+      81.75
+     ],
+     "outer_x": 459.75,
+     "len_in_bay": 17.7,
+     "barb_assumed": "센서 바브 = 판과 나란한 방향(radial, +y) z ≈ 80, x ≈ 458 [추정 — DLVR 'radial barbed' 패키지, 구매 후 실측]"
+    },
+    "bay": {
+     "x": [
+      434.0,
+      461.0
+     ],
+     "y": [
+      698.0,
+      752.0
+     ],
+     "roof_z": {
+      "434": 92.29,
+      "441": 94.75,
+      "448": 96.56,
+      "455": 97.9,
+      "461": 98.75
+     }
+    },
+    "cover": {
+     "x": [
+      431.0,
+      464.0
+     ],
+     "y": [
+      687.0,
+      763.0
+     ],
+     "t": 1.2
+    },
+    "saddle": {
+     "x": [
+      436.0,
+      448.0
+     ],
+     "y": [
+      739.2,
+      751.8
+     ],
+     "z_top": 79.9,
+     "bite_d": 9.8
+    },
+    "cover_screws": [
+     [
+      455.0,
+      693.0,
+      69.08
+     ],
+     [
+      455.0,
+      757.0,
+      68.95
+     ]
+    ],
+    "drain": [
+     456.0,
+     745.0
+    ],
+    "plug_zone": {
+     "y": [
+      698.0,
+      712.0
+     ],
+     "plug": {
+      "len": 6.0,
+      "w": 8.0,
+      "h": 4.5,
+      "bend_r": 5.0,
+      "note": "센서 판의 CAN 커넥터 쪽 가장자리를 칸 안쪽(−y, 통로 쪽)으로 향하게 놓음. 플러그 6 + 선 S굽힘 R 5 → 통로 입구 (x 440, z 84)"
+     }
+    }
+   }
+  },
+  "aileron": {
+   "ail_R2": {
+    "site": "horn_ail_R",
+    "pocket_x": [
+     595.7,
+     618.0
+    ],
+    "pocket_y": [
+     715.35,
+     723.65
+    ],
+    "pocket_ceiling_z": 79.25,
+    "pocket_depth_fore_aft": [
+     3.69,
+     3.0
+    ],
+    "protrude_fore_aft": [
+     4.31,
+     5.0
+    ],
+    "ceiling_above_iface_site": 0.28,
+    "screw_x": 600.85,
+    "counterbore_depth": 5.44,
+    "floor_under_head": 1.6,
+    "engagement_in_horn": 6.4,
+    "thick_at_screw": 10.52,
+    "protrude_nominal": 5.0,
+    "thick_ok": true,
+    "thin_at_aft_end": 6.31
+   }
+  },
+  "ail_spans": [
+   [
+    448.0,
+    633.8
+   ],
+   [
+    640.8,
+    827.7
+   ],
+   [
+    834.7,
+    951.0
+   ]
+  ],
+  "time_s": 3.2
+ },
+ "deviations": [
+  "rev3.1: 날개·보조익 조각 = 꽉 찬 외형 + 벽 1줄 · 자이로이드 5 % (사용자 결정). 리브·경량 구멍·튜브 웨브·칼라 코드는 지움. 강도 국부 보강 = modifier 100 %",
+  "분할·이음 위치는 iface 함수(iface_split.wing_y/aileron_y, iface_wing_node.tongue_x/node_face_y/node_in_y/node_clamps, iface_wing_fus, iface_ctrl) 그대로. 숫자 복사 없음",
+  "보조익 힌지: 카본 봉 Ø3 [확인 필요 R1] 이 고정면 너클 9개/쪽(aileron_knuckles, 폭 6) 과 보조익 앞전 Ø3.2 구멍을 꿰는 방식. 분할선 위 너클(637.3, 831.2)은 두 날개 조각에 반씩 붙음(3 + 3). 너클 아래쪽(출력 때 아래) 45° 받침, 보조익 노치는 앞쪽(x < 힌지축) 전체 + 봉 둘레 r 3.5, 위쪽 45° 모따기 (세워 출력 오버행 ≤ 4)",
+  "보조익 조각끼리 Ø3×30 카본 핀 2개(힌지축 뒤 9 · 20). 봉이 모든 조각을 꿰므로 핀은 비틀림만 전달 (조각 사이 틈 = 너클 6 + 2 × 0.5 = 7)",
+  "보조익 앞: 힌지축 둥근 코(r = 힌지 위치 반두께) + 날개 쪽 둥근 홈(r + 1.2) — rev3 그대로",
+  "노출 혼 (iface_ctrl.horn_sites horn_ail): 아랫면 주머니 22.3 × 8.3, 천장 = 주머니 뒤끝 겉면 z + 3.0 (평평; 리뷰 D4 → 돌출 뒤 5.0 · 앞 약 4.3, iface 자리보다 약 0.35 높음 = 조립 그림의 혼이 0.35 떠 보임). 나사 M3×8 윗면에서: 카운터보어 Ø6 를 두께에 맞게 깊게(머리 밑 바닥 1.6 → 혼 인서트 물림 6.4), 머리는 윗면 아래로 숨음 (돌출 0)",
+  "서보 [확인 필요 B11]: SERVO_CLASS aileron 외곽 상자로 칸만 (꽉 찬 날개에서 칸을 파냄). 서보선 = 서보 칸 → 배선 Ø13 (OR2 뿌리 → OR1 → N → C 연속 구멍)",
+  "노드 구간 wing_N: 클램프 창 2개(외곽 + 0.3, 위아래 관통). 클램프 혀 주머니 + 아랫면 M3×8 은 iface node_clamps skin_tabs/skin_screws 그대로 — 그런데 그 혀가 스파 구멍과 겹침 (보고서 참고)",
+  "힌지봉 Ø3: OR1 뿌리면에서 넣어 OR3 막힌 끝(y2 + 8)까지. 뿌리 입구는 wing_N 이 덮음 (N 을 붙이기 전에 봉을 넣음)",
+  "필렛: iface_fillet 끝 |y| 103 < 스텁 끝면 104.2 → 날개 조각에는 필렛 없음",
+  "리뷰 D2 (임시 보강): wing_N 뒤 튜브 끝 2곳(중앙 y ..yIn+insR, 바깥 yOut−insR..)에 modifier 슬리브 r 6.5 + 위아래 외피까지 세로 웨브 폭 3 (100 %). 근본 해결(튜브 길이·연결 튜브)은 통합·노드 담당",
+  "리뷰 D3: 너클 뿌리 modifier = 칸 앞벽 앞 4 mm (리뷰 최소안, 무게 관문) · 너클 폭 6 · 위아래 외피까지 (너클이 5 % 자이로이드가 아니라 외피 벽에 붙음)",
+  "피토 2개 (CR-P1 제안, rev3.3 대기 — 기본 꺼짐, WING_PITOT=1 + 다른 CAD_OUT 으로만 만듦): iface_pitot 값 + 리뷰 수정. OR2/OL2 에 소켓 Ø10.2 (앞전 → x 434) · 센서 칸 x 434–461 y 698–752 (iface 711 → 698, D2 커넥터·선 자리) · 지붕 = 윗면 − 2 (iface 평평 92 → 최소 92, D1) · 덮개 자리 1.2 + 보스 자리 + 인서트 2 · 배선 통로 Ø10 (x 440, z 84) 를 C·N·O1·O2 에 직선, 모든 이음 면과 칸 입구에 0.8×45° 챔퍼",
+  "리뷰 D1: 연장관 뒤끝 x 446 (iface 452). 튜브 2가닥은 위아래로 겹쳐 수평면에서 R 10 으로 −y 로 돌아 센서 바브(판과 나란한 radial, 추정)로 감 — 받침 속에 고리 부채꼴 통로 (R 10 ± 2.25, z 80 ± 4) 를 모델링. 모든 점이 z 80 높이 (낮은 점 없음)",
+  "리뷰 D6: 관 멈춤 턱 x 446–448 Ø8.4 (받침 위 반원 + 안장 아래 반원). 받침은 칸 뒤벽 461 까지 (세워 출력 때 앞·뒤 벽에 걸친 다리), 관 홈은 434–446 만",
+  "피토 받침·안장 반원 Ø9.8 (연장관 10 − 0.2), 두 반원 면은 축 ± 0.1 (틈 0.2) → 덮개 나사로 관을 0.2 조여 뭄",
+  "리뷰 D5: 코에서 소켓 위·아래 벽 < 1.2 인 앞쪽을 소켓 폭으로 평평하게 잘라 냄. 리뷰 D7: 소켓 물방울 (+y 45° 지붕, 원 + 0.5 에서 평평)",
+  "modifier 100 % (리뷰 D3 줄임): 소켓 둘레 3 mm (x < 425) / 2 mm (x 425 → 칸 + 2), 칸 둘레 0.9 껍질, 받침 관 홈 · 멈춤 턱 둘레 2 mm 띠, 덮개 인서트 둘레 r 5.1"
+ ],
+ "oml": {
+  "wing_CR": {
+   "max_mm": 0.163,
+   "worst_at": [
+    415.02,
+    286.5,
+    77.5
+   ],
+   "n_vertices_out": 104,
+   "n_vertices": 4446,
+   "ok": true
+  },
+  "wing_NR": {
+   "max_mm": 0.163,
+   "worst_at": [
+    414.96,
+    365.0,
+    77.63
+   ],
+   "n_vertices_out": 323,
+   "n_vertices": 4574,
+   "ok": true
+  },
+  "wing_OR1": {
+   "max_mm": 0.163,
+   "worst_at": [
+    415.09,
+    443.5,
+    77.01
+   ],
+   "n_vertices_out": 104,
+   "n_vertices": 6565,
+   "ok": true
+  },
+  "wing_OR2": {
+   "max_mm": 0.164,
+   "worst_at": [
+    415.43,
+    831.2,
+    74.71
+   ],
+   "n_vertices_out": 410,
+   "n_vertices": 11000,
+   "ok": true
+  },
+  "wing_OR3": {
+   "max_mm": 0.163,
+   "worst_at": [
+    415.49,
+    831.2,
+    74.61
+   ],
+   "n_vertices_out": 100,
+   "n_vertices": 4212,
+   "ok": true
+  },
+  "ail_R1": {
+   "max_mm": 0.009,
+   "worst_at": [
+    591.25,
+    578.71,
+    86.61
+   ],
+   "n_vertices_out": 0,
+   "n_vertices": 2562,
+   "ok": true
+  },
+  "ail_R2": {
+   "max_mm": 0.01,
+   "worst_at": [
+    591.26,
+    827.7,
+    89.69
+   ],
+   "n_vertices_out": 0,
+   "n_vertices": 3688,
+   "ok": true
+  },
+  "ail_R3": {
+   "max_mm": 0.01,
+   "worst_at": [
+    591.25,
+    834.71,
+    89.77
+   ],
+   "n_vertices_out": 0,
+   "n_vertices": 1922,
+   "ok": true
+  },
+  "servo_cover_R": {
+   "max_mm": 0.015,
+   "worst_at": [
+    497.38,
+    734.0,
+    69.95
+   ],
+   "n_vertices_out": 0,
+   "n_vertices": 1642,
+   "ok": true
+  },
+  "pitot_cover_R": {
+   "max_mm": 0.04,
+   "worst_at": [
+    431.0,
+    763.0,
+    70.15
+   ],
+   "n_vertices_out": 0,
+   "n_vertices": 2326,
+   "ok": true
+  }
+ },
+ "interference": {
+  "wing_CR×wing_NR": 0.0,
+  "wing_NR×wing_OR1": 0.0,
+  "wing_OR1×wing_OR2": 0.0,
+  "wing_OR2×wing_OR3": 0.0,
+  "wing_OR1×ail_R1": 0.0,
+  "wing_OR2×ail_R1": 0.0,
+  "wing_OR2×ail_R2": 0.0,
+  "wing_OR3×ail_R2": 0.0,
+  "wing_OR3×ail_R3": 0.0,
+  "ail_R1×ail_R2": 0.0,
+  "ail_R2×ail_R3": 0.0,
+  "wing_OR2×servo_cover_R": 0.0,
+  "wing_OR2×pitot_cover_R": 0.0,
+  "servo_cover_R×pitot_cover_R": 0.0,
+  "wing_CR×stub_tongues(iface)": 0.0,
+  "wing_NR×node_clamp_main_R(iface box)": 0.0,
+  "wing_NR×node_clamp_rear_R(iface box)": 0.0,
+  "ref:wing_ref_centre_spar": 0.0,
+  "ref:wing_ref_rear_rod_C": 0.0,
+  "ref:wing_ref_outer_spar_R": 0.0,
+  "ref:wing_ref_rear_rod_R": 0.0,
+  "ref:wing_ref_hinge_rod_R": 0.0,
+  "ref:wing_ref_ail_pin_R637": 0.0,
+  "ref:wing_ref_ail_pin_R831": 0.0,
+  "ref:wing_ref_ail_pin_R637_2": 0.0,
+  "ref:wing_ref_ail_pin_R831_2": 0.0,
+  "ail_R1@-25°×wing_OR1": 0.0,
+  "ail_R1@-25°×wing_OR2": 0.0,
+  "ail_R2@-25°×wing_OR2": 0.0,
+  "ail_R2@-25°×wing_OR3": 0.0,
+  "ail_R3@-25°×wing_OR3": 0.0,
+  "ail_R1@+25°×wing_OR1": 0.0,
+  "ail_R1@+25°×wing_OR2": 0.0,
+  "ail_R2@+25°×wing_OR2": 0.0,
+  "ail_R2@+25°×wing_OR3": 0.0,
+  "ail_R3@+25°×wing_OR3": 0.0,
+  "_selftest_OR1×OR2(-5mm)": 19240.421
+ },
+ "driver_paths": [
+  {
+   "id": "stub-C3@R-1",
+   "part": "wing_CR",
+   "len": 8,
+   "clear": true,
+   "blocked_by": null
+  },
+  {
+   "id": "stub-C3@R-2",
+   "part": "wing_CR",
+   "len": 8,
+   "clear": true,
+   "blocked_by": null
+  },
+  {
+   "id": "node_R-C3-1",
+   "part": "wing_CR",
+   "len": 8,
+   "clear": true,
+   "blocked_by": null
+  },
+  {
+   "id": "node_R-C3-2",
+   "part": "wing_CR",
+   "len": 8,
+   "clear": true,
+   "blocked_by": null
+  },
+  {
+   "id": "node_R-OR1-1",
+   "part": "wing_OR1",
+   "len": 8,
+   "clear": true,
+   "blocked_by": null
+  },
+  {
+   "id": "node_R-OR1-2",
+   "part": "wing_OR1",
+   "len": 8,
+   "clear": true,
+   "blocked_by": null
+  },
+  {
+   "id": "wing637.3@R-1",
+   "part": "wing_OR2",
+   "len": 8,
+   "clear": true,
+   "blocked_by": null
+  },
+  {
+   "id": "wing637.3@R-2",
+   "part": "wing_OR2",
+   "len": 8,
+   "clear": true,
+   "blocked_by": null
+  },
+  {
+   "id": "wing831.2@R-1",
+   "part": "wing_OR3",
+   "len": 8,
+   "clear": true,
+   "blocked_by": null
+  },
+  {
+   "id": "wing831.2@R-2",
+   "part": "wing_OR3",
+   "len": 8,
+   "clear": true,
+   "blocked_by": null
+  },
+  {
+   "id": "horn-ail@R",
+   "part": "ail_R2",
+   "len": 8,
+   "clear": true,
+   "blocked_by": null
+  },
+  {
+   "id": "servo-cover@R-1",
+   "part": "servo_cover_R",
+   "len": 8,
+   "clear": true,
+   "blocked_by": null
+  },
+  {
+   "id": "servo-cover@R-2",
+   "part": "servo_cover_R",
+   "len": 8,
+   "clear": true,
+   "blocked_by": null
+  },
+  {
+   "id": "pitot_R-cov-1",
+   "part": "pitot_cover_R",
+   "len": 8,
+   "clear": true,
+   "blocked_by": null
+  },
+  {
+   "id": "pitot_R-cov-2",
+   "part": "pitot_cover_R",
+   "len": 8,
+   "clear": true,
+   "blocked_by": null
+  }
+ ],
+ "pitot": {
+  "ok": true,
+  "fails": [],
+  "items": {
+   "conduit_sweep_r4.9_overlap_0": {
+    "ok": true,
+    "val": {
+     "wing_CR": 0.0,
+     "wing_NR": 0.0,
+     "wing_OR1": 0.0,
+     "wing_OR2": 0.0
+    }
+   },
+   "conduit_selftest_r5.3_hits_all": {
+    "ok": true,
+    "val": [
+     1743.2,
+     1501.2,
+     1867.9,
+     563.3
+    ]
+   },
+   "conduit_chamfer_every_face": {
+    "ok": true,
+    "val": {
+     "wing_CR@104.5": true,
+     "wing_CR@286.5": true,
+     "wing_NR@287": true,
+     "wing_NR@443": true,
+     "wing_OR1@443.5": true,
+     "wing_OR1@637.3": true,
+     "wing_OR2@637.3": true,
+     "wing_OR2@698": true
+    }
+   },
+   "socket_clear_r5.0_LE_to_bay": {
+    "ok": true,
+    "val": 0.0
+   },
+   "cradle_bites_tube_top": {
+    "ok": true,
+    "val": 4.95
+   },
+   "saddle_bites_tube_bottom": {
+    "ok": true,
+    "val": 4.95
+   },
+   "sensor_space_empty": {
+    "ok": true,
+    "val": 8
+   },
+   "cover_vs_piece_overlap_0": {
+    "ok": true,
+    "val": 0.0
+   },
+   "cover_inside_piece_span": {
+    "ok": true,
+    "val": [
+     687.0,
+     763.0
+    ]
+   },
+   "tube_path_clear(OR2,cover)": {
+    "ok": true,
+    "val": {
+     "wing_OR2": [
+      0.0,
+      0.0
+     ],
+     "pitot_cover_R": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "tube_path_selftest_hits_cradle": {
+    "ok": true,
+    "val": 75.073
+   },
+   "tube_bend_r>=min": {
+    "ok": true,
+    "val": [
+     10.0,
+     10.0
+    ]
+   },
+   "tube_outer_x_inside_bay(<=x1-1)": {
+    "ok": true,
+    "val": [
+     459.75,
+     461.0
+    ]
+   },
+   "tube_level_no_low_point": {
+    "ok": true,
+    "val": [
+     [
+      78.25,
+      81.75
+     ],
+     76.0
+    ]
+   },
+   "silicone_tube_len<=max": {
+    "ok": true,
+    "val": 148.7
+   },
+   "roof_for_vertical_barb_fallback(x>=441)": {
+    "ok": true,
+    "val": [
+     94.75,
+     94.45
+    ]
+   },
+   "stop_blocks_tube_r5": {
+    "ok": true,
+    "val": 8.4
+   },
+   "plug_cable_zone_empty": {
+    "ok": true,
+    "val": {
+     "box_y": [
+      698.3,
+      712.0
+     ],
+     "z": [
+      71.43,
+      89.0
+     ],
+     "overlap": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "plug_cable_zone_len>=plug+S-bend": {
+    "ok": true,
+    "val": [
+     14.0,
+     13.5
+    ]
+   },
+   "plug_zone_selftest_hits_wall": {
+    "ok": true,
+    "val": 962.77
+   },
+   "conduit_mouth_opens_into_plug_zone": {
+    "ok": true,
+    "val": [
+     [
+      440.0,
+      697.0,
+      84.0
+     ],
+     [
+      440.0,
+      699.0,
+      81.0
+     ]
+    ]
+   },
+   "nose_socket_wall>=1.2": {
+    "ok": true,
+    "val": [
+     1.21,
+     [
+      420.5,
+      745.0,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "interference_bad": [],
+ "check_time_s": 15.0,
+ "screws": [
+  {
+   "id": "stub-C3@R-1",
+   "part": "wing_CR",
+   "pos": [
+    500.74,
+    111.7,
+    69.083
+   ],
+   "dir": [
+    -0.0109,
+    0.0,
+    0.9999
+   ],
+   "screw_len": 8,
+   "head_surface": "lower"
+  },
+  {
+   "id": "stub-C3@R-2",
+   "part": "wing_CR",
+   "pos": [
+    536.51,
+    111.7,
+    69.839
+   ],
+   "dir": [
+    -0.0261,
+    0.0,
+    0.9997
+   ],
+   "screw_len": 8,
+   "head_surface": "lower"
+  },
+  {
+   "id": "node_R-C3-1",
+   "part": "wing_CR",
+   "pos": [
+    500.74,
+    279.5,
+    69.083
+   ],
+   "dir": [
+    -0.0109,
+    0.0,
+    0.9999
+   ],
+   "screw_len": 8,
+   "head_surface": "lower"
+  },
+  {
+   "id": "node_R-C3-2",
+   "part": "wing_CR",
+   "pos": [
+    536.51,
+    279.5,
+    69.839
+   ],
+   "dir": [
+    -0.0261,
+    0.0,
+    0.9997
+   ],
+   "screw_len": 8,
+   "head_surface": "lower"
+  },
+  {
+   "id": "stub-C1@L-1",
+   "part": "wing_CL",
+   "pos": [
+    500.74,
+    -111.7,
+    69.083
+   ],
+   "dir": [
+    -0.0109,
+    -0.0,
+    0.9999
+   ],
+   "screw_len": 8,
+   "head_surface": "lower"
+  },
+  {
+   "id": "stub-C1@L-2",
+   "part": "wing_CL",
+   "pos": [
+    536.51,
+    -111.7,
+    69.839
+   ],
+   "dir": [
+    -0.0261,
+    -0.0,
+    0.9997
+   ],
+   "screw_len": 8,
+   "head_surface": "lower"
+  },
+  {
+   "id": "node_L-C1-1",
+   "part": "wing_CL",
+   "pos": [
+    500.74,
+    -279.5,
+    69.083
+   ],
+   "dir": [
+    -0.0109,
+    -0.0,
+    0.9999
+   ],
+   "screw_len": 8,
+   "head_surface": "lower"
+  },
+  {
+   "id": "node_L-C1-2",
+   "part": "wing_CL",
+   "pos": [
+    536.51,
+    -279.5,
+    69.839
+   ],
+   "dir": [
+    -0.0261,
+    -0.0,
+    0.9997
+   ],
+   "screw_len": 8,
+   "head_surface": "lower"
+  },
+  {
+   "id": "node_R-OR1-1",
+   "part": "wing_OR1",
+   "pos": [
+    500.74,
+    450.5,
+    69.325
+   ],
+   "dir": [
+    -0.0198,
+    0.0,
+    0.9998
+   ],
+   "screw_len": 8,
+   "head_surface": "lower"
+  },
+  {
+   "id": "node_R-OR1-2",
+   "part": "wing_OR1",
+   "pos": [
+    536.51,
+    450.5,
+    70.403
+   ],
+   "dir": [
+    -0.0351,
+    0.0,
+    0.9994
+   ],
+   "screw_len": 8,
+   "head_surface": "lower"
+  },
+  {
+   "id": "wing637.3@R-1",
+   "part": "wing_OR2",
+   "pos": [
+    500.74,
+    644.8,
+    69.871
+   ],
+   "dir": [
+    -0.04,
+    0.0,
+    0.9992
+   ],
+   "screw_len": 8,
+   "head_surface": "lower"
+  },
+  {
+   "id": "wing637.3@R-2",
+   "part": "wing_OR2",
+   "pos": [
+    536.51,
+    644.8,
+    71.679
+   ],
+   "dir": [
+    -0.0557,
+    0.0,
+    0.9984
+   ],
+   "screw_len": 8,
+   "head_surface": "lower"
+  },
+  {
+   "id": "wing831.2@R-1",
+   "part": "wing_OR3",
+   "pos": [
+    500.74,
+    838.7,
+    70.41
+   ],
+   "dir": [
+    -0.0601,
+    0.0,
+    0.9982
+   ],
+   "screw_len": 8,
+   "head_surface": "lower"
+  },
+  {
+   "id": "wing831.2@R-2",
+   "part": "wing_OR3",
+   "pos": [
+    536.51,
+    838.7,
+    72.948
+   ],
+   "dir": [
+    -0.0761,
+    0.0,
+    0.9971
+   ],
+   "screw_len": 8,
+   "head_surface": "lower"
+  },
+  {
+   "id": "horn-ail@R",
+   "part": "ail_R2",
+   "pos": [
+    600.85,
+    719.5,
+    86.292
+   ],
+   "dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "screw_len": 8,
+   "head_surface": "upper"
+  },
+  {
+   "id": "servo-cover@R-1",
+   "part": "servo_cover_R",
+   "pos": [
+    520.759,
+    667.2,
+    70.932
+   ],
+   "dir": [
+    -0.0559,
+    -0.0049,
+    0.9984
+   ],
+   "screw_len": 8,
+   "head_surface": "lower"
+  },
+  {
+   "id": "servo-cover@R-2",
+   "part": "servo_cover_R",
+   "pos": [
+    520.742,
+    728.0,
+    71.228
+   ],
+   "dir": [
+    -0.0559,
+    -0.0049,
+    0.9984
+   ],
+   "screw_len": 8,
+   "head_surface": "lower"
+  },
+  {
+   "id": "pitot_R-cov-1",
+   "part": "pitot_cover_R",
+   "pos": [
+    455.0,
+    693.0,
+    69.08
+   ],
+   "dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "screw_len": 8,
+   "head_surface": "lower"
+  },
+  {
+   "id": "pitot_R-cov-2",
+   "part": "pitot_cover_R",
+   "pos": [
+    455.0,
+    757.0,
+    68.95
+   ],
+   "dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "screw_len": 8,
+   "head_surface": "lower"
+  },
+  {
+   "id": "node_L-OR1-1",
+   "part": "wing_OL1",
+   "pos": [
+    500.74,
+    -450.5,
+    69.325
+   ],
+   "dir": [
+    -0.0198,
+    -0.0,
+    0.9998
+   ],
+   "screw_len": 8,
+   "head_surface": "lower"
+  },
+  {
+   "id": "node_L-OR1-2",
+   "part": "wing_OL1",
+   "pos": [
+    536.51,
+    -450.5,
+    70.403
+   ],
+   "dir": [
+    -0.0351,
+    -0.0,
+    0.9994
+   ],
+   "screw_len": 8,
+   "head_surface": "lower"
+  },
+  {
+   "id": "wing637.3@L-1",
+   "part": "wing_OL2",
+   "pos": [
+    500.74,
+    -644.8,
+    69.871
+   ],
+   "dir": [
+    -0.04,
+    -0.0,
+    0.9992
+   ],
+   "screw_len": 8,
+   "head_surface": "lower"
+  },
+  {
+   "id": "wing637.3@L-2",
+   "part": "wing_OL2",
+   "pos": [
+    536.51,
+    -644.8,
+    71.679
+   ],
+   "dir": [
+    -0.0557,
+    -0.0,
+    0.9984
+   ],
+   "screw_len": 8,
+   "head_surface": "lower"
+  },
+  {
+   "id": "wing831.2@L-1",
+   "part": "wing_OL3",
+   "pos": [
+    500.74,
+    -838.7,
+    70.41
+   ],
+   "dir": [
+    -0.0601,
+    -0.0,
+    0.9982
+   ],
+   "screw_len": 8,
+   "head_surface": "lower"
+  },
+  {
+   "id": "wing831.2@L-2",
+   "part": "wing_OL3",
+   "pos": [
+    536.51,
+    -838.7,
+    72.948
+   ],
+   "dir": [
+    -0.0761,
+    -0.0,
+    0.9971
+   ],
+   "screw_len": 8,
+   "head_surface": "lower"
+  },
+  {
+   "id": "horn-ail@L",
+   "part": "ail_L2",
+   "pos": [
+    600.85,
+    -719.5,
+    86.292
+   ],
+   "dir": [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   "screw_len": 8,
+   "head_surface": "upper"
+  },
+  {
+   "id": "servo-cover@L-1",
+   "part": "servo_cover_L",
+   "pos": [
+    520.759,
+    -667.2,
+    70.932
+   ],
+   "dir": [
+    -0.0559,
+    0.0049,
+    0.9984
+   ],
+   "screw_len": 8,
+   "head_surface": "lower"
+  },
+  {
+   "id": "servo-cover@L-2",
+   "part": "servo_cover_L",
+   "pos": [
+    520.742,
+    -728.0,
+    71.228
+   ],
+   "dir": [
+    -0.0559,
+    0.0049,
+    0.9984
+   ],
+   "screw_len": 8,
+   "head_surface": "lower"
+  },
+  {
+   "id": "pitot_L-cov-1",
+   "part": "pitot_cover_L",
+   "pos": [
+    455.0,
+    -693.0,
+    69.08
+   ],
+   "dir": [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   "screw_len": 8,
+   "head_surface": "lower"
+  },
+  {
+   "id": "pitot_L-cov-2",
+   "part": "pitot_cover_L",
+   "pos": [
+    455.0,
+    -757.0,
+    68.95
+   ],
+   "dir": [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   "screw_len": 8,
+   "head_surface": "lower"
+  }
+ ],
+ "t_total_s": 51.7,
+ "ok": false
+}

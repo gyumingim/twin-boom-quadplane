@@ -1,0 +1,13 @@
+PLOP
+G F
+
+LOAD stab.avl
+OPER
+A A 2
+X
+ST st_stab.txt
+
+
+
+
+QUIT

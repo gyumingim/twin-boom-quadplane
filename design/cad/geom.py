@@ -1,8 +1,8 @@
 """geom.py — 설계 수치(computeDesign + partsDerive + payloadFor)를 파이썬 객체로.
 
     from geom import load
-    g = load()                      # 기본값 b=1800, mPlane=2.3, mVtol=3.3, Vs=10.1, taper=1 (geom_1800.json 캐시)
-    g = load(b=2000)                # 입력이 바뀌면 node 로 dump_cad.js 실행 → geom_2000.json
+    g = load()                      # rev3.3b 기본값 b=2050, mVtol=8.9, mPlane=7.3 (닫힘 무게, 날개 3 % · CAD 보정 출력물 + 피토) → geom_2050.json 캐시
+    g = load(b=2200)                # 입력이 바뀌면 node 로 dump_cad.js 실행 → geom_2200_<해시>.json
     g.wing.cr, g.wing.xTube, g.K.node.xB0, g.payload.gimbal.x ...
     g.wing_section(300)             # [(x,y,z),...] JS sec(y) 와 같은 전역 좌표 (SD7062)
     g.fus_at(400)                   # {'w','zt','zb','rc'}  (반폭, 윗면, 아랫면, 모서리 R)
@@ -28,7 +28,26 @@ FOIL_DIR = CAD_DIR / "foils"
 DUMP_JS = CAD_DIR / "dump_cad.js"
 SOURCES = [DESIGN_DIR / "airframe_design.html", DESIGN_DIR / "modules" / "parts.js",
            DESIGN_DIR / "analysis" / "payload.js", DUMP_JS]
-DEFAULT_INPUTS = {"b": 1800, "mPlane": 2.3, "mVtol": 3.3, "Vs": 10.1, "taper": 1.0}   # Vs 10.1 → 직선 날개 시위 235 (S 42.3 dm²)
+# rev3 (REQUIREMENTS rev3, 2026-10-05): b 2050 · c 235 · MN501-S 18″ · AT3520 + 12×10E · G-Tech 6S 22000 (2460 g).
+# rev3.1 (2026-10-05): mVtol 8.55 / mPlane 6.95 = computeDesign 무게 닫힘(여유 10 %) — 날개 꽉 찬 외형 + 벽 1 + 자이로이드 5 % (슬라이서 보정 1276 g)
+#   + 날개 밖 예산 880 g = 출력물 2157 g 에서 (사용자 결정 2026-10-05, T/W 1.7/1.6 완화). rev3 은 8.1 / 6.5 (출력물 1.8 kg 관문 기준). 스파·붐 튜브 치수는 8.1 과 같음.
+# (rev3 문구) mVtol 8.1 / mPlane 6.5 = computeDesign 무게 닫힘(여유 10 %)을 출력물 관문 1.8 kg 에서 푼 값 (구조·T/W 보수 기준).
+# 출력물 목표 1.5 kg 이면 닫힘 7.75 kg — 무게 예산은 cadlib.MASS_BUDGET_G. computeDesign 기본값과 같아야 한다(verify 가 비교).
+# rev3.3 (2026-10-08, 통합 담당): mVtol 9.1 / mPlane 7.5 = computeDesign 무게 닫힘(여유 10 %) — 출력물을 CAD 실측으로 보정한 모델
+#   (airframe_design.html CADCAL: 2493 g + 피토 41 g = 2534 g, 피토 구입품 71 g) 에서. printG 0 = 보정 모델 그대로, pitot 1 = 날개 피토 2개 기본 설치.
+#   8.55 → 9.1 에서 바뀌는 형상: 배터리 칸 x 1 mm 뿐 (스파·붐 튜브 같음). 하중(착륙장치·노드)은 g.I.mVtol 을 읽는 곳에서 커짐.
+# rev3.3b (2026-10-08, 통합 담당, DECISIONS "날개 자이로이드 5 → 3 %"): mVtol 8.9 / mPlane 7.3 = 닫힘 (추정 8.09 × 1.10) — 출력물 2385 g
+#   (computeDesign wingInfill 3, CADCAL 을 rev3.3 통합 빌드 2600.8 g 로 다시 맞춤, 날개 3 % 는 manifest 분해로 다시 계산한 1153.9 g). 형상 변화는 배터리 칸 x 뿐.
+# rev3.5 (2026-10-09, 통합 담당, FEA 반영 — 엘보 보스 R16 · 다리 Ø18 · 핀 스파 Ø10 · 바깥 스파 겹침 길이 639 · CADCAL small 331.1 / nodes 185.8):
+#   추정 8.199 × 1.10 → 닫힘 mVtol 9.0 / mPlane 7.45 (T/W 1.76 / 배터리 끝 1.601). 출력물 계산기 2523 g > 관문 2500 (보고).
+# rev3.5b (2026-10-09, 통합 담당, DECISIONS 2026-10-09 위임 결정 — 배터리 끝 T/W ≥ 1.55, 출력물 관문 2.55 kg):
+#   추정 8.20 × 1.10 → 닫힘 mVtol 9.05 / mPlane 7.45 (T/W 1.75 / 배터리 끝 1.59 ≥ 1.55).
+# rev3.6 (2026-10-09, 통합 담당, DECISIONS 2026-10-09 위임 결정 '다리 덮개 + 엘보·발 다듬기' — SITL S7): 덮개 4 + 다듬기 CAD +113.2 g (CADCAL.legFairG)
+#   → 추정 8.32 × 1.10 → 닫힘 mVtol 9.2 / mPlane 7.55 (T/W 1.73 / 배터리 끝 1.57 ≥ 1.55). 형상 변화 없음 (다리 길이 · 땅 z · 배터리 x 그대로).
+# rev3.8 (2026-10-11, 통합 담당, CR-E1 폰 + STM32 · CR-T1 · CR-B1 · CR-H2): 폰 묶음 +195 g · 승강타 서보 +1 · 접착제 +8 · 걸쇠 +13, 접착 이음 −95 g · 나사 −23 g (추정)
+#   → 추정 8.40 × 1.10 = 9.24 → 닫힘 mVtol 9.25 / mPlane 7.7 (T/W 1.72 / 배터리 끝 1.56 ≥ 1.55). 배터리 x 268 → 271 (CG 목표 494 → 486, 꼬리 AR 4.5 로 중립점 앞)
+DEFAULT_INPUTS = {"b": 2050, "mPlane": 7.7, "mVtol": 9.25, "Vs": 10.1, "taper": 1.0, "chord": 235, "liftProp": 18,
+                  "pushMotor": "at3520", "pushProp": 12, "battery": "gtech22000", "printG": 0, "pitot": 1}
 # build_all.py 가 다른 날개폭을 돌릴 때: 환경변수 CAD_INPUTS='{"b":1500,"mPlane":1.7,"mVtol":2.4}'
 # → 모든 파트 모듈의 geom.load() 기본 입력이 이 값이 됨 (명시한 인자가 우선)
 ENV_INPUTS = json.loads(os.environ["CAD_INPUTS"]) if os.environ.get("CAD_INPUTS") else {}
@@ -56,7 +75,7 @@ class NS(dict):
 
 
 def _json_path(inputs: dict) -> Path:
-    b = inputs.get("b", 1800)
+    b = inputs.get("b", 2050)
     bs = f"{b:g}"
     extra = {k: v for k, v in inputs.items() if k != "b"}
     if extra == {k: v for k, v in DEFAULT_INPUTS.items() if k != "b"}:
@@ -254,6 +273,29 @@ class Geom:
     def fin_chord(self, z: float) -> float:
         return self.tail.xFinTE - self.fin_le(z)
 
+    # rev3.8 GV293식 (CR-T1): 기운 핀 (cant), LE 후퇴 swLE, TE 후퇴 swTE — 경로 높이 z 의 1차식 (computeDesign tail.X0 · zr · cfr).
+    # 옛 fin_le/fin_chord (samples.fin, TE 수직 가정) 는 호환용으로 남김 (4단계에서 정리). 같은 식: iface_tail.fin_le_x / fin_te_x / fin_y
+    def fin_le_at(self, z: float) -> float:
+        T = self.tail
+        if "X0" not in T:
+            return self.fin_le(z)
+        return float(T.X0) + math.tan(math.radians(float(T.swLE))) * (z - float(T.zr))
+
+    def fin_te_at(self, z: float) -> float:
+        T = self.tail
+        if "X0" not in T:
+            return float(T.xFinTE)
+        return float(T.X0) + float(T.cfr) + math.tan(math.radians(float(T.swTE))) * (z - float(T.zr))
+
+    def fin_x_at(self, z: float, frac: float = 0.30) -> float:
+        """핀 시위 frac 선 x at z (기본 0.30 = 핀 스파 축, 계획서 A-2 'K.fin.xSp 는 기운 선')"""
+        a = self.fin_le_at(z)
+        return a + frac * (self.fin_te_at(z) - a)
+
+    def fin_y_at(self, z: float) -> float:
+        """오른쪽 핀 중심선 y at z (붐 중심 (yb, z_B) 에서 안쪽으로 cant 기욺)"""
+        return float(self.wing.yb) - (z - float(self.boom.z)) * math.tan(math.radians(float(self.tail.get("cant", 0.0))))
+
     # ---- 분할 ----
     def cuts(self, key: str) -> list[float]:
         """print.cuts: 'C'(중앙날개 y) 'O'(외측 y) 'A'(보조익 y) 'F'(동체 x) 'S'(수평꼬리 y) 'Fin'"""
@@ -277,7 +319,10 @@ if __name__ == "__main__":
     kw = {}
     for a in sys.argv[1:]:
         k, v = a.split("=")
-        kw[k] = v if v == "auto" else float(v)
+        try:
+            kw[k] = v if v == "auto" else float(v)
+        except ValueError:
+            kw[k] = v
     g = load(**kw)
     print(g.path)
     for k, v in g.summary().items():

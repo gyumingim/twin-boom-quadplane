@@ -1,0 +1,109 @@
+{
+ "_about": "rev3.1 최종 (통합 담당, CAD 빌드 뒤): computeDesign 닫힘·T/W 를 CAD 최종 출력물 무게로 다시 계산 (calc_sweep.js load → designSummary / computeDesign). 출력물 무게는 printG 입력으로 맞춤 (날개는 computeDesign 자이로이드 모델 1276, 나머지 = printG × (1 − 620/1500)). computeDesign 기본값(8.55 kg)은 바꾸지 않음 — rev3.1 동결(rev_freeze), 바꾸면 geom·CAD 재시작. 모두 추정.",
+ "time": "2026-10-06T00:07:32",
+ "requirement": {
+  "TW": 1.7,
+  "TWsag": 1.6,
+  "note": "REQUIREMENTS rev3.1 (사용자 d7b6c1d). 옛 기준 1.8/1.7 도 비교로 적음",
+  "print_gate_g": 1800,
+  "Vs_max": 15
+ },
+ "cases": {
+  "slice": {
+   "label": "slice",
+   "printed_target_g": 2459,
+   "computeDesign_wing_model_g": 1276,
+   "printG_input": 2016,
+   "printed_in_calc_g": 2459,
+   "closure": {
+    "mVtol": 8.95,
+    "mPlane": 7.3,
+    "mVest": 8.09,
+    "ratio": 1.11,
+    "margin": 1.1,
+    "converged": true
+   },
+   "TW_closure": 1.77,
+   "TWsag_closure": 1.61,
+   "hoverThr": 0.56,
+   "Vs": 15.43,
+   "SM": 0.24,
+   "range_km": 60.9,
+   "flightMin": 49.8,
+   "fails": [
+    "stall",
+    "print"
+   ],
+   "red": [
+    "공력: 실속속도 (VTOL 무게, 시위 235 고정)",
+    "공력: 날개 하중 (VTOL 무게)",
+    "공력: 날개 큐브하중 WCL",
+    "공력: CG 허용범위",
+    "간섭·VTOL: 리프트 프롭 크기",
+    "3D 프린트: 출력물 무게 예산 (목표 1500 · 관문 1800 g)"
+   ],
+   "xBat_calc": 244,
+   "at_AUW": {
+    "mVtol": 8.417,
+    "TW": 1.89,
+    "TWsag": 1.71,
+    "hoverThr": 0.53,
+    "Vs": 14.96,
+    "mVest_calc": 8.07
+   }
+  },
+  "model": {
+   "label": "model",
+   "printed_target_g": 2490,
+   "computeDesign_wing_model_g": 1276,
+   "printG_input": 2066,
+   "printed_in_calc_g": 2490,
+   "closure": {
+    "mVtol": 8.95,
+    "mPlane": 7.35,
+    "mVest": 8.13,
+    "ratio": 1.1,
+    "margin": 1.1,
+    "converged": true
+   },
+   "TW_closure": 1.77,
+   "TWsag_closure": 1.61,
+   "hoverThr": 0.56,
+   "Vs": 15.43,
+   "SM": 0.24,
+   "range_km": 60.9,
+   "flightMin": 49.8,
+   "fails": [
+    "stall",
+    "print"
+   ],
+   "red": [
+    "공력: 실속속도 (VTOL 무게, 시위 235 고정)",
+    "공력: 날개 하중 (VTOL 무게)",
+    "공력: 날개 큐브하중 WCL",
+    "공력: CG 허용범위",
+    "간섭·VTOL: 리프트 프롭 크기",
+    "3D 프린트: 출력물 무게 예산 (목표 1500 · 관문 1800 g)"
+   ],
+   "xBat_calc": 242,
+   "at_AUW": {
+    "mVtol": 8.433,
+    "TW": 1.88,
+    "TWsag": 1.71,
+    "hoverThr": 0.53,
+    "Vs": 14.98,
+    "mVest_calc": 8.11
+   }
+  }
+ },
+ "cg": {
+  "x_target_30pctMAC": 486.0,
+  "battery_x": 234.4,
+  "window": [
+   490.8,
+   511.8
+  ],
+  "SM_at_30pct": 0.243,
+  "note": "mass_cg.json: 배터리 x 234.4 (베이 218.5~308.5) 로 CG x 486.0 = 30 % MAC. computeDesign 안정 창(SM 8~22 %)보다 4.8 mm 앞 (SM 24.3 %)"
+ }
+}

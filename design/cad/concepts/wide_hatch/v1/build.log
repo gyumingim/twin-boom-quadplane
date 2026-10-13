@@ -1,0 +1,21 @@
+[   1.1s] 구간 -0.5 403.0
+[   7.6s]   body inset 0.00
+[  10.2s]   body inset 0.45
+[  10.8s] Hraw 2055701
+[  13.4s]   body inset 3.50
+[  16.0s]   body inset 1.65
+[  48.3s] H 42822
+[  56.2s]   body inset 0.75
+[  59.0s]   body inset 1.95
+[  65.0s]   body inset 0.23
+[  75.3s] A 22617 B 25149
+[  77.8s]   body inset 5.00
+[  82.4s]   body inset 2.05
+[  91.3s]   body inset 3.15
+[  98.2s]   body inset 2.35
+[ 108.1s]   body inset 13.50
+[ 113.2s]   body inset 5.50
+[ 153.4s] rail 24815
+[ 194.3s] V {'hatch_A': 22617, 'hatch_B': 25149, 'rail_nose1': 11897, 'rail_nose2': 13181, 'skin_new_opening': 31347, 'skin_old_opening': 15649, 'shelf': 5004, 'doubler': 2850, 'lip': 4943, 'rear_flange': 3356, 'nose_catch': 2157, 'bosses': 6661}
+[ 233.7s] STEP 저장
+[ 239.5s] 끝

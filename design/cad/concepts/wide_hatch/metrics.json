@@ -1,0 +1,390 @@
+{
+ "made": "2026-10-11 02:49",
+ "version": "v2 (검토 check.md 반영; v1 = v1/metrics.json)",
+ "inputs": "geom b=2050 (geom_2050.json), parts_fus_shell.Oml (NURBS), build_concept.py P (v2), cache/fus_*.npz (rev3.7a, 렌더만)",
+ "hatch": {
+  "panels": 2,
+  "why_two": "Mugin 은 1장이지만 길이 377 > 출력 240 → 코 분할선 x 207.1 에서 2장 (U 커플러 링 위). R-C6 예외 필요 (rules 참고)",
+  "x_range": [
+   7.0,
+   390.0
+  ],
+  "length_mm": 383.0,
+  "length_ratio": 0.501,
+  "mugin_ratio_measured": [
+   0.43,
+   0.58
+  ],
+  "rear_gap_to_wing_LE_mm": 25.0,
+  "mugin_rear_gap_mm": [
+   25,
+   70
+  ],
+  "seam_z": 20.0,
+  "A": {
+   "x": [
+    7.0,
+    206.95
+   ],
+   "bbox_mm": [
+    199.9,
+    150.0,
+    62.6
+   ],
+   "vol_cm3": 22.46,
+   "mass_g": 27.9,
+   "fix": "앞 혀 (x 7–24, 두께 2) → 기수 끝 지붕 덧판 밑 (나사 없음) + 뒤 M3×8 2 (x 186.0, 옆면)"
+  },
+  "B": {
+   "x": [
+    195.1,
+    389.85
+   ],
+   "bbox_mm": [
+    194.8,
+    150.0,
+    75.8
+   ],
+   "vol_cm3": 27.8,
+   "mass_g": 34.5,
+   "fix": "앞 혀 12 → A 뒤끝 아래 (A 뒤 리브 + 누름 띠 x 200.1·205.1 가 0.1 틈으로 누름) + 뒤 M3×8 2 (x 378, 옆면)"
+  },
+  "screws": "M3×8 4 (지금과 같은 수), 옆면 겉면 법선으로 곧게, 머리 카운터보어 플러시, 인서트 4. 접착 없음, 자석·구입 걸쇠 없음"
+ },
+ "open_close": {
+  "order": "열기: A 나사 2 풀기 → A 뒤를 들어 (≤ 8°) 기수 지붕 둘레로 돌림 → 뒤로 약 6 mm 밀어 혀 빼기 → B 나사 2 풀고 곧게 들기. 닫기는 반대 (B 먼저)",
+  "pivot": "기수 끝 지붕 덧판 뒤 모서리 (x 12.6) ↔ A 혀 윗면 접점 = 이음선 맨 앞 (x 12.75) 바로 앞 → 축 앞에 이음선 없음 (혀만)",
+  "sweep_deg": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "sweep_interference_mm3": {
+   "P0 지붕 뒤 모서리": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "P0−2 (x 앞 2)": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "P0+2 (x 뒤 2)": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.006,
+    0.092
+   ],
+   "혀 끝 아래": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.123,
+    1.626,
+    4.121,
+    7.259,
+    10.872,
+    14.844,
+    19.386
+   ]
+  },
+  "slide_back_at_8deg_mm": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "slide_interference_mm3": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.548,
+   2.415
+  ],
+  "lift_B_interference_mm3": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "closed_interference_mm3": {
+   "hatch_A∩hatch_B": 0.0,
+   "hatch_A∩rail_nose1": 0.0,
+   "hatch_A∩rail_nose2": 0.0,
+   "hatch_A∩skin_low": 0.0,
+   "hatch_B∩rail_nose1": 0.0,
+   "hatch_B∩rail_nose2": 0.0,
+   "hatch_B∩skin_low": 0.0
+  },
+  "closed_min_gap_mm": {
+   "hatch_A↔hatch_B": 0.076,
+   "hatch_A↔rail_nose1": 0.261,
+   "hatch_A↔rail_nose2": 0.424,
+   "hatch_A↔skin_low": 0.3,
+   "hatch_B↔rail_nose1": 0.3,
+   "hatch_B↔rail_nose2": 0.26,
+   "hatch_B↔skin_low": 0.3
+  },
+  "method": "측정 (CAD 메시 불리언, check_motion.py). '혀 끝 아래' 축은 혀 윗면이 지붕을 뚫어야 하는 축이라 실제로는 생기지 않음 — 비교용"
+ },
+ "print": {
+  "orientation": "해치 A·B: x 를 세워 뒤끝을 베드에 (위 = −x), 높이 ≤ 195. 바닥 접촉은 뒤끝 0.45 외피 테두리 + 띠뿐 (A 106 mm², B 107 mm²) → 브림 8 mm 이상 명시",
+  "overhang_mm2_(>45°)": {
+   "hatch_A (위 −x)": {
+    "total_mm2": 2392.2,
+    "bed_mm2": 105.9,
+    "혀·기수 (x<25)": 199.4,
+    "나사 패드 Ø11 (원통 아래쪽)": 126.2,
+    "리브 (45° 기울임 계단 0.5)": 1983.9,
+    "누름 띠 0.2": 82.7,
+    "기타": 0.0
+   },
+   "hatch_B (위 −x)": {
+    "total_mm2": 2168.5,
+    "bed_mm2": 106.7,
+    "혀·기수 (x<25)": 0.0,
+    "나사 패드 Ø11 (원통 아래쪽)": 105.9,
+    "리브 (45° 기울임 계단 0.5)": 1751.3,
+    "누름 띠 0.2": 0.0,
+    "기타": 311.3
+   },
+   "rail_nose1 (코1, 위 −x)": {
+    "total_mm2": 602.3,
+    "bed_mm2": 10.5,
+    "혀·기수 (x<25)": 238.1,
+    "기타": 364.1
+   },
+   "rail_nose2 (코2, 위 +x)": {
+    "total_mm2": 819.3,
+    "bed_mm2": 10.5,
+    "기타": 819.3
+   }
+  },
+  "note": "측정 (메시 법선, 아래쪽 45° 넘는 면). v1 의 세로판 (24×20 수평 아랫면) 과 코 걸이 블록 아랫면은 없앰. 리브는 45° 기울임 (깊이 0.5 마다 0.5 계단) — 계단 0.5 의 수평 면이 '리브' 면적으로 잡히지만 한 계단 0.5 mm 라 서포트 불필요 (추정). 나사 패드 Ø11 원통 아래쪽은 짧은 아치 (서포트 불필요 추정, 슬라이서 확인)"
+ },
+ "opening": {
+  "clear_x": [
+   30.0,
+   385.0
+  ],
+  "clear_len_mm": 355.0,
+  "clear_width_mm_at_shelf": 143.0,
+  "clear_width_mm_below_seam": 149.1,
+  "opening_bottom_z": 20.0,
+  "current": {
+   "clear_x": [
+    157.4,
+    379.4
+   ],
+   "clear_len_mm": 222.0,
+   "clear_width_mm": 130.0,
+   "opening_bottom_z_approx": 35.3
+  }
+ },
+ "access": {
+  "battery": "Tattu 6S 22000 (215×88×65, 치수 [확인 필요]) x 160.9–375.9, 윗면 z ≈ 2.6",
+  "battery_end_margin_mm": {
+   "new_front": 130.9,
+   "new_rear": 9.1,
+   "current_front": 3.5,
+   "current_rear": 3.5
+  },
+  "battery_side_gap_mm_per_side": {
+   "new_at_shelf": 27.5,
+   "new_below_seam": 30.5,
+   "current": 21.0
+  },
+  "finger_drop_to_battery_top_mm": {
+   "new": 17.4,
+   "current_approx": 32.7
+  },
+  "nose_space": "기수 끝 x 7–13 안쪽 (z ≈ 9–18) 에 A 혀가 들어감 → 그 자리에 다른 부품 (피토·카메라 등) 금지 [확인 필요]"
+ },
+ "mass": {
+  "rho_g_cm3": 1.24,
+  "method": "부피 GK 1e-5 (accvol.gk) — v1 의 GK 1e-3 은 B 를 25.15 로 적게 셈. 외피 이동량은 단면 적분으로, 해치·레일은 면 방향 지킨 OCC 메시로 교차 확인 (차이 ≤ 0.5 %)",
+  "terms_cm3": {
+   "new_hatches": 50.26,
+   "new_rails_net": 17.33,
+   "ring_raise": 0.08,
+   "old_hatch": 21.38,
+   "old_lip_net": 17.79,
+   "old_pads_net": 13.02,
+   "skin_shift": 15.76
+  },
+  "new_hatches_g": 62.3,
+  "new_rails_net_g": 21.5,
+  "ring_raise_g": 0.11,
+  "removed_old_hatch_g": 26.5,
+  "removed_old_lip_net_g": 22.1,
+  "removed_old_pads_net_g": 16.1,
+  "fuselage_skin_moved_to_hatch_g": 19.5,
+  "rails_breakdown_cm3_gross": {
+   "shelf": 4.22,
+   "doubler": 2.9,
+   "lip": 1.98,
+   "rear_flange": 3.36,
+   "nose_catch": 0.18,
+   "bosses": 6.65
+  },
+  "a_tongue_cm3": 1.27,
+  "delta_printed_g": -0.3,
+  "delta_if_gross_volumes_g": -9.6,
+  "printed_after_g_est": 2658.4,
+  "gate_g": 2660.0,
+  "margin_to_gate_g": 1.6,
+  "note": "추정 (100 % 밀도 PLA). 옛 패드는 v1 에서 겉 부피 4.9 cm³ (상한) 로 빼서 Δ 를 적게 냈음 — 외피 안 순 몫은 3.2–3.3 cm³. v2 첫 빌드 (턱 5, 세움턱 전체 길이) 는 Δ ≈ +5.0 g 로 관문을 넘어 턱 3.5 · 세움턱 30 mm 토막 4개/쪽으로 줄였음. 링은 100 % 로 셈 (실제 light 라 더 가벼움). CAD 반영 뒤 mass_cg.py 로 다시 재야 함"
+ },
+ "stiffness_est": {
+  "x120": {
+   "closed": {
+    "A_mm2": 212.4,
+    "EI_vert_Nm2": 1890.7,
+    "EI_lat_Nm2": 2213.1,
+    "GJ_Nm2": 1475.0
+   },
+   "current_opening": {
+    "A_mm2": 212.4,
+    "EI_vert_Nm2": 1890.7,
+    "EI_lat_Nm2": 2213.1,
+    "GJ_Nm2": 1475.0,
+    "closed_here": true,
+    "sigma_4g_MPa": 1.72
+   },
+   "new_bare": {
+    "A_mm2": 127.5,
+    "EI_vert_Nm2": 372.1,
+    "EI_lat_Nm2": 1512.0,
+    "GJ_Nm2": 0.011
+   },
+   "new_with_rails": {
+    "A_mm2": 137.4,
+    "EI_vert_Nm2": 484.2,
+    "EI_lat_Nm2": 1688.8,
+    "sigma_4g_MPa": 5.66,
+    "GJ_Nm2": 0.024
+   },
+   "note": "추정: 얇은 벽 이론, 해치 몫 0 (나사 2+2 로 해치가 닫히면 비틀림은 닫힌 단면 쪽으로 크게 회복 — 계산 안 함)"
+  },
+  "x300": {
+   "closed": {
+    "A_mm2": 227.9,
+    "EI_vert_Nm2": 2358.7,
+    "EI_lat_Nm2": 2598.2,
+    "GJ_Nm2": 1733.7
+   },
+   "current_opening": {
+    "A_mm2": 222.3,
+    "EI_vert_Nm2": 1729.8,
+    "EI_lat_Nm2": 3232.3,
+    "GJ_Nm2": 0.046,
+    "closed_here": false,
+    "sigma_4g_MPa": 1.78
+   },
+   "new_bare": {
+    "A_mm2": 132.7,
+    "EI_vert_Nm2": 404.6,
+    "EI_lat_Nm2": 1666.3,
+    "GJ_Nm2": 0.012
+   },
+   "new_with_rails": {
+    "A_mm2": 142.5,
+    "EI_vert_Nm2": 523.5,
+    "EI_lat_Nm2": 1848.5,
+    "sigma_4g_MPa": 5.43,
+    "GJ_Nm2": 0.024
+   },
+   "note": "추정: 얇은 벽 이론, 해치 몫 0 (나사 2+2 로 해치가 닫히면 비틀림은 닫힌 단면 쪽으로 크게 회복 — 계산 안 함)"
+  }
+ },
+ "loads_and_buckling_est": {
+  "now": "강성 계산의 하중은 배터리 4 g 착지 모멘트뿐 (지금 다리는 붐에 있음)",
+  "after_CR_L3": "CR-L3 (동체 아래 카본 U 다리) 이면 착지 하중이 동체 바닥으로 들어옴 → x 300 EI 감소와 x 120 열린 단면 (GJ ≈ 0) 이 실제 하중 경로가 됨 → CR-F2·L3 반영 뒤 다시 계산 + FEA",
+  "panel_buckling_MPa": {
+   "b60_flat": 0.74,
+   "b40_flat": 1.66,
+   "b30_flat": 2.95
+  },
+  "note": "추정: 0.45 평판 (네 변 단순 지지). 배터리 4 g 굽힘 응력 3.8–3.9 MPa 보다 훨씬 낮음 → 압축 쪽 외피는 강도보다 국부 좌굴이 먼저 (곡면·레일·리브가 있으면 더 높지만 계산 안 함)"
+ },
+ "rules": {
+  "R-C6": "SHAPE.md R-C6 · fus_common.JOINT_KEEPOUT (분할선 ±20 안에 패드·해치 끝·기어 자리 금지) 에 걸림: A·B 경계 = 분할선 x 207.1. CR-H1 에 'R-C6 예외: 해치 경계 = 코 분할선 (U 커플러 링이 받침)' 명시 + 사용자 승인 필요. A 나사는 x 186.0 (분할선에서 21.1) 로 금지 구역 밖",
+  "prior_user_decision": "CHANGE_REQUESTS.md 52행 (2026-10-05): '해치는 자석 대신 나사(인서트) 고정 — 100 % PLA 지시'. 이 개념은 그 결정대로 나사만 씀. 걸쇠·자석 대안을 CR 로 올리면 이 결정을 함께 인용",
+  "pending_CR": "CR-F2 (GV500식 동체) · CR-L3 (동체 아래 카본 U 다리) 대기 중 → 동체 외형이 바뀌면 이음선 z 20, 레일, 부피, 열기 궤적을 모두 다시 냄. CR-H1 은 그 뒤에"
+ },
+ "files": [
+  "hatch.step",
+  "parts/hatch_A.step",
+  "parts/hatch_B.step",
+  "parts/rail_nose1.step",
+  "parts/rail_nose2.step",
+  "parts/fus_cut_region.step",
+  "mesh.npz",
+  "check_mesh.npz",
+  "check_motion.json",
+  "net_vol.json",
+  "skin_slices.json",
+  "old_extras.json",
+  "top.png",
+  "side.png",
+  "iso.png",
+  "closeup_latch.png",
+  "open_motion.png",
+  "compare_current.png",
+  "compare_mugin.png",
+  "notes.md"
+ ]
+}

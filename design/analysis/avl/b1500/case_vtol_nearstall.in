@@ -1,0 +1,27 @@
+PLOP
+G F
+
+LOAD plane.avl
+MASS vtol.mass
+MSET 0
+OPER
+A C 1.02252
+D2 PM 0
+M
+V 20.2739
+CD 0.06831
+
+X
+ST st_vtol_nearstall.txt
+FT ft_vtol_nearstall.txt
+
+MODE
+N
+W
+eig_vtol_nearstall.eig
+
+
+
+
+
+QUIT

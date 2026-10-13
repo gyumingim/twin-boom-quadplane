@@ -1,0 +1,10 @@
+AT3520 KV550       13x65E  T_meas  35.1N  APC  31.2N ratio 1.12 | Q_meas 0.667 APC 0.541 r 1.23 | Reff 0.148 | KtI 0.606 Q/KtI 1.10 | eta_m 0.84
+AT3520 KV550       14x7E   T_meas  40.4N  APC  36.0N ratio 1.12 | Q_meas 0.854 APC 0.655 r 1.30 | Reff 0.133 | KtI 0.769 Q/KtI 1.11 | eta_m 0.81
+AT3520 KV550 50%   14x7E   T_meas  13.8N  APC  13.0N ratio 1.06 | Q_meas 0.268 APC 0.244 r 1.10 | Reff 1.502 | KtI 0.148 Q/KtI 1.82 | eta_m 0.78
+AT4120 KV500       15x8E   T_meas  46.2N  APC  42.3N ratio 1.09 | Q_meas 1.020 APC 0.840 r 1.21 | Reff 0.111 | KtI 0.942 Q/KtI 1.08 | eta_m 0.81
+AT4120 KV500       15x10E  T_meas  45.8N  APC  44.9N ratio 1.02 | Q_meas 1.301 APC 0.986 r 1.32 | Reff 0.078 | KtI 1.345 Q/KtI 0.97 | eta_m 0.72
+AT4120 KV560       14x7E   T_meas  48.2N  APC  43.3N ratio 1.11 | Q_meas 1.065 APC 0.787 r 1.35 | Reff 0.076 | KtI 1.014 Q/KtI 1.05 | eta_m 0.83
+AT4120 KV560       15x8E   T_meas  54.7N  APC  51.8N ratio 1.06 | Q_meas 1.376 APC 1.027 r 1.34 | Reff 0.069 | KtI 1.309 Q/KtI 1.05 | eta_m 0.79
+AT4125 KV540       15x8E   T_meas  54.3N  APC  50.6N ratio 1.07 | Q_meas 1.344 APC 1.004 r 1.34 | Reff 0.068 | KtI 1.287 Q/KtI 1.04 | eta_m 0.80
+AT4125 KV540       16x8E   T_meas  64.9N  APC  57.7N ratio 1.13 | Q_meas 1.528 APC 1.179 r 1.30 | Reff 0.065 | KtI 1.445 Q/KtI 1.06 | eta_m 0.79
+AT4130 KV450       17x10E  T_meas  64.1N  APC  56.8N ratio 1.13 | Q_meas 1.676 APC 1.326 r 1.26 | Reff 0.070 | KtI 1.576 Q/KtI 1.06 | eta_m 0.80

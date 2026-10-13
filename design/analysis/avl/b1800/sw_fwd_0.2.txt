@@ -6,29 +6,29 @@
      # Strips   = 116
      # Vortices =1088
 
-  Sref = 0.44100       Cref = 0.24500       Bref =  1.8000    
-  Xref = 0.57176       Yref =  0.0000       Zref = 0.43445E-01
+  Sref = 0.42300       Cref = 0.23500       Bref =  1.8000    
+  Xref = 0.44352       Yref =  0.0000       Zref = 0.26947E-01
 
  Standard axis orientation,  X fwd, Z down         
 
  Run case:  -unnamed-                              
 
-  Alpha =  -2.30554     pb/2V =  -0.00000     p'b/2V =  -0.00000
+  Alpha =  -2.59213     pb/2V =  -0.00000     p'b/2V =  -0.00000
   Beta  =   0.00000     qc/2V =  -0.00000
   Mach  =     0.000     rb/2V =  -0.00000     r'b/2V =  -0.00000
 
-  CXtot =  -0.02525     Cltot =  -0.00000     Cl'tot =  -0.00000
-  CYtot =  -0.00000     Cmtot =  -0.00000
-  CZtot =  -0.19915     Cntot =  -0.00000     Cn'tot =  -0.00000
+  CXtot =  -0.02695     Cltot =   0.00000     Cl'tot =   0.00000
+  CYtot =  -0.00000     Cmtot =   0.00000
+  CZtot =  -0.19898     Cntot =   0.00000     Cn'tot =   0.00000
 
   CLtot =   0.20000
-  CDtot =   0.01722
-  CDvis =   0.01654     CDind = 0.0006758
-  CLff  =   0.19469     CDff  = 0.0021329    | Trefftz
-  CYff  =  -0.00000         e =    0.7700    | Plane  
+  CDtot =   0.01792
+  CDvis =   0.01759     CDind = 0.0003252
+  CLff  =   0.19533     CDff  = 0.0018862    | Trefftz
+  CYff  =   0.00000         e =    0.8406    | Plane  
 
    aileron         =   0.00000
-   elevator        =   1.49629
+   elevator        =   3.47322
    rudder          =   0.00000
 
  ---------------------------------------------------------------

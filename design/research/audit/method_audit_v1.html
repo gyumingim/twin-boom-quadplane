@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>쿼드플레인 방법 감사</title>
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--fg:#1d1d1b;--mut:#5e5d58;--line:#e2e0d8;--acc:#2f5f8a;
+--ok:#2e7d4f;--okbg:#e3f2e8;--warn:#9a6200;--warnbg:#fbefd6;--bad:#b3261e;--badbg:#fbe1de;
+--gA:#2e7d4f;--gB:#3f6fa3;--gC:#b07300;--gD:#b3261e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161614;--card:#1f1f1c;--fg:#ecebe6;--mut:#a5a39b;--line:#34332e;--acc:#8fb8e0;
+--ok:#7fd19e;--okbg:#1d3326;--warn:#f0c060;--warnbg:#3a2e14;--bad:#ff8a80;--badbg:#3d1d1a;--gA:#5fb582;--gB:#6c9ccf;--gC:#d29a2a;--gD:#e0605a}}
+:root[data-theme="dark"]{--bg:#161614;--card:#1f1f1c;--fg:#ecebe6;--mut:#a5a39b;--line:#34332e;--acc:#8fb8e0;
+--ok:#7fd19e;--okbg:#1d3326;--warn:#f0c060;--warnbg:#3a2e14;--bad:#ff8a80;--badbg:#3d1d1a;--gA:#5fb582;--gB:#6c9ccf;--gC:#d29a2a;--gD:#e0605a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:1.7rem;margin:0 0 4px} .sub{color:var(--mut);margin:0 0 24px}
+h2{font-size:1.25rem;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:1.05rem;margin:28px 0 8px;display:flex;align-items:center;gap:8px}
+a{color:var(--acc)} code{font-size:.9em;background:var(--line);padding:1px 4px;border-radius:4px}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{background:var(--bg);font-weight:600;white-space:nowrap} tr:last-child td{border-bottom:0}
+.g{display:inline-block;min-width:28px;text-align:center;font-weight:700;color:#fff;border-radius:6px;padding:1px 8px}
+.gA{background:var(--gA)}.gB{background:var(--gB)}.gC{background:var(--gC)}.gD{background:var(--gD)}
+.v{display:inline-block;border-radius:5px;padding:1px 7px;white-space:nowrap;font-size:.88em}
+.v.ok{background:var(--okbg);color:var(--ok)}.v.warn{background:var(--warnbg);color:var(--warn)}.v.bad{background:var(--badbg);color:var(--bad);font-weight:700}
+.p{font-size:.85em;white-space:nowrap} .p.hi{color:var(--bad);font-weight:700} .p.mid{color:var(--warn)} .p.lo{color:var(--mut)}
+</style></head><body><main>
+<h1>진행 방식·작업 방식 종합 감사</h1>
+<p class="sub">1.8 m 트윈붐 쿼드플레인 · 8개 주제 웹 자료 대조 · 2026-10-04</p>
+<p>8개 주제(사이징, 공력, VTOL, 구조, 출력, CAD 방법, 진행 방식, AI 에이전트)를 웹 자료와 비교해 감사한 결과를 한데 모았어요. 주제별 자세한 근거는 같은 폴더의 <code>sizing.md</code>, <code>aero.md</code>, <code>vtol.md</code>, <code>structure.md</code>, <code>printing.md</code>, <code>cad.md</code>, <code>process.md</code>, <code>ai-agents.md</code>에 있어요.</p>
+<h2>1. 한눈에 보는 성적표</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>주제</th>
+<th>등급</th>
+<th>한 줄 평가</th>
+<th>높음 항목</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>사이징</td>
+<td><span class="g gC">C</span></td>
+<td>방법은 문헌과 같음. 하지만 외피를 아직 LW-PLA 밀도(0.60)로 계산해서 3.3 kg 목표 자체가 틀림</td>
+<td>1</td>
+</tr>
+<tr>
+<td>공력·안정성</td>
+<td><span class="g gB">B</span></td>
+<td>익형·꼬리 크기·CG는 적절. AVL이 옛 형상(시위 245, 상반각 2°) 기준</td>
+<td>1</td>
+</tr>
+<tr>
+<td>VTOL</td>
+<td><span class="g gC">C</span></td>
+<td>배치·기울임 방향은 맞음. 4.12 kg이면 리프트 T/W 1.6으로 부족, 4.7 파라미터 이름 변경 위험</td>
+<td>2</td>
+</tr>
+<tr>
+<td>구조</td>
+<td><span class="g gC">C</span></td>
+<td>스파 굽힘 경로는 좋음. 비틀림 전달 경로가 잘못됨, 외측 스파 여유 4 %, 붐 공진</td>
+<td>5</td>
+</tr>
+<tr>
+<td>출력</td>
+<td><span class="g gB">B</span></td>
+<td>단일벽 + 모델링 리브 방식은 검증된 방식. 인서트 보스가 속이 빈 채 출력됨, 출력물 질량이 벤치마크의 2.7배</td>
+<td>2</td>
+</tr>
+<tr>
+<td>CAD 방법</td>
+<td><span class="g gB">B</span></td>
+<td>build123d 유지가 맞음. 동체 컷만 하나씩 처리, 부피 계산 오차, 슬라이서 검증 없음</td>
+<td>2</td>
+</tr>
+<tr>
+<td>진행 방식</td>
+<td><span class="g gD">D</span></td>
+<td>요구사항 동결 없음(CAD 재시작 약 8회), 실물 시험 없이 최종 기체로 직행</td>
+<td>7</td>
+</tr>
+<tr>
+<td>AI 에이전트</td>
+<td><span class="g gD">D</span></td>
+<td>같은 폴더 동시 작성, 오래된 산출물, 커밋 3개뿐</td>
+<td>5</td>
+</tr>
+</tbody>
+</table></div>
+<p>등급 기준: A = 그대로 진행, B = 방법은 맞고 일부 보완, C = 비행 전에 고쳐야 할 결함 있음, D = 작업 구조를 바꿔야 함.</p>
+<p>요약하면, <strong>공학 도구 선택은 대체로 맞았고, 문제는 입력값의 신선도와 작업 순서</strong>예요. 같은 원인(무게 기준 3.3 kg이 LW-PLA 전제였던 것, 요구사항이 도중에 바뀐 것, 산출물이 서로 다른 시점 기준인 것)이 여러 주제에서 반복해서 나와요.</p>
+<h2>2. 직전 답변 재검증</h2>
+<p>직전 답변(CAD 속도와 출력 방식)도 이번에 다시 확인했어요.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>직전 주장</th>
+<th>확인 결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>구멍을 하나씩 빼서 느림</td>
+<td><strong>일부만 맞음</strong>. 날개·노드·에일러론 코드는 이미 한 번에 뺌. 동체 <code>fus_common.cut()</code>만 하나씩 빼고 매번 부피·유효성 검사를 함 (6.30 s → 한 번에 빼면 0.47 s)</td>
+</tr>
+<tr>
+<td>Manifold가 훨씬 빠름</td>
+<td><strong>일부만 맞음</strong>. 불리언 자체는 약 10배 빠르지만 STL 변환 0.44 s 때문에 합계는 한 번에 빼는 OCC 컷과 비슷함 (0.48 s 대 0.47 s). 겹침 검사용으로만 유지</td>
+</tr>
+<tr>
+<td>나사 구멍이 있으면 베이스 모드 불가</td>
+<td><strong>맞음</strong>. 베이스 모드는 LW-PLA와 접착을 전제로 하므로 "일반 PLA + 나사" 방침과 충돌. 지금의 단일벽 + 리브 일반 모드는 3DLabPrint와 같은 검증된 방식</td>
+</tr>
+<tr>
+<td>4 kg, 200시간</td>
+<td><strong>검증 안 된 값</strong>. 부피 × 밀도 × 채움률 공식 값이라 슬라이서 결과와 다를 수 있음</td>
+</tr>
+</tbody>
+</table></div>
+<h2>3. 영향 순 개선 10가지</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>순위</th>
+<th>할 일</th>
+<th>근거 주제</th>
+<th>우선순위</th>
+<th>주요 출처</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>무게 기준을 다시 세우기</strong>: <code>computeDesign</code>의 외피 밀도를 PLA 1.24로 고치고 무게를 다시 닫기. 설계 무게 약 4.4 kg(여유 10 %)으로 스파·모터·배터리 재확인. 출력물 목표 1.4~1.6 kg (노드블록·꼬리를 얇은 벽 셸로)</td>
+<td>사이징 4, 출력 3, 진행 P11</td>
+<td><span class="p hi">높음</span></td>
+<td><a target="_blank" rel="noopener" href="https://www.eclipson-airplanes.com/pathfinder">Eclipson Pathfinder</a>, <a target="_blank" rel="noopener" href="https://www.fzt.haw-hamburg.de/pers/Scholz/HOOU/AircraftDesign_5_PreliminarySizing.pdf">Scholz 사이징</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>리프트 추력 확보</strong>: 4.12 kg에서 T/W 1.60, 호버 스로틀 0.62. 무게 3.5 kg 이하, 또는 모터당 최대추력 20 N 이상 모터, 또는 14" 프롭 중 택일</td>
+<td>VTOL</td>
+<td><span class="p hi">높음</span></td>
+<td><a target="_blank" rel="noopener" href="https://discuss.ardupilot.org/t/recommended-thrust-to-weight-ratio-for-a-hybrid-vtol-uav/80510">ArduPilot T/W 토론</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>요구사항 기준선 동결 + git 체크포인트</strong>: <code>REQUIREMENTS.md</code>(합격 수치·무게 예산), <code>DECISIONS.md</code>, 새 요구는 <code>CHANGE_REQUESTS.md</code>에 쌓고 리비전 경계에서만 반영. 지금 상태 커밋, 단계마다 커밋·태그</td>
+<td>진행 P2·P6, AI 3</td>
+<td><span class="p hi">높음</span></td>
+<td><a target="_blank" rel="noopener" href="https://www.nasa.gov/wp-content/uploads/2018/09/nasa_systems_engineering_handbook_0.pdf">NASA SE 핸드북</a>, <a target="_blank" rel="noopener" href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">Anthropic 장시간 에이전트</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>에이전트 작성 구조 정리</strong>: 파일 소유표(공용 파일은 통합 담당 1명), 모듈별 작업 폴더, 산출물에 입력 해시 도장, 오래된 산출물·문서(README의 LW-PLA 등) 자동 불합격</td>
+<td>AI 1·2, 진행 P9</td>
+<td><span class="p hi">높음</span></td>
+<td><a target="_blank" rel="noopener" href="https://cognition.com/blog/multi-agents-working">Cognition 멀티 에이전트</a>, <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2503.13657">MAST</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>실물로 먼저 답하기</strong>: 인서트 보스, 날개 이음, 노드블록 시편 출력 → 무게·하중 실측. 슬라이서 CLI로 무게·시간 재산출. 호버 리그로 T0~T2 먼저</td>
+<td>진행 P4, 출력 4, CAD 10, AI 4</td>
+<td><span class="p hi">높음</span></td>
+<td><a target="_blank" rel="noopener" href="https://ardupilot.org/plane/docs/quadplane-building.html">ArduPilot 쿼드플레인 제작</a>, <a target="_blank" rel="noopener" href="https://discuss.ardupilot.org/t/3d-printed-vtol-plane/120094">3번 다시 만든 2.5 m 출력 VTOL</a></td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>구조 하중 경로 수정</strong>: 중앙 스파 회전 고정(핀·에폭시), 뒤봉 Ø8/6 튜브, 붐 관통 볼트로 회전 방지, 외측 스파 Ø12/10 롤랩 + 소켓 삽입 50 mm 이상</td>
+<td>구조 3·4·5</td>
+<td><span class="p hi">높음</span></td>
+<td><a target="_blank" rel="noopener" href="https://ardupilot.org/plane/docs/quadplane-tips.html">ArduPilot 제작 팁</a>, <a target="_blank" rel="noopener" href="https://www.easycomposites.co.uk/learning/carbon-fibre-tubes-explained">Easy Composites 튜브</a></td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>ArduPilot 파라미터 표 갱신</strong>: 펌웨어 버전 명시, 4.7의 <code>Q_A_ACC_*_MAX</code>(약 460, 46000 아님), 페일세이프 QRTL, <code>Q_M_THST_HOVER</code> 0.35 시작, 웨더베이닝, AM32 ESC + 양방향 DShot 노치</td>
+<td>VTOL</td>
+<td><span class="p hi">높음</span></td>
+<td><a target="_blank" rel="noopener" href="https://ardupilot.org/plane/docs/assisted_fixed_wing_flight.html">ArduPilot 어시스트 비행</a>, <a target="_blank" rel="noopener" href="https://ardupilot.org/plane/docs/quadplane-tips.html">쿼드플레인 팁</a></td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>AVL을 현재 형상으로 재실행</strong>: 시위 235, 상반각 0°, 결과에 형상 해시 기록. 나선 모드 확인 후 필요하면 외측 상반각 1~2°, 워시아웃 0~1.5°로 축소</td>
+<td>공력 4·5·3</td>
+<td><span class="p hi">높음</span></td>
+<td><a target="_blank" rel="noopener" href="https://m-selig.ae.illinois.edu/pubs/AnandaSukumarSelig-2015-AeroSciTech-LowReWings.pdf">Selig 저Re 날개</a>, <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2301.12316">쿼드플레인 풍동 arXiv</a></td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>인서트 보스 출력 설정</strong>: 슬라이서 "Solid infill threshold area" 50~70 mm² 또는 보스마다 모디파이어(3 perimeter, 100 %). 가로·세로 구멍 시편으로 지름 따로 정하기, 압입 225~240 °C</td>
+<td>출력 2·12·13</td>
+<td><span class="p hi">높음</span></td>
+<td><a target="_blank" rel="noopener" href="https://3dlabprint.com/faq/prusaslicer/">3DLabPrint PrusaSlicer</a>, <a target="_blank" rel="noopener" href="https://www.cnckitchen.com/blog/tipps-amp-tricks-fr-gewindeeinstze-im-3d-druck-3awey">CNC Kitchen 인서트</a></td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>붐 공진과 CAD 속도</strong>: 붐 33 Hz 실측, 묶은 상태 FFT, 프롭 밸런싱, 필요하면 Ø25/23. CAD는 <code>fus_common</code>을 <code>a.cut(*tools)</code>로(약 13배), 중간 단계 SkipClean, 해시 캐시·병렬 빌드, 정밀 부피 계산</td>
+<td>구조 2, CAD 2~5</td>
+<td>높음/중간</td>
+<td><a target="_blank" rel="noopener" href="https://iopscience.iop.org/article/10.1088/1757-899X/1009/1/012059/pdf">IOP 드론 공진</a>, <a target="_blank" rel="noopener" href="https://occt3d.com/dev/content/performance-improvement-when-using-multiple-cut-boolean-operation-same-solid/index.html">OCCT 다중 컷 성능</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2>4. 주제별 판정표</h2>
+<h3>사이징 <span class="g gC">C</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>판정</th>
+<th>우선</th>
+<th>권장</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>상용기 중앙값 비율을 1.8 m로 축소</td>
+<td><span class="v warn">개선 필요</span></td>
+<td><span class="p mid">중간</span></td>
+<td>1.5~2.5 m 소형기 비교표, 회귀식에 외삽 경고</td>
+</tr>
+<tr>
+<td>실속속도 기준 날개 크기</td>
+<td><span class="v warn">개선 필요</span></td>
+<td><span class="p mid">중간</span></td>
+<td>순항 동력 기준 추가, 실속은 상한 제약. 시위 235 유지</td>
+</tr>
+<tr>
+<td>날개 하중 78~95 g/dm²</td>
+<td><span class="v ok">적절</span></td>
+<td><span class="p lo">낮음</span></td>
+<td>상한 약 110 g/dm² 명시</td>
+</tr>
+<tr>
+<td>무게 추정 (LW-PLA 밀도 입력)</td>
+<td><span class="v bad">입력 잘못됨</span></td>
+<td><span class="p hi">높음</span></td>
+<td>PLA 1.24로 재계산, 4.4 kg 설계 무게</td>
+</tr>
+<tr>
+<td>축척 효과</td>
+<td>대체로 적절</td>
+<td><span class="p mid">중간</span></td>
+<td>고정 + 면적 + 부피 항 무게식</td>
+</tr>
+<tr>
+<td>다른 설계자 방식과 비교</td>
+<td><span class="v warn">개선 필요</span></td>
+<td><span class="p mid">중간</span></td>
+<td>제약 선도, 무게 여유 10~15 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>출처: <a target="_blank" rel="noopener" href="https://www.sefsd.org/general-interest/wing-cube-loading-wcl/">SEFSD WCL</a>, <a target="_blank" rel="noopener" href="https://elib.dlr.de/206234/1/DLR-IB-2024-106_Geschw%C3%A4rzt.pdf">DLR 쿼드플레인</a>, <a target="_blank" rel="noopener" href="https://ntrs.nasa.gov/api/citations/20140001088/downloads/20140001088.pdf">NASA NTRS</a>, <a target="_blank" rel="noopener" href="https://github.com/sarahyoo011725/uav-early-design">uav-early-design</a></p>
+<h3>공력·안정성 <span class="g gB">B</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>판정</th>
+<th>우선</th>
+<th>권장</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>익형 SD7062</td>
+<td><span class="v ok">적절</span></td>
+<td><span class="p lo">낮음</span></td>
+<td>유지</td>
+</tr>
+<tr>
+<td>직사각형 무테이퍼</td>
+<td><span class="v ok">적절</span></td>
+<td><span class="p lo">낮음</span></td>
+<td>유지</td>
+</tr>
+<tr>
+<td>워시아웃 4°</td>
+<td><span class="v warn">개선 필요</span></td>
+<td><span class="p mid">중간</span></td>
+<td>0~1.5°</td>
+</tr>
+<tr>
+<td>상반각 0°</td>
+<td><span class="v warn">개선 필요</span></td>
+<td><span class="p mid">중간</span></td>
+<td>재해석 후 결정, FBWA 위주 시험</td>
+</tr>
+<tr>
+<td>AVL 입력이 옛 형상</td>
+<td><span class="v warn">개선 필요</span></td>
+<td><span class="p hi">높음</span></td>
+<td>재실행 + 형상 해시</td>
+</tr>
+<tr>
+<td>꼬리 용적 Vh 0.6 / Vv 0.05</td>
+<td><span class="v ok">적절</span></td>
+<td><span class="p lo">낮음</span></td>
+<td>유지</td>
+</tr>
+<tr>
+<td>꼬리 NACA 0009 불감대</td>
+<td><span class="v warn">개선 필요</span></td>
+<td><span class="p mid">중간</span></td>
+<td>0009 이하 유지, 트립 검토</td>
+</tr>
+<tr>
+<td>CG 30 % MAC</td>
+<td><span class="v ok">적절</span></td>
+<td><span class="p mid">중간</span></td>
+<td>붐 모터 위치 조정 여유</td>
+</tr>
+<tr>
+<td>AVL+XFOIL 검증</td>
+<td><span class="v ok">적절</span></td>
+<td><span class="p mid">중간</span></td>
+<td>Ncrit 5·트립 극곡선 추가, 비행 로그로 보정</td>
+</tr>
+<tr>
+<td>CFD</td>
+<td>지금 불필요</td>
+<td><span class="p lo">낮음</span></td>
+<td>필요 시 VSPAERO 먼저</td>
+</tr>
+</tbody>
+</table></div>
+<p>출처: <a target="_blank" rel="noopener" href="https://m-selig.ae.illinois.edu/pubs/AnandaSukumarSelig-2015-AeroSciTech-LowReWings.pdf">UIUC/Selig</a>, <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2301.12316">arXiv 2301.12316</a></p>
+<h3>VTOL <span class="g gC">C</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>판정</th>
+<th>우선</th>
+<th>권장</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>리프트 T/W (3.3 kg 기준 2.0)</td>
+<td><span class="v warn">현 무게에서 부족</span></td>
+<td><span class="p hi">높음</span></td>
+<td>무게 감량 또는 모터·프롭 상향</td>
+</tr>
+<tr>
+<td>4.7 파라미터 이름·단위 변경</td>
+<td><span class="v bad">잘못될 위험</span></td>
+<td><span class="p hi">높음</span></td>
+<td>버전 명시, 약 460</td>
+</tr>
+<tr>
+<td>CG 대칭 배치, X 프레임</td>
+<td><span class="v ok">적절</span></td>
+<td><span class="p lo">낮음</span></td>
+<td>유지</td>
+</tr>
+<tr>
+<td>3° 바깥 기울임</td>
+<td><span class="v ok">적절</span></td>
+<td><span class="p mid">중간</span></td>
+<td>드릴 지그로 각도 고정</td>
+</tr>
+<tr>
+<td>프롭 간격, 천이 속도</td>
+<td><span class="v ok">적절</span></td>
+<td><span class="p lo">낮음</span></td>
+<td>무게 확정 후 재계산</td>
+</tr>
+<tr>
+<td>푸셔 지면 간격 35 mm</td>
+<td><span class="v warn">개선 필요</span></td>
+<td><span class="p mid">중간</span></td>
+<td>50 mm 이상</td>
+</tr>
+<tr>
+<td>페일세이프, 웨더베인, 호버 스로틀 시작값</td>
+<td><span class="v warn">개선 필요</span></td>
+<td><span class="p mid">중간</span></td>
+<td>문서 권장값 반영</td>
+</tr>
+<tr>
+<td>배터리 6S 3500</td>
+<td><span class="v warn">개선 필요</span></td>
+<td><span class="p mid">중간</span></td>
+<td>6S2P 리튬이온 2차 옵션</td>
+</tr>
+<tr>
+<td>ESC</td>
+<td><span class="v warn">개선 필요</span></td>
+<td><span class="p mid">중간</span></td>
+<td>AM32 + 양방향 DShot</td>
+</tr>
+<tr>
+<td>T0~T8 시험 계획</td>
+<td><span class="v ok">적절 (일부 수정)</span></td>
+<td><span class="p mid">중간</span></td>
+<td>1 m 자유 호버, 게인 50 % 감소 등</td>
+</tr>
+</tbody>
+</table></div>
+<p>출처: <a target="_blank" rel="noopener" href="https://ardupilot.org/plane/docs/quadplane-tips.html">ArduPilot 쿼드플레인 팁</a>, <a target="_blank" rel="noopener" href="https://ardupilot.org/plane/docs/assisted_fixed_wing_flight.html">어시스트 비행</a>, <a target="_blank" rel="noopener" href="https://discuss.ardupilot.org/t/recommended-thrust-to-weight-ratio-for-a-hybrid-vtol-uav/80510">T/W 토론</a></p>
+<h3>구조 <span class="g gC">C</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>판정</th>
+<th>우선</th>
+<th>권장</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>붐 Ø20×1 강도</td>
+<td><span class="v ok">적절</span></td>
+<td><span class="p lo">낮음</span></td>
+<td>유지</td>
+</tr>
+<tr>
+<td>붐 진동수 약 33 Hz</td>
+<td><span class="v warn">개선 필요</span></td>
+<td><span class="p hi">높음</span></td>
+<td>실측·FFT·노치, 필요 시 Ø25/23</td>
+</tr>
+<tr>
+<td>붐 PLA 마찰 클램프</td>
+<td><span class="v warn">개선 필요</span></td>
+<td><span class="p hi">높음</span></td>
+<td>관통 볼트·에폭시</td>
+</tr>
+<tr>
+<td>노드블록-센터바디 비틀림 경로</td>
+<td><span class="v bad"><strong>잘못됨</strong></span></td>
+<td><span class="p hi">높음</span></td>
+<td>중앙 스파 회전 고정, 뒤봉 Ø8/6</td>
+</tr>
+<tr>
+<td>외측 스파 Ø10×1 여유 4 %</td>
+<td><span class="v warn">개선 필요</span></td>
+<td><span class="p hi">높음</span></td>
+<td>Ø12/10 롤랩, 삽입 50 mm</td>
+</tr>
+<tr>
+<td>PLA 열·크리프</td>
+<td><span class="v warn">개선 필요</span></td>
+<td><span class="p hi">높음</span></td>
+<td>밝은 색, 노드·클램프는 PETG/ASA 검토</td>
+</tr>
+<tr>
+<td>UV·피로</td>
+<td><span class="v warn">개선 필요</span></td>
+<td><span class="p mid">중간</span></td>
+<td>점검 주기</td>
+</tr>
+<tr>
+<td>일반 PLA 외피 대 LW-PLA</td>
+<td><span class="v warn">개선 필요</span></td>
+<td><span class="p mid">중간</span></td>
+<td>2호기에서 외피만 LW-PLA 검토</td>
+</tr>
+<tr>
+<td>전부 나사 결합</td>
+<td><span class="v warn">개선 필요</span></td>
+<td><span class="p mid">중간</span></td>
+<td>분해 이음만 나사, 나머지 접착 검토</td>
+</tr>
+<tr>
+<td>인서트 Ø4.2·보스</td>
+<td><span class="v ok">적절</span></td>
+<td><span class="p lo">낮음</span></td>
+<td>보스 지름 7.4 대 8 통일</td>
+</tr>
+<tr>
+<td>날개 뿌리 일체 센터바디</td>
+<td><span class="v ok">적절</span></td>
+<td><span class="p lo">낮음</span></td>
+<td>유지</td>
+</tr>
+<tr>
+<td>조립 안내서의 접착 설명</td>
+<td><span class="v warn">개선 필요</span></td>
+<td><span class="p mid">중간</span></td>
+<td>CAD 확정 후 갱신</td>
+</tr>
+</tbody>
+</table></div>
+<p>출처: <a target="_blank" rel="noopener" href="https://www.kitplanes.com/design-process-cantilever-wings/">KITPLANES</a>, <a target="_blank" rel="noopener" href="https://3dlabprint.com/faq/materials-for-3d-printing-planes/">3DLabPrint 재료</a>, <a target="_blank" rel="noopener" href="https://www.fabbaloo.com/news/3d-print-materials-count-a-field-test-of-lightweight-pla">Fabbaloo LW-PLA</a>, <a target="_blank" rel="noopener" href="https://insertguide.com/guides/why-heat-set-inserts-fail-in-3d-printed-parts/">insertguide</a></p>
+<h3>출력 <span class="g gB">B</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>판정</th>
+<th>우선</th>
+<th>권장</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>단일벽 0.44 mm + 리브, 일반 모드</td>
+<td><span class="v ok">적절</span></td>
+<td><span class="p lo">낮음</span></td>
+<td>유지</td>
+</tr>
+<tr>
+<td>슬라이서 설정과 보스</td>
+<td><span class="v warn">개선 필요</span></td>
+<td><span class="p hi">높음</span></td>
+<td>솔리드 채움 임계 면적 또는 모디파이어</td>
+</tr>
+<tr>
+<td>출력물 질량 2.73 kg</td>
+<td><span class="v warn">개선 필요</span></td>
+<td><span class="p hi">높음</span></td>
+<td>1.4~1.6 kg 목표</td>
+</tr>
+<tr>
+<td>출력 시간 197 h</td>
+<td><span class="v ok">적절 (검증 필요)</span></td>
+<td><span class="p mid">중간</span></td>
+<td>대표 3개 슬라이스</td>
+</tr>
+<tr>
+<td>240 mm 이하, 방향, 서포트 없음</td>
+<td><span class="v ok">적절</span></td>
+<td><span class="p lo">낮음</span></td>
+<td>유지</td>
+</tr>
+<tr>
+<td>전부 나사</td>
+<td><span class="v warn">개선 필요</span></td>
+<td><span class="p mid">중간</span></td>
+<td>사용자 결정 사항</td>
+</tr>
+<tr>
+<td>구멍 Ø4.2·깊이 6.7·보스 Ø8</td>
+<td><span class="v ok">적절</span></td>
+<td><span class="p lo">낮음</span></td>
+<td>유지</td>
+</tr>
+<tr>
+<td>모따기 1 mm, 압입 온도</td>
+<td><span class="v warn">개선 필요(경미)</span></td>
+<td><span class="p lo">낮음</span></td>
+<td>0.5 mm, 225~240 °C</td>
+</tr>
+<tr>
+<td>세워 뽑는 날개의 가로 구멍</td>
+<td><span class="v warn">개선 필요</span></td>
+<td><span class="p mid">중간</span></td>
+<td>방향별 시편</td>
+</tr>
+<tr>
+<td>나사 3종 규칙</td>
+<td><span class="v warn">개선 필요</span></td>
+<td><span class="p mid">중간</span></td>
+<td>CAD 확정 후 재점검</td>
+</tr>
+</tbody>
+</table></div>
+<p>출처: <a target="_blank" rel="noopener" href="https://3dlabprint.com/faq/prusaslicer/">3DLabPrint PrusaSlicer</a>, <a target="_blank" rel="noopener" href="https://www.eclipson-airplanes.com/modela">Eclipson Model A</a>, <a target="_blank" rel="noopener" href="https://www.cnckitchen.com/blog/are-our-heat-set-insert-datasheets-wrong">CNC Kitchen</a>, <a target="_blank" rel="noopener" href="https://forum.prusa3d.com/forum/original-prusa-i3-mk3s-mk3-how-do-i-print-this-printing-help/trying-to-slice-rc-plane-files-in-prusaslicer/">Prusa 포럼 베이스 모드</a></p>
+<h3>CAD 방법 <span class="g gB">B</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>판정</th>
+<th>우선</th>
+<th>권장</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>build123d 코드 CAD</td>
+<td><span class="v ok">적절</span></td>
+<td>–</td>
+<td>유지</td>
+</tr>
+<tr>
+<td>동체 컷 묶기</td>
+<td><span class="v warn">개선 필요</span></td>
+<td><span class="p hi">높음</span></td>
+<td><code>a.cut(*tools)</code></td>
+</tr>
+<tr>
+<td>매 불리언 후 정리</td>
+<td><span class="v warn">개선 필요</span></td>
+<td><span class="p mid">중간</span></td>
+<td>SkipClean, 마지막에 clean</td>
+</tr>
+<tr>
+<td>매번 검사·부피 정확도</td>
+<td><span class="v warn">개선 필요</span></td>
+<td><span class="p mid">중간</span></td>
+<td>부품당 1회, 정밀 모드</td>
+</tr>
+<tr>
+<td>캐시·병렬</td>
+<td><span class="v warn">개선 필요</span></td>
+<td><span class="p mid">중간</span></td>
+<td>입력 해시 BREP 캐시, 모듈 병렬</td>
+</tr>
+<tr>
+<td>Manifold 혼용</td>
+<td>겹침 검사용으로 적절</td>
+<td><span class="p lo">낮음</span></td>
+<td>구멍 뚫기에는 이득 작음</td>
+</tr>
+<tr>
+<td>슬라이서·출력 가능성 검사</td>
+<td><span class="v warn">빠짐</span></td>
+<td><span class="p hi">높음</span></td>
+<td>PrusaSlicer/Orca CLI, 벽 두께·오버행·틈새 검사</td>
+</tr>
+<tr>
+<td>전체 STEP 340 MB</td>
+<td><span class="v warn">개선 필요</span></td>
+<td><span class="p lo">낮음</span></td>
+<td>옵션일 때만 생성</td>
+</tr>
+</tbody>
+</table></div>
+<p>출처: <a target="_blank" rel="noopener" href="https://github.com/Open-Cascade-SAS/OCCT/wiki/boolean_operations">OCCT 불리언 위키</a>, <a target="_blank" rel="noopener" href="https://dev.opencascade.org/content/suspect-volume-properties">OCCT 부피 오차</a>, <a target="_blank" rel="noopener" href="https://github.com/elalish/manifold">Manifold</a>, <a target="_blank" rel="noopener" href="https://github.com/OrcaSlicer/OrcaSlicer/discussions/8593">OrcaSlicer CLI</a></p>
+<h3>진행 방식 <span class="g gD">D</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>판정</th>
+<th>우선</th>
+<th>권장</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P2 요구사항 동결 없음</td>
+<td><span class="v bad"><strong>잘못됨</strong></span></td>
+<td><span class="p hi">높음</span></td>
+<td>기준선 v1 + 변경 요청 대기열</td>
+</tr>
+<tr>
+<td>P1 한 방향 순서</td>
+<td><span class="v warn">개선 필요</span></td>
+<td><span class="p hi">높음</span></td>
+<td>실물·CAD 두 갈래 동시 진행</td>
+</tr>
+<tr>
+<td>P3 CAD 전 설계 확인 없음</td>
+<td><span class="v warn">개선 필요</span></td>
+<td><span class="p hi">높음</span></td>
+<td>축소판 설계 검토</td>
+</tr>
+<tr>
+<td>P4 시제품·소형 시험기 없음</td>
+<td><span class="v warn">개선 필요</span></td>
+<td><span class="p hi">높음</span></td>
+<td>핵심 부품 시편</td>
+</tr>
+<tr>
+<td>P6 git 관리</td>
+<td><span class="v warn">개선 필요</span></td>
+<td><span class="p hi">높음</span></td>
+<td>태그, 생성물 분리</td>
+</tr>
+<tr>
+<td>P9 동시 수정</td>
+<td><span class="v warn">개선 필요</span></td>
+<td><span class="p hi">높음</span></td>
+<td>모듈별 작업 폴더</td>
+</tr>
+<tr>
+<td>P11 무게 예산 확인 단계 없음</td>
+<td><span class="v warn">개선 필요</span></td>
+<td><span class="p hi">높음</span></td>
+<td>출력 동결 조건에 질량 ≤ 예산 × 1.05</td>
+</tr>
+<tr>
+<td>P5·P7·P8·P10·P12</td>
+<td><span class="v ok">적절~개선 필요</span></td>
+<td><span class="p mid">중간</span></td>
+<td>결정 기록, 전 결합부 iface, 첫 비행 범위 축소</td>
+</tr>
+</tbody>
+</table></div>
+<p>출처: <a target="_blank" rel="noopener" href="https://www.nasa.gov/wp-content/uploads/2018/09/nasa_systems_engineering_handbook_0.pdf">NASA SE 핸드북</a>, <a target="_blank" rel="noopener" href="https://discuss.ardupilot.org/t/custom-quadplane-test-platform/105925">싼 시험기 사례</a>, <a target="_blank" rel="noopener" href="https://cenit.com/en_EN/newsroom/article/cost-risks-in-engineering-change-management.html">변경 비용</a>, <a target="_blank" rel="noopener" href="https://steveblank.com/2013/07/22/an-mvp-is-not-a-cheaper-product-its-about-smart-learning/">Steve Blank MVP</a></p>
+<h3>AI 에이전트 <span class="g gD">D</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>판정</th>
+<th>우선</th>
+<th>권장</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>같은 트리에 동시 작성</td>
+<td><span class="v warn">개선 필요</span></td>
+<td><span class="p hi">높음</span></td>
+<td>쓰기는 한 줄기, 소유표</td>
+</tr>
+<tr>
+<td>오래된 산출물·문서</td>
+<td><span class="v bad"><strong>잘못됨</strong></span></td>
+<td><span class="p hi">높음</span></td>
+<td>입력 해시, 문서 자동 생성</td>
+</tr>
+<tr>
+<td>버전 관리·체크포인트</td>
+<td><span class="v bad"><strong>잘못됨</strong></span></td>
+<td><span class="p hi">높음</span></td>
+<td>기능마다 커밋</td>
+</tr>
+<tr>
+<td>무게·시간 추정 미검증</td>
+<td><span class="v warn">개선 필요</span></td>
+<td><span class="p hi">높음</span></td>
+<td>슬라이서 CLI, 저울</td>
+</tr>
+<tr>
+<td>비행 안전 사람 승인</td>
+<td><span class="v warn">개선 필요</span></td>
+<td><span class="p hi">높음</span></td>
+<td>사람 서명 + 물리 시험</td>
+</tr>
+<tr>
+<td>자동 검사·독립 검토·iface</td>
+<td><span class="v ok">적절 (보강)</span></td>
+<td><span class="p mid">중간</span></td>
+<td>검사 도구는 작성 에이전트가 못 고치게</td>
+</tr>
+<tr>
+<td>데이터셋·웹 출처 품질</td>
+<td><span class="v warn">개선 필요</span></td>
+<td><span class="p mid">중간</span></td>
+<td>중복 제거, 출처 등급</td>
+</tr>
+<tr>
+<td>사용자 전제 검토</td>
+<td><span class="v warn">개선 필요</span></td>
+<td><span class="p mid">중간</span></td>
+<td>제약별 무게·시간 비용 제시</td>
+</tr>
+</tbody>
+</table></div>
+<p>출처: <a target="_blank" rel="noopener" href="https://www.anthropic.com/engineering/multi-agent-research-system">Anthropic 멀티 에이전트</a>, <a target="_blank" rel="noopener" href="https://cognition.com/blog/dont-build-multi-agents">Cognition</a>, <a target="_blank" rel="noopener" href="https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/">METR</a>, <a target="_blank" rel="noopener" href="https://code.claude.com/docs/en/best-practices">Claude Code 모범 사례</a></p>
+<h2>5. 출처 신뢰도 메모</h2>
+<ul>
+<li>AeroFold V2 페이지는 403이라 검색 요약만 사용.</li>
+<li>AI 에이전트 주제의 인용 환각률, TPS-CalcBench 수치 등 3건은 원문이 아니라 검색 요약 기준.</li>
+<li>lobehub 같은 3순위 출처는 보조로만 사용하고, OCCT 포럼·공식 문서로 교차 확인함.</li>
+</ul>
+</main></body></html>

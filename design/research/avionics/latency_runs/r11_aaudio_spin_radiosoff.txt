@@ -1,0 +1,27 @@
+# r11_aaudio_spin_radiosoff 2026-10-13 16:21:14 args: --ez native true --el dur 60000 --ei nice -10 --ei affinity 512 --ez aaudio true --ei aaspin 1500 --ez canary true --ei canaryaff 256 --ez dual true --ei dualaff 128
+Unknown command: get-fixed-performance-mode-enabled
+Thermal Status: 0
+	Temperature{mValue=58.4, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=35.9, mType=3, mName=SKIN, mStatus=0}
+	Temperature{mValue=37.0, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=34.3, mType=3, mName=SKIN, mStatus=0}
+	TemperatureThreshold{mType=3, mName=SKIN, mHotThrottlingThresholds=[36.0, 38.0, 40.0, 42.0, 45.0, 60.0, 90.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+RESULT NAME r11_aaudio_spin_radiosoff SUSTAINED requested=false supported=false
+RESULT CONFIG dur_ms=60000 nice=-10(applied) aff=0x200 busy=0 adpf=0 aaudio=1 aaSpinUs=1500 aaFrames=0 aaExcl=1 canary=1(aff 0x100) dual=1(aff 0x80)
+RESULT ADPF off
+RESULT AAUDIO opened sharing=EXCLUSIVE(MMAP) perf=LOW_LATENCY rate=48000 burst=96 framesPerCb=0 bufCap=3072 xruns=0 callbacks=29895 cbPolicy=1073741825(1=FIFO,2=RR,0=OTHER) cbFirstCpu=9
+RESULT R1 Accel rate=499.5Hz n=29473 lat_ms[p50=0.458 p90=1.048 p99=1.558 p99.9=1.987 max=4.57] >5ms=0 >10ms=0
+RESULT R1 Gyro  rate=499.5Hz n=29473 lat_ms[p50=0.461 p90=1.051 p99=1.583 p99.9=2.009 max=4.57] >5ms=0 >10ms=0
+RESULT R1 ALL   n=58946 lat_ms[p50=0.460 p99=1.571 p99.9=2.002 max=4.57]
+RESULT R1 rxInterval_ms hist: <0.5=2757 0.5-1.5=6062 1.5-2.5=17298 2.5-3.5=6024 3.5-5=52 5-10=1 10-20=0 >20=0 max=6.12
+RESULT R1 batch(events/read) mean=1.83 max=6 reads=32195
+RESULT R1 loopGap_us(sampled) p50=0.8 p99=503.6 max=2418 >1ms=1 >3ms=0
+RESULT R1 SPIKES events=0 episodes=0 verdict APP=0 UP=0 unknown=0 withSYS=0
+RESULT R2 Accel rate=499.5Hz n=29473 lat_ms[p50=0.398 p90=1.040 p99=1.540 p99.9=1.868 max=4.64] >5ms=0 >10ms=0
+RESULT R2 Gyro  rate=499.5Hz n=29473 lat_ms[p50=0.399 p90=1.041 p99=1.544 p99.9=1.896 max=4.64] >5ms=0 >10ms=0
+RESULT R2 ALL   n=58946 lat_ms[p50=0.399 p99=1.542 p99.9=1.886 max=4.64]
+RESULT R2 rxInterval_ms hist: <0.5=2740 0.5-1.5=6226 1.5-2.5=16970 2.5-3.5=6241 3.5-5=16 5-10=1 10-20=0 >20=0 max=6.13
+RESULT R2 batch(events/read) mean=1.83 max=6 reads=32195
+RESULT R2 SPIKES events=0 episodes=0 verdict APP=0 UP=0 unknown=0 withSYS=0
+RESULT CANARY n=59979 overshoot_ms p50=0.085 p99=0.112 p99.9=0.153 max=4.08 >2ms=3
+RESULT RAW /storage/emulated/0/Android/data/com.quadplane.imurate/files/r11_aaudio_spin_radiosoff.csv

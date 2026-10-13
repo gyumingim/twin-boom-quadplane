@@ -5,11 +5,11 @@ LOAD plane.avl
 MASS vtol.mass
 MSET 0
 OPER
-A C 0.42974
+A C 0.61832
 D2 PM 0
 M
-V 16.7000
-CD 0.025
+V 23.8000
+CD 0.05778
 
 X
 ST st_vtol_cruise.txt

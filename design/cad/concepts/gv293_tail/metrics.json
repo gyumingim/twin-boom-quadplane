@@ -1,0 +1,1309 @@
+{
+ "meta": {
+  "made": "2026-10-11T02:36:23",
+  "by": "gv293tail/concept/tools/check.py",
+  "inputs": [
+   "concept/parts/*.step",
+   "concept/mesh.npz",
+   "concept/work/build.json",
+   "gv293tail/current.json",
+   "design/cad/geom_2050.json (읽기만)",
+   "viewer/cache/tail_*.npz (지금 꼬리 메시)"
+  ],
+  "units": "mm, g, deg, dm²",
+  "note": "무게·Vv 실효값은 추정. 모양은 개념 CAD (속 구조 = 지금 코드 재사용 전제)"
+ },
+ "pieces": {
+  "tail_boom_plug_L": {
+   "valid": true,
+   "n_solids": 1,
+   "vol_cm3": 8.78,
+   "bbox_xyz": [
+    124.4,
+    22.8,
+    22.0
+   ],
+   "print": {
+    "orient": "임의",
+    "dims": [
+     124.4,
+     22.8,
+     22.0
+    ],
+    "max": 124.4,
+    "fits_240": 1.0
+   }
+  },
+  "tail_boom_plug_R": {
+   "valid": true,
+   "n_solids": 1,
+   "vol_cm3": 8.78,
+   "bbox_xyz": [
+    124.4,
+    22.8,
+    22.0
+   ],
+   "print": {
+    "orient": "임의",
+    "dims": [
+     124.4,
+     22.8,
+     22.0
+    ],
+    "max": 124.4,
+    "fits_240": 1.0
+   }
+  },
+  "tail_elev_in_L": {
+   "valid": true,
+   "n_solids": 1,
+   "vol_cm3": 24.06,
+   "bbox_xyz": [
+    29.8,
+    214.4,
+    7.4
+   ],
+   "print": {
+    "orient": "y 위로 세움 (지금 수평판·승강타와 같음)",
+    "dims": [
+     29.8,
+     7.4,
+     214.4
+    ],
+    "max": 214.4,
+    "fits_240": 1.0
+   }
+  },
+  "tail_elev_in_R": {
+   "valid": true,
+   "n_solids": 1,
+   "vol_cm3": 24.06,
+   "bbox_xyz": [
+    29.8,
+    214.4,
+    7.4
+   ],
+   "print": {
+    "orient": "y 위로 세움 (지금 수평판·승강타와 같음)",
+    "dims": [
+     29.8,
+     7.4,
+     214.4
+    ],
+    "max": 214.4,
+    "fits_240": 1.0
+   }
+  },
+  "tail_elev_out_L": {
+   "valid": true,
+   "n_solids": 1,
+   "vol_cm3": 7.69,
+   "bbox_xyz": [
+    29.8,
+    68.6,
+    7.4
+   ],
+   "print": {
+    "orient": "y 위로 세움 (지금 수평판·승강타와 같음)",
+    "dims": [
+     29.8,
+     7.4,
+     68.6
+    ],
+    "max": 68.6,
+    "fits_240": 1.0
+   }
+  },
+  "tail_elev_out_R": {
+   "valid": true,
+   "n_solids": 1,
+   "vol_cm3": 7.69,
+   "bbox_xyz": [
+    29.8,
+    68.6,
+    7.4
+   ],
+   "print": {
+    "orient": "y 위로 세움 (지금 수평판·승강타와 같음)",
+    "dims": [
+     29.8,
+     7.4,
+     68.6
+    ],
+    "max": 68.6,
+    "fits_240": 1.0
+   }
+  },
+  "tail_fin_L": {
+   "valid": true,
+   "n_solids": 1,
+   "vol_cm3": 439.22,
+   "bbox_xyz": [
+    248.8,
+    110.5,
+    233.7
+   ],
+   "print": {
+    "orient": "z 위로 세움 (지금처럼), 판 위에서 물체를 +z 축 둘레로 +28° 돌려 놓음 (+ = 위에서 볼 때 반시계)",
+    "rot_z_object_deg": 28.0,
+    "dims": [
+     198.3,
+     199.2,
+     233.7
+    ],
+    "max": 233.7,
+    "fits_240": 1.0
+   }
+  },
+  "tail_fin_R": {
+   "valid": true,
+   "n_solids": 1,
+   "vol_cm3": 439.23,
+   "bbox_xyz": [
+    248.8,
+    110.5,
+    233.7
+   ],
+   "print": {
+    "orient": "z 위로 세움 (지금처럼), 판 위에서 물체를 +z 축 둘레로 -28° 돌려 놓음 (+ = 위에서 볼 때 반시계)",
+    "rot_z_object_deg": -28.0,
+    "dims": [
+     198.3,
+     199.2,
+     233.7
+    ],
+    "max": 233.7,
+    "fits_240": 1.0
+   }
+  },
+  "tail_rod_cap2_L": {
+   "valid": true,
+   "n_solids": 1,
+   "vol_cm3": 0.14,
+   "bbox_xyz": [
+    8.6,
+    7.2,
+    8.8
+   ],
+   "print": {
+    "orient": "임의",
+    "dims": [
+     8.6,
+     7.2,
+     8.8
+    ],
+    "max": 8.8,
+    "fits_240": 1.0
+   }
+  },
+  "tail_rod_cap2_R": {
+   "valid": true,
+   "n_solids": 1,
+   "vol_cm3": 0.14,
+   "bbox_xyz": [
+    8.6,
+    7.2,
+    8.8
+   ],
+   "print": {
+    "orient": "임의",
+    "dims": [
+     8.6,
+     7.2,
+     8.8
+    ],
+    "max": 8.8,
+    "fits_240": 1.0
+   }
+  },
+  "tail_rod_cap_L": {
+   "valid": true,
+   "n_solids": 1,
+   "vol_cm3": 0.43,
+   "bbox_xyz": [
+    16.8,
+    13.4,
+    10.2
+   ],
+   "print": {
+    "orient": "임의",
+    "dims": [
+     16.8,
+     13.4,
+     10.2
+    ],
+    "max": 16.8,
+    "fits_240": 1.0
+   }
+  },
+  "tail_rod_cap_R": {
+   "valid": true,
+   "n_solids": 1,
+   "vol_cm3": 0.43,
+   "bbox_xyz": [
+    16.8,
+    13.4,
+    10.2
+   ],
+   "print": {
+    "orient": "임의",
+    "dims": [
+     16.8,
+     13.4,
+     10.2
+    ],
+    "max": 16.8,
+    "fits_240": 1.0
+   }
+  },
+  "tail_rudder_L": {
+   "valid": true,
+   "n_solids": 1,
+   "vol_cm3": 16.41,
+   "bbox_xyz": [
+    60.1,
+    47.5,
+    151.4
+   ],
+   "print": {
+    "orient": "핀 기울기만큼 x 축으로 15° 돌려 세움",
+    "dims": [
+     60.1,
+     84.0,
+     137.8
+    ],
+    "max": 137.8,
+    "fits_240": 1.0
+   }
+  },
+  "tail_rudder_R": {
+   "valid": true,
+   "n_solids": 1,
+   "vol_cm3": 16.41,
+   "bbox_xyz": [
+    60.1,
+    47.5,
+    151.4
+   ],
+   "print": {
+    "orient": "핀 기울기만큼 x 축으로 15° 돌려 세움",
+    "dims": [
+     60.1,
+     84.0,
+     137.8
+    ],
+    "max": 137.8,
+    "fits_240": 1.0
+   }
+  },
+  "tail_servo_cover_EL": {
+   "valid": true,
+   "n_solids": 1,
+   "vol_cm3": 1.29,
+   "bbox_xyz": [
+    24.3,
+    24.8,
+    2.6
+   ],
+   "print": {
+    "orient": "임의",
+    "dims": [
+     24.3,
+     24.8,
+     2.6
+    ],
+    "max": 24.8,
+    "fits_240": 1.0
+   }
+  },
+  "tail_servo_cover_ER": {
+   "valid": true,
+   "n_solids": 1,
+   "vol_cm3": 1.29,
+   "bbox_xyz": [
+    24.3,
+    24.8,
+    2.6
+   ],
+   "print": {
+    "orient": "임의",
+    "dims": [
+     24.3,
+     24.8,
+     2.6
+    ],
+    "max": 24.8,
+    "fits_240": 1.0
+   }
+  },
+  "tail_servo_cover_L": {
+   "valid": true,
+   "n_solids": 1,
+   "vol_cm3": 1.28,
+   "bbox_xyz": [
+    24.3,
+    8.9,
+    24.6
+   ],
+   "print": {
+    "orient": "임의",
+    "dims": [
+     24.3,
+     8.9,
+     24.6
+    ],
+    "max": 24.6,
+    "fits_240": 1.0
+   }
+  },
+  "tail_servo_cover_R": {
+   "valid": true,
+   "n_solids": 1,
+   "vol_cm3": 1.28,
+   "bbox_xyz": [
+    24.3,
+    8.9,
+    24.6
+   ],
+   "print": {
+    "orient": "임의",
+    "dims": [
+     24.3,
+     8.9,
+     24.6
+    ],
+    "max": 24.6,
+    "fits_240": 1.0
+   }
+  },
+  "tail_stab_C": {
+   "valid": true,
+   "n_solids": 1,
+   "vol_cm3": 263.86,
+   "bbox_xyz": [
+    114.8,
+    222.0,
+    16.7
+   ],
+   "print": {
+    "orient": "y 위로 세움 (지금 수평판·승강타와 같음)",
+    "dims": [
+     114.8,
+     16.7,
+     222.0
+    ],
+    "max": 222.0,
+    "fits_240": 1.0
+   }
+  },
+  "tail_stab_L": {
+   "valid": true,
+   "n_solids": 1,
+   "vol_cm3": 214.1,
+   "bbox_xyz": [
+    114.8,
+    181.0,
+    16.7
+   ],
+   "print": {
+    "orient": "y 위로 세움 (지금 수평판·승강타와 같음)",
+    "dims": [
+     114.8,
+     16.7,
+     181.0
+    ],
+    "max": 181.0,
+    "fits_240": 1.0
+   }
+  },
+  "tail_stab_R": {
+   "valid": true,
+   "n_solids": 1,
+   "vol_cm3": 214.09,
+   "bbox_xyz": [
+    114.8,
+    181.0,
+    16.7
+   ],
+   "print": {
+    "orient": "y 위로 세움 (지금 수평판·승강타와 같음)",
+    "dims": [
+     114.8,
+     16.7,
+     181.0
+    ],
+    "max": 181.0,
+    "fits_240": 1.0
+   }
+  }
+ },
+ "interference": {
+  "pairs_over_1mm3": [],
+  "note": "부품끼리 + 붐 튜브(지금 길이 그대로) 겹침 부피 1 mm³ 넘는 쌍"
+ },
+ "clearance": {
+  "rear_disk_3D_min_gap": {
+   "new": 40.4,
+   "at": [
+    1237.5,
+    360.9,
+    77.4
+   ],
+   "current": 39.0,
+   "current_at": [
+    1253.6,
+    364.8,
+    86.2
+   ],
+   "need_ge_current": 39.0,
+   "ok": true
+  },
+  "rear_disk_edge_to_fin_root_LE_x": {
+   "new": 35.4,
+   "current": 35.4
+  },
+  "rear_disk_edge_to_fin_LE_at_disk_height_x": 47.9,
+  "stab_under_above_pusher_tip": {
+   "new": 71.0,
+   "current": 69.6,
+   "ok": true,
+   "z_under_min": 255.9,
+   "pusher_tip_z": 184.9
+  },
+  "pusher_wake_6deg_plus20_need_z_under": 254.9,
+  "pusher_wake_ok": true,
+  "pusher_wake_margin_at_stab_LE": 0.9,
+  "pusher_wake_6deg_plus20_at_stab_TE": 269.5,
+  "pusher_wake_note": "지금 설계와 같은 정의(수평판 LE 에서 평가)라 여유는 작다. 수평판 TE 에서 재면 6°+20 선이 아랫면보다 위 — 지금 꼬리도 같음 (개선 아님, 퇴보 아님)"
+ },
+ "printability_fin": {
+  "new": {
+   "area_over45_cm2": 47.0,
+   "area_flat15_cm2": 25.2,
+   "flat15_abs_y_range": [
+    270.1,
+    318.5
+   ],
+   "flat15_z_range": [
+    235.0,
+    269.4
+   ]
+  },
+  "current": {
+   "area_over45_cm2": 81.0,
+   "area_flat15_cm2": 40.8,
+   "flat15_abs_y_range": [
+    325.3,
+    372.0
+   ],
+   "flat15_z_range": [
+    150.1,
+    268.9
+   ]
+  },
+  "fin_print_bottom_z": 39.0,
+  "stub_flat_len_y": 15.8,
+  "stub_flat_len_y_prev_concept": 70.8,
+  "stub_height_above_bed": 217.0,
+  "note": "z 위로 세워 출력할 때 높이 150 위에서 아래를 보는 면. over45 = 서포트 필요 (45° 넘음), flat15 = 거의 수평 (15° 안). 굽힘 안쪽 아랫면은 지금 꼬리도 같은 R 30 굽힘이라 비슷. v2 는 수평판 토막을 70 → 16 mm 로 줄임"
+ },
+ "tail_volume": {
+  "Vh": {
+   "new": 0.6587,
+   "current": 0.6548,
+   "ok": true,
+   "def": "Sh·lh/(S·MAC), Sh = 핀 중심 사이(수평판 시위면) × 시위, lh = 수평판 c/4 − 날개 AC (computeDesign 정의)"
+  },
+  "Vv_proj": {
+   "new": 0.0491,
+   "current": 0.0449,
+   "def": "Sv = 2·h_f·(뿌리+위 시위)/2 옆 투영, l_v = 핀 c/4(가운데 높이) − 날개 AC"
+  },
+  "Vv_eff_cant": {
+   "new": 0.0475,
+   "current": 0.0449,
+   "ok": true,
+   "def": "기울기 15° 보정: 기운 면의 옆힘 ∝ 실제 면적·cos²15 = 옆 투영·cos15 (추정, 보수적)"
+  },
+  "Sh_dm2": 8.523,
+  "Sh_current_dm2": 8.76,
+  "Sv_proj_dm2": 5.717,
+  "Sv_current_dm2": 5.3,
+  "Sh_extra_from_cant_fins_dm2_not_counted": 0.396,
+  "lh": 874.9,
+  "lh_current": 846.2,
+  "lv": 848.8,
+  "lv_current": 836.6,
+  "stab_AR_fin_cc": 4.48,
+  "stab_AR_current": 6.08,
+  "h_f_boomC_to_stab_under": 201.5,
+  "elev_area_dm2": {
+   "new": 1.72,
+   "current": 2.369
+  },
+  "rud_area_dm2_each": {
+   "new": 0.439,
+   "current": 0.667
+  },
+  "elev_power_ratio_est": 0.566,
+  "elev_power_ratio_by_frac_est": {
+   "0.22": 0.566,
+   "0.25": 0.724,
+   "0.30": 1.024
+  },
+  "rud_power_ratio_by_frac_est": {
+   "0.20": {
+    "area_dm2_each": 0.439,
+    "ratio": 0.377
+   },
+   "0.25": {
+    "area_dm2_each": 0.548,
+    "ratio": 0.579
+   },
+   "0.30": {
+    "area_dm2_each": 0.658,
+    "ratio": 0.819
+   }
+  },
+  "rud_power_ratio_est": 0.377,
+  "control_power_def": "면적 × τ(조종면 시위비) × 꼬리 팔 (방향타는 × cos15). τ(f) = 1 − (1 − f)^1.6 거친 근사 (얇은 날개 이론 비슷). 지금: 승강타 0.30, 방향타 0.36. 추정 — AVL 로 확인"
+ },
+ "mass_est": {
+  "method": "지금 부품 무게(current.json, tail_check) × (새 외형 넓이 / 같은 생성기로 만든 지금 꼬리 근사 외형 넓이). 핀·조종면 = 넓이 비례 (셸·단일벽), 수평판 = 0.7·넓이비 + 0.2·부피비 + 0.1 (자이로이드 3 % + 벽 1, 기능 자리 수 같음). 플러그 그대로, 덮개 4 개(지금 3), 마개 2 + 작은 마개 2. 추정",
+  "area_ratio": {
+   "fin_piece": 1.105,
+   "stab_fixed_half": 1.06,
+   "elev_half": 0.721,
+   "rudder": 0.643
+  },
+  "stab_vol_ratio": 1.167,
+  "printed_current_g": {
+   "fin_x2": 135.0,
+   "stab": 125.0,
+   "elev": 40.8,
+   "rudder_x2": 25.2,
+   "plug_x2": 16.8,
+   "covers": 7.6,
+   "caps": 5.4
+  },
+  "printed_current_total_g": 355.8,
+  "printed_new_g": {
+   "fin_x2": 149.2,
+   "stab": 134.4,
+   "elev": 29.4,
+   "rudder_x2": 16.2,
+   "plug_x2": 16.8,
+   "covers": 9.8,
+   "caps": 6.6
+  },
+  "printed_new_total_g": 362.5,
+  "printed_delta_g": 6.7,
+  "gate_tail_g": [
+   200,
+   355
+  ],
+  "gate_alt_g": 356,
+  "carbon_current_g": {
+   "stab_rod_D10_solid": 83.8,
+   "fin_spar_D10_8_x2": 14.6,
+   "elev_rod_D3_total": 7.2,
+   "rud_rod_D2_x2": 0.8
+  },
+  "carbon_new_g": {
+   "stab_rod_D10_solid": 71.1,
+   "fin_spar_D10_8_x2": 16.6,
+   "elev_rod_D3_total": 6.2,
+   "rud_rod_D2_x2": 0.9
+  },
+  "carbon_delta_g": -11.5,
+  "servo_delta": "+1 승강타 서보 (9~13 g 급, 지금 1 → 2개) + 배선 약 2~3 g (추정)",
+  "aircraft_printed_total_g_est": 2665.4,
+  "aircraft_printed_gate_g": 2660,
+  "cg_shift_x_mm_est": 1.7,
+  "tail_total_delta_g_est": [
+   6.2,
+   11.2
+  ],
+  "tail_total_note": "출력물 Δ + 카본 Δ + 승강타 서보 1개 (9~13 g) + 배선 (2~3 g). 모두 추정 — 가벼워지지 않음",
+  "cg_note": "기체 8324.5 g, CG x 494 (mass_cg.json) 기준. +는 뒤로. 서보 1개 11 g 포함 (추정)"
+ },
+ "screws": {
+  "list": [
+   {
+    "id": "lap_fin_R-1",
+    "len": 8,
+    "pos": [
+     1336.3,
+     275.5,
+     256.7
+    ],
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "head_part": "tail_stab_R",
+    "insert_part": "tail_fin_R",
+    "ok": true,
+    "note": "",
+    "seat_z": 259.91,
+    "tongue_top_z": 261.11,
+    "tip_z": 267.91,
+    "reach_into_insert_part": 6.65,
+    "insert_top_z": 267.96,
+    "skin_above_insert": 3.9,
+    "upper_surface_z": 271.85
+   },
+   {
+    "id": "lap_fin_R-2",
+    "len": 8,
+    "pos": [
+     1379.0,
+     275.5,
+     256.5
+    ],
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "head_part": "tail_stab_R",
+    "insert_part": "tail_fin_R",
+    "ok": true,
+    "note": "",
+    "seat_z": 259.75,
+    "tongue_top_z": 260.95,
+    "tip_z": 267.75,
+    "reach_into_insert_part": 6.65,
+    "insert_top_z": 267.8,
+    "skin_above_insert": 4.22,
+    "upper_surface_z": 272.01
+   },
+   {
+    "id": "tail_pod_R-1",
+    "len": 12,
+    "pos": [
+     1228.4,
+     365.0,
+     39.0
+    ],
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "head_part": "tail_fin_R",
+    "insert_part": "tail_boom_plug_R (지금 그대로)",
+    "ok": true,
+    "note": "",
+    "seat_z": 42.2,
+    "tip_z": 54.2
+   },
+   {
+    "id": "tail_pod_R-2",
+    "len": 12,
+    "pos": [
+     1342.8,
+     365.0,
+     39.0
+    ],
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "head_part": "tail_fin_R",
+    "insert_part": "tail_boom_plug_R (지금 그대로)",
+    "ok": true,
+    "note": "",
+    "seat_z": 42.2,
+    "tip_z": 54.2
+   },
+   {
+    "id": "lap_C_R-1",
+    "len": 8,
+    "pos": [
+     1336.3,
+     105.5,
+     256.7
+    ],
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "head_part": "tail_stab_C",
+    "insert_part": "tail_stab_R",
+    "ok": true,
+    "note": "",
+    "seat_z": 259.91,
+    "tongue_top_z": 261.11,
+    "tip_z": 267.91,
+    "reach_into_insert_part": 6.65,
+    "insert_top_z": 267.96,
+    "skin_above_insert": 3.9,
+    "upper_surface_z": 271.85
+   },
+   {
+    "id": "lap_C_R-2",
+    "len": 8,
+    "pos": [
+     1379.0,
+     105.5,
+     256.5
+    ],
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "head_part": "tail_stab_C",
+    "insert_part": "tail_stab_R",
+    "ok": true,
+    "note": "",
+    "seat_z": 259.75,
+    "tongue_top_z": 260.95,
+    "tip_z": 267.75,
+    "reach_into_insert_part": 6.65,
+    "insert_top_z": 267.8,
+    "skin_above_insert": 4.22,
+    "upper_surface_z": 272.01
+   },
+   {
+    "id": "lap_C_L-1",
+    "len": 8,
+    "pos": [
+     1336.3,
+     -105.5,
+     256.7
+    ],
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "head_part": "tail_stab_C",
+    "insert_part": "tail_stab_L",
+    "ok": true,
+    "note": "",
+    "seat_z": 259.91,
+    "tongue_top_z": 261.11,
+    "tip_z": 267.91,
+    "reach_into_insert_part": 6.65,
+    "insert_top_z": 267.96,
+    "skin_above_insert": 3.9,
+    "upper_surface_z": 271.85
+   },
+   {
+    "id": "lap_C_L-2",
+    "len": 8,
+    "pos": [
+     1379.0,
+     -105.5,
+     256.5
+    ],
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "head_part": "tail_stab_C",
+    "insert_part": "tail_stab_L",
+    "ok": true,
+    "note": "",
+    "seat_z": 259.75,
+    "tongue_top_z": 260.95,
+    "tip_z": 267.75,
+    "reach_into_insert_part": 6.65,
+    "insert_top_z": 267.8,
+    "skin_above_insert": 4.22,
+    "upper_surface_z": 272.01
+   },
+   {
+    "id": "lap_fin_L-1",
+    "len": 8,
+    "pos": [
+     1336.3,
+     -275.5,
+     256.7
+    ],
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "head_part": "tail_stab_L",
+    "insert_part": "tail_fin_L",
+    "ok": true,
+    "note": "",
+    "seat_z": 259.91,
+    "tongue_top_z": 261.11,
+    "tip_z": 267.91,
+    "reach_into_insert_part": 6.65,
+    "insert_top_z": 267.96,
+    "skin_above_insert": 3.9,
+    "upper_surface_z": 271.85
+   },
+   {
+    "id": "lap_fin_L-2",
+    "len": 8,
+    "pos": [
+     1379.0,
+     -275.5,
+     256.5
+    ],
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "head_part": "tail_stab_L",
+    "insert_part": "tail_fin_L",
+    "ok": true,
+    "note": "",
+    "seat_z": 259.75,
+    "tongue_top_z": 260.95,
+    "tip_z": 267.75,
+    "reach_into_insert_part": 6.65,
+    "insert_top_z": 267.8,
+    "skin_above_insert": 4.22,
+    "upper_surface_z": 272.01
+   },
+   {
+    "id": "tail_pod_L-1",
+    "len": 12,
+    "pos": [
+     1228.4,
+     -365.0,
+     39.0
+    ],
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "head_part": "tail_fin_L",
+    "insert_part": "tail_boom_plug_L (지금 그대로)",
+    "ok": true,
+    "note": "",
+    "seat_z": 42.2,
+    "tip_z": 54.2
+   },
+   {
+    "id": "tail_pod_L-2",
+    "len": 12,
+    "pos": [
+     1342.8,
+     -365.0,
+     39.0
+    ],
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "head_part": "tail_fin_L",
+    "insert_part": "tail_boom_plug_L (지금 그대로)",
+    "ok": true,
+    "note": "",
+    "seat_z": 42.2,
+    "tip_z": 54.2
+   }
+  ],
+  "all_ok": true,
+  "scope": "점검한 나사 = 수평판 이음 M3×8 8개 (C↔R, C↔L, R↔핀 R, L↔핀 L 이음마다 혀 2개) + 포드 M3×12 4개. 덮개·마개·혼 나사는 모델에 없음 (점검 안 함)",
+  "rule": "지금 parts_tail.lap_joint 와 같음: 카운터보어 Ø6.0 × 3.2 → 받침 1.2 → 홈 틈 0.15 → 인서트 Ø4.2 × 6.7, 물림 6.65",
+  "deferred": "덮개 4·봉 마개 4 의 M3×8 (lobe 두께 4.4) 와 조종면 혼 나사는 지금 parts_tail 코드 그대로 쓸 예정 — 개념 모델엔 없음. 마개가 2 → 4 개로 느는 lobe 자리 (기운 핀 굽힘 윗면) 는 확인 안 됨",
+  "pod_note": "포드 카운터보어 Ø6.0 × 3.2 가 포드 벽 3.0 을 다 뚫어 머리가 카본 붐 겉면에 닿음 — 지금 꼬리 STEP 도 같음 (기존 사항, 통합 담당에 알림)"
+ },
+ "geometry": {
+  "fin_cant_deg": 15.0,
+  "fin_sweep_LE_deg": 14.0,
+  "fin_sweep_TE_deg": 12.0,
+  "fin_root_chord_at_boomtop": 145.3,
+  "fin_top_chord": 138.0,
+  "fin_root_over_top": 1.053,
+  "fin_root_LE_x": 1265.0,
+  "fin_root_TE_x": 1410.3,
+  "stab_chord": 138.0,
+  "stab_LE_x": 1314.2,
+  "stab_TE_x": 1452.2,
+  "stab_rect_no_sweep": true,
+  "stab_span_fin_cc": 617.6,
+  "stab_outer_width_mesh_above_chordline": 618.3,
+  "stab_outer_width_fin_lines": 630.3,
+  "stab_top_z": 272.6,
+  "stab_under_z": 256.0,
+  "stab_chordline_z": 264.3,
+  "fin_h_boomtop_to_stabtop": 205.6,
+  "fin_h_boombottom_to_stabtop": 230.6,
+  "bend_R_centerline": 30.0,
+  "bend_R_outer": 38.3,
+  "bend_turn_deg": 75.0,
+  "airfoil": "NACA 0012 (핀·굽힘·수평판 같은 단면)",
+  "elev_chord_frac": 0.22,
+  "elev_chord": 30.4,
+  "elev_split": "가운데 y 0 에서 2 분할, 반쪽마다 서보 1 (y ±154 ≈ 폭의 1/4·3/4)",
+  "rud_chord_frac": 0.2,
+  "rud_height_frac_of_exposed": 0.831,
+  "pod_x": [
+   1203.4,
+   1410.3
+  ],
+  "pod_D": 31.0,
+  "boom_tube_end_x": 1367.8,
+  "stab_rod": "카본 Ø10 꽉 찬 봉 584 (x 1355.6, z 264.3)",
+  "fin_spar": "카본 Ø10/8 튜브 190 × 2 (기운 핀 면 안, 시위 30 %)"
+ },
+ "ratios_new_gv293_current": {
+  "stab_chord/MAC": [
+   0.587,
+   0.628,
+   0.511
+  ],
+  "fin_h_boomtop_to_stabtop/MAC": [
+   0.875,
+   0.887,
+   0.859
+  ],
+  "stab_outer/boom_spacing": [
+   0.863,
+   0.884,
+   1.02
+  ],
+  "fin_h_boomtop/stab_span_cc": [
+   0.333,
+   0.365,
+   0.277
+  ],
+  "stab_AR_cc": [
+   4.475,
+   3.869,
+   6.083
+  ],
+  "fin_root/top_chord": [
+   1.053,
+   1.056,
+   1.208
+  ],
+  "fin_top_chord/stab_chord": [
+   1.0,
+   1.001,
+   1.0
+  ],
+  "Sh/Sw": [
+   0.177,
+   0.173,
+   0.182
+  ],
+  "tail_arm/MAC": [
+   3.723,
+   3.284,
+   3.601
+  ],
+  "cant_deg": [
+   15.0,
+   15,
+   0
+  ],
+  "sweep_LE_deg": [
+   14.0,
+   13.7,
+   8.6
+  ],
+  "sweep_TE_deg": [
+   12.0,
+   11.7,
+   0
+  ],
+  "elev_frac": [
+   0.22,
+   0.22,
+   0.3
+  ],
+  "rud_frac": [
+   0.2,
+   0.2,
+   0.33
+  ],
+  "corner_R_outer/stab_chord": [
+   0.277,
+   0.22,
+   0.31
+  ],
+  "t/c": [
+   0.12,
+   0.16,
+   0.12
+  ]
+ },
+ "constraints": {
+  "violations": [],
+  "n_violations": 0,
+  "soft_flags": [
+   "출력물 무게 추정 362.5 g > 꼬리 관문 356 (+6.5), 기체 2665.4 > 2660 — 추정 (넓이 비례), 슬라이스로 확인 필요. 카본은 -11.5 g",
+   "승강타 조종력 (면적×효율×팔) 지금의 약 0.57 배 (추정) — GV293 비율 0.22 를 따른 결과",
+   "방향타 조종력 (면적×효율×팔×cos15) 지금의 약 0.38 배 (추정) — 방향타 면적 0.439 vs 지금 0.667 dm² (개당), GV293 비율 0.20 을 따른 결과. [확인 필요] rudFrac 0.20 / 0.30",
+   "꼬리 전체 무게 (출력물 + 카본 + 서보 1개 + 배선) 약 +6 ~ +11 g (추정)",
+   "CG 약 +1.7 mm 뒤로 (추정, 꼬리 무게중심 이동 + 서보 1개)"
+  ],
+  "checked": [
+   "Vh ≥ 지금",
+   "Vv(기울기 보정) ≥ 지금",
+   "출력 조각 ≤ 240 (세움 시위 250 안 씀)",
+   "뒤 리프트 원판 3D 틈 ≥ 지금",
+   "수평판 아랫면 − 푸셔 끝 ≥ 지금 69.6",
+   "푸셔 후류 6° + 20",
+   "부품·붐 겹침 없음",
+   "나사 M3×8/12/20, 겉면 카운터보어에서 일직선, 끝이 겉면 안, 이음 물림 ≥ 6.5, 받침·인서트 둘레 살",
+   "솔리드 하나씩 유효",
+   "100 % PLA + 카본 봉, 접착 없음 (모양상)"
+  ]
+ },
+ "computeDesign_param_eval": {
+  "by": "tools/cd/param_eval.py (computeDesign b = 1500/1800/2050/2200 결과에 새 꼬리 식을 넣음, 읽기만)",
+  "result": {
+   "1500": {
+    "current": {
+     "xs": 1145,
+     "ch": 120,
+     "hf": 200,
+     "cfr": 144,
+     "Vh": 0.8053,
+     "Vv": 0.0741,
+     "lh": 751.25,
+     "zStabUnder": 244,
+     "xFinLE": 1121
+    },
+    "current_stabPush": 65.1,
+    "current_disk_gap_x": 46.4,
+    "new_ceil1": {
+     "swTE": 12.0,
+     "it": 5,
+     "X0": 1110,
+     "disk_gap_x": 35.4,
+     "hf": 199.5,
+     "zStabUnder": 243.5,
+     "zm": 251.78,
+     "xs": 1159.1,
+     "ch": 138,
+     "Bfc": 628.7,
+     "lh": 769.8,
+     "cfr": 145.2,
+     "Vh": 0.8062,
+     "VhRef": 0.8053,
+     "Vh_ok": true,
+     "Vv_cant": 0.0769,
+     "Vv_ok_0045": true,
+     "stabPush": 64.6,
+     "ARt": 4.56
+    },
+    "new_ceil5": {
+     "swTE": 12.0,
+     "it": 5,
+     "X0": 1110,
+     "disk_gap_x": 35.4,
+     "hf": 199.5,
+     "zStabUnder": 243.5,
+     "zm": 251.9,
+     "xs": 1159.1,
+     "ch": 140,
+     "Bfc": 628.6,
+     "lh": 770.3,
+     "cfr": 147.2,
+     "Vh": 0.8184,
+     "VhRef": 0.8053,
+     "Vh_ok": true,
+     "Vv_cant": 0.078,
+     "Vv_ok_0045": true,
+     "stabPush": 64.6,
+     "ARt": 4.49
+    }
+   },
+   "1800": {
+    "current": {
+     "xs": 1180,
+     "ch": 120,
+     "hf": 200,
+     "cfr": 144,
+     "Vh": 0.6885,
+     "Vv": 0.0535,
+     "lh": 781.25,
+     "zStabUnder": 247.5,
+     "xFinLE": 1156
+    },
+    "current_stabPush": 66.1,
+    "current_disk_gap_x": 36.4,
+    "new_ceil1": {
+     "swTE": 12.0,
+     "it": 5,
+     "X0": 1155,
+     "disk_gap_x": 35.4,
+     "hf": 202.0,
+     "zStabUnder": 249.5,
+     "zm": 257.72,
+     "xs": 1204.3,
+     "ch": 137,
+     "Bfc": 617.3,
+     "lh": 809.8,
+     "cfr": 144.3,
+     "Vh": 0.689,
+     "VhRef": 0.6885,
+     "Vh_ok": true,
+     "Vv_cant": 0.0566,
+     "Vv_ok_0045": true,
+     "stabPush": 68.1,
+     "ARt": 4.51
+    },
+    "new_ceil5": {
+     "swTE": 12.0,
+     "it": 5,
+     "X0": 1155,
+     "disk_gap_x": 35.4,
+     "hf": 202.0,
+     "zStabUnder": 249.5,
+     "zm": 257.9,
+     "xs": 1204.3,
+     "ch": 140,
+     "Bfc": 617.2,
+     "lh": 810.6,
+     "cfr": 147.3,
+     "Vh": 0.7047,
+     "VhRef": 0.6885,
+     "Vh_ok": true,
+     "Vv_cant": 0.0578,
+     "Vv_ok_0045": true,
+     "stabPush": 68.1,
+     "ARt": 4.41
+    }
+   },
+   "2050": {
+    "current": {
+     "xs": 1290,
+     "ch": 120,
+     "hf": 200,
+     "cfr": 145,
+     "Vh": 0.6548,
+     "Vv": 0.0449,
+     "lh": 846.25,
+     "zStabUnder": 254.5,
+     "xFinLE": 1265
+    },
+    "current_stabPush": 69.6,
+    "current_disk_gap_x": 35.4,
+    "new_ceil1": {
+     "swTE": 12.0,
+     "it": 4,
+     "X0": 1265,
+     "disk_gap_x": 35.4,
+     "hf": 201.5,
+     "zStabUnder": 256.0,
+     "zm": 264.28,
+     "xs": 1314.2,
+     "ch": 138,
+     "Bfc": 617.6,
+     "lh": 874.9,
+     "cfr": 145.3,
+     "Vh": 0.6587,
+     "VhRef": 0.6548,
+     "Vh_ok": true,
+     "Vv_cant": 0.0475,
+     "Vv_ok_0045": true,
+     "stabPush": 71.1,
+     "ARt": 4.48
+    },
+    "new_ceil5": {
+     "swTE": 12.0,
+     "it": 4,
+     "X0": 1265,
+     "disk_gap_x": 35.4,
+     "hf": 201.5,
+     "zStabUnder": 256.0,
+     "zm": 264.4,
+     "xs": 1314.2,
+     "ch": 140,
+     "Bfc": 617.5,
+     "lh": 875.5,
+     "cfr": 147.3,
+     "Vh": 0.6685,
+     "VhRef": 0.6548,
+     "Vh_ok": true,
+     "Vv_cant": 0.0482,
+     "Vv_ok_0045": true,
+     "stabPush": 71.1,
+     "ARt": 4.41
+    }
+   },
+   "2200": {
+    "current": {
+     "xs": 1370,
+     "ch": 120,
+     "hf": 205,
+     "cfr": 160,
+     "Vh": 0.6551,
+     "Vv": 0.0444,
+     "lh": 896.25,
+     "zStabUnder": 262,
+     "xFinLE": 1330
+    },
+    "current_stabPush": 74.6,
+    "current_disk_gap_x": 35.4,
+    "new_ceil1": {
+     "swTE": 9.5,
+     "it": 4,
+     "X0": 1330,
+     "disk_gap_x": 35.4,
+     "hf": 202.5,
+     "zStabUnder": 259.5,
+     "zm": 267.9,
+     "xs": 1378.8,
+     "ch": 140,
+     "Bfc": 627.0,
+     "lh": 910.1,
+     "cfr": 156.1,
+     "Vh": 0.6575,
+     "VhRef": 0.6551,
+     "Vh_ok": true,
+     "Vv_cant": 0.0452,
+     "Vv_ok_0045": true,
+     "stabPush": 72.1,
+     "ARt": 4.48
+    },
+    "new_ceil5": {
+     "swTE": 9.5,
+     "it": 4,
+     "X0": 1330,
+     "disk_gap_x": 35.4,
+     "hf": 202.5,
+     "zStabUnder": 259.5,
+     "zm": 267.9,
+     "xs": 1378.8,
+     "ch": 140,
+     "Bfc": 627.0,
+     "lh": 910.1,
+     "cfr": 156.1,
+     "Vh": 0.6575,
+     "VhRef": 0.6551,
+     "Vh_ok": true,
+     "Vv_cant": 0.0452,
+     "Vv_ok_0045": true,
+     "stabPush": 72.1,
+     "ARt": 4.48
+    }
+   }
+  }
+ },
+ "revision": {
+  "v": 2,
+  "after_review": "gv293tail/check.md (조건부 통과)",
+  "fixed": {
+   "A1": "이음 M3×8: 지금 parts_tail 규칙 그대로 (혀 = 아랫면 + 3.2 + 1.2, 카운터보어 Ø6.0, 인서트는 홈 천장 위). 물림 3.5 → 6.65, 인서트 위 외피 0.8~1.05 → 3.9~4.2",
+   "A2": "핀 토막 이음 y 215 → 270 (평평한 토막 70.8 → 15.8 mm), 수평판 3조각 C(±100) / R / L. 조각 20 → 21",
+   "A3": "승강타 힌지봉 Ø3 을 y 0 에서 둘로 (각 286.3), 구멍은 y ±2.0 에서 막힘 → 반쪽끼리 묶이지 않음",
+   "A4": "방향타 조종력 약 0.38 배 (추정) soft flag + [확인 필요] rudFrac 0.20 / 0.30",
+   "B4": "핀 회전 방향: 물체 기준 R −28°, L +28° (토막이 짧아져 18° → 28°)",
+   "B5": "무게 표현: 꼬리 전체 (서보·배선 포함) +6 ~ +11 g (추정)",
+   "B6": "computeDesign 스펙: b=2050 상수 없앰, 고정점 반복, ch 하한·올림 명시 — notes 6-1, work/param_eval.json"
+  }
+ }
+}
