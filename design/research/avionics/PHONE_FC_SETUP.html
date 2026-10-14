@@ -82,12 +82,12 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
 <header>
   <div class="eyebrow">Galaxy S24 · SM-S921N · Exynos 2400 · 루트 없음</div>
   <h1>S24 비행 컴퓨터 설정</h1>
-  <p class="lead">트윈붐 쿼드플레인에서 폰이 자세와 항법을 맡는다(CR-E3, 2026-10-13). 이 문서는 지금 폰에 적용된 것, 비행 앱에 넣을 설정, 그 근거가 된 측정, 남은 확인을 정리한다. 숫자는 모두 가속도·자이로 500 Hz의 <b>센서 전달 지연</b>(앱 수신 시각 − 센서 타임스탬프)을 잰 값이다.</p>
+  <p class="lead">트윈붐 쿼드플레인에서 폰은 젯슨 같은 동반 컴퓨터로 항법·임무를 맡고, 자세 제어는 STM32 보드(FC)가 자기 IMU로 한다(CR-E4, 2026-10-14. 폰이 자세까지 맡던 CR-E3는 취소). 이 문서는 지금 폰에 적용된 것, 비행 앱에 넣을 설정, 그 근거가 된 측정, 남은 확인을 정리한다. 숫자는 모두 가속도·자이로 500 Hz의 <b>센서 전달 지연</b>(앱 수신 시각 − 센서 타임스탬프)을 잰 값이다.</p>
 </header>
 
 <div class="status" aria-label="현재 상태">
-  <div class="chip"><b>역할</b><span>폰 = 자세 + 항법</span><span class="pill p-acc">CR-E3 대기열</span></div>
-  <div class="chip"><b>비행 중 무선</b><span>전부 끔 (비행기 모드)</span><span class="pill p-acc">사용자 결정</span></div>
+  <div class="chip"><b>역할</b><span>폰 = 동반 컴퓨터, STM32 = FC</span><span class="pill p-acc">CR-E4 대기열</span></div>
+  <div class="chip"><b>비행 중 무선</b><span>켜도 됨 (자세 제어가 보드라서)</span><span class="pill p-warn">발열 확인</span></div>
   <div class="chip"><b>삼성 앱 21개</b><span>꺼짐 (disabled-user)</span><span class="pill p-ok">적용됨</span></div>
   <div class="chip"><b>IMU 속도</b><span>500 Hz (폰 상한)</span><span class="pill p-ok">측정</span></div>
 </div>
