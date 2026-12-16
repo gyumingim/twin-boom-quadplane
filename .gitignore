@@ -18,3 +18,4 @@ design/cad/out/step/tail_fin_L.step
 design/cad/out/step/fus_hatch_A.step
 design/cad/out/step/fus_hatch_B.step
 design/cad/out/step/fus_nose_2.step
+*.keystore
